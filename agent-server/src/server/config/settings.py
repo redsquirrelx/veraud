@@ -43,12 +43,14 @@ class _FromEnvFile(BaseSettings):
 
 
 class ServerSettings(_FromEnvFile):
-    """What the server needs to start and reach a model."""
+    """What the server needs to start; model credentials arrive per request."""
 
     environment: str = "development"
     port_backend: int
     port_agentserver: int
-    llm_api_key: str
+    # Optional for the web app: the backend sends the configured credential in
+    # each execution. It remains the fallback for standalone CLI runners.
+    llm_api_key: str = ""
     workspace_root: str = ""
     provider_quota_path: str = ""
 

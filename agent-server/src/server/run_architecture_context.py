@@ -18,6 +18,7 @@ if __package__ in (None, ""):
 
 
 from config.agents.repository_execution import ExecutionBudget
+
 from server.agent_services.budgeting import policy
 from server.agent_services.budgeting.shared_tokens import SharedTokenBudget
 from server.agent_services.budgeting.timing import ActiveDeadline
@@ -187,7 +188,13 @@ def create_planning_model(args):
     if getattr(args, "max_output_tokens", None) is not None:
         overrides["max_tokens"] = args.max_output_tokens
     settings = settings.model_copy(update=overrides)
-    credentials = ModelCredentials(api_key=get_server_settings().llm_api_key)
+    api_key = get_server_settings().llm_api_key
+    if not api_key:
+        raise ValueError(
+            "LLM_API_KEY is required for standalone architecture-context runs; "
+            "set it in .env or use a runner with an explicit model configuration"
+        )
+    credentials = ModelCredentials(api_key=api_key)
     return build_chat_model(settings, credentials), settings
 
 
