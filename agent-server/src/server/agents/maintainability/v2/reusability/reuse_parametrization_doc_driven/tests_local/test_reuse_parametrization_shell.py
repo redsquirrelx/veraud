@@ -293,7 +293,7 @@ def test_configuration_and_reusability_catalog_registration():
     assert spec.agent_class is ReuseParametrizationDocDrivenAgent
     assert spec.request_class is ReuseParametrizationDocDrivenRequest
     assert spec.result_class is ReuseParametrizationDocDrivenResult
-    assert spec.completed_reasons == ()
+    assert spec.completed_reasons == ("investigations_completed", "sufficient_evidence")
     assert spec.capability.id == "reuse_parametrization_doc_driven"
 
 
@@ -326,7 +326,7 @@ def test_debug_output_reports_menu_raw_response_and_selection(tmp_path, capsys):
     assert "[DEBUG_LLM_RAW plan_investigation]" in captured
     assert '"candidate_ids"' in captured
     assert "[DEBUG_INVESTIGATE_CONTEXT]" in captured
-    assert result.status == "investigation_completed"
+    assert result.status == "completed"
     assert len(result.investigation_results) == len(result.plan.candidates)
 
 
@@ -337,7 +337,7 @@ def test_empty_context_is_valid_and_needs_no_model_call(tmp_path):
             toolset(tmp_path), request))
 
     assert isinstance(result, ReuseParametrizationDocDrivenResult)
-    assert result.status == "investigation_completed"
+    assert result.status == "completed"
     assert result.termination_reason == "investigations_completed"
     assert result.plan.hypotheses == []
     assert result.investigation_results == []
@@ -432,7 +432,7 @@ def test_definitive_close_requires_a_classified_selection_phase(tmp_path):
         UnknownSelectionModel(), ReuseParametrizationConfig(max_model_calls=8)).run(
             toolset(tmp_path), request))
 
-    assert result.status == "investigation_completed"
+    assert result.status == "completed"
     assert result.investigation_results
     assert result.investigation_results[0].status == "inconclusive"
 

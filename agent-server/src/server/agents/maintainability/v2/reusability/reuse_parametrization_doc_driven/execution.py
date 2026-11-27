@@ -146,7 +146,8 @@ class ReuseParametrizationDocDrivenExecution(ParametrizationInvestigation, Inves
             "missing_information": missing, "limitations": limitations,
             "model_calls": self.calls, "tool_calls": self.tools.budget_usage.tool_calls,
             "accounted_tokens": self.tokens, "estimated_tokens": self.estimates,
-            "evidence": ledger, "termination_reason": state["termination_reason"]})
+            "evidence": ledger, "termination_reason": state["termination_reason"],
+            "status": "completed"})
         return {"result": result, "evidence": ledger, "missing_information": missing, "limitations": limitations}
 
     # --- plan -------------------------------------------------------------
