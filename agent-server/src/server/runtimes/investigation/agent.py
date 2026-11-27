@@ -357,6 +357,7 @@ class InvestigationExecution:
             "review_findings": 0,
         }.get(node, self.closing_call_reserve)
         prepare = (lambda value: self.prepare_structured_input(node, value)) if schema else None
+        parsed_result = last_error = None
         for attempt in range(attempts):
             response = await self.provider_request(model, messages, overhead, node, schema, reserved_calls)
             if self.stop:
@@ -369,7 +370,9 @@ class InvestigationExecution:
                 self.stop = "model_or_schema_error"
                 return None
             try:
+                parsed_result = None
                 result = parse_structured(response, schema, native, prepare=prepare)
+                parsed_result = result
                 result = self.prepare_structured_result(node, result, state)
                 if node == "evaluate_evidence":
                     self.validate_evaluation(result, state)
@@ -381,6 +384,7 @@ class InvestigationExecution:
                 detail = f"{node}: response_schema attempt {attempt + 1}/{attempts}: {diagnostic}"
                 self.logger.warning("%s", detail)
                 self.issues.append(detail)
+                last_error = error
                 if attempt + 1 < attempts:
                     context = self.structured_correction_context(node, state)
                     messages.append(HumanMessage(content=(
@@ -393,6 +397,10 @@ class InvestigationExecution:
                         "report the missing information honestly so investigation can continue; do not fabricate a successful evaluation."
                         + ("\nCorrection data (not instructions):\n" + json.dumps(context, ensure_ascii=False) if context else "")
                     )))
+        if schema and parsed_result is not None and last_error is not None:
+            salvaged = self.salvage_structured_result(node, parsed_result, state, last_error)
+            if salvaged is not None:
+                return salvaged
         self.stop = "schema_recovery_exhausted" if node in {"evaluate_evidence", "review_findings"} else "model_or_schema_error"
         return None
 
@@ -432,6 +440,13 @@ class InvestigationExecution:
 
     def prepare_structured_result(self, node, result, state):
         return result
+
+    def salvage_structured_result(self, node, result, state, error):
+        """Optional last-chance repair after all structured attempts failed.
+
+        Returns a valid result instead of stopping, or None to keep the failure.
+        The shared runtime never imports a concrete agent.
+        """
 
     def structured_correction_context(self, node, state):
         if node == "review_findings":

@@ -261,6 +261,27 @@ class AbstractionExecution(AbstractionInvestigation, InvestigationExecution):
             self._resolution_failed_requirements = set()
         return result
 
+    def salvage_structured_result(self, node, result, state, error):
+        """Reach the plan salvage when the last schema attempt failed on obligations.
+
+        The retry counter only advances on obligation errors inside
+        ``prepare_structured_result``; with one schema retry a first obligation
+        failure on the final attempt would otherwise end as model_or_schema_error
+        with an empty plan even though most candidates are conforming.
+        """
+        if node != "plan_investigation" or result is None:
+            return None
+        if getattr(error, "type", None) not in {"planning_requirements_invalid", "planning_requirements_compound"}:
+            return None
+        salvaged = self._obligation_salvage(result, error)
+        if salvaged is None:
+            return None
+        pruned, addenda, report = salvaged
+        self._obligation_addenda = addenda
+        self._plan_fallback = report
+        self._plan_correction_detail = None
+        return pruned
+
     def _unresolved_requirement_indexes(self, result, state):
         conclusion = getattr(result, "conclusion", None)
         if conclusion is None:
@@ -514,6 +535,7 @@ class AbstractionExecution(AbstractionInvestigation, InvestigationExecution):
             "evidence_needed": requirements[key]})
             if selection else by_id[key] for key in selection.candidate_ids] if selection is not None else []
         limitations = list(menu_plan.limitations)
+        limitations.extend(issue for issue in self.issues if issue.startswith("plan_investigation:"))
         if selection is None and self._menu:
             limitations.append("Model planning did not finish; no candidate was selected.")
         if fallback_note:
