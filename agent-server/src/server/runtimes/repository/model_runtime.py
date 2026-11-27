@@ -197,7 +197,8 @@ class ModelGateway:
                         trace_event("provider.response", span_id=call_span, status="ok", message="Provider returned a response",
                                     duration_ms=round((monotonic() - started) * 1000, 3),
                                     details={"attempt": index + 1, "httpStatus": 200, "finishReason": finish_reason,
-                                             "inputTokens": record["input_tokens"], "outputTokens": record["output_tokens"]})
+                                             "promptCharacters": len(prompt), "responseCharacters": len(text),
+                                             "inputReported": record["input_tokens"], "outputReported": record["output_tokens"]})
                         if text.strip().startswith("```json") and text.strip().endswith(
                             "```"
                         ):

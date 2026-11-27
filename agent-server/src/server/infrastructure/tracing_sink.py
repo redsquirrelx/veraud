@@ -11,11 +11,13 @@ import contextvars
 import json
 import os
 import re
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from random import choices
 from string import hexdigits
 from threading import Lock
+from time import monotonic
 
 from ..config.settings import resolve_workspace_root
 
@@ -122,3 +124,25 @@ def trace_event(event: str, *, status="running", message=None, error_code=None, 
 def child_span_id(name: str) -> str:
     suffix = "".join(choices(hexdigits.lower(), k=6))
     return f"{_safe(current_trace_context().get('spanId') if current_trace_context() else 'root')}-{_safe(name)}-{suffix}"[:128]
+
+
+@asynccontextmanager
+async def timed_trace(event: str, *, details=None, span_id=None, parent_span_id=None):
+    """Emit one duration-only span around an awaitable, re-raising any error.
+
+    `details` is kept by reference so callers can attach sizes discovered while
+    the operation runs. Telemetry stays fail-soft: this never changes the
+    awaited result, exception or cancellation.
+    """
+    began = monotonic()
+    try:
+        yield
+    except BaseException as error:
+        trace_event(event, status="error", error_code=type(error).__name__,
+                    duration_ms=round((monotonic() - began) * 1000, 3),
+                    details=details, span_id=span_id, parent_span_id=parent_span_id)
+        raise
+    else:
+        trace_event(event, status="ok",
+                    duration_ms=round((monotonic() - began) * 1000, 3),
+                    details=details, span_id=span_id, parent_span_id=parent_span_id)
