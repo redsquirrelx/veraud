@@ -31,6 +31,7 @@ pytest_plugins = ["test_audits"]
 def test_pipeline_preserves_partial_audit_and_returns_the_existing_report_and_docx(audit_environment, monkeypatch, explicit_models, tmp_path):
     root = audit_environment.root
     monkeypatch.setenv("VERAUD_ARTIFACT_DIR", str(tmp_path / "audit-artifacts"))
+    monkeypatch.setenv("VERAUD_SNAPSHOT_CACHE_DIR", str(tmp_path / "snapshot-cache"))
     for args in (["init"], ["add", "."], ["-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "fixture"]):
         subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
@@ -249,7 +250,10 @@ def test_joint_audit_shares_snapshot_run_and_report_and_isolates_failures(audit_
     monkeypatch.setattr(audit_service, "run_security_audit", security)
     analysis = audit_service.RepositoryAnalysisService()
     analyze = AsyncMock(wraps=analysis.analyze)
-    monkeypatch.setattr(audit_service, "RepositoryAnalysisService", lambda: SimpleNamespace(analyze=analyze))
+    monkeypatch.setattr(
+        audit_service, "RepositoryAnalysisService",
+        lambda: SimpleNamespace(analyze=analyze, analyze_cached=analyze),
+    )
     sink = _RecordingSink()
 
     async def execute():

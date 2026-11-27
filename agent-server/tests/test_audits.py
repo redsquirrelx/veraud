@@ -53,7 +53,10 @@ def test_cancellation_before_first_task_turn_prevents_repository_and_model_work(
     from server.app.execution_config import ExecutionConfig
 
     analyze = AsyncMock()
-    monkeypatch.setattr(audit_service, "RepositoryAnalysisService", lambda: SimpleNamespace(analyze=analyze))
+    monkeypatch.setattr(
+        audit_service, "RepositoryAnalysisService",
+        lambda: SimpleNamespace(analyze=analyze, analyze_cached=analyze),
+    )
 
     async def execute():
         service = AuditService(MemoryBlackboard())
@@ -200,7 +203,11 @@ def test_absolute_audit_deadline_expires_even_while_all_work_is_waiting_for_quot
     from server.api.schemas import ExecutionConfig
 
     snapshot = audit_service.RepositoryAnalysisService().analyze_sync(audit_environment.root)
-    monkeypatch.setattr(audit_service, "RepositoryAnalysisService", lambda: SimpleNamespace(analyze=AsyncMock(return_value=snapshot)))
+    analyze = AsyncMock(return_value=snapshot)
+    monkeypatch.setattr(
+        audit_service, "RepositoryAnalysisService",
+        lambda: SimpleNamespace(analyze=analyze, analyze_cached=analyze),
+    )
     limits = MaintainabilityConfig(max_wall_time_seconds=0.15, cancellation_grace_seconds=0.01)
     monkeypatch.setattr(audit_service, "MaintainabilityConfig", lambda: limits)
     entered = asyncio.Event()
