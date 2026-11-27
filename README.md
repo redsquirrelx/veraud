@@ -75,7 +75,8 @@ discovery, execution examples, configuration and backend callback flows.
 
 The frontend header includes **Backend docs** and **Agent-server docs**, opening
 each service's `/docs` portal in a new tab. Configure their service URLs in
-`frontend/.env.local`, using `frontend/.env.example` as a reference:
+the repository `.env`, using `.env.template` as a reference (`frontend/.env.example`
+also lists them):
 
 ```dotenv
 VITE_BACKEND_URL=http://localhost:7501

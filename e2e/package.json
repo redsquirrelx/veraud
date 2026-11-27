@@ -1,5 +1,6 @@
 {
   "name": "@veraud/e2e",
+  "packageManager": "pnpm@12.6.0",
   "private": true,
   "type": "module",
   "description": "Black-box end-to-end tests for Veraud: real browser, real backend and agent-server on isolated ports and an isolated .appdata working copy.",
