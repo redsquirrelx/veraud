@@ -26,6 +26,7 @@ import {
   getCategorySources,
   getCoverageStats,
   groupCategorySources,
+  isExplorationComplete,
   type ArchitectureContextCategory,
   type ArchitectureContextCategoryCoverageState,
   type ArchitectureContextCategorySource,
@@ -75,8 +76,7 @@ function categoryTone(state: ArchitectureContextCategoryCoverageState): "success
 type EvidenceExplorerView = "evidence-list" | "evidence-viewer"
 
 /**
- * Documentary coverage only: "covered" means documented information was
- * recovered for the area; it is not an architecture compliance verdict.
+ * Display completed exploration separately from documentary sufficiency.
  */
 export function ArchitectureContextCoverage({ summary, projectId, repositoryName = "" }: { summary: ArchitectureContextSummary; projectId: number | null; repositoryName?: string }) {
   const { t } = useTranslation("projects")
@@ -87,6 +87,13 @@ export function ArchitectureContextCoverage({ summary, projectId, repositoryName
   const modalBodyRef = useRef<HTMLDivElement | null>(null)
   const listScrollTop = useRef(0)
   const stats = getCoverageStats(summary)
+  const explorationComplete = isExplorationComplete(summary)
+  const selectedComments = selectedCategory === null ? [] : [...new Set([
+    ...summary.coverageAssessments.filter((item) => item.category === selectedCategory && !item.sufficient)
+      .map((item) => item.rationale).filter(Boolean),
+    ...summary.comments.filter((comment) => comment.startsWith(`${selectedCategory}:`))
+      .map((comment) => comment.slice(selectedCategory.length + 1).trim()).filter(Boolean),
+  ])]
   const overallLabelKey = stats.state === "complete"
     ? "detail.overview.architectureContext.coverageComplete"
     : stats.state === "partial"
@@ -144,7 +151,7 @@ export function ArchitectureContextCoverage({ summary, projectId, repositoryName
     <section className="architecture-coverage" aria-label={t("detail.overview.architectureContext.coverageTitle")}>
       <div className="architecture-coverage-overview">
         <span className="architecture-coverage-count">
-          {t("detail.overview.architectureContext.areasCovered", { covered: stats.covered, total: stats.total })}
+          {t(explorationComplete ? "detail.overview.architectureContext.areasReviewed" : "detail.overview.architectureContext.areasCovered", { covered: stats.covered, total: stats.total })}
         </span>
         <Badge tone={overallTone(stats.state)}>{t(overallLabelKey)}</Badge>
         <div
@@ -159,7 +166,7 @@ export function ArchitectureContextCoverage({ summary, projectId, repositoryName
           <span className="architecture-coverage-progress-fill is-partial" style={{ width: `${stats.partialPercent}%` }} />
         </div>
       </div>
-      <p className="stage-footnote">{t("detail.overview.architectureContext.coverageNote")}</p>
+      <p className="stage-footnote">{t(explorationComplete ? "detail.overview.architectureContext.explorationNote" : "detail.overview.architectureContext.coverageNote")}</p>
 
       <div className="architecture-coverage-grid" role="group" aria-label={t("detail.overview.architectureContext.coverageTitle")}>
         {ARCHITECTURE_CONTEXT_CATEGORIES.map((category) => {
@@ -168,7 +175,7 @@ export function ArchitectureContextCoverage({ summary, projectId, repositoryName
           const StatusIcon = coverageStatusIconByState[state]
           const selected = selectedCategory === category
           const statusLabel = state === "covered"
-            ? t("detail.overview.architectureContext.coveredStatus")
+            ? t(explorationComplete ? "detail.overview.architectureContext.reviewedStatus" : "detail.overview.architectureContext.coveredStatus")
             : state === "partial"
               ? t("detail.overview.architectureContext.partialStatus")
               : t("detail.overview.architectureContext.missingStatus")
@@ -210,13 +217,14 @@ export function ArchitectureContextCoverage({ summary, projectId, repositoryName
               <div className="architecture-coverage-modal-meta">
                 <Badge tone={categoryTone(selectedCoverageState)}>
                   {selectedCoverageState === "covered"
-                    ? t("detail.overview.architectureContext.coveredStatus")
+                    ? t(explorationComplete ? "detail.overview.architectureContext.reviewedStatus" : "detail.overview.architectureContext.coveredStatus")
                     : selectedCoverageState === "partial"
                       ? t("detail.overview.architectureContext.partialStatus")
                       : t("detail.overview.architectureContext.missingStatus")}
                 </Badge>
               </div>
               <p className="architecture-coverage-panel-description">{enumText(t, architectureContextCategoryDescriptionLabelKeys, selectedCategory)}</p>
+              {selectedComments.map((comment) => <p className="stage-footnote" key={comment}>{comment}</p>)}
               <ArchitectureContextEvidenceList
                 groups={evidenceGroups}
                 collapsedGroups={collapsedGroups}

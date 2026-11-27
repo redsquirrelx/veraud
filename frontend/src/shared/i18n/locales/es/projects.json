@@ -466,6 +466,9 @@
         "reason": "Motivo de finalización",
         "coverageTitle": "Cobertura",
         "coveredStatus": "Cubierta",
+        "reviewedStatus": "Completada",
+        "areasReviewed": "{{covered}}/{{total}} áreas revisadas",
+        "explorationNote": "Completada significa que la exploración documental terminó correctamente, no que todos los detalles técnicos estén documentados. Las limitaciones se conservan como comentarios de cada categoría.",
         "pendingStatus": "Pendiente",
         "areasCovered": "{{covered}}/{{total}} áreas cubiertas",
         "coverageComplete": "Completa",
@@ -535,6 +538,7 @@
         },
         "reasonValues": {
           "coverageComplete": "Cobertura completa",
+          "explorationComplete": "Exploración documental completada",
           "incompleteCoverage": "Cobertura incompleta",
           "pendingCategories": "Categorías pendientes",
           "retrievalIncomplete": "Recuperación incompleta",

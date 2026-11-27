@@ -61,6 +61,7 @@ export const architectureContextCoverageLabelKeys: Record<string, ParseKeys<"pro
 
 export const architectureContextReasonLabelKeys: Record<string, ParseKeys<"projects">> = {
   coverage_complete: "detail.overview.architectureContext.reasonValues.coverageComplete",
+  exploration_complete: "detail.overview.architectureContext.reasonValues.explorationComplete",
   incomplete_coverage: "detail.overview.architectureContext.reasonValues.incompleteCoverage",
   pending_categories: "detail.overview.architectureContext.reasonValues.pendingCategories",
   retrieval_incomplete: "detail.overview.architectureContext.reasonValues.retrievalIncomplete",
@@ -116,6 +117,9 @@ export interface ArchitectureContextDocumentView {
 }
 
 export interface ArchitectureContextSummary {
+  executionStatus: string
+  comments: string[]
+  coverageAssessments: Array<{ category: string; sufficient: boolean; rationale: string }>
   knowledge: ArchitectureContextClaimView[]
   issues: ArchitectureContextIssueView[]
   coveredCategories: string[]
@@ -280,6 +284,11 @@ function readArray(value: unknown): unknown[] {
 export function parseArchitectureContext(data: Record<string, unknown>): ArchitectureContextSummary {
   const sectionPaths = readSectionPaths(data["section_paths"])
   return {
+    executionStatus: readString(data, "execution_status"),
+    comments: readArray(data["comments"]).filter((item): item is string => typeof item === "string"),
+    coverageAssessments: readArray(data["coverage_assessments"]).flatMap((item) =>
+      isRecord(item) && typeof item["category"] === "string" && typeof item["sufficient"] === "boolean"
+        ? [{ category: item["category"], sufficient: item["sufficient"], rationale: readString(item, "rationale") }] : []),
     knowledge: readArray(data["knowledge"]).flatMap((item) => {
       const claim = readClaim(item, sectionPaths)
       return claim === null ? [] : [claim]
@@ -307,12 +316,9 @@ export function parseArchitectureContext(data: Record<string, unknown>): Archite
 
 export function getCoverageStats(summary: ArchitectureContextSummary): ArchitectureContextCoverageStats {
   const total: number = ARCHITECTURE_CONTEXT_CATEGORIES.length
-  const covered = summary.coveredCategories.length
-  const coveredCategories = new Set(summary.coveredCategories)
-  const partial = ARCHITECTURE_CONTEXT_CATEGORIES.filter((category) =>
-    !coveredCategories.has(category)
-    && (summary.knowledge.some((claim) => claim.category === category) || summary.evaluatedCategories.includes(category)),
-  ).length
+  const states = ARCHITECTURE_CONTEXT_CATEGORIES.map((category) => getCategoryCoverageState(summary, category))
+  const covered = states.filter((state) => state === "covered").length
+  const partial = states.filter((state) => state === "partial").length
   const missing = Math.max(0, total - covered - partial)
   const coveredPercent = total === 0 ? 0 : Math.round((covered / total) * 100)
   const partialPercent = total === 0 ? 0 : Math.round((partial / total) * 100)
@@ -321,8 +327,15 @@ export function getCoverageStats(summary: ArchitectureContextSummary): Architect
   return { total, covered, partial, missing, percent, coveredPercent, partialPercent, state }
 }
 
+export function isExplorationComplete(summary: ArchitectureContextSummary): boolean {
+  return summary.executionStatus === "complete" && summary.finalizationReason === "exploration_complete"
+    && summary.coverageAssessmentStatus === "completed" && summary.validationErrors.length === 0 && !summary.executionError
+}
+
 export function getCategoryCoverageState(summary: ArchitectureContextSummary, category: string): ArchitectureContextCategoryCoverageState {
   if (summary.coveredCategories.includes(category)) return "covered"
+  if (isExplorationComplete(summary) && (summary.evaluatedCategories.includes(category)
+    || summary.coverageAssessments.some((assessment) => assessment.category === category))) return "covered"
   const hasKnowledge = summary.knowledge.some((claim) => claim.category === category)
   const evaluated = summary.evaluatedCategories.includes(category)
   return hasKnowledge || evaluated ? "partial" : "missing"
