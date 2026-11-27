@@ -114,6 +114,16 @@ class ReportExecution:
                 raise ValueError("Blackboard returned records from another audit.")
             items.sort(key=lambda item: (item.created_at.isoformat(), item.id))
         validate_extensions(records)
+        evidence_by_id = {item.id: item for item in records["evidence"]}
+        for item in records["evidence"]:
+            identifier = item.details.get("investigation_ref")
+            if identifier is None:
+                continue
+            anchor = evidence_by_id.get(identifier) if isinstance(identifier, str) else None
+            if (anchor is None or anchor.invocation_id != item.invocation_id
+                    or anchor.agent_id != item.agent_id
+                    or not isinstance(anchor.details.get("investigation"), dict)):
+                raise ValueError("Investigation reference is unresolved or belongs to another invocation.")
         return {"records": records}
 
     def assemble_report(self, state):

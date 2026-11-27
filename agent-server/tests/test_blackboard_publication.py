@@ -19,6 +19,7 @@ from server.contracts.legacy_schemes.investigator import (
     AbstractionFinding,
     AbstractionResult,
 )
+from server.reporting.execution import ReportExecution
 from server.runtimes.investigation.schemas import EvidenceReference
 from server.services.execution_failures import (
     ExecutionValidationError,
@@ -90,6 +91,62 @@ def test_local_ids_are_namespaced_by_invocation_and_audit():
     assert len(board.query_findings("audit")) == 2
     assert len(board.query_findings("audit", "first")) == 1
     assert board.get_finding("other", receipts[0].finding_ids[0]) is None
+
+
+def test_investigation_payload_is_shared_by_evidence_with_order_independent_replay():
+    from datetime import UTC, datetime
+
+    board = MemoryBlackboard()
+    publication = Publication(board, "abstraction", run_id="audit", invocation_id="attempt")
+    refs = [reference(f"e{i:03}") for i in range(100)]
+    report = investigation()
+    receipt = publication.publish_investigation(report, refs)
+    records = board.query_evidence("audit")
+    anchors = [item for item in records if "investigation" in item.details]
+    assert len(anchors) == 1
+    anchor = anchors[0]
+    assert anchor.details["investigation"]["missing_information"] == report.missing_information
+    assert all(item.details.get("investigation_ref") == anchor.id for item in records if item.id != anchor.id)
+    publication.publish_investigation(report, list(reversed(refs)))
+    assert board.query_evidence("audit") == records
+    execution = ReportExecution(board, "audit", datetime.now(UTC))
+    assert len(execution.read_blackboard({})["records"]["evidence"]) == len(receipt.evidence_ids)
+    state = execution.read_blackboard({})
+    state.update(execution.assemble_report(state))
+    validated = execution.validate_traceability(state)["report"]
+    assert validated.annexes_and_traceability.generation.validation_status == "passed"
+    assert len(validated.annexes_and_traceability.evidence_inventory) == len(receipt.evidence_ids)
+
+
+def test_legacy_full_investigation_evidence_replays_without_rewriting_records():
+    board = MemoryBlackboard()
+    publication = Publication(board, "abstraction", run_id="audit", invocation_id="attempt")
+    report = investigation()
+    receipt = publication.publish_investigation(report, [reference("e2")])
+    originals = board.query_evidence("audit")
+    investigation_payload = next(e.details["investigation"] for e in originals if "investigation" in e.details)
+    legacy = MemoryBlackboard()
+    for evidence in originals:
+        details = {key: value for key, value in evidence.details.items() if key != "investigation_ref"}
+        legacy.publish_evidence(evidence.model_copy(update={"details": {**details, "investigation": investigation_payload}}))
+    before = legacy.query_evidence("audit")
+    replay = Publication(legacy, "abstraction", run_id="audit", invocation_id="attempt")
+    assert replay.publish_investigation(report, [reference("e2")]) == receipt
+    assert legacy.query_evidence("audit") == before
+
+
+def test_report_rejects_dangling_investigation_reference():
+    from datetime import UTC, datetime
+
+    board = MemoryBlackboard()
+    publication = Publication(board, "abstraction", run_id="audit", invocation_id="attempt")
+    receipt = publication.publish_investigation(investigation(), [reference("e2")])
+    linked = next(item for item in board.query_evidence("audit") if "investigation_ref" in item.details)
+    incomplete = MemoryBlackboard()
+    incomplete.publish_evidence(linked)
+    assert linked.id in receipt.evidence_ids
+    with pytest.raises(ValueError, match="Investigation reference"):
+        ReportExecution(incomplete, "audit", datetime.now(UTC)).read_blackboard({})
 
 
 def test_query_evidence_is_scoped_filterable_and_returns_detached_records():

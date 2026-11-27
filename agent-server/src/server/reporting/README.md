@@ -32,6 +32,14 @@ blackboard. Cada ejecución lee una vista nueva y emite fecha de informe y diges
 SHA-256 de los registros de origen. El blackboard actual no ofrece lectura
 transaccional global; una auditoría en curso puede producir un informe parcial.
 
+Las nuevas publicaciones conservan `details.investigation` en una única evidencia
+por invocación (la de menor ID local). Las demás incluyen `investigation_ref` con
+el ID global de esa evidencia, sin duplicar el resultado completo por cada fuente.
+El lector verifica que el destino exista y pertenezca al mismo agente/invocación.
+Los findings mantienen su contexto documental y los registros históricos con
+payloads repetidos siguen siendo legibles, sin reescribirlos. El snapshot de origen
+y su digest conservan la representación publicada, incluidas estas referencias.
+
 ## Diez secciones del documento (`schema_version: "1.0"`)
 
 | Sección | Campo JSON |
@@ -157,9 +165,10 @@ Los identificadores completos permanecen en el JSON y en la información emergen
 Las identidades sin nombre o con metadatos contradictorios reciben una etiqueta explícita
 «nombre no publicado»; no se inventan símbolos. Los fragmentos fuente no se reescriben.
 
-El DOCX conserva encabezados plegables para anexos, cobertura y tablas extensas. La presentación
-2.0.0 es una versión de lectura: no despliega el registro técnico completo. La selección se
-indica expresamente y el JSON canónico conserva íntegros los resultados y el snapshot original.
+El DOCX conserva encabezados plegables para anexos, cobertura y registros de ejecución. La
+presentación 2.1.0 prioriza etiquetas legibles, fragmentos de código monoespacio, un índice
+completo de hallazgos y fichas breves; no despliega el registro técnico completo. La selección
+se indica expresamente y el JSON canónico conserva íntegros los resultados y el snapshot original.
 Los visores que expanden todo el documento también reciben una proyección acotada.
 
 `config.py` declara `ReportPresentationConfig`, una política editorial de desarrollador que

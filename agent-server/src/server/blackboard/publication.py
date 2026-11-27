@@ -129,10 +129,23 @@ class Publication:
                     "La invocación contiene referencias incompatibles para una misma evidencia.", stage="publish_result",
                     diagnostics=["record_type=Evidence", "differing_fields=" + ",".join(fields)])
             originals[value["id"]] = value
+        # Retain the complete investigation once among the evidence records.
+        # A deterministic anchor makes retries independent of reference order.
+        # Findings retain their existing documentary context for compatibility.
+        anchor = min(originals) if originals else None
+        anchor_id = self.record_id("evidence", anchor) if anchor is not None else None
+
+        def investigation_details(local_id):
+            existing = self.blackboard.get_evidence(self.run_id, self.record_id("evidence", local_id))
+            if local_id == anchor or (existing is not None and "investigation" in existing.details):
+                # Preserve append-only historical publications on replay.
+                return {"investigation": investigation}
+            return {"investigation_ref": anchor_id}
+
         evidence = [Evidence(
             **self._identity("evidence", local_id),
             **{key: value for key, value in ref.items() if key not in {"id", "path"}},
-            source=ref["path"], details={"reference": ref, "investigation": investigation,
+            source=ref["path"], details={"reference": ref, **investigation_details(local_id),
                 **({"tool_name": measurements[ref["tool_call_id"]]["tool"],
                     "measurement": measurements[ref["tool_call_id"]]} if ref["tool_call_id"] in measurements else {})},
         ) for local_id, ref in originals.items()]
