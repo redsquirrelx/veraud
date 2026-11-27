@@ -6,14 +6,13 @@ from zipfile import ZipFile
 from docx import Document
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from test_audit_diagnostics import incomplete_board
-from test_audit_report import assessment, build, evidence, finding, populated
-
 from server.api.audits import get_audit_service, router
 from server.app.audit_service import AuditService, AuditState
 from server.blackboard.impls.memory import MemoryBlackboard
 from server.reporting.config import ReportPresentationConfig
 from server.reporting.docx import DOCX_MEDIA_TYPE, render_audit_report_docx
+from test_audit_diagnostics import incomplete_board
+from test_audit_report import assessment, build, evidence, finding, populated
 
 
 def document_text(document):
@@ -193,6 +192,10 @@ def test_exploratory_functional_finding_is_presented_with_capability_evidence_an
         evidence_ids=("functional-evidence",), summary="Auditoría exploratoria completada."))
     document = Document(BytesIO(render_audit_report_docx(build(board))))
     content = document_text(document)
+    code_blocks = [item for item in document.paragraphs if item.style.name == "Code"]
+    assert any("raise NotImplementedError" in item.text for item in code_blocks)
+    assert all("w:shd" in item._p.xml and "w:pBdr" in item._p.xml for item in code_blocks)
+    assert "Detalle de tabla" not in content
     for expected in ("Detalle de adecuación funcional exploratoria",
             "InventoryService.get_product", "completitud", "Probable",
             "El método levanta NotImplementedError y no se observa una implementación completa.",
@@ -202,6 +205,32 @@ def test_exploratory_functional_finding_is_presented_with_capability_evidence_an
             "Evidencia E001", "no constituyen defectos confirmados"):
         assert expected in content
     assert '"capability_name"' not in content and '"document_references"' not in content
+
+
+def test_finding_details_use_human_labels_instead_of_internal_codes():
+    board = MemoryBlackboard()
+    board.publish_evidence(evidence("e1", commit_verification="unverified"))
+    board.publish_finding(finding("f1"))
+    board.publish_assessment(assessment())
+    document = Document(BytesIO(render_audit_report_docx(build(board))))
+    content = document_text(document)
+    assert "Atribución de revisión no verificada" in content
+    assert "commit_attribution_unverified" not in content
+    assert "Incumplimiento / Problema" in content
+    assert "Vigente" in content and "current" not in content
+    assert "Detalle de tabla" not in content
+
+
+def test_index_lists_every_finding_and_canonical_note_lives_in_annex():
+    board = populated()
+    for number in range(2, 6):
+        board.publish_finding(finding(f"f{number}", title=f"Hallazgo adicional {number}"))
+    document = Document(BytesIO(render_audit_report_docx(build(board))))
+    index = next(table for table in document.tables if table.rows[0].cells[0].text == "Referencia")
+    assert [row.cells[0].text for row in index.rows[1:]] == [f"Hallazgo H{number:03d}" for number in range(1, 6)]
+    content = document_text(document)
+    assert content.count("El JSON canónico asociado conserva todos los hallazgos") == 1
+    assert content.index("Registro canónico y selección editorial") < content.index("Referencias al registro completo")
 
 
 def test_docx_endpoint_downloads_blackboard_report_and_returns_404_for_unknown_audit():
