@@ -1,9 +1,10 @@
 """Documentary retrieval and architectural knowledge contracts; no audit findings."""
 
 import re
-from typing import Annotated, Literal, Self, get_args
+from typing import Annotated, ClassVar, Literal, Self, get_args
 
 from pydantic import ConfigDict, Field, ValidationInfo, field_validator, model_validator
+from pydantic_core import PydanticCustomError
 
 from config.agents.base import RepositoryContract
 from server.services.document_indexing import DocumentRecord, IndexReference
@@ -56,7 +57,12 @@ def task_key(task: SearchTask | ReadTask) -> tuple[str, ...]:
 
 
 class RetrievalPlan(RepositoryContract):
-    tasks: list[RetrievalTask] = Field(max_length=4)
+    tasks: list[RetrievalTask] = Field(max_length=8)
+    validation_feedback: ClassVar[dict[str, str]] = {
+        "retrieval_repeated_operation": "Remove repeated retrieval operations, including queries with the same lexical terms in a different order. Choose new operations from the supplied history and catalog.",
+        "retrieval_unknown_path": "A read path is not in the supplied catalog. Use an exact catalog path or a lexical search; never invent or repair a path.",
+        "retrieval_nonpending_category": "A task addresses a category outside the permitted needs. Use only the supplied pending_categories, or exploration_categories when that list is supplied.",
+    }
 
     @model_validator(mode="after")
     def grounded_and_unique(self, info: ValidationInfo) -> Self:
@@ -67,16 +73,16 @@ class RetrievalPlan(RepositoryContract):
         for task in self.tasks:
             key = task_key(task)
             if key in previous:
-                raise ValueError("Repeated retrieval operation")
+                raise PydanticCustomError("retrieval_repeated_operation", "Repeated retrieval operation")
             previous.add(key)
             if (
                 paths is not None
                 and task.operation == "read"
                 and task.path not in paths
             ):
-                raise ValueError("Read path must exist in the document catalog")
+                raise PydanticCustomError("retrieval_unknown_path", "Read path must exist in the document catalog")
             if categories is not None and task.category not in categories:
-                raise ValueError("Task category must address a pending need")
+                raise PydanticCustomError("retrieval_nonpending_category", "Task category must address a pending need")
         return self
 
 
@@ -179,7 +185,7 @@ class ArchitectureContextResult(RepositoryContract):
     covered_categories: list[RetrievalCategory]
     pending_categories: list[RetrievalCategory]
     evaluated_categories: list[RetrievalCategory]
-    coverage_assessment_status: Literal["completed", "failed", "not_run"]
+    coverage_assessment_status: Literal["completed", "failed", "not_run", "deferred"]
     # Optional for historical artifacts; preserve the model's explanation verbatim.
     coverage_assessments: list[CategoryAssessment] = Field(default_factory=list)
     comments: list[str] = Field(default_factory=list,

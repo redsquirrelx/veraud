@@ -36,18 +36,38 @@ budgeting, pacing, tracing and cumulative usage callbacks. The global
 
 ### Coverage evaluation by category
 
-Architecture Context defaults to `max_iterations=1`: one planning/retrieval/
-extraction/coverage round, shared by HTTP and CLI. The graph does not replan for
-pending categories after that round, even when the global budget switch is off.
-This limits exploration rounds, not the number of claims produced within a round.
-Unconfirmed categories remain pending in the output.
+Architecture Context defaults to `max_iterations=3`, shared by HTTP and CLI.
+The developer-only `maximize_claim_diversity` specialization defaults to true:
+coverage sufficiency does not exhaust a category. The planner may explore all
+seven categories and receives an inventory of claims, distinct normalized
+assertions, subjects and referenced documents. Normalization is not semantic
+deduplication; original claims and provenance are preserved. Pending categories
+still mean insufficient coverage, not the only permitted retrieval targets.
+The graph can continue after 7/7 when unread documentary sources remain, but
+retains the existing iteration limits, empty-plan termination and failure stops.
+After a follow-up round with no new normalized assertions it also stops instead
+of spending more rounds on repeated information. The most recent round's counts
+are available in diagnostic state as `new_assertions_by_category`.
+
+In diversity mode, `max_detail_reviews` (developer-only, default 2) bounds individual
+reviews across the entire execution, not per round. Tables and numbered sequences
+with fewer accepted claims than structural units are candidates, not proof of an
+omission. A review receives the original numbered lines and accepted assertions,
+adds only newly supported facts, and uses the same strict validation and shared
+resource accounting. Original accepted evidence is retained. Diagnostic state
+tracks consumed reviews in `detail_reviews_used`; their phase is
+`section_reexamination`. Failed reviews remain explicit rather than silently
+claiming exhaustive extraction.
 
 After extraction, coverage is assessed sequentially with one `CategoryAssessment`
 call for each of the seven categories. Each request includes **all accepted claims
 of that category**, without sampling or truncation. Documentary issues, the source
 catalog and section-processing limitations remain available to the evaluator.
-The canonical output format is unchanged. A wrong-category response is rejected;
-provider/validation/context failures stop the coverage pass and remain explicit.
+Relationships additionally receive compact accepted context from other categories,
+without recategorizing it or inferring edges. The canonical output format is
+unchanged. A wrong-category response is rejected; invalid category responses can
+be isolated while remaining assessments continue. Provider failures stop further
+requests once shared recovery is exhausted. All failures remain explicit.
 
 This avoids sending the whole accumulated claim set in one oversized prompt.
 The per-request context limit still applies: a single oversized category is not

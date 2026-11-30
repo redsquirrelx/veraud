@@ -44,7 +44,29 @@ def claim(quote, subject):
                 "section_id": "s1", "start_line": 99 if quote == "fabricated" else 1,
                 "end_line": 99 if quote == "fabricated" else 1,
             }],
-        }
+         }
+
+
+def coverage_sources(context):
+    """Decode both prompt formats so provenance assertions remain equally strict."""
+    sources = context["documentary_sources"]
+    if context["category"] != "relationships":
+        return sources, context["section_processing"]
+    documents = [{
+        "path": path, "line_count": line_count,
+        "retrieved_sections": [dict(zip(
+            ("section_id", "start_line", "end_line", "processing_status"), item, strict=True,
+        )) for item in sections],
+    } for path, line_count, sections in sources["documents"]]
+    statuses = dict(sources["other_section_processing"])
+    statuses.update({
+        section["section_id"]: section["processing_status"]
+        for document in documents for section in document["retrieved_sections"]
+    })
+    return {
+        "catalog_available": sources["catalog_available"], "documents": documents,
+        "unretrieved_document_paths": [item["path"] for item in documents if not item["retrieved_sections"]],
+    }, statuses
 
 
 def test_empty_section_is_processed_and_coverage_is_assessed_once():
@@ -80,6 +102,57 @@ def test_empty_section_is_processed_and_coverage_is_assessed_once():
     assert "processed_section_ids" not in state
 
 
+def test_adr_navigation_metadata_is_processed_without_inventing_claims():
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000)
+
+        async def call(self, prompt, *, schema):
+            pytest.fail("Navigation metadata needs no architectural extraction call")
+
+    result = asyncio.run(extract_knowledge({"retrieved_sections": [section(
+        content="# ADR-0001: Clean Architecture\n\n**Status:** Accepted\n",
+    )]}, model=Model()))
+    assert result["extraction_section_status"] == {"s1": "completed"}
+    assert result["knowledge"] == []
+    assert result["covered_categories"] == []
+    assert result["coverage_assessment_status"] == "not_run"
+
+
+def test_adr_prose_below_metadata_still_requires_extraction():
+    from server.agents.architecture_context.extraction import _metadata_only
+
+    assert not _metadata_only(section(content=(
+        "# ADR-0001\n**Status:** Accepted\nDomain must not depend on infrastructure."
+    )))
+
+
+def test_rejected_section_is_retried_once_with_original_evidence():
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000)
+        extractions = 0
+
+        async def call(self, prompt, *, schema):
+            if schema is KnowledgeExtraction:
+                self.extractions += 1
+                payload = json.loads(prompt.split("Retrieved sections:\n", 1)[1])
+                assert payload[0]["lines"][0]["line_number"] == 1
+                value = {"sections": [{
+                    "section_id": "s1", "issues": [],
+                    "claims": [claim("fabricated" if self.extractions == 1 else "valid", "Gateway")],
+                }]}
+            else:
+                payload = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
+                value = {"category": payload["category"], "sufficient": False, "rationale": "Fixture"}
+            return SimpleNamespace(content=json.dumps(value))
+
+    model = Model()
+    result = asyncio.run(extract_knowledge({"retrieved_sections": [section()]}, model=model))
+    assert model.extractions == 2
+    assert result["extraction_section_status"] == {"s1": "completed"}
+    assert len(result["knowledge"]) == 1
+    assert result["knowledge"][0].evidence[0].quote == "The gateway routes requests."
+
+
 @pytest.mark.parametrize(("updates", "destination"), [
     ({}, "plan_retrieval"),
     ({"pending_categories": []}, END),
@@ -92,6 +165,55 @@ def test_extraction_route_continues_only_with_pending_needs_and_no_failure(updat
         "coverage_assessment_status": "completed", **updates,
     }
     assert route_after_extraction(state) == destination
+
+
+def test_diversity_continuation_respects_iteration_limit_and_information_gain():
+    state = {
+        "pending_categories": [], "coverage_assessment_status": "completed", "retrieval_round": 2,
+        "documents": [SimpleNamespace(path="unread.md")], "retrieved_sections": [],
+        "new_assertions_by_category": {"components": 1},
+    }
+    assert route_after_extraction(state, max_iterations=3) == END
+    assert route_after_extraction(state, max_iterations=3, maximize_claim_diversity=True) == "plan_retrieval"
+    assert route_after_extraction({**state, "retrieval_round": 3}, max_iterations=3, maximize_claim_diversity=True) == END
+    assert route_after_extraction({**state, "new_assertions_by_category": {"components": 0}},
+                                  max_iterations=3, maximize_claim_diversity=True) == END
+
+
+def test_workflow_explores_unread_sources_after_complete_coverage():
+    from server.agents.architecture_context.config import ArchitectureContextConfig
+    from server.agents.architecture_context.schemas import ReadTask, RetrievalPlan
+    from server.agents.architecture_context.workflow import build_workflow
+
+    sources = [section(f"s{i}").model_copy(update={"path": f"doc-{i}.md"}) for i in range(2)]
+    documents = [DocumentRecord.model_validate({key: getattr(item, key) for key in DocumentRecord.model_fields}) for item in sources]
+    plans = []
+
+    def discover(state, **kwargs):
+        return {"documents": documents, "document_discovery_status": "ready"}
+
+    async def plan(state, *, maximize_claim_diversity, **kwargs):
+        assert maximize_claim_diversity is True
+        index = state.get("retrieval_round", 0)
+        plans.append(sources[index].path)
+        return {"retrieval_round": index + 1, "retrieval_plan": RetrievalPlan(tasks=[ReadTask(
+            category="components", operation="read", path=sources[index].path,
+        )])}
+
+    def retrieve(state, **kwargs):
+        return {"retrieved_sections": sources[:state["retrieval_round"]]}
+
+    async def extract(state, **kwargs):
+        return {"pending_categories": [], "covered_categories": list(get_args(RetrievalCategory)),
+                "coverage_assessment_status": "completed", "new_assertions_by_category": {"components": 1}}
+
+    graph = build_workflow(None, SimpleNamespace(limits=ArchitectureContextConfig(), timing=None), None, nodes={
+        "discover_documents": discover, "plan_retrieval": plan, "retrieve_documents": retrieve,
+        "extract_knowledge": extract, "validate_and_finalize": lambda state: {},
+    })
+    result = asyncio.run(graph.ainvoke({}))
+    assert plans == ["doc-0.md", "doc-1.md"]
+    assert result["retrieval_round"] == 2  # No third round once there are no unread sources.
 
 
 def test_extraction_exception_is_logged_and_empty_knowledge_skips_coverage(caplog):
@@ -154,13 +276,247 @@ def test_invalid_citation_does_not_discard_valid_claim_or_prior_knowledge(caplog
     assert len(result["knowledge"]) == 2
     assert result["knowledge"][0] == prior
     assert result["knowledge"][1].subject == "Gateway"
-    assert result["processed_section_ids"] == ["s1"]
+    assert result["processed_section_ids"] == []
     assert "context_stop_reason" not in result
-    assert result["extraction_section_status"]["s1"] == "completed"
-    assert result["covered_categories"] == ["components"]
+    assert result["extraction_section_status"]["s1"] == "partial"
+    assert result["covered_categories"] == []
     assert "section_id=s1" in caplog.text
     assert "lines=99-99" in caplog.text
     assert result["evaluated_categories"] == ["components"]
+
+
+def test_malformed_category_does_not_discard_other_category_assessments():
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000)
+
+        def __init__(self):
+            self.categories = []
+
+        async def call(self, prompt, *, schema):
+            if schema is KnowledgeExtraction:
+                return SimpleNamespace(content=json.dumps({"sections": [{
+                    "section_id": "s1", "claims": [claim("valid", "Gateway")], "issues": [],
+                }]}))
+            payload = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
+            category = payload["category"]
+            self.categories.append(category)
+            if category == "architectural_style":
+                return SimpleNamespace(content="not JSON")
+            return SimpleNamespace(content=json.dumps({
+                "category": category, "sufficient": category == "components", "rationale": "Fixture",
+            }))
+
+    model = Model()
+    result = asyncio.run(extract_knowledge({"retrieved_sections": [section()]}, model=model))
+    assert model.categories == list(get_args(RetrievalCategory))
+    assert result["coverage_assessment_status"] == "failed"
+    assert result["context_stop_reason"] == "coverage_assessment_failed"
+    assert len(result["coverage_assessments"]) == 6
+    assert result["evaluated_categories"] == ["components"]
+
+
+def test_partial_section_recovers_without_losing_accepted_claims():
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000)
+        calls = 0
+
+        async def call(self, prompt, *, schema):
+            if schema is KnowledgeExtraction:
+                self.calls += 1
+                claims = [claim("valid", "Gateway")]
+                if self.calls == 1:
+                    claims.append(claim("fabricated", "Invented"))
+                return SimpleNamespace(content=json.dumps({"sections": [{
+                    "section_id": "s1", "claims": claims, "issues": [],
+                }]}))
+            category = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])["category"]
+            return SimpleNamespace(content=json.dumps({
+                "category": category, "sufficient": False, "rationale": "Fixture",
+            }))
+
+    model = Model()
+    result = asyncio.run(extract_knowledge({"retrieved_sections": [section()]}, model=model))
+    assert model.calls == 2
+    assert result["processed_section_ids"] == ["s1"]
+    assert result["extraction_section_status"] == {"s1": "completed"}
+    assert [item.subject for item in result["knowledge"]] == ["Gateway"]
+
+
+@pytest.mark.parametrize("already_used", [0, 1])
+def test_dense_detail_review_is_additive_and_budgeted_across_rounds(already_used):
+    content = "| Operation | Result |\n|---|---|\n| route | response |\n| validate | decision |"
+
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000, maximize_claim_diversity=True, max_detail_reviews=1)
+
+        def __init__(self):
+            self.stages = []
+
+        async def call(self, prompt, *, schema):
+            if schema is KnowledgeExtraction:
+                self.stages.append(prompt.measurement.stage)
+                payload = json.loads(prompt.split("Retrieved sections:\n", 1)[1])[0]
+                reviewed = prompt.measurement.stage == "section_reexamination"
+                if reviewed:
+                    assert payload["accepted_claims"][0]["statement"] == "route returns response"
+                else:
+                    assert "accepted_claims" not in payload
+                item = {
+                    **claim("valid", "validate" if reviewed else "route"),
+                    "statement": "validate returns decision" if reviewed else "route returns response",
+                    "evidence": [{"section_id": "s1", "start_line": 4 if reviewed else 3, "end_line": 4 if reviewed else 3}],
+                }
+                return SimpleNamespace(content=json.dumps({"sections": [{
+                    "section_id": "s1", "claims": [item], "issues": [],
+                }]}))
+            category = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])["category"]
+            return SimpleNamespace(content=json.dumps({"category": category, "sufficient": False, "rationale": "Fixture"}))
+
+    model = Model()
+    result = asyncio.run(extract_knowledge({
+        "retrieved_sections": [section(content=content)], "detail_reviews_used": already_used,
+    }, model=model))
+    assert result["detail_reviews_used"] == 1
+    assert model.stages == (["initial_extraction", "section_reexamination"] if already_used == 0 else ["initial_extraction"])
+    assert [item.statement for item in result["knowledge"]] == (
+        ["route returns response", "validate returns decision"] if already_used == 0 else ["route returns response"]
+    )
+    assert result["knowledge"][0].evidence[0].quote == "| route | response |\n"
+    assert result["processed_section_ids"] == ["s1"]
+
+
+@pytest.mark.parametrize("recover", [True, False])
+def test_omitted_section_is_retried_alone_once_without_reprocessing_accepted_peer(recover):
+    first = section()
+    omitted = section("s2", "Policy validates requests.").model_copy(update={
+        "path": "policy.md", "line_count": 42, "start_line": 42, "end_line": 42,
+    })
+
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000)
+
+        def __init__(self):
+            self.batches = []
+
+        async def call(self, prompt, *, schema):
+            if schema is KnowledgeExtraction:
+                sources = json.loads(prompt.split("Retrieved sections:\n", 1)[1])
+                self.batches.append([item["section_id"] for item in sources])
+                if len(self.batches) == 1:
+                    outputs = [{"section_id": "s1", "claims": [claim("valid", "Gateway")], "issues": []}]
+                else:
+                    assert [item["section_id"] for item in sources] == ["s2"]
+                    assert sources[0]["lines"] == [{"line_number": 42, "text": "Policy validates requests."}]
+                    repaired = {
+                        **claim("valid", "Policy"), "section_ids": ["s2"],
+                        "statement": "Policy validates requests.",
+                        "evidence": [{"section_id": "s2", "start_line": 42, "end_line": 42}],
+                    }
+                    outputs = [{"section_id": "s2", "claims": [repaired], "issues": []}] if recover else []
+                return SimpleNamespace(content=json.dumps({"sections": outputs}))
+            category = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])["category"]
+            return SimpleNamespace(content=json.dumps({
+                "category": category, "sufficient": False, "rationale": "Fixture remains incomplete",
+            }))
+
+    model = Model()
+    result = asyncio.run(extract_knowledge({"retrieved_sections": [first, omitted]}, model=model))
+    assert model.batches == [["s1", "s2"], ["s2"]]
+    assert result["extraction_section_status"]["s1"] == "completed"
+    assert result["knowledge"][0].subject == "Gateway"
+    assert sum(item.subject == "Gateway" for item in result["knowledge"]) == 1
+    if recover:
+        assert result["extraction_section_status"]["s2"] == "completed"
+        assert result["processed_section_ids"] == ["s1", "s2"]
+        assert result["knowledge"][1].evidence[0].quote == "Policy validates requests."
+        assert "context_stop_reason" not in result
+    else:
+        assert result["extraction_section_status"]["s2"] == "failed"
+        assert result["processed_section_ids"] == ["s1"]
+        assert result["context_stop_reason"] == "extraction_failed"
+        assert len(result["knowledge"]) == 1
+
+
+def test_relationship_support_excludes_unprocessed_evidence_and_keeps_categories():
+    from server.agents.architecture_context.extraction import _relationship_support
+
+    responsibility = KnowledgeClaim.model_validate({
+        **claim("valid", "Gateway"), "category": "responsibilities",
+        "statement": "Gateway calculates a tariff.",
+    })
+    partial = responsibility.model_copy(update={
+        "evidence": [responsibility.evidence[0].model_copy(update={"section_id": "partial"})],
+        "section_ids": ["partial"],
+    })
+    result = _relationship_support([responsibility, partial], {"s1": "completed", "partial": "partial"})
+    assert len(result) == 1
+    assert result[0]["category"] == "responsibilities"
+    assert result[0]["statement"] == "Gateway calculates a tariff."
+    assert result[0]["related_subjects"] == []  # No collaborator or edge is inferred.
+    assert result[0]["references"] == [["s1", 1, 1]]
+
+
+def test_relationship_source_compaction_preserves_catalog_ranges_and_statuses():
+    from server.agents.architecture_context.extraction import _relationship_sources
+
+    original = {
+        "catalog_available": True,
+        "documents": [
+            {"path": "flows.md", "line_count": 20, "retrieved_sections": [{
+                "section_id": "s1", "start_line": 3, "end_line": 6, "processing_status": "completed",
+            }]},
+            {"path": "unread.md", "line_count": 40, "retrieved_sections": []},
+        ],
+        "unretrieved_document_paths": ["unread.md"],
+    }
+    compact = _relationship_sources(original, {"s1": "completed", "unavailable": "failed"})
+    rebuilt = [{
+        "path": path, "line_count": lines,
+        "retrieved_sections": [dict(zip(
+            ("section_id", "start_line", "end_line", "processing_status"), item, strict=True,
+        )) for item in sections],
+    } for path, lines, sections in compact["documents"]]
+    assert rebuilt == original["documents"]
+    assert [path for path, _, sections in compact["documents"] if not sections] == original["unretrieved_document_paths"]
+    assert compact["other_section_processing"] == {"unavailable": "failed"}
+
+
+def test_relationship_context_does_not_change_other_assessments_or_force_coverage():
+    responsibility = KnowledgeClaim.model_validate({
+        **claim("valid", "Gateway"), "category": "responsibilities",
+        "statement": "Gateway calls Policy.check.",
+    })
+    relationship = KnowledgeClaim.model_validate({
+        **claim("valid", "Gateway"), "category": "relationships",
+        "related_subjects": ["Policy"], "statement": "Gateway calls Policy.check.",
+    })
+    original = [responsibility, relationship]
+
+    class Model:
+        limits = SimpleNamespace(max_context_characters=100_000)
+
+        async def call(self, prompt, *, schema):
+            assert schema is not KnowledgeExtraction  # Reuse the same accepted corpus.
+            payload = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
+            if payload["category"] == "relationships":
+                support = dict(zip(payload["supporting_claim_fields"], payload["supporting_claims"][0], strict=True))
+                assert support["category"] == "responsibilities"
+                assert payload["claims"][0]["related_subjects"] == ["Policy"]
+                assert "do not demand or invent cross-system integration" in prompt.lower()
+            else:
+                assert set(payload) == {"category", "claims", "issues", "section_processing", "documentary_sources"}
+                assert "Additional scope for the relationships category only" not in prompt
+                assert all("related_subjects" not in item for item in payload["claims"])
+            return SimpleNamespace(content=json.dumps({
+                "category": payload["category"], "sufficient": False,
+                "rationale": "Not enough evidence for this fixture",
+            }))
+
+    result = asyncio.run(extract_knowledge({
+        "knowledge": original, "retrieved_sections": [section()], "processed_section_ids": ["s1"],
+    }, model=Model()))
+    assert result["knowledge"] == original
+    assert result["covered_categories"] == []  # Neither support count nor collaborators force sufficiency.
 
 
 def test_original_line_ranges_reconstruct_markdown_table_and_mermaid_verbatim():
@@ -273,7 +629,7 @@ def test_coverage_receives_full_catalog_and_pending_sources_not_just_generic_cla
             else:
                 assert "orient a later architecture investigator" in prompt
                 context = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
-                sources = context["documentary_sources"]
+                sources, _ = coverage_sources(context)
                 assert sources["catalog_available"] is True
                 assert len(sources["documents"]) == 23
                 assert sources["unretrieved_document_paths"] == [doc.path for doc in documents[4:]]
@@ -422,8 +778,9 @@ def test_compact_coverage_across_rounds_preserves_all_claims_and_large_evidence(
                     assert "Long source excerpt" not in prompt
                     assert "Full extraction reasoning" not in prompt
                 assert context["issues"] == [issue.model_dump(mode="json")]
-                assert context["section_processing"]["s1"] == "completed"
-                assert context["documentary_sources"]["unretrieved_document_paths"] == ["pending.md"]
+                sources, statuses = coverage_sources(context)
+                assert statuses["s1"] == "completed"
+                assert sources["unretrieved_document_paths"] == ["pending.md"]
                 payload = {"category": context["category"], "sufficient": False, "rationale": "Needs more documentation"}
             return SimpleNamespace(content=json.dumps(payload))
 
@@ -438,6 +795,7 @@ def test_compact_coverage_across_rounds_preserves_all_claims_and_large_evidence(
         assert result["coverage_assessment_status"] == "completed"
         assert result["knowledge"][:120] == original
         assert result["knowledge_issues"] == [issue]
+        assert result["new_assertions_by_category"]["components"] == 1
         state = {**state, **result}
     expected_components = [121 if category == "components" else 0 for category in get_args(RetrievalCategory)]
     assert model.coverage_counts == expected_components + [count + 1 if count else 0 for count in expected_components]
@@ -462,7 +820,8 @@ def test_compact_coverage_overflow_is_explicit_and_does_not_truncate(caplog):
     result = asyncio.run(extract_knowledge({"knowledge": [original]}, model=Model()))
     assert result["knowledge"] == [original]
     assert result["context_stop_reason"] == "coverage_context_exhausted"
-    assert result["coverage_assessment_status"] == "not_run"
+    assert result["coverage_assessment_status"] == "failed"
+    assert len(result["coverage_assessments"]) == 6  # Other categories were still assessed.
     assert result["evaluated_categories"] == result["covered_categories"] == []
     assert "compact coverage context exceeds limit" in caplog.text
     assert "max_context_characters=100000" in caplog.text
@@ -496,7 +855,7 @@ def test_cross_section_evidence_ids_are_rejected_and_section_is_failed(caplog):
     assert "outside its batch" in caplog.text
 
 
-def test_extraction_batches_at_most_four_sections_without_truncating():
+def test_extraction_batches_twelve_sections_without_truncating():
     sections = [section(f"s{index}", f"Section {index} complete text.") for index in range(9)]
 
     class Model:
@@ -515,7 +874,7 @@ def test_extraction_batches_at_most_four_sections_without_truncating():
 
     model = Model()
     result = asyncio.run(extract_knowledge({"retrieved_sections": sections}, model=model))
-    assert model.batch_sizes == [4, 4, 1]
+    assert model.batch_sizes == [9]
     assert len(result["processed_section_ids"]) == 9
     assert all(status == "completed" for status in result["extraction_section_status"].values())
 
@@ -632,7 +991,8 @@ def test_category_coverage_rejects_response_for_different_category():
 
     result = asyncio.run(extract_knowledge({"knowledge": [prior]}, model=Model()))
     assert result["coverage_assessment_status"] == "failed"
-    assert result["covered_categories"] == []
+    assert result["covered_categories"] == ["components"]  # Only the matching request may succeed.
+    assert [item.category for item in result["coverage_assessments"]] == ["components"]
     assert result["knowledge"] == [prior]
 
 
@@ -644,7 +1004,7 @@ def test_architecture_context_stops_after_one_round_with_budgets_disabled(monkey
 
     monkeypatch.setattr(policy, "token_budget_policy", lambda: BudgetPolicy(budgets_enabled=False))
     assert InvestigationConfig().max_iterations == 3
-    assert ArchitectureContextConfig().max_iterations == 1
+    assert ArchitectureContextConfig().max_iterations == 3
     state = {"retrieval_round": 1, "pending_categories": ["interfaces_and_contracts"],
              "coverage_assessment_status": "completed"}
     assert route_after_extraction(state, max_iterations=1) == END

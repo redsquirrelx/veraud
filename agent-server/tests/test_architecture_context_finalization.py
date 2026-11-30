@@ -79,6 +79,26 @@ def test_final_node_preserves_valid_knowledge_and_confirms_seven_categories():
     assert "retrieval_plan" not in output.model_dump()
 
 
+@pytest.mark.parametrize("has_assessment", [False, True])
+def test_partial_coverage_retains_only_individually_confirmed_categories(has_assessment):
+    from server.agents.architecture_context.schemas import CategoryAssessment
+
+    state = complete_state()
+    state.update(
+        coverage_assessment_status="failed", context_stop_reason="coverage_assessment_failed",
+        covered_categories=["components"],
+        pending_categories=[category for category in get_args(RetrievalCategory) if category != "components"],
+        coverage_assessments=[CategoryAssessment(
+            category="components", sufficient=True, rationale="Specific supported components",
+        )] if has_assessment else [],
+    )
+    result = validate_and_finalize(state)["result"]
+    assert result.execution_status == "partial"
+    assert result.coverage_assessment_status == "failed"
+    assert result.covered_categories == (["components"] if has_assessment else [])
+    assert result.finalization_reason == "coverage_assessment_failed"
+
+
 @pytest.mark.parametrize("change", ["quote", "range", "section", "ids", "blank"])
 def test_invalid_claim_does_not_discard_valid_claims_or_repair_evidence(change):
     state = complete_state()

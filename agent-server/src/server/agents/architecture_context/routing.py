@@ -11,6 +11,7 @@ from .state import ArchitectureContextState
 def route_after_extraction(
     state: ArchitectureContextState, *, trace: Callable[..., None] | None = None,
     max_iterations: int | None = None,
+    maximize_claim_diversity: bool = False,
 ) -> str:
     reason = state.get("context_stop_reason")
     latest_count = len(state["retrieval_plan"].tasks) if state.get("retrieval_plan") else 0
@@ -27,12 +28,23 @@ def route_after_extraction(
         reason = "coverage_not_evaluated"
     elif (max_iterations is not None
           and state.get("retrieval_round", 0) >= max_iterations
-          and state.get("pending_categories")):
+          and (state.get("pending_categories") or maximize_claim_diversity)):
         destination = END
         reason = "iteration_limit"
+    elif (maximize_claim_diversity and state.get("retrieval_round", 0) > 1
+          and "new_assertions_by_category" in state
+          and not any(state["new_assertions_by_category"].values())):
+        destination = END
+        reason = "no_new_assertions"
     elif state.get("pending_categories"):
         destination = "plan_retrieval"
         reason = "pending_categories"
+    elif maximize_claim_diversity and any(
+        document.path not in {section.path for section in state.get("retrieved_sections", [])}
+        for document in state.get("documents", [])
+    ):
+        destination = "plan_retrieval"
+        reason = "additional_documentary_variety"
     else:
         destination = END
         reason = "coverage_complete"
