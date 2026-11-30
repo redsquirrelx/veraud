@@ -9,7 +9,7 @@ from config.agents import InvestigationConfig
 
 class ReuseParametrizationConfig(InvestigationConfig):
     prompt_nodes: ClassVar = ("plan_investigation", "investigate")
-    defaults: ClassVar = {"max_iterations": 1, "max_output_tokens": 40_000}
+    defaults: ClassVar = {"max_iterations": 1, "max_output_tokens": 32_000}
     max_planned_investigations: int = Field(
         default=16,
         ge=1,

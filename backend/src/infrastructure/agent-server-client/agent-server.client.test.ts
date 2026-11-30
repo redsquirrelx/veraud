@@ -224,6 +224,26 @@ test("catalog discovery bounds stalled requests and rejects non-JSON responses w
   }
 })
 
+test("agent output default reads catalog detail without requesting developer controls", async () => {
+  const paths: string[] = []
+  const server = createServer((request, response) => {
+    paths.push(request.url ?? "")
+    response.writeHead(200, { "content-type": "application/json" })
+    response.end(JSON.stringify({ output_token_default: 32_000, configuration: { level: "user" } }))
+  })
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))
+  try {
+    const address = server.address()
+    assert.ok(address && typeof address !== "string")
+    const client = new AgentServerClient(`http://127.0.0.1:${address.port}`, 1000)
+    assert.equal(await client.getAgentOutputDefault("test_isolation"), 32_000)
+    assert.match(paths[0] ?? "", /\/api\/agents\/catalog\/test_isolation$/)
+    assert.doesNotMatch(paths[0] ?? "", /level=developer/)
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()))
+  }
+})
+
 test("execution transport waits for delayed headers independently of fetch and bounds a stalled response body", async () => {
   const app = Fastify({ logger: false })
   logger.configure(app.log)

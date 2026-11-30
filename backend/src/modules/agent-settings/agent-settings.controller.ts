@@ -73,6 +73,15 @@ export function registerAgentSettingsRoutes(app: FastifyInstance, service: Agent
     }
   })
 
+  app.get<{ Params: { agentType: string } }>("/api/agent-settings/:agentType/output-default", { schema: {
+    tags: ["Agent Settings"], summary: "Read an agent's runtime output-token default",
+    description: "Read-only display value derived from the agent-server's effective configuration. Never stored as an override and never used to dispatch.",
+    params: { type: "object", required: ["agentType"], properties: { agentType: { type: "string", minLength: 1 } } },
+    response: { 200: { type: "object", required: ["agentType", "maxOutputTokens"], properties: {
+      agentType: { type: "string" }, maxOutputTokens: { type: ["integer", "null"] },
+    } } },
+  } }, async (request) => ({ agentType: request.params.agentType, maxOutputTokens: await service.outputDefault(request.params.agentType) }))
+
   app.post<{ Params: { agentType: string } }>("/api/agent-settings/:agentType/verify", { schema: {
     tags: ["Agent Settings"], summary: "Verify saved credential access to the selected model",
     description: "Performs a minimal provider generation through the agent-server (may incur usage). Returns verified/failed state with check time and controlled error. Changed selections, parameters or credential/model revisions invalidate previous checks. Execution starts always repeat this check.",

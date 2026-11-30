@@ -33,3 +33,25 @@ it.each([null, 8000])("shows inherited output and persists an override or restor
   const request = fetch.mock.calls.find(([, init]) => init?.method === "PUT")
   expect(JSON.parse(String(request?.[1].body)).maxTokens).toBe(initial === null ? 24000 : null)
 })
+
+it("shows the agent runtime output default when no category override is saved", async () => {
+  const agent: AgentSettings = { agentType: "test_isolation", qualityAttributes: ["maintainability"], workflowIds: [],
+    configured: true, configuration: {
+      model: { id: 1, name: "model", providerId: 1, providerName: "OpenAI" },
+      credential: { id: 2, name: "key", providerId: 1, providerName: "OpenAI" },
+      temperature: null, maxTokens: null,
+    }, verification: { status: "not_verified", checkedAt: null, message: null } }
+  const fetch = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
+    if (init?.method === "PUT") return new Response(JSON.stringify(agent))
+    if (url.includes("/output-default")) return new Response(JSON.stringify({ agentType: "test_isolation", maxOutputTokens: 32000 }))
+    return new Response(JSON.stringify({ schema: { properties: { agent_defaults: { properties: {
+      max_output_tokens: { type: "integer", minimum: 256, default: 4000 },
+    } } } }, values: {} }))
+  })
+  vi.stubGlobal("fetch", fetch)
+  render(<AgentSettingsDrawer agent={agent} open providers={[{ id: 1, name: "OpenAI",
+    models: [{ id: 1, name: "model", inUse: true }], credentials: [{ id: 2, name: "key", apiKeyPreview: "****", inUse: true }] }]}
+    providersLoading={false} providersError="" onClose={vi.fn()} onSaved={vi.fn()} onVerified={vi.fn()} />)
+  expect(await screen.findByPlaceholderText("32000")).toBeVisible()
+  expect(screen.queryByText(/inherited from the audit/)).not.toBeInTheDocument()
+})

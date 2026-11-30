@@ -6,18 +6,22 @@ from time import monotonic
 from types import SimpleNamespace
 
 from config.agents.provider import ProviderRetryConfig
+from server.infrastructure.llm.diagnostics import (
+    provider_status as http_status,
+)
+from server.infrastructure.llm.diagnostics import (
+    retry_delay as retry_after,
+)
+from server.infrastructure.llm.diagnostics import (
+    transient as retryable,
+)
 from server.infrastructure.llm.factory import (
     create_project_model as create_project_model,  # noqa: PLC0414 - public runtime facade
 )
 from server.infrastructure.llm.resources import (
     close_model_clients as close_model_clients,  # noqa: PLC0414 - public runtime facade
 )
-from server.infrastructure.llm.retry import (
-    RequestPacer,
-    http_status,
-    retry_after,
-    retryable,
-)
+from server.infrastructure.llm.retry import RequestPacer
 from server.infrastructure.llm.usage import extract_text, response_usage
 from server.infrastructure.tracing_sink import child_span_id, trace_event
 
@@ -261,7 +265,7 @@ class ModelGateway:
                                 recovery_budget_seconds=self.recovery_budget_seconds,
                                 http_status=http_status(error))
                             raise
-                        delay = self.pacer.cooldown(error, index)
+                        delay = self.pacer.cooldown(error, index, retry_after_seconds=provider_delay)
                         self.recovery_wait_seconds += delay
                         last_http_status = http_status(error)
                         wait_reason = (

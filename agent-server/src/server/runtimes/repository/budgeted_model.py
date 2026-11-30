@@ -27,6 +27,9 @@ class BudgetedModel:
         self.reservation = None
         self.attempts = 0
         self._request_model = ContextVar("budgeted_request_model", default=None)
+        self._request_base_model = ContextVar("budgeted_request_base_model", default=None)
+        self._request_options = ContextVar("budgeted_request_options", default=None)
+        self._request_output_limit = ContextVar("budgeted_request_output_limit", default=None)
         self.gateway = ModelGateway(
             self,
             provider_config=limits,
@@ -35,7 +38,8 @@ class BudgetedModel:
         self.gateway.request_guard = self.guard
 
     def guard(self, prompt, attempt):
-        reserve = max(1, len(prompt)) + self.output_limit
+        request_limit = getattr(self, "_request_output_limit", None)
+        reserve = max(1, len(prompt)) + ((request_limit.get() if request_limit else None) or self.output_limit)
         if budgets_enabled() and len(prompt) > self.limits.max_context_characters:
             raise ValueError("context_budget_exhausted")
         if (
@@ -57,7 +61,7 @@ class BudgetedModel:
         with self.timing.quota_wait() as waiting:
             quota = await within_deadline(
                 self.pacer.acquire(
-                    max(1, len(prompt)) + self.output_limit,
+                    max(1, len(prompt)) + (self._request_output_limit.get() or self.output_limit),
                     on_wait=lambda seconds, reasons: waiting.update(
                         reason="+".join(reasons),
                         until=self.timing.clock() + seconds,
@@ -69,8 +73,8 @@ class BudgetedModel:
                 self.timing,
             )
         request_model = self._request_model.get()
-        response = await (request_model or self.model).ainvoke(
-            [HumanMessage(content=prompt)], **self.options
+        response = await (request_model or self._request_base_model.get() or self.model).ainvoke(
+            [HumanMessage(content=prompt)], **(self._request_options.get() or self.options)
         )
         if request_model is not None:
             # Keep the raw JSON for strict canonical validation, including duplicate
@@ -88,8 +92,18 @@ class BudgetedModel:
         return response
 
     async def call(self, prompt, *, schema: type[BaseModel] | None = None):
+        output_limit = getattr(prompt, "max_output_tokens", None)
+        model, options = self.model, self.options
+        if output_limit is not None:
+            if not isinstance(output_limit, int) or isinstance(output_limit, bool) or output_limit < 1:
+                raise ValueError("Invalid per-request output token limit")
+            output_limit = min(output_limit, self.output_limit)
+            model, options, _ = prepare_chat_model(
+                self.model, max_output_tokens=output_limit,
+                request_timeout_seconds=self.limits.provider_request_timeout_seconds,
+            )
         request_model = None
-        factory = getattr(self.model, "with_structured_output", None)
+        factory = getattr(model, "with_structured_output", None)
         if schema is not None and callable(factory):
             try:
                 request_model = factory(
@@ -98,6 +112,9 @@ class BudgetedModel:
             except NotImplementedError:
                 pass  # Custom adapters retain the strict JSON fallback.
         token = self._request_model.set(request_model)
+        base_token = self._request_base_model.set(model)
+        options_token = self._request_options.set(options)
+        limit_token = self._request_output_limit.set(output_limit)
         try:
             response = await self.gateway(prompt, return_response=schema is not None)
             if schema is not None:
@@ -106,4 +123,7 @@ class BudgetedModel:
                     raise ValueError(diagnostic.removeprefix("; "))
             return response
         finally:
+            self._request_output_limit.reset(limit_token)
+            self._request_options.reset(options_token)
+            self._request_base_model.reset(base_token)
             self._request_model.reset(token)

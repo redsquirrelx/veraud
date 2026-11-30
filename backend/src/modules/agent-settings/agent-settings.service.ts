@@ -31,6 +31,14 @@ export class AgentSettingsService {
     return this.list()
   }
 
+  /** Display-only runtime default; never applied as a saved override. */
+  async outputDefault(agentType: string): Promise<number | null> {
+    if (!this.catalog?.getAgentOutputDefault) return null
+    const declared = await this.settings.listDeclared()
+    if (!declared.some((agent) => agent.agentType === agentType)) return null
+    return await this.catalog.getAgentOutputDefault(agentType)
+  }
+
   async validateMaintainabilitySelection(selection: Record<string, string[]>): Promise<void> {
     const agents = await this.settings.listDeclared()
     const root = agents.find((agent) => agent.agentType === "maintainability_manager" && agent.availability === "available")

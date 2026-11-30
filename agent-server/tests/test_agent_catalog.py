@@ -156,6 +156,29 @@ def test_all_details_resolve_public_settings_and_contracts_without_credentials_o
     assert client.get("/api/agents/catalog/dast_sandbox").json()["input_schema"] is None
 
 
+def test_maintainability_output_defaults_are_published_without_developer_controls(client):
+    public = client.get("/api/agents/catalog/maintainability_manager").json()
+    assert public["configuration"]["level"] == "user"
+    assert "max_output_tokens" not in public["configuration"]["config_schema"]["properties"]
+
+    defaults = {
+        "maintainability_manager": 8_000,
+        "modularity": 8_000,
+        "reusability": 8_000,
+        "testability": 8_000,
+        "architecture_boundary": 32_000,
+        "responsibility": 32_000,
+        "abstraction": 32_000,
+        "reuse_parametrization_doc_driven": 32_000,
+        "test_isolation": 32_000,
+        "test_controllability": 32_000,
+    }
+    for agent_id, expected in defaults.items():
+        detail = client.get(f"/api/agents/catalog/{agent_id}").json()
+        assert detail["configuration"]["level"] == "user"
+        assert detail["output_token_default"] == expected
+
+
 def test_new_direct_registration_is_discovered_from_the_injected_registry(monkeypatch):
     monkeypatch.setattr("server.config.tracing.setup", lambda: None)
     registry = AgentRegistry()

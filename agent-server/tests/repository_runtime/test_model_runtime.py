@@ -39,6 +39,47 @@ def test_slow_gateway_request_exits_once_and_keeps_failed_usage():
     assert gateway.measurements[0].status == "failed"
 
 
+@pytest.mark.parametrize("daily", [False, True])
+def test_wrapped_google_quota_error_is_classified_without_retrying_daily_quota(daily):
+    class ProviderError(Exception):
+        code = 429
+        response = SimpleNamespace(headers={"retry-after": "0.01"})
+
+        def __init__(self, message):
+            super().__init__(message)
+            self.details = {"error": {"details": [{
+                "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                "violations": [{"quotaId": "RequestsPerDay" if daily else "RequestsPerMinute"}],
+            }]}}
+
+    class Model:
+        calls = 0
+
+        async def generate(self, prompt):
+            self.calls += 1
+            if self.calls == 1:
+                try:
+                    raise ProviderError("private provider data")
+                except ProviderError as cause:
+                    raise RuntimeError("SDK wrapper") from cause
+            return SimpleNamespace(content='{"ok":true}')
+
+    events = []
+    model = Model()
+    gateway = ModelGateway(model, interval=0, backoff=0, max_retries=1,
+                           on_event=lambda kind, data: events.append((kind, data)))
+    if daily:
+        with pytest.raises(RuntimeError):
+            asyncio.run(gateway("input"))
+        assert model.calls == 1
+    else:
+        assert asyncio.run(gateway("input")) == '{"ok":true}'
+        assert model.calls == 2
+        assert any(kind == "provider_wait" and data["wait_seconds"] > 0 for kind, data in events)
+    assert any(kind == "provider_error" and data["http_status"] == 429 for kind, data in events)
+    assert "private provider data" not in str(events)
+
+
 @pytest.mark.parametrize("provider", ["google", "gemini"])
 def test_project_gemini_factory_uses_adapter_and_bounds_json_output(monkeypatch, provider):
     from server.config.schemas import ModelCredentials, ModelSettings

@@ -140,9 +140,9 @@ def agent_catalog(service: ServiceDep) -> AgentCatalog:
     "/catalog/{agent_id}", response_model=AgentDetail,
     summary="Inspect a catalog agent and its public configuration",
     description="Returns typed schemas when available, plus user-level operating settings derived from the "
-        "effective configuration. No credentials or developer controls are published. Null schemas mean "
-        "the participant has no standalone Pydantic input/output contract published here. Aliases resolve "
-        "to the canonical agent_id.",
+        "effective configuration and the agent's runtime output-token default. No credentials or developer "
+        "controls are published. Null schemas mean the participant has no standalone Pydantic input/output "
+        "contract published here. Aliases resolve to the canonical agent_id.",
     responses={404: {"model": DomainError, "description": "Unknown catalog agent."}},
 )
 def catalog_agent(agent_id: str, service: ServiceDep) -> AgentDetail:
