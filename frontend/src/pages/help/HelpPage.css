@@ -1,0 +1,8 @@
+.help-page {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.help-heading h1 {
+  margin-bottom: var(--ui-space-sm, 0.5rem);
+}

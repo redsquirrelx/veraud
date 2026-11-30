@@ -13,6 +13,7 @@
     "executionsActive_other": "{{count}} active executions",
     "main": "Main navigation",
     "apiDocs": "API docs",
+    "userManual": "User manual",
     "docs": {
       "backend": "Backend docs",
       "websocket": "WebSocket docs",

@@ -1,0 +1,140 @@
+{
+  "title": "User manual",
+  "subtitle": "Learn Veraud step by step: register a project, analyze it, run an audit and understand its results.",
+  "contents": "Contents",
+  "openFull": "Open full manual",
+  "searchPlaceholder": "Search the manual…",
+  "hideIndex": "Hide contents",
+  "showIndex": "Show contents",
+  "selectSection": "Manual section",
+  "previous": "Previous",
+  "next": "Next",
+  "sectionCounter": "Section {{current}} of {{total}}",
+  "progressCompact": "{{current}} of {{total}}",
+  "noResults": "No sections match your search.",
+  "sectionsCount": "{{count}} sections",
+  "sections": [
+    {
+      "id": "quickstart",
+      "title": "1. Quick start",
+      "paragraphs": [
+        "Veraud guides you through four steps: register a repository, analyze the revision you care about, run a quality audit and review what it found. If you make changes later, you can check them against another revision.",
+        "An audit is not just right or wrong. It shows observations with different degrees of certainty, their evidence and a report you can download.",
+        "Note: this guide describes only what you can see and do on screen."
+      ],
+      "bullets": [
+        "Start on the home screen and paste the URL of your GitHub repository, either https or git@.",
+        "Decide whether to use \"Shallow clone\". It is enabled by default, downloads only the latest version and is remembered on this device.",
+        "Click \"Register project\". If cloning takes a while, the task appears in the task panel and you can keep working."
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "2. Your projects",
+      "paragraphs": [
+        "The project list is your starting point. Search by name, filter by status or sort by title or date to find what you need quickly.",
+        "You can pin a project to keep it close at hand and use \"Open on GitHub\" to visit the original repository. The list is shown ten at a time.",
+        "At the bottom right, the task panel tells you what is happening. Expand it to see the history and close it with the X when you no longer need it. Notifications appear above it and clear automatically."
+      ],
+      "bullets": [
+        "\"Sync\" brings changes from the remote into your local copy. \"Analyze\" prepares the architecture and enables project insights.",
+        "In the version selector, switch between a Git branch and commit, or choose an already analyzed version.",
+        "If you pick a historical commit you will see \"Detached HEAD\". Choose a branch to attach it again."
+      ]
+    },
+    {
+      "id": "sections",
+      "title": "3. Project sections",
+      "paragraphs": [
+        "When you open a project, the sidebar offers seven sections. You can move between them without losing the selected revision.",
+        "Overview gathers the project sheet: when it was registered, when it was last synced and the links to architecture and the graph. These links become available after \"Analyze\".",
+        "Architecture context shows the documentation that was found and which parts were covered. \"Completed\" means the exploration finished; \"Covered\" means documented information exists. Neither one judges whether the system complies with its architecture.",
+        "Structural graph lets you browse modules, classes and functions. The fill shows how much confidence there is in the information and the border whether it was reviewed. Amber notes are deviation warnings, not defects.",
+        "Analysis brings together orientation, architecture with its diagram, and semantic validation. If a run is interrupted, you will see \"Partial results available — incomplete\" when there is anything useful.",
+        "Files shows the directory tree and a read-only preview. In Project settings you will find the option to delete the project permanently."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "audits",
+      "title": "4. Audits",
+      "paragraphs": [
+        "To run an audit, open the \"Audits\" section and click \"Configure audit\". Enable at least one category: Maintainability, Security or Functional adequacy.",
+        "In Maintainability, choose at least one of Modularity, Reusability or Testability. Functional adequacy has no requirements to load: the application performs a static exploration and does not calculate a compliance percentage.",
+        "Before starting, Veraud checks that a model and credential are available. If something is missing, you will see a clear message and can check again.",
+        "The history tells the story of each run: Waiting, Running, Completed, Partial or Failed. \"Partial\" is not a failure: it means there are useful results even though not everything could be covered."
+      ],
+      "bullets": [
+        "From each row you can view the configuration used, download the Word report and open the run details.",
+        "Note: configuration changes only affect new audits."
+      ]
+    },
+    {
+      "id": "results",
+      "title": "5. Audit results",
+      "paragraphs": [
+        "When you open a finished audit you will see a summary, the results tabs and the actions to download the Word report or export the findings as JSON.",
+        "In \"General summary\" you will find the report organized into sections. It is the best place to start reading.",
+        "In \"Findings\" you will see the observations with their evidence. In \"Evidence\" you can filter by executed agent and view the file, the fragment and the related findings from the audited commit.",
+        "Findings are classified as Verified, Inconclusive, Dismissed or Unreviewed. Inconclusive and dismissed findings are not confirmed defects: they are leads that need your judgment.",
+        "\"Incidents\" explains why a result is partial or failed, and \"Chronology\" shows the events with filtering and manual refresh. \"Start revalidation\" opens a new run; the history shown below it is a sample view."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "suite",
+      "title": "6. Verification suite",
+      "paragraphs": [
+        "The \"Verification\" tab turns the findings of an audit into a test suite that you can run against another revision.",
+        "First click \"Create verification suite\" and then \"Download suite\" to save the ZIP file. Note: creating or downloading does not run any tests.",
+        "To run it, choose \"Use baseline\" or a commit from \"Versions after the audited one\" —use \"Load more commits\" if you cannot see the one you want— and click \"Run verification suite\". Running does not regenerate the suite.",
+        "Results show Passed, Violations, Errors and Other / no verdict. You can filter them and open the full message for each case.",
+        "Caution: a passing test only means it did not observe the condition within its scope; it does not by itself confirm a fix. The reference code belongs to the baseline revision."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "settings",
+      "title": "7. Settings and status",
+      "paragraphs": [
+        "The \"Settings\" page remembers the tab you were on. It has four tabs: Agents, Audit, Models & credentials and Preferences.",
+        "In \"Models & credentials\" you register models and keys per provider. The key is always shown partially; you do not need to configure it outside Veraud.",
+        "In \"Agents\" you assign a model and credential, verify access and adjust generation parameters. If you leave the maximum output tokens field empty, the default value is used.",
+        "In \"Audit\" you can assign the model for a whole category. Advanced options only appear if your installation enables them.",
+        "In \"Preferences\" you change the language and decide which task notifications to receive. The \"Service status\" in the sidebar tells you whether everything you need is available."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "glossary",
+      "title": "8. Glossary and quick help",
+      "paragraphs": [
+        "Some terms you will see while using the app:",
+        "If something does not work as expected:"
+      ],
+      "bullets": [
+        "Project: a registered repository, with its local copy on this device.",
+        "Sync: bringing changes from the remote into that local copy.",
+        "Analyzed version: a saved analysis of a specific branch and commit.",
+        "Detached HEAD: a version pointing to a historical commit with no active branch.",
+        "Audit: a quality evaluation run on the selected version.",
+        "Evaluation: the final result of an audit: Completed, Partial or Failed.",
+        "Finding: an observation with evidence and a verification status.",
+        "Evidence: a code or document fragment cited by a finding, tied to the audited revision.",
+        "Baseline: the revision the suite was created from.",
+        "Target commit: the revision against which the suite is run.",
+        "Verification suite: a reusable file generated from the baseline findings.",
+        "Inconclusive: a finding with partial evidence; not a confirmed defect.",
+        "Unreviewed: an item that was not reviewed; it does not mean rejected.",
+        "Shallow clone: a clone that downloads only the latest version of the default branch.",
+        "No projects appear: register a repository URL from the home screen.",
+        "Only one branch and commit appear: uncheck \"Shallow clone\" on your next registration.",
+        "No analyzed versions: click \"Analyze\" in the project header.",
+        "An audit ended up Partial: check \"Incidents\" and \"Chronology\"; useful results are retained.",
+        "The suite produces no results: remember to click \"Run verification suite\".",
+        "The interface is in Spanish: \"Settings → Preferences → Language → English\".",
+        "You want to delete a project: \"Project settings → Delete project\". This cannot be undone."
+      ]
+    }
+  ]
+}

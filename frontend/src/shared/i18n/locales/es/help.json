@@ -1,0 +1,140 @@
+{
+  "title": "Manual de usuario",
+  "subtitle": "Aprende a usar Veraud paso a paso: registra un proyecto, analízalo, lanza una auditoría y entiende sus resultados.",
+  "contents": "Contenido",
+  "openFull": "Abrir manual completo",
+  "searchPlaceholder": "Buscar en el manual…",
+  "hideIndex": "Ocultar índice",
+  "showIndex": "Mostrar índice",
+  "selectSection": "Sección del manual",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "sectionCounter": "Sección {{current}} de {{total}}",
+  "progressCompact": "{{current}} de {{total}}",
+  "noResults": "No hay secciones que coincidan con la búsqueda.",
+  "sectionsCount": "{{count}} secciones",
+  "sections": [
+    {
+      "id": "quickstart",
+      "title": "1. Inicio rápido",
+      "paragraphs": [
+        "Veraud te acompaña en cuatro pasos: registrar un repositorio, analizar la versión que te interesa, lanzar una auditoría de calidad y revisar lo que encontró. Si después haces cambios, puedes comprobarlos sobre otra revisión.",
+        "Una auditoría no se limita a decir «correcto» o «incorrecto». Muestra observaciones con distintos grados de certeza, sus evidencias y un informe que puedes descargar.",
+        "Nota: esta guía describe solo lo que ves y puedes hacer en pantalla."
+      ],
+      "bullets": [
+        "Empieza en la pantalla de inicio y pega la URL de tu repositorio de GitHub, en formato https o git@.",
+        "Decide si quieres «Clon superficial». Viene activado, descarga solo la versión más reciente y se recuerda en este dispositivo.",
+        "Pulsa «Registrar proyecto». Si el clon tarda, verás la tarea en el panel de tareas y podrás seguir trabajando."
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "2. Tus proyectos",
+      "paragraphs": [
+        "La lista de proyectos es tu punto de partida. Busca por nombre, filtra por estado u ordena por título o fecha para encontrar rápido lo que necesitas.",
+        "Puedes fijar un proyecto para tenerlo siempre a mano y usar «Abrir en GitHub» para visitar el repositorio original. La lista se muestra de diez en diez.",
+        "Abajo a la derecha, el panel de tareas te dice qué está ocurriendo. Expándelo para ver el historial y ciérralo con la X cuando ya no lo necesites. Los avisos aparecen encima y se retiran solos."
+      ],
+      "bullets": [
+        "«Sincronizar» trae los cambios del remoto a tu copia local. «Analizar» prepara la arquitectura y habilita las perspectivas del proyecto.",
+        "En el selector de versión alterna entre una rama y un commit de Git, o elige una versión ya analizada.",
+        "Si seleccionas un commit histórico aparece «HEAD desvinculado». Elige una rama para volver a vincularlo."
+      ]
+    },
+    {
+      "id": "sections",
+      "title": "3. Secciones del proyecto",
+      "paragraphs": [
+        "Al entrar en un proyecto, la barra lateral te ofrece siete secciones. Puedes ir de una a otra sin perder la revisión seleccionada.",
+        "Resumen reúne la ficha del proyecto: cuándo se registró, cuándo se sincronizó por última vez y los accesos a arquitectura y grafo. Estos accesos se activan después de «Analizar».",
+        "Contexto de arquitectura muestra la documentación encontrada y qué partes quedaron cubiertas. «Completada» significa que la exploración terminó; «Cubierta» significa que existe información documentada. Ninguna de las dos evalúa si el sistema cumple con su arquitectura.",
+        "Grafo estructural te deja recorrer módulos, clases y funciones. El relleno indica cuánta confianza hay en la información y el borde si fue revisada. Las notas ámbar son avisos de desviación, no defectos.",
+        "Análisis reúne la orientación, la arquitectura con su diagrama y la validación semántica. Si una ejecución se interrumpe, verás «Resultados parciales disponibles — incompletos» cuando haya algo útil.",
+        "Archivos muestra el árbol de directorios y una vista previa de solo lectura. En Configuración del proyecto está la opción para borrar el proyecto de forma permanente."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "audits",
+      "title": "4. Auditorías",
+      "paragraphs": [
+        "Para lanzar una auditoría, abre la sección «Auditorías» y pulsa «Configurar auditoría». Activa al menos una categoría: Mantenibilidad, Seguridad o Adecuación funcional.",
+        "En Mantenibilidad marca al menos una de Modularidad, Reusabilidad o Testabilidad. En Adecuación funcional no hay requisitos que cargar: la aplicación hace una exploración estática y no calcula un porcentaje de cumplimiento.",
+        "Antes de empezar, Veraud comprueba que haya un modelo y una credencial disponibles. Si falta algo, verás un aviso claro y podrás volver a comprobarlo.",
+        "El historial cuenta la historia de cada ejecución: En espera, En ejecución, Completada, Parcial o Fallida. «Parcial» no es un fracaso: significa que hay resultados útiles, aunque no se cubriera todo."
+      ],
+      "bullets": [
+        "Desde cada fila puedes consultar la configuración utilizada, descargar el informe Word y abrir el detalle de la ejecución.",
+        "Nota: los cambios de configuración solo afectan a las auditorías nuevas."
+      ]
+    },
+    {
+      "id": "results",
+      "title": "5. Resultados de una auditoría",
+      "paragraphs": [
+        "Al abrir una auditoría terminada verás un resumen, las pestañas de resultados y las acciones para descargar el informe Word o exportar los hallazgos.",
+        "En «Resumen General» tienes el informe organizado por secciones. Es el lugar recomendado para empezar a leer.",
+        "En «Hallazgos» aparecen las observaciones con sus evidencias. En «Evidencias» puedes filtrar por agente ejecutado y ver el archivo, el fragmento y los hallazgos relacionados del commit auditado.",
+        "Los hallazgos se clasifican como Verificados, Inconclusos, Descartados o Sin revisión. Los inconclusos y descartados no son defectos confirmados: son pistas que requieren tu criterio.",
+        "«Incidentes» explica por qué un resultado es parcial o fallido, y «Cronología» muestra los eventos con filtro y actualización manual. «Iniciar revalidación» abre una nueva ejecución; el historial que aparece debajo es una vista de ejemplo."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "suite",
+      "title": "6. Suite de verificación",
+      "paragraphs": [
+        "La pestaña «Verificación» convierte los hallazgos de una auditoría en una suite de pruebas que puedes ejecutar sobre otra revisión.",
+        "Primero pulsa «Crear suite de verificación» y después «Descargar suite» para guardar el archivo ZIP. Nota: crear o descargar no ejecuta ninguna prueba.",
+        "Para ejecutarla, elige «Usar baseline» o un commit de «Versiones posteriores a la auditada» —usa «Cargar más commits» si no ves el que buscas— y pulsa «Ejecutar suite de verificación». Ejecutar no regenera la suite.",
+        "Los resultados muestran Aprobadas, Violaciones, Errores y Otros / sin veredicto. Puedes filtrarlos y abrir el mensaje completo de cada caso.",
+        "Precaución: una prueba aprobada solo indica que no observó la condición dentro de su alcance; no confirma por sí sola una corrección. El código de referencia pertenece a la revisión baseline."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "settings",
+      "title": "7. Configuración y estado",
+      "paragraphs": [
+        "La página «Configuración» recuerda la pestaña en la que estabas. Tiene cuatro: Agentes, Auditoría, Modelos y credenciales, y Preferencias.",
+        "En «Modelos y credenciales» das de alta modelos y claves por proveedor. La clave siempre se muestra de forma parcial; no hace falta configurarla fuera de Veraud.",
+        "En «Agentes» asignas modelo y credencial, compruebas el acceso y ajustas los parámetros de generación. Si dejas vacío el máximo de tokens de salida, se usa el valor predeterminado.",
+        "En «Auditoría» puedes asignar el modelo de una categoría completa. Las opciones avanzadas solo aparecen si tu instalación las habilita.",
+        "En «Preferencias» cambias el idioma y decides qué avisos de tareas quieres recibir. El «Estado de los servicios» del lateral te dice si todo lo necesario está disponible."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "glossary",
+      "title": "8. Glosario y ayuda rápida",
+      "paragraphs": [
+        "Algunos términos que aparecen durante el uso:",
+        "Si algo no sale como esperabas:"
+      ],
+      "bullets": [
+        "Proyecto: repositorio registrado, con su copia local en este equipo.",
+        "Sincronizar: traer los cambios del remoto a esa copia local.",
+        "Versión analizada: análisis guardado de una rama y un commit concretos.",
+        "HEAD desvinculado: versión que apunta a un commit histórico sin rama activa.",
+        "Auditoría: evaluación de calidad lanzada sobre la versión seleccionada.",
+        "Evaluación: resultado final de una auditoría: Completada, Parcial o Fallida.",
+        "Hallazgo: observación con evidencia y estado de verificación.",
+        "Evidencia: fragmento de código o documento citado por un hallazgo, ligado a la revisión auditada.",
+        "Baseline: revisión sobre la que se creó la suite.",
+        "Commit objetivo: revisión contra la que se ejecuta la suite.",
+        "Suite de verificación: archivo reutilizable generado a partir de los hallazgos del baseline.",
+        "Inconcluso: hallazgo con evidencia parcial; no es un defecto confirmado.",
+        "Sin revisar: elemento que no fue revisado; no significa rechazado.",
+        "Clon superficial: clon que descarga solo la versión más reciente de la rama por defecto.",
+        "No ves ningún proyecto: registra una URL de repositorio desde la pantalla de inicio.",
+        "Solo aparece una rama y un commit: desmarca «Clon superficial» en el siguiente registro.",
+        "No hay versiones analizadas: pulsa «Analizar» en la cabecera del proyecto.",
+        "La auditoría quedó Parcial: revisa «Incidentes» y «Cronología»; los resultados útiles se conservan.",
+        "La suite no produce resultados: acuérdate de pulsar «Ejecutar suite de verificación».",
+        "La interfaz está en inglés: «Configuración → Preferencias → Idioma → Español».",
+        "Quieres borrar un proyecto: «Configuración del proyecto → Eliminar proyecto». Es irreversible."
+      ]
+    }
+  ]
+}

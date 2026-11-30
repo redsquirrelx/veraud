@@ -1,8 +1,9 @@
 import { NavLink } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { Badge, DropdownLinks, ExternalIcon, ActivityIcon, GridIcon, ShieldIcon, SlidersIcon, Tooltip, type DropdownLinkItem } from "../../shared/ui-kit/index.ts"
+import { Badge, DropdownLinks, ExternalIcon, ActivityIcon, GridIcon, ListIcon, ShieldIcon, SlidersIcon, Tooltip, type DropdownLinkItem } from "../../shared/ui-kit/index.ts"
 import type { ServiceStatus } from "../useBackendStatus.ts"
 import { useSettings } from "../settingsContext.tsx"
+import { useHelp } from "../helpContext.ts"
 import { useExecutionExplorer } from "../../shared/execution-explorer/index.ts"
 import { useAgentExecutions } from "../../shared/agent-monitor/useAgentExecutions.ts"
 import "./AppNavigation.css"
@@ -24,6 +25,7 @@ const ACTIVE_STATUSES = new Set(["waiting", "running", "cancelling"])
 export function AppMainNavigation({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation("common")
   const { openSettings } = useSettings()
+  const { openHelp } = useHelp()
   const { openExplorer } = useExecutionExplorer()
   const executions = useAgentExecutions()
   const activeExecutions = executions.filter((execution) => ACTIVE_STATUSES.has(execution.status.toLowerCase())).length
@@ -41,6 +43,10 @@ export function AppMainNavigation({ compact = false }: { compact?: boolean }) {
     <Tooltip content={t("navigation.settings")} disabled={!compact}>{(props) => <button {...props} type="button" onClick={() => openSettings()} aria-haspopup="dialog" aria-label={t("navigation.settings")} title={compact ? undefined : t("navigation.settings")}>
       <SlidersIcon />
       {!compact && t("navigation.settings")}
+    </button>}</Tooltip>
+    <Tooltip content={t("navigation.userManual")} disabled={!compact}>{(props) => <button {...props} type="button" onClick={openHelp} aria-label={t("navigation.userManual")} title={compact ? undefined : t("navigation.userManual")}>
+      <ListIcon />
+      {!compact && t("navigation.userManual")}
     </button>}</Tooltip>
   </nav></>
 }
