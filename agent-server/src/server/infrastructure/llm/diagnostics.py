@@ -2,7 +2,12 @@
 
 import re
 
-from server.infrastructure.llm.retry import http_status, retry_hints, retryable
+from server.infrastructure.llm.retry import (
+    daily_quota_exhausted,
+    http_status,
+    retry_hints,
+    retryable,
+)
 
 
 def causes(error):
@@ -16,6 +21,8 @@ def provider_status(error):
     return next((status for cause in causes(error) if (status := http_status(cause)) is not None), None)
 
 def transient(error):
+    if daily_quota_exhausted(error):
+        return False
     return any(retryable(cause) for cause in causes(error))
 
 def retry_hint(error):
