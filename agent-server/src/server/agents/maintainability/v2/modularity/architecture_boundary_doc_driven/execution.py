@@ -28,7 +28,9 @@ from .investigation import (
     normalize_candidate_links,
     reference_catalog,
     reference_errors,
+    source_recovery_queries,
 )
+from .owner_resolution import expand_owners, ownership_batches
 from .planning import (
     balance_candidates,
     nonproduction_path,
@@ -44,6 +46,7 @@ from .schemas import (
     BoundaryPlan,
     BoundaryPlanSelection,
     BoundaryResult,
+    DocumentaryOwnerMappings,
 )
 from .state import BoundaryState
 from .synthesis import consolidate_candidates, consolidate_claim_assessments
@@ -76,19 +79,46 @@ class BoundaryExecution(InvestigationExecution):
             return await super().call(node, state, schema, guidance)
         config = self.config
         self._invalid_turn = self._repair_context = None
-        # Use the existing retry allowance for small citation patches, not for
-        # regenerating an entire finding narrative with the source repeated.
+        self._last_invalid_turn = None
+        self._turn_validation_error = ""
+        # Citation-only defects can use compact patches. Semantic/status/query
+        # errors need a complete corrected turn with the authoritative source;
+        # a citation patch cannot repair the investigation's decision itself.
         self.config = config.model_copy(update={"max_schema_retries": 0})
         try:
+            response_schema, correction_guidance = schema, guidance
             for attempt in range(1 + config.max_schema_retries):
-                result = await super().call(node, state, schema if attempt == 0 else BoundaryCitationRepair,
-                    guidance if attempt == 0 else "Repair only the listed citation fields using the supplied reference catalog. "
-                    "Do not rewrite claims or narrative. Request tools for missing source, or return inconclusive with a concrete limitation.")
-                if result is not None or self.stop != "model_or_schema_error" or self._invalid_turn is None:
+                result = await super().call(node, state, response_schema, correction_guidance)
+                if result is not None or self.stop != "model_or_schema_error":
                     return result
                 if attempt < config.max_schema_retries:
                     self.stop = ""
-                    self._repair_context = self._citation_correction_context(state)
+                    if self._invalid_turn is not None:
+                        task = state["plan"].investigations[state["current_investigation"]]
+                        refs = [ref for ref in self.references() if ref.id in self._delivered_ids(state)]
+                        catalog = reference_catalog(self.tools.accessible_snapshot, refs,
+                            examined_relationships(self.tools.accessible_snapshot, state), task)
+                        recovery = source_recovery_queries(self.tools.accessible_snapshot, self._invalid_turn,
+                            catalog, {file.path for file in self._allowed_files().values()}, self.config.tools)
+                        if recovery:
+                            turn = BoundaryInvestigationTurn(action="tools", queries=recovery)
+                            self._validate_turn(turn, state)
+                            return turn
+                        response_schema = BoundaryCitationRepair
+                        self._repair_context = self._citation_correction_context(state)
+                        correction_guidance = "Repair only the listed citation fields using the supplied reference catalog. " \
+                            "Do not rewrite claims or narrative. Request tools for missing source, or return inconclusive with a concrete limitation."
+                    else:
+                        response_schema = schema
+                        self._repair_context = self._investigation_context(state) | {
+                            "validation_error": self._turn_validation_error,
+                            "invalid_previous_turn": self._last_invalid_turn.model_dump(mode="json")
+                                if self._last_invalid_turn is not None else None,
+                            "recovery_notice": "Previous output was rejected, not accepted evidence or a finding. Reconsider its reasoning and source links."}
+                        correction_guidance = ("The prior turn was invalid: " + (self._turn_validation_error or "output schema mismatch")
+                            + ". Return a complete corrected turn using the supplied source and exact tool signatures. "
+                            "Request missing source with action=tools. Do not invent evidence or force a finding. "
+                            "A finding_candidate must contain supported candidates; no_finding must not contain candidates.")
             return None
         finally:
             self.config = config
@@ -99,7 +129,47 @@ class BoundaryExecution(InvestigationExecution):
             return []  # Current tool views/catalog are authoritative, not prior turns/tasks.
         return super().provider_history(state, messages, overhead_characters=overhead_characters, node=node)
 
+    def structured_schema(self, schema):
+        provider_schema = super().structured_schema(schema)
+        if schema is DocumentaryOwnerMappings and isinstance(provider_schema, dict):
+            provider_schema["required"] = list(dict.fromkeys([*provider_schema.get("required", []), "mappings", "unresolved"]))
+        if schema is BoundaryInvestigationTurn and isinstance(provider_schema, dict):
+            # Keep the canonical optional/default field for legacy inputs, but
+            # require the model to explicitly return its provenance selection.
+            # [] is valid for code-first candidates; omitted documentary links
+            # must not silently turn a documentary finding into code-first.
+            def require_links(value):
+                if isinstance(value, dict):
+                    properties = value.get("properties", {})
+                    if {"document_claim_ids", "technical_basis", "inferred_boundary"} <= properties.keys():
+                        value["required"] = list(dict.fromkeys([*value.get("required", []), "document_claim_ids"]))
+                    for child in value.values():
+                        require_links(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        require_links(child)
+
+            require_links(provider_schema)
+        return provider_schema
+
     def prepare_structured_result(self, node, result, state):
+        if isinstance(result, DocumentaryOwnerMappings):
+            claims = self._planning_context["unmapped_claims"]
+            paths = set(self._planning_context["indexed_files"]) | set(self._planning_context.get("indexed_directories", {}))
+            seen = set()
+            for mapping in result.mappings:
+                if mapping.claim_id not in claims or mapping.claim_id in seen:
+                    raise ValueError("Ownership mapping must reference one supplied unmapped claim exactly once.")
+                if set(mapping.subject_paths + mapping.resource_paths) - paths:
+                    raise ValueError("Ownership mapping must use exact supplied indexed file paths.")
+                seen.add(mapping.claim_id)
+            for unresolved in result.unresolved:
+                if unresolved.claim_id not in claims or unresolved.claim_id in seen:
+                    raise ValueError("Every owner decision must reference a unique supplied claim.")
+                seen.add(unresolved.claim_id)
+            if seen != set(claims):
+                raise ValueError("Return one mapping or an explicit unresolved decision for EVERY supplied claim; omissions are not abstentions.")
+            return result
         if node == "investigate":
             repairing = isinstance(result, BoundaryCitationRepair)
             if repairing:
@@ -118,15 +188,17 @@ class BoundaryExecution(InvestigationExecution):
             try:
                 self._validate_turn(result, state)
             except ValueError as error:
+                self._turn_validation_error = str(error)
+                self._last_invalid_turn = result
                 code = str(error) if str(error) in BoundaryInvestigationTurn.validation_feedback else "invalid_boundary_query"
-                if result.action == "close" and result.conclusion is not None and code in {
+                link_only = (code == "candidate_document_claim_mismatch" and result.conclusion is not None and any(
+                    item.status == "contradicted" for item in result.conclusion.claim_assessments))
+                if result.action == "close" and result.conclusion is not None and (link_only or code in {
                         "unknown_or_undelivered_evidence", "uninspected_component", "unexamined_relationship",
                         "uninspected_symbol", "candidate_evidence_not_in_conclusion",
                         "dependency_endpoints_source_not_inspected", "unverified_source_provenance",
                         "conclusion_requires_inspected_source_and_components",
-                        "invalid_document_claim_assessment", "claim_assessment_requires_source",
-                        "claim_evidence_not_in_conclusion", "candidate_document_claim_mismatch",
-                        "documentary_no_finding_requires_resolution"}:
+                         "claim_assessment_requires_source", "claim_evidence_not_in_conclusion"}):
                     self._invalid_turn, self._citation_error = result, code
                 raise PydanticCustomError(code, BoundaryInvestigationTurn.validation_feedback[code]) from error
             return result
@@ -212,6 +284,64 @@ class BoundaryExecution(InvestigationExecution):
                 config=self.config, character_limit=self.tools.context.input.budget.max_retrieved_characters,
             )
             limitations.extend(structural_limits)
+            # Resolve language/semantic owner references that exact lookup could
+            # not anchor. This stays within planning and shared model accounting;
+            # it does not read the oracle, infer a violation or alter the graph.
+            unmapped = {key: record for key, record in inventory.get("_document_claims", {}).items()
+                if record.status == "unmapped" and record.claim.constraint not in {"allowed", "exception"}}
+            if unmapped and budgets_enabled() and self.token_limit - self.tokens <= (
+                    self.tools.context.input.budget.max_input_tokens_per_call + self.output_limit):
+                limitations.append("Semantic owner enrichment deferred to retain allowance for source investigation; unmapped obligations remain pending.")
+                unmapped = {}
+            if unmapped:
+                mapping_cap = min(self.config.max_context_characters,
+                    2 * self.tools.context.input.budget.max_input_tokens_per_call) // 2
+                batches, directories, omitted = ownership_batches(self.tools.accessible_snapshot,
+                    inventory["_eligible_file_ids"], unmapped, mapping_cap, self._check_planning)
+                if omitted:
+                    limitations.append(f"{len(omitted)} whole documentary owner claims could not fit even the directory catalog; remain pending.")
+                owner_mappings = {}
+                for batch in batches:
+                    self._check_planning()
+                    if self.stop:
+                        break
+                    self._planning_context = batch
+                    resolution = await self.call("plan_investigation", state, DocumentaryOwnerMappings,
+                        "Ownership-resolution phase: return mappings, not opportunity selection. Interpret each supplied "
+                        "documentary obligation and its quotes, in any language. Locate its regulated source owners and "
+                        "restricted resources using ONLY supplied indexed file/directory paths and declaration names. "
+                        + ("Use documentary section_paths to disambiguate independently owned projects; a shared folder "
+                        "basename does not extend a local rule to every application. Preserve explicitly cross-project scope. "
+                        if batch.get("catalog_detail") else "") +
+                        "Return BOTH subject_paths and resource_paths; empty resources mean unknown, not permission. Broad layer rules "
+                        "require an explicit decision for every supplied claim: either one mapping or one unresolved entry "
+                        "with a concrete reason. Never silently skip a claim. A documentary owner's same-named indexed "
+                        "namespace is a provisional navigation lead, not architectural proof. This is NOT a search for "
+                        "one class per rule: an owner can be an entire namespace or multiple files. A broad rule is NOT "
+                        "ambiguous merely because many files implement it. For a rule about a documented layer, select "
+                        "the corresponding indexed directory within that document's project, not a single arbitrary file. "
+                        "Only genuinely competing owner interpretations justify abstention. Do not map a target as the regulated source. Explain the association; "
+                        "abstain for genuinely ambiguous or unlocatable owners. Never invent a prohibition, violation or "
+                        "exception. Associations are provisional leads for source investigation, not evidence.")
+                    if resolution is None and self.stop == "model_or_schema_error":
+                        # Optional owner enrichment must not discard previously
+                        # grounded tasks. Provider quota/deadline stops still apply.
+                        limitations.append("Semantic owner resolution failed; unresolved claims remain pending and existing grounded tasks are retained.")
+                        self.stop = ""
+                    if resolution and resolution.unresolved:
+                        limitations.extend("Documentary owner remains unresolved: " + item.claim_id + ": " + item.reason
+                            for item in resolution.unresolved)
+                    if resolution and resolution.mappings:
+                        owner_mappings.update({item.claim_id: expand_owners(item, directories)
+                            for item in resolution.mappings})
+                if owner_mappings:
+                    self._opportunities, inventory, mapped_limits = prepare_planning(
+                        self.tools.accessible_snapshot, self.request,
+                        limit=min(32, max(2 * self.config.max_planned_investigations, self.tools.limits.max_metadata_items)),
+                        check=self._check_planning, config=self.config,
+                        character_limit=self.tools.context.input.budget.max_retrieved_characters,
+                        owner_mappings=owner_mappings)
+                    limitations.extend(mapped_limits)
             self._planning_context = {
                 "objective": self.request.objective,
                 "constraints": self.request.constraints,
@@ -741,16 +871,19 @@ class BoundaryExecution(InvestigationExecution):
             for candidate in result.candidates:
                 if set(candidate.evidence_ids) & favorable_evidence and not set(candidate.document_claim_ids) & set(contradicted):
                     raise ValueError("candidate_document_claim_mismatch")
-        linked = set()
         for candidate in result.candidates:
             if len(set(candidate.document_claim_ids)) != len(candidate.document_claim_ids):
+                raise ValueError("candidate_document_claim_mismatch")
+            if not candidate.document_claim_ids and any(
+                    set(assessment.code_evidence_ids) & set(candidate.evidence_ids)
+                    for assessment in contradicted.values()):
                 raise ValueError("candidate_document_claim_mismatch")
             for key in candidate.document_claim_ids:
                 if key not in contradicted or set(contradicted[key].code_evidence_ids) - set(candidate.evidence_ids):
                     raise ValueError("candidate_document_claim_mismatch")
-                linked.add(key)
-        if result.status == "finding_candidate" and set(contradicted) - linked:
-            raise ValueError("candidate_document_claim_mismatch")
+        # A local contradicted assessment need not force a publishable candidate.
+        # Keep it in documentary synthesis; candidate links must still point to
+        # independently contradicted, source-backed assessments above.
 
     def _consumption(self):
         return {"model_calls": self.calls, "tool_calls": self.tools.budget_usage.tool_calls,

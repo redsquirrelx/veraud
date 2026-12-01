@@ -270,7 +270,7 @@ class DocumentCodeResolver:
             elif ("/" in term or "." in term) and term not in {"e.g", "i.e"} and term not in matches:
                 unresolved.add(term)
         for label, ids in (self.labels.items() if include_labels else ()):
-            if re.search(r"(?<![\w./])" + re.escape(label) + r"(?![\w./])", text, re.IGNORECASE):
+            if re.search(r"(?<![\w./])" + re.escape(label) + r"(?![\w/]|\.[\w/])", text, re.IGNORECASE):
                 if ids is None:
                     ambiguous.add(label)
                 else:
@@ -296,6 +296,18 @@ class DocumentCodeResolver:
         for claim in sorted(claims, key=lambda item: item.model_dump_json()):
             if claim.certainty != "explicit":
                 continue
+            # A component declared by its exact directory is itself an ownership
+            # declaration. Its unique indexed basename is a usable documentary
+            # label, regardless of language or architectural naming convention.
+            # Never infer a layer from a folder that documentation did not name.
+            subject = claim.subject.strip().strip("`\"'")
+            if claim.category in {"components", "responsibilities"} and subject.endswith("/"):
+                owners = self.resolve(subject, include_labels=False)
+                if owners["ids"] and not owners["ambiguous"]:
+                    label = PurePosixPath(subject).name
+                    roots = self.suffixes.get(label + "/", {})
+                    if len(roots) == 1:
+                        self.labels[label] = set(owners["ids"])
             text = " ".join([
                 claim.subject, claim.statement,
                 *(evidence.quote for evidence in (claim.evidence or ())),
@@ -326,7 +338,8 @@ class DocumentCodeResolver:
                     r"includes?|comprises?|contains?)\b",
                     text, re.IGNORECASE)
                 location = text[membership.end():] if membership else ""
-                resolution_text = re.split(r'[,;.]|\s+(?:y|or|and)\s+', location, flags=re.IGNORECASE, maxsplit=1)[0]
+                # A dot inside a module or filename is not a sentence boundary.
+                resolution_text = re.split(r'[,;]|\.(?=\s|$)|\s+(?:y|or|and)\s+', location, flags=re.IGNORECASE, maxsplit=1)[0]
             result = self.resolve(resolution_text, include_labels=False)
             if not result["ids"] or result["ambiguous"]:
                 continue
@@ -342,6 +355,8 @@ class DocumentCodeResolver:
                 r"\b(incluye|incluyen|comprende|comprenden|abarca|abarcan|cubre|cubren|includes?|"
                 r"comprises?|contains?)\b", text, re.IGNORECASE))
             for label in labels:
+                if not label.strip():
+                    continue
                 existing = self.labels.get(label)
                 if existing is None and label in self.labels:
                     continue
@@ -377,12 +392,20 @@ def _explicit_destination_paths(record):
         record.claim.statement or "",
         *getattr(record.claim, "related_subjects", []),
     ))
-    match = _DEPENDENCY_VERB_RE.search(text)
-    fragment = text[match.end():] if match else text
+    # Mixed rules often name permitted inward ports first and a restricted
+    # resource after 'never'. Do not rank every permitted edge as if it were
+    # the explicitly restricted interaction.
+    restrictive = re.search(r"\b(?:never|must not|shall not|nunca|no debe[n]?)\b", record.claim.statement, re.IGNORECASE)
+    if restrictive:
+        fragment = record.claim.statement[restrictive.end():]
+        fragment = re.split(r"[;]|\.(?=\s|$)", fragment, maxsplit=1)[0]
+    else:
+        match = _DEPENDENCY_VERB_RE.search(text)
+        fragment = text[match.end():] if match else text
     destinations = set()
     for alias, paths in record.owner_paths.items():
         pattern = re.compile(
-            r"(?<![\w./@])" + re.escape(alias) + r"(?![\w./@])",
+            r"(?<![\w./@])" + re.escape(alias) + r"(?![\w/@]|\.[\w/])",
             re.IGNORECASE)
         if pattern.search(fragment):
             destinations.update(paths)
@@ -401,6 +424,10 @@ def relation_applies(record, source_path, target_path):
     scope = set(record.scope_paths)
     subject = set(record.subject_paths)
     text = f"{record.claim.subject} {record.claim.statement}".casefold()
+    if record.boundary_family == "encapsulation" and getattr(record, "mapping_basis", None) == "inferred" and subject:
+        # Semantic proposals identify the consumer separately from the owned
+        # resource. Their combined navigation scope is not an ownership domain.
+        return source_path in subject and target_path in scope - subject
     if record.boundary_family == "encapsulation" and re.search(r"\b(outside|external|consumers|callers|fuera de|externo[s]?|consumidores|clientes|llamantes)\b", text):
         return target_path in scope and source_path not in scope
     if source_path not in scope or target_path not in scope:
@@ -408,6 +435,8 @@ def relation_applies(record, source_path, target_path):
     if subject and source_path not in subject:
         return False
     if record.boundary_family == "dependency":
+        if getattr(record, "mapping_basis", None) == "inferred":
+            return bool(subject and source_path in subject and target_path in scope - subject)
         destinations = _explicit_destination_paths(record)
         # An explicit restricted resource is required to call a directed
         # interaction pertinent. Without one, allow local exploration of the
@@ -421,4 +450,10 @@ def relation_applies(record, source_path, target_path):
         return not disjoint or any(source_path in a and target_path in b for a, b in disjoint)
     if record.boundary_family == "integration" and subject:
         return source_path in subject
+    if record.boundary_family == "composition" and subject:
+        # A rule regulating an owner's construction of collaborators does not
+        # make all of that owner's internal value/model imports high-priority
+        # boundary interactions. Keep local construction probes when no distinct
+        # resource is resolved, rather than treating self-dependencies as leads.
+        return source_path in subject and target_path in scope - subject
     return False

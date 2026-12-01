@@ -23,12 +23,14 @@ from server.agents.maintainability.v2.modularity.architecture_boundary_doc_drive
     complete_citation_links,
     normalize_candidate_links,
     reference_errors,
+    source_recovery_queries,
 )
 from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.planning import (
     prepare_planning,
 )
 from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.schemas import (
     BoundaryInvestigationResult,
+    BoundaryInvestigationTurn,
     BoundaryToolQuery,
     ClaimAssessment,
 )
@@ -39,7 +41,124 @@ def conclusion(ids):
         summary="Observed dependency", justification="Inspect current source.",
         candidates=[candidate(document_claim_ids=ids)], claim_assessments=[
             ClaimAssessment(claim_id="restriction", status="contradicted", rationale="Direct construction."),
-            ClaimAssessment(claim_id="exception", status="supported", rationale="Assembly is permitted elsewhere.")])
+             ClaimAssessment(claim_id="exception", status="supported", rationale="Assembly is permitted elsewhere.")])
+
+
+def test_invalid_decision_status_gets_full_turn_recovery_not_citation_patch(tmp_path):
+    tools = verified_tools(tmp_path, {
+        "app/__init__.py": "",
+        "app/api.py": "from .store import Store\ndef use(): return Store()\n",
+        "app/store.py": "class Store:\n    pass\n",
+    })
+    calls = []
+
+    def decide(payload):
+        calls.append(payload)
+        response = assess_all(payload, "contradicted", status="finding_candidate", candidate=True)
+        if len(calls) == 1:
+            response["conclusion"]["status"] = "no_finding"
+        return response
+
+    state, _, _ = run(tools, context(tools, [claim()]), decide, max_schema_retries=1)
+    assert len(calls) == 2
+    assert all("tool_results" in payload for payload in calls)
+    assert state["result"].investigation_results[0].status == "finding_candidate"
+
+
+def test_recovery_reads_only_missing_indexed_named_source(tmp_path):
+    tools = verified_tools(tmp_path, {"policy.py": "def run(): pass\n", "driver.py": "class Driver: pass\n"})
+    result = conclusion(["restriction"])
+    result = result.model_copy(update={"components": ["policy.py", "driver.py", "invented.py"], "candidates": []})
+    turn = SimpleNamespace(conclusion=result)
+    catalog = {"source_evidence_by_component": {"policy.py": ["read-policy"]}, "examined_relationships": []}
+    queries = source_recovery_queries(tools.accessible_snapshot, turn, catalog,
+        {"policy.py", "driver.py"}, {"get_source_excerpt"})
+    assert len(queries) == 1
+    assert queries[0].arguments == {"path": "driver.py", "start_line": 1, "end_line": 1}
+    assert source_recovery_queries(tools.accessible_snapshot, turn, catalog, {"policy.py"}, {"get_source_excerpt"}) == []
+
+
+def test_partially_cited_assessment_can_link_explicit_already_delivered_scope():
+    result = conclusion(["restriction"])
+    assessment = result.claim_assessments[0].model_copy(update={
+        "code_evidence_ids": ["read-policy"], "scope_paths": ["policy.py", "driver.py"]})
+    result = result.model_copy(update={"claim_assessments": [assessment]})
+    catalog = {"source_evidence_by_component": {"policy.py": ["read-policy"], "driver.py": ["read-driver"]},
+        "examined_relationships": [], "evidence": [{"id": "read-policy"}, {"id": "read-driver"}]}
+    repaired = complete_citation_links(result, catalog)
+    assert repaired.claim_assessments[0].code_evidence_ids == ["read-policy", "read-driver"]
+    assert repaired.claim_assessments[0].status == assessment.status
+    assert repaired.claim_assessments[0].rationale == assessment.rationale
+    assert assessment.code_evidence_ids == ["read-policy"]
+
+
+def test_linked_contradiction_retains_its_explicit_delivered_source_on_candidate():
+    result = conclusion(["restriction"])
+    result = result.model_copy(update={"candidates": [result.candidates[0].model_copy(update={
+        "components": ["policy.py"], "evidence_ids": ["read-policy"]})],
+        "claim_assessments": [result.claim_assessments[0].model_copy(update={
+            "code_evidence_ids": ["read-policy", "read-driver"], "scope_paths": ["policy.py", "driver.py"]})]})
+    catalog = {"source_evidence_by_component": {"policy.py": ["read-policy"], "driver.py": ["read-driver"]},
+        "examined_relationships": [], "evidence": [{"id": "read-policy"}, {"id": "read-driver"}]}
+    fixed = complete_citation_links(result, catalog)
+    assert fixed.candidates[0].evidence_ids == ["read-policy", "read-driver"]
+    assert fixed.candidates[0].document_claim_ids == result.candidates[0].document_claim_ids
+    assert fixed.candidates[0].description == result.candidates[0].description
+    assert fixed.claim_assessments == result.claim_assessments
+
+
+def test_native_schema_requires_provenance_field_but_legacy_contract_keeps_default(monkeypatch):
+    from server.runtimes.investigation.agent import InvestigationExecution
+
+    monkeypatch.setattr(InvestigationExecution, "structured_schema", lambda self, schema: schema.model_json_schema())
+    host = object.__new__(BoundaryExecution)
+    generated = host.structured_schema(BoundaryInvestigationTurn)
+    assert "document_claim_ids" in generated["$defs"]["BoundaryCandidate"]["required"]
+    assert "document_claim_ids" not in BoundaryInvestigationTurn.model_json_schema()["$defs"]["BoundaryCandidate"]["required"]
+
+
+def test_missing_candidate_claim_link_uses_provenance_patch_without_rewriting_finding(tmp_path):
+    tools = verified_tools(tmp_path, {"app/__init__.py": "",
+        "app/api.py": "from .store import Store\ndef use(): return Store()\n", "app/store.py": "class Store:\n    pass\n"})
+    replies = []
+
+    def decide(payload):
+        if "repair_field_rules" in payload:
+            replies.append("patch")
+            key = payload["claim_assessments"][0]["claim_id"]
+            return {"action": "patch", "corrections": [{"subject_id": payload["subjects"][1]["subject_id"],
+                "field": "document_claim_ids", "values": [key]}]}
+        replies.append("initial")
+        answer = assess_all(payload, "contradicted", status="finding_candidate", candidate=True)
+        answer["conclusion"]["candidates"][0]["document_claim_ids"] = []
+        return answer
+
+    state, _, _ = run(tools, context(tools, [claim()]), decide, max_schema_retries=1)
+    result = state["result"].investigation_results[0]
+    assert replies == ["initial", "patch"]
+    assert result.status == "finding_candidate"
+    assert result.candidates[0].document_claim_ids == [result.claim_assessments[0].claim_id]
+    assert result.candidates[0].description == "The consumer constructs the concrete provider."
+
+
+def test_unpublished_contradiction_does_not_invalidate_independent_candidate(tmp_path):
+    tools = verified_tools(tmp_path, {
+        "app/__init__.py": "",
+        "app/api.py": "from .store import Store\ndef use(): return Store()\n",
+        "app/store.py": "class Store:\n    pass\n",
+    })
+    source = context(tools, [claim(), claim("app.api must not construct app.store implementations.")])
+
+    def decide(payload):
+        response = assess_all(payload, "contradicted", status="finding_candidate", candidate=True)
+        response["conclusion"]["candidates"][0]["document_claim_ids"] = [next(iter(payload["documentary_context"]["claims"]))]
+        return response
+
+    state, _, _ = run(tools, source, decide)
+    result = state["result"].investigation_results[0]
+    assert result.status == "finding_candidate"
+    assert len(result.claim_assessments) == 2
+    assert len(result.candidates) == 1
 
 
 def test_favorable_reference_cleanup_preserves_verdicts_and_unknown_ids():

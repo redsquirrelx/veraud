@@ -64,6 +64,31 @@ def record(constraint="prohibited", basis="exact", subject_paths=None, unresolve
     )
 
 
+def test_explicit_restriction_with_provisional_owners_can_outrank_neutral_probe():
+    task = make_task("restricted", scope=["consumer.py", "provider.py"], claim_ids=["rule"], relations=[
+        StructuralRelationship(id="edge", source_id="consumer", target_id="provider",
+            source_path="consumer.py", target_path="provider.py", kind="import")])
+    rule = record(basis="inferred", subject_paths=["consumer.py"])
+    rule.scope_paths = ["consumer.py", "provider.py"]
+    rule.boundary_family = "dependency"
+    ranked = _rank_documentary_tasks([task], {"rule": rule})[0]
+    assert ranked.priority == "high"
+    assert rule.mapping_basis == "inferred"
+    allowed = record(constraint="allowed", basis="inferred", subject_paths=["consumer.py"])
+    allowed.scope_paths = rule.scope_paths
+    assert _rank_documentary_tasks([task], {"rule": allowed})[0].priority != "high"
+
+
+def test_required_public_port_edge_is_not_ranked_as_a_prohibited_dependency():
+    task = make_task("inward", scope=["consumer.py", "port.py"], claim_ids=["rule"], relations=[
+        StructuralRelationship(id="edge", source_id="consumer", target_id="port",
+            source_path="consumer.py", target_path="port.py", kind="import")])
+    rule = record(constraint="required", basis="inferred", subject_paths=["consumer.py"])
+    rule.scope_paths = ["consumer.py", "port.py"]
+    rule.claim.statement = "Services must depend only on public ports."
+    assert _rank_documentary_tasks([task], {"rule": rule})[0].priority != "high"
+
+
 def priority_after(task, claims):
     return _rank_documentary_tasks([task], claims)[0].priority
 
@@ -94,6 +119,7 @@ def test_positive_dependency_obligation_does_not_crowd_out_restricted_interactio
     assert priority_after(task, {"positive": positive}) == "medium"
     restricted = record(constraint="prohibited", subject_paths=["use.py"])
     restricted.claim.related_subjects = ["Ports"]
+    restricted.claim.statement = "Use cases must not depend on Ports."
     restricted.scope_paths = ["use.py", "port.py"]
     restricted.owner_paths = {"Ports": ["port.py"]}
     assert priority_after(task, {"positive": restricted}) == "high"
@@ -149,7 +175,8 @@ def test_equivalent_obligations_do_not_acaparen_the_menu():
                       scope=["app/services/order.ts", "lib/prisma.ts"])
     selected = balance_candidates([duplicate, copy, other],
                                   {"doc-a": ["project"], "doc-b": ["project"], "direction": ["project"]}, 2)
-    assert [task.id for task in selected] == ["doc-a", "direction"]
+    # Coverage, not arbitrary tie-breaking order, is the regression contract.
+    assert {task.id for task in selected} == {"doc-a", "direction"}
 
 
 def test_balancing_remains_project_aware_and_does_not_add_model_tasks():

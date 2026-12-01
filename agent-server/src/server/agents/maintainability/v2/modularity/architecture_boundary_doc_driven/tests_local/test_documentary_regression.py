@@ -97,7 +97,7 @@ def context(tools, claims):
     })
 
 
-def prepare(tools, claims):
+def prepare(tools, claims, **kwargs):
     snapshot = tools.accessible_snapshot
     files = {file.id: file for file in snapshot.files}
     projects = {key: file.project_id for key, file in files.items()}
@@ -108,6 +108,7 @@ def prepare(tools, claims):
         set(files),
         projects,
         check=lambda: None,
+        **kwargs,
     )
 
 
@@ -160,6 +161,200 @@ def test_monetary_importes_is_not_an_import_obligation():
     )
     family, _reason = _domain(money_claim)
     assert family is None
+
+
+def test_documented_directory_component_grounds_case_insensitive_owner(tmp_path):
+    tools = indexed_tools(tmp_path, {
+        "src/engine/policies/rule.py": "def evaluate():\n    return 1\n",
+        "src/engine/drivers/client.py": "class Device:\n    pass\n",
+    })
+    claims = [
+        claim("Business rules.", subject="src/engine/policies/", category="components", constraint="unspecified"),
+        claim("External integrations.", subject="src/engine/drivers/", category="components", constraint="unspecified"),
+        claim("Policies must not import drivers.", subject="Policies dependency"),
+    ]
+    _, records, _, _ = prepare(tools, claims)
+    rule = next(record for record in records.values() if record.claim.subject == "Policies dependency")
+    assert rule.status == "applicable"
+    assert rule.subject_paths == ["src/engine/policies/rule.py"]
+    assert set(rule.scope_paths) == {"src/engine/policies/rule.py", "src/engine/drivers/client.py"}
+
+
+def test_documented_membership_preserves_dotted_module(tmp_path):
+    tools = indexed_tools(tmp_path, {
+        "package/__init__.py": "",
+        "package/rules.py": "class Rule:\n    pass\n",
+        "package/other.py": "class Other:\n    pass\n",
+    })
+    snapshot = tools.accessible_snapshot
+    resolver = DocumentCodeResolver({file.id: file for file in snapshot.files}, snapshot.symbols, lambda: None)
+    resolver.add_documented_labels([definition("Decision layer", "Decision layer is defined in package.rules.")])
+    result = resolver.resolve("Decision layer")
+    assert {file.path for file in snapshot.files if file.id in result["ids"]} == {"package/rules.py"}
+
+
+def test_directory_name_alone_does_not_define_documented_label(tmp_path):
+    tools = indexed_tools(tmp_path, {"src/engine/policies/rule.py": "def evaluate():\n    pass\n"})
+    snapshot = tools.accessible_snapshot
+    resolver = DocumentCodeResolver({file.id: file for file in snapshot.files}, snapshot.symbols, lambda: None)
+    resolver.add_documented_labels([definition("Rules", "Business decisions are important.")])
+    assert resolver.resolve("Policies must not depend on drivers.")["ids"] == set()
+
+
+def test_independence_and_construction_are_boundary_mechanisms():
+    assert _domain(claim("The decision layer is independent of drivers.", subject="Decision layer"))[0] == "dependency"
+    assert _domain(claim("The application must not build infrastructure.", subject="Application"))[0] == "composition"
+    assert _domain(claim("Views must not inspect private attributes.", subject="Views"))[0] == "encapsulation"
+    assert _domain(claim("Must not instantiate concrete outbound clients.", subject="Policy code"))[0] == "composition"
+
+
+def test_adapter_single_resource_responsibility_is_not_an_integration_boundary():
+    obligation = claim("Must implement storage or outbound mechanics for one resource each.",
+        subject="Storage adapters", reasoning="Defines the adapter implementation responsibility.", constraint="required")
+    assert _domain(obligation)[0] is None
+
+
+def test_semantic_owner_proposal_is_provisional_and_keeps_document_identity(tmp_path):
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.schemas import (
+        DocumentaryOwnerMapping,
+    )
+
+    tools = indexed_tools(tmp_path, {
+        "src/engine/policy.py": "from .driver import Device\ndef run():\n    return Device()\n",
+        "src/engine/driver.py": "class Device:\n    pass\n",
+    })
+    obligation = claim("Las decisiones no deben importar proveedores externos.", subject="Decisiones")
+    _, original, _, _ = prepare(tools, [obligation])
+    key = next(iter(original))
+    assert original[key].status == "unmapped"
+    proposal = DocumentaryOwnerMapping(claim_id=key, subject_paths=["src/engine/policy.py"],
+        resource_paths=["src/engine/driver.py"], rationale="Indexed policy and device declarations are candidate owners.")
+    tasks, records, _, _ = prepare(tools, [obligation], owner_mappings={key: proposal})
+    assert records[key].mapping_basis == "inferred"
+    assert records[key].claim == original[key].claim
+    assert records[key].section_paths == original[key].section_paths
+    assert tasks and key in tasks[0].document_claim_ids
+
+
+def test_semantic_owner_response_rejects_invented_paths_and_claims():
+    from types import SimpleNamespace
+
+    import pytest
+
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.execution import (
+        BoundaryExecution,
+    )
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.schemas import (
+        DocumentaryOwnerMappings,
+    )
+
+    host = SimpleNamespace(_planning_context={"unmapped_claims": {"claim-1": {}}, "indexed_files": {"src/policy.py": []}})
+    for claim_id, path in [("claim-1", "invented.py"), ("invented-claim", "src/policy.py")]:
+        response = DocumentaryOwnerMappings.model_validate({"mappings": [{"claim_id": claim_id,
+            "subject_paths": [path], "resource_paths": [], "rationale": "Possible owner."}]})
+        with pytest.raises(ValueError):
+            BoundaryExecution.prepare_structured_result(host, "plan_investigation", response, {})
+
+
+def test_mixed_dependency_rule_does_not_mark_permitted_resource_as_restricted():
+    from types import SimpleNamespace
+
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.document_mapping import (
+        relation_applies,
+    )
+
+    record = SimpleNamespace(claim=claim("Use cases must depend on Ports, never on Drivers.", subject="Use cases"),
+        boundary_family="dependency", mapping_basis="exact", excluded_paths=[],
+        subject_paths=["use.py"], scope_paths=["use.py", "port.py", "driver.py"],
+        owner_paths={"Ports": ["port.py"], "Drivers": ["driver.py"]})
+    assert not relation_applies(record, "use.py", "port.py")
+    assert relation_applies(record, "use.py", "driver.py")
+
+
+def test_provisional_encapsulation_scope_keeps_consumer_and_owner_distinct():
+    from types import SimpleNamespace
+
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.document_mapping import (
+        relation_applies,
+    )
+
+    record = SimpleNamespace(claim=claim("External consumers must not read private storage.", subject="Consumers"),
+        boundary_family="encapsulation", mapping_basis="inferred", excluded_paths=[],
+        subject_paths=["consumer.py"], scope_paths=["consumer.py", "storage.py"])
+    assert relation_applies(record, "consumer.py", "storage.py")
+    assert not relation_applies(record, "storage.py", "consumer.py")
+
+
+def test_structural_component_probe_receives_applicable_construction_rule(tmp_path):
+    from types import SimpleNamespace
+
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.documentation import (
+        _structural_match,
+    )
+
+    tools = indexed_tools(tmp_path, {"src/use.py": "from .driver import Driver\n", "src/driver.py": "class Driver: pass\n"})
+    _, records, _, _ = prepare(tools, [claim("src/use.py must not construct adapters from src/driver.py.", subject="src/use.py")])
+    record = next(iter(records.values()))
+    task = SimpleNamespace(scope=["src/use.py", "src/driver.py"], structural_signal=SimpleNamespace(
+        kind="component_boundary", symbol_ids=[], integration_links=[], relationships=[SimpleNamespace(
+            source_id="use", target_id="driver", source_path="src/use.py", target_path="src/driver.py")]))
+    assert record.boundary_family == "composition"
+    assert _structural_match(task, record)
+
+
+def test_construction_rule_does_not_prioritize_internal_value_imports():
+    from types import SimpleNamespace
+
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.document_mapping import (
+        relation_applies,
+    )
+
+    record = SimpleNamespace(claim=claim("Policies must not instantiate concrete Drivers.", subject="Policies"),
+        boundary_family="composition", mapping_basis="exact", excluded_paths=[],
+        subject_paths=["policies/rule.py", "policies/value.py"],
+        scope_paths=["policies/rule.py", "policies/value.py", "drivers/client.py"])
+    assert relation_applies(record, "policies/rule.py", "drivers/client.py")
+    assert not relation_applies(record, "policies/rule.py", "policies/value.py")
+
+
+def test_cycle_heading_names_features_not_each_internal_module(tmp_path):
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.document_mapping import (
+        relation_applies,
+    )
+
+    tools = indexed_tools(tmp_path, {"src/pkg/red/api.py": "def run(): pass\n",
+        "src/pkg/red/state.py": "state = {}\n", "src/pkg/blue/service.py": "def invoke(): pass\n"})
+    _, records, _, _ = prepare(tools, [claim("Must be acyclic.", subject="Feature dependencies (red, blue)")])
+    record = next(iter(records.values()))
+    assert record.status == "applicable"
+    assert relation_applies(record, "src/pkg/red/api.py", "src/pkg/blue/service.py")
+    assert not relation_applies(record, "src/pkg/red/api.py", "src/pkg/red/state.py")
+
+
+def test_model_directory_expansion_does_not_turn_files_into_feature_owners(tmp_path):
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.document_mapping import (
+        relation_applies,
+    )
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.owner_resolution import (
+        expand_owners,
+    )
+    from server.agents.maintainability.v2.modularity.architecture_boundary_doc_driven.schemas import (
+        DocumentaryOwnerMapping,
+    )
+
+    tools = indexed_tools(tmp_path, {"src/pkg/red/api.py": "def run(): pass\n",
+        "src/pkg/red/state.py": "state = {}\n", "src/pkg/blue/service.py": "def invoke(): pass\n"})
+    obligation = claim("The participant graph must remain acyclic.", subject="Participants")
+    _, original, _, _ = prepare(tools, [obligation])
+    key = next(iter(original))
+    proposal = DocumentaryOwnerMapping(claim_id=key, subject_paths=["src/pkg/red", "src/pkg/blue"],
+        resource_paths=[], rationale="Two independently owned participants.")
+    resolved = expand_owners(proposal, {"src/pkg/red": ["src/pkg/red/api.py", "src/pkg/red/state.py"],
+        "src/pkg/blue": ["src/pkg/blue/service.py"]})
+    _, records, _, _ = prepare(tools, [obligation], owner_mappings={key: resolved})
+    assert records[key].mapping_basis == "inferred"
+    assert relation_applies(records[key], "src/pkg/red/api.py", "src/pkg/blue/service.py")
+    assert not relation_applies(records[key], "src/pkg/red/api.py", "src/pkg/red/state.py")
 
 
 def test_layer_definitions_resolve_route_and_service(tmp_path):
