@@ -26,6 +26,13 @@ from server.app.execution_service import AgentExecutionService, get_execution_se
 from server.examples.dummy.agent import DummyAgent
 
 
+def test_missing_optional_development_agent_config_returns_no_defaults(monkeypatch, tmp_path):
+    from server.config import dev_agents_config
+
+    monkeypatch.setattr(dev_agents_config, "CONFIG_PATH", tmp_path / "missing.yaml")
+    assert dev_agents_config.load_dev_agents_config() == {}
+
+
 def test_agent_source_tree_contains_only_quality_implementations():
     agents = Path(__file__).resolve().parents[1] / "src" / "server" / "agents"
     packages = {path.name for path in agents.iterdir() if path.is_dir() and path.name != "__pycache__"}
@@ -39,6 +46,10 @@ def client(monkeypatch):
         pytest.fail("Discovery must not create models or security supervisors")
 
     monkeypatch.setattr("server.config.tracing.setup", lambda: None)
+    monkeypatch.setattr(
+        "server.app.execution_service.default_model_configuration",
+        lambda: pytest.fail("Discovery must not load optional development defaults"),
+    )
     monkeypatch.setattr("server.app.execution_service.build_model", unexpected)
     monkeypatch.setattr("server.agents.security.security_manager.agent.SecuritySupervisorAgent.__init__", unexpected)
     service = AgentExecutionService()

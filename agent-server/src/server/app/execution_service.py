@@ -115,13 +115,27 @@ class AgentExecutionService:
         callbacks_factory: Callable[[], CallbackSink | None] | None = None,
     ) -> None:
         self._registry = registry or build_default_registry()
-        self._base_config = dict(default_model_configuration())
+        # Development defaults are only needed when resolving an execution.
+        # Discovery endpoints share this service but must work without the
+        # optional local dev-agents.yaml file.
+        self._base_config_cache: dict | None = None
         self._tracing = tracing_backend or LangSmithTracingBackend()
         self._callbacks_factory = callbacks_factory or default_callback_sink
 
         # Before any agent runs, so the LangSmith flags are in place by the
         # time the first graph builds its tracer.
         tracing.setup()
+
+    @property
+    def _base_config(self) -> dict:
+        if self._base_config_cache is None:
+            self._base_config_cache = dict(default_model_configuration())
+        return self._base_config_cache
+
+    @_base_config.setter
+    def _base_config(self, value: dict) -> None:
+        # Keep the existing injection seam used by integrations and tests.
+        self._base_config_cache = value
 
     def list_agents(self) -> list[str]:
         return self._registry.list_agents()
