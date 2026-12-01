@@ -215,7 +215,7 @@ class DocumentClaimRecord(Contract):
     scope_paths: list[str] = Field(default_factory=list)
     opportunity_ids: list[str] = Field(default_factory=list)
     boundary_family: str | None = None
-    mapping_basis: Literal["exact", "corroborated", "ambiguous", "unmapped"] = "unmapped"
+    mapping_basis: Literal["exact", "corroborated", "inferred", "ambiguous", "unmapped"] = "unmapped"
     owner_paths: dict[str, list[str]] = Field(default_factory=dict)
     symbol_ids: list[str] = Field(default_factory=list)
     subject_paths: list[str] = Field(default_factory=list)
@@ -233,6 +233,28 @@ class BoundaryPlan(InvestigationPlan):
     limitations: list[str] = Field(default_factory=list)
     snapshot_hash: str
     document_claims: dict[str, DocumentClaimRecord] = Field(default_factory=dict)
+
+
+class DocumentaryOwnerMapping(Contract):
+    """Model-proposed navigation owners, never applicability or code verdicts."""
+
+    claim_id: str
+    subject_paths: list[str] = Field(min_length=1,
+        description="Exact supplied indexed files or directories of the regulated source, not the imported resource.")
+    resource_paths: list[str] = Field(
+        description="Exact supplied indexed files or directories of the restricted resource/destination. Empty only when no resource can be located.")
+    rationale: str = Field(min_length=1, max_length=2000)
+
+
+class UnresolvedDocumentaryOwner(Contract):
+    claim_id: str
+    reason: str = Field(min_length=1, max_length=2000)
+
+
+class DocumentaryOwnerMappings(Contract):
+    mappings: list[DocumentaryOwnerMapping] = Field(default_factory=list)
+    unresolved: list[UnresolvedDocumentaryOwner] = Field(default_factory=list,
+        description="Explicit abstentions. Every supplied claim must occur exactly once, either here or in mappings.")
 
 
 class BoundaryPlanSelection(Contract):

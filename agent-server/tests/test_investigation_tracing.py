@@ -122,3 +122,8 @@ def test_phase_node_emits_started_and_finished(tmp_path, monkeypatch):
     assert started["details"]["invocationId"] == "inv-1"
     assert finished["status"] == "ok"
     assert finished["durationMs"] is not None
+
+    completed = by_event["invocation.completed"][0]
+    assert completed["details"]["agentId"] == "test_isolation"
+    assert completed["details"]["invocationId"] == "inv-1"
+    assert completed["durationMs"] is not None

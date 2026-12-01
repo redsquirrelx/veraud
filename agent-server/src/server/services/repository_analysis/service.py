@@ -7,7 +7,10 @@ import platform
 import posixpath
 import subprocess
 from pathlib import Path
+from time import monotonic
 
+from ...infrastructure.tracing_sink import trace_event
+from . import cache as snapshot_cache
 from .architecture import extract_architecture_signals
 from .context import AnalysisContext, create_identifier
 from .entrypoints import extract_entrypoints
@@ -172,6 +175,31 @@ def validate_snapshot_references(snapshot: RepositorySnapshot):
             )
 
 
+def snapshot_identity(options, files, directory_paths) -> dict:
+    """Content-based identity, identical to the historical snapshot_hash input."""
+    return {
+        "extractor_version": "1",
+        "python_version": platform.python_version(),
+        "options": options.model_dump(exclude={"root_path"}),
+        "files": [
+            (
+                source_file.path,
+                source_file.status,
+                source_file.content_hash,
+                source_file.size_bytes,
+            )
+            for source_file in files
+        ],
+        "directories": directory_paths,
+    }
+
+
+def identity_hash(identity: dict) -> str:
+    return hashlib.sha256(
+        json.dumps(identity, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+
+
 class RepositoryAnalysisService:
     async def analyze(
         self, options: RepositoryAnalysisInput | str | Path
@@ -180,6 +208,14 @@ class RepositoryAnalysisService:
         if not isinstance(options, RepositoryAnalysisInput):
             options = RepositoryAnalysisInput(root_path=str(options))
         return await asyncio.to_thread(self.analyze_sync, options)
+
+    async def analyze_cached(
+        self, options: RepositoryAnalysisInput | str | Path
+    ) -> RepositorySnapshot:
+        """Audit entry point: reuse a snapshot of the same content/commit."""
+        if not isinstance(options, RepositoryAnalysisInput):
+            options = RepositoryAnalysisInput(root_path=str(options))
+        return await asyncio.to_thread(self._analyze_cached_sync, options)
 
     def analyze_sync(
         self, options: RepositoryAnalysisInput | str | Path
@@ -192,6 +228,48 @@ class RepositoryAnalysisService:
             raise FileNotFoundError(f"Repository root is not a directory: {root}")
         initial_commit = repository_commit(root)
         files, issues, directory_paths = scan_repository(root, options)
+        digest = identity_hash(snapshot_identity(options, files, directory_paths))
+        return self._build_snapshot(
+            root, options, initial_commit, files, issues, directory_paths, digest
+        )
+
+    def _analyze_cached_sync(
+        self, options: RepositoryAnalysisInput
+    ) -> RepositorySnapshot:
+        began = monotonic()
+        root = Path(options.root_path).expanduser().resolve()
+        if not root.is_dir():
+            raise FileNotFoundError(f"Repository root is not a directory: {root}")
+        initial_commit = repository_commit(root)
+        files, issues, directory_paths = scan_repository(root, options)
+        digest = identity_hash(snapshot_identity(options, files, directory_paths))
+        cache_key = snapshot_cache.key(root, initial_commit, digest)
+        source = "disabled"
+        snapshot = None
+        if snapshot_cache.enabled():
+            snapshot, source = snapshot_cache.get(cache_key)
+            if snapshot is not None and repository_commit(root) != initial_commit:
+                snapshot, source = None, None
+        if snapshot is None:
+            snapshot = self._build_snapshot(
+                root, options, initial_commit, files, issues, directory_paths, digest
+            )
+            source = source or "miss"
+            if snapshot_cache.enabled():
+                snapshot_cache.put(cache_key, snapshot)
+        else:
+            source = source or "hit"
+        trace_event(
+            "audit.repository_snapshot", status="ok",
+            duration_ms=round((monotonic() - began) * 1000, 3),
+            details={"cache": source, "commit": initial_commit,
+                     "files": len(files), "snapshotHash": digest},
+        )
+        return snapshot
+
+    def _build_snapshot(
+        self, root, options, initial_commit, files, issues, directory_paths, snapshot_hash
+    ) -> RepositorySnapshot:
         context = AnalysisContext(files, issues, directory_paths)
         read_project_configuration(context)
         identify_projects(context, root.name)
@@ -243,24 +321,6 @@ class RepositoryAnalysisService:
             raise RepositoryChangedError(
                 "Repository changed during analysis; build a new snapshot."
             )
-        snapshot_identity = {
-            "extractor_version": "1",
-            "python_version": platform.python_version(),
-            "options": options.model_dump(exclude={"root_path"}),
-            "files": [
-                (
-                    source_file.path,
-                    source_file.status,
-                    source_file.content_hash,
-                    source_file.size_bytes,
-                )
-                for source_file in context.files.values()
-            ],
-            "directories": directory_paths,
-        }
-        snapshot_hash = hashlib.sha256(
-            json.dumps(snapshot_identity, sort_keys=True).encode()
-        ).hexdigest()
         unique_issues = tuple(
             sorted(
                 set(context.issues),

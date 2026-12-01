@@ -20,6 +20,8 @@ export interface AgentCatalog {
 
 export interface AgentCatalogSource {
   getAgentCatalog(): Promise<AgentCatalog>
+  /** Runtime default for an agent's per-response output limit, when exposed. */
+  getAgentOutputDefault?(agentType: string): Promise<number | null>
 }
 
 export class AgentCatalogError extends Error {

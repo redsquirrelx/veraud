@@ -15,6 +15,7 @@ from ..agents.maintainability.v2.manager import MaintainabilityRequest
 from ..agents.security.audit import SecurityAuditRequest
 from ..blackboard.impls.memory import MemoryBlackboard
 from ..config.settings import resolve_workspace_root
+from ..infrastructure.tracing_sink import timed_trace
 from ..runtimes.invocation_reporting import invocation_reporting
 from .audit_artifacts import publish_audit_artifacts
 from .audit_attributes import QualityAttributes, audit_root
@@ -160,10 +161,21 @@ class QualityAuditRunner:
             if hooks:
                 await hooks.on_audit_start(stage, state.run_id)
             await service.wait(state.run_id)
-            snapshot = service.snapshot(state.run_id)
-            report = await service.report(state.run_id)
-            document = await asyncio.to_thread(render_audit_report_docx, report)
-            artifacts = await asyncio.to_thread(publish_audit_artifacts, state.run_id, report, document)
+            # Telemetry only: these stages previously left a silent gap in the
+            # NDJSON trace between the manager's last node and the HTTP response.
+            post_details: dict[str, object] = {}
+            async with timed_trace("audit.postprocessing", details=post_details):
+                async with timed_trace("audit.snapshot", details=post_details):
+                    snapshot = service.snapshot(state.run_id)
+                async with timed_trace("audit.report_generation", details=post_details):
+                    report = await service.report(state.run_id)
+                async with timed_trace("audit.docx_render", details=post_details):
+                    document = await asyncio.to_thread(render_audit_report_docx, report)
+                    post_details["docxBytes"] = len(document)
+                async with timed_trace("audit.artifact_publish", details=post_details):
+                    artifacts = await asyncio.to_thread(publish_audit_artifacts, state.run_id, report, document)
+                    post_details["reportBytes"] = artifacts.report_bytes
+                    post_details["sections"] = len(artifacts.sections)
             # The backend stores only the compact manifest. Artifact bytes are
             # served directly from the shared artifact directory; the HTTP
             # response must never carry the report or Word document again.

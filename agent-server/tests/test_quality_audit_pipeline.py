@@ -19,6 +19,7 @@ from server.blackboard.impls.memory import MemoryBlackboard
 from server.blackboard.models import Assessment
 from server.infrastructure.callback.schemas import CallbackResult
 from server.infrastructure.tracing import NoOpTracingBackend
+from server.infrastructure.tracing_sink import reset_trace_context, set_trace_context
 from server.reporting.snapshot import (
     BlackboardSnapshot,
     report_from_snapshot,
@@ -31,6 +32,8 @@ pytest_plugins = ["test_audits"]
 def test_pipeline_preserves_partial_audit_and_returns_the_existing_report_and_docx(audit_environment, monkeypatch, explicit_models, tmp_path):
     root = audit_environment.root
     monkeypatch.setenv("VERAUD_ARTIFACT_DIR", str(tmp_path / "audit-artifacts"))
+    monkeypatch.setenv("VERAUD_TRACE_DIR", str(tmp_path / "traces"))
+    monkeypatch.setenv("VERAUD_SNAPSHOT_CACHE_DIR", str(tmp_path / "snapshot-cache"))
     for args in (["init"], ["add", "."], ["-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "fixture"]):
         subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
@@ -64,7 +67,11 @@ def test_pipeline_preserves_partial_audit_and_returns_the_existing_report_and_do
             model={"provider": "openai", "name": "common-model"}, api_key="private-key")
             for name in MAINTAINABILITY_AGENT_TYPES} if explicit_models else None, blackboard=board)
 
-    payload = asyncio.run(execute())["audit"]
+    trace_token = set_trace_context("trace-quality-audit", 999, "quality-audit")
+    try:
+        payload = asyncio.run(execute())["audit"]
+    finally:
+        reset_trace_context(trace_token)
     assert payload["status"] == "partial"
     artifact_dir = tmp_path / "audit-artifacts" / payload["run_id"]
     report = json.loads((artifact_dir / "report.json").read_text(encoding="utf-8"))
@@ -78,6 +85,14 @@ def test_pipeline_preserves_partial_audit_and_returns_the_existing_report_and_do
     with zipfile.ZipFile(artifact_dir / "report.docx") as document:
         assert b"Cobertura pendiente" in document.read("word/document.xml")
     assert "private-key" not in str(payload)
+    trace_file = next((tmp_path / "traces").iterdir()) / "trace.ndjson"
+    trace_events = [json.loads(line) for line in trace_file.read_text(encoding="utf-8").splitlines()]
+    assert any(event["event"] == "audit.repository_snapshot" for event in trace_events)
+    assert [event["event"] for event in trace_events if event["event"].startswith("audit.")] == [
+        "audit.repository_snapshot", "audit.snapshot", "audit.report_generation",
+        "audit.docx_render", "audit.artifact_publish", "audit.postprocessing",
+    ]
+    assert all(event["durationMs"] is not None for event in trace_events if event["event"].startswith("audit."))
     audit_environment.async_client.aclose.assert_awaited_once()
     audit_environment.factory.assert_called_once()  # Identical selections share a client, not nine pools.
 
@@ -249,7 +264,10 @@ def test_joint_audit_shares_snapshot_run_and_report_and_isolates_failures(audit_
     monkeypatch.setattr(audit_service, "run_security_audit", security)
     analysis = audit_service.RepositoryAnalysisService()
     analyze = AsyncMock(wraps=analysis.analyze)
-    monkeypatch.setattr(audit_service, "RepositoryAnalysisService", lambda: SimpleNamespace(analyze=analyze))
+    monkeypatch.setattr(
+        audit_service, "RepositoryAnalysisService",
+        lambda: SimpleNamespace(analyze=analyze, analyze_cached=analyze),
+    )
     sink = _RecordingSink()
 
     async def execute():

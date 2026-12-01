@@ -395,6 +395,12 @@ export async function saveAgentSettings(agentType: string, modelId: number, cred
   })
 }
 
+export async function getAgentOutputDefault(agentType: string, signal?: AbortSignal): Promise<number | null> {
+  const result = await requestJson<{ agentType: string, maxOutputTokens: number | null }>(
+    `/api/agent-settings/${encodeURIComponent(agentType)}/output-default`, "Could not load the agent output default", { signal })
+  return typeof result.maxOutputTokens === "number" && Number.isInteger(result.maxOutputTokens) ? result.maxOutputTokens : null
+}
+
 export async function verifyAgentSettings(agentType: string): Promise<AgentSettings> {
   return requestJson(`/api/agent-settings/${encodeURIComponent(agentType)}/verify`, "Could not verify model access", { method: "POST" })
 }

@@ -1,13 +1,13 @@
 """Repository-backed functional audit using the existing agent and report contracts."""
 
 import hashlib
+from collections import Counter
 from types import SimpleNamespace
 from typing import get_args
 
+from config.agents.model import AgentSettings
 from pydantic import BaseModel, ValidationError
 from pydantic_core import ErrorType
-
-from config.agents.model import AgentSettings
 
 from ...blackboard.models import Assessment, Evidence, Finding
 from ...blackboard.publication import Publication
@@ -177,11 +177,19 @@ def _publish_exploratory(snapshot, prepared, output, board, identity, tokens):
             evidence_ids=tuple(evidence_ids), details={"quality_attribute": "functional_adequacy",
                 "subcharacteristic": subcharacteristics[result.attribute], "functional_finding": result.model_dump(mode="json"),
                 "audit_mode": "exploratory", "documentary_references": references,
-                "validation_status": "insufficient_evidence", "limitations": limitations})
+                "limitations": limitations})
         board.publish_finding(finding)
         findings.append(finding.id)
-    incomplete = (not output.capabilities or not evidence_index or truncated or bool(prepared.repository_context.analysis_issues)
-        or any(item.classification == "no_verificado" for item in output.findings))
+    classifications = Counter(item.classification for item in output.findings)
+    limitations.append(
+        "Clasificaciones estáticas conservadas: "
+        f"{classifications.get('confirmado', 0)} confirmadas, "
+        f"{classifications.get('probable', 0)} probables y "
+        f"{classifications.get('no_verificado', 0)} no verificadas; "
+        "las no verificadas no se elevan a hallazgos confirmados."
+    )
+    incomplete = (not output.capabilities or not evidence_index or truncated
+        or bool(prepared.repository_context.analysis_issues))
     status = "partial" if incomplete else "completed"
     board.publish_assessment(Assessment(agent_id="functional_adequacy", run_id=identity.run_id,
         invocation_id=identity.invocation_id, repository_id=snapshot.repository.name,

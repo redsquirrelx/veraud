@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { ArchitectureContextCard } from "./ArchitectureContextCard.tsx"
 import { changeLanguage } from "../../shared/i18n/index.ts"
+import { ARCHITECTURE_CONTEXT_CATEGORIES, getCategoryCoverageState, getCoverageStats, parseArchitectureContext } from "./architectureContextView.ts"
 
 const realFetch = globalThis.fetch
 
@@ -50,6 +51,37 @@ const data = {
 }
 
 describe("ArchitectureContextCard", () => {
+  it("completes evaluated documentary gaps without claiming sufficient documentation and shows their rationale", async () => {
+    const rationale = "Request and response schemas are not documented."
+    const completeData = {
+      ...data, execution_status: "complete", finalization_reason: "exploration_complete", validation_errors: [],
+      coverage_assessments: ARCHITECTURE_CONTEXT_CATEGORIES.map((category) => ({
+        category, sufficient: category !== "interfaces_and_contracts", rationale: category === "interfaces_and_contracts" ? rationale : "Documented",
+      })),
+      comments: [`interfaces_and_contracts: ${rationale}`],
+    }
+    const summary = parseArchitectureContext(completeData)
+    expect(getCoverageStats(summary)).toMatchObject({ covered: 7, partial: 0, state: "complete" })
+    expect(getCategoryCoverageState(summary, "interfaces_and_contracts")).toBe("covered")
+    expect(summary.pendingCategories).toContain("interfaces_and_contracts")
+    render(<ArchitectureContextCard state={{ status: "ready", context: {
+      projectId: 2, commitHash: "a".repeat(40), executionId: 42, executionStatus: "complete",
+      schemaVersion: "1", createdAt: "2026-11-09T03:40:18.000Z", data: completeData,
+    } }} />)
+    expect(screen.getByText("7/7 areas reviewed")).toBeDefined()
+    await userEvent.click(screen.getByRole("button", { name: /Interfaces and contracts/ }))
+    expect(screen.getAllByText(rationale)).toHaveLength(1)
+  })
+
+  it("does not promote failed, historical partial or unevaluated categories", () => {
+    const summary = parseArchitectureContext({ ...data, execution_status: "partial", evaluated_categories: ["components", "relationships"] })
+    expect(getCategoryCoverageState(summary, "relationships")).toBe("partial")
+    const complete = { ...summary, executionStatus: "complete", finalizationReason: "exploration_complete", validationErrors: [] }
+    expect(getCategoryCoverageState(complete, "interfaces_and_contracts")).toBe("missing")
+    const failed = { ...complete, coverageAssessmentStatus: "failed" }
+    expect(getCategoryCoverageState(failed, "relationships")).toBe("partial")
+  })
+
   it("renders coverage in canonical order and claim details without counters", async () => {
     render(<ArchitectureContextCard state={{
       status: "ready",

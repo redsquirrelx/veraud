@@ -12,6 +12,67 @@ from server.runtimes.repository.shared_tokens import SharedTokenBudget
 from server.runtimes.repository.timing import ActiveDeadline
 
 
+@pytest.mark.parametrize("native", [False, True])
+def test_per_prompt_output_limit_reaches_adapter_and_does_not_leak(native):
+    from server.runtimes.repository.telemetry import measured_prompt
+
+    async def run():
+        raw = SimpleNamespace(content='{"tasks":[]}', usage_metadata={"input_tokens": 20, "output_tokens": 5})
+        invoke = AsyncMock(return_value={"raw": raw} if native else raw)
+        model = SimpleNamespace(ainvoke=invoke)
+        if native:
+            model.with_structured_output = Mock(return_value=SimpleNamespace(ainvoke=invoke))
+        limits = AgentExecutionConfig(
+            max_output_tokens=12000, max_provider_retries=0,
+            provider_request_interval_seconds=0,
+            provider_rate_limits={"requests_per_minute": None, "tokens_per_minute": None},
+        )
+        runtime = BudgetedModel(model, limits, SharedTokenBudget(100000), ActiveDeadline(10))
+        prompt = measured_prompt([("inspect", "instructions")], stage="coverage_assessment")
+        prompt.max_output_tokens = 2000
+        await runtime.call(prompt, schema=RetrievalPlan if native else None)
+        await runtime.call("normal", schema=RetrievalPlan if native else None)
+        prompt.max_output_tokens = 24000
+        await runtime.call(prompt, schema=RetrievalPlan if native else None)
+        assert [call.kwargs["max_tokens"] for call in invoke.await_args_list] == [2000, 12000, 12000]
+        assert runtime.output_limit == 12000
+        assert runtime.tokens.used == 75
+
+    asyncio.run(run())
+
+
+def test_native_chat_output_field_is_set_before_structured_wrapper():
+    from langchain_core.language_models.fake_chat_models import FakeListChatModel
+    from pydantic import Field
+
+    from server.runtimes.repository.telemetry import measured_prompt
+
+    class NativeChat(FakeListChatModel):
+        max_output_tokens: int = 4000
+        observed: list[int] = Field(default_factory=list)
+
+        def with_structured_output(self, schema, **kwargs):
+            self.observed.append(self.max_output_tokens)
+            return SimpleNamespace(ainvoke=AsyncMock(return_value={
+                "raw": SimpleNamespace(content='{"tasks":[]}', usage_metadata={"input_tokens": 20, "output_tokens": 5}),
+            }))
+
+    async def run():
+        model = NativeChat(responses=['{"tasks":[]}'])
+        runtime = BudgetedModel(model, AgentExecutionConfig(
+            max_output_tokens=12000, provider_request_interval_seconds=0,
+            provider_rate_limits={"requests_per_minute": None, "tokens_per_minute": None},
+        ), SharedTokenBudget(100000), ActiveDeadline(10))
+        prompt = measured_prompt([("inspect", "instructions")], stage="coverage_assessment")
+        prompt.max_output_tokens = 2000
+        await runtime.call(prompt, schema=RetrievalPlan)
+        await runtime.call("normal", schema=RetrievalPlan)
+        assert model.observed == [2000, 12000]
+        assert model.max_output_tokens == 4000  # Caller-owned model remains unchanged.
+
+    asyncio.run(run())
+
+
 @pytest.mark.parametrize(
     "code",
     [

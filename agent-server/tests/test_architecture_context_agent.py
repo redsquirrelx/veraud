@@ -93,12 +93,12 @@ def test_direct_endpoint_completes_exploration_and_retains_documentary_gaps(repo
     assert output["pending_categories"]
     assert output["validation_errors"] == []
     assert "Uncommitted" not in json.dumps(output)
-    assert chat.ainvoke.await_count == 9
+    assert chat.ainvoke.await_count == 10
     outcome = callbacks.complete.call_args.args[1]
     assert json.loads(outcome.result) == output
-    assert outcome.input_tokens == 900
-    assert outcome.output_tokens == 180
-    assert callbacks.progress.await_count == 9
+    assert outcome.input_tokens == 1000
+    assert outcome.output_tokens == 200
+    assert callbacks.progress.await_count == 10
 
 
 def test_direct_input_rejects_narrative_overrides_and_invalid_commit(repository, host):

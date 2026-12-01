@@ -96,7 +96,7 @@ def test_coverage_not_run_emits_event_when_payload_exceeds_limit():
     events = []
     original_prompt = extraction_module._prompt
 
-    def fake_prompt(instructions, schema, label, payload, stage):
+    def fake_prompt(instructions, schema, label, payload, stage, **kwargs):
         if stage == "coverage_assessment" and payload["category"] == "components":
             return "x" * (Model.limits.max_context_characters + 1)
         return original_prompt(instructions, schema, label, payload, stage)

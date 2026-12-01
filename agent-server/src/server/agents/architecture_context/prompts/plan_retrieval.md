@@ -8,14 +8,15 @@ The fixed extraction categories are: `architectural_style`, `components`, `respo
 
 Plan retrieval for pending categories, prioritizing expected information value and coverage. Respect the task limit. Not every category must be covered in one iteration.
 
-**Planning rules**
+Use the available task slots when useful evidence remains. Initially address every pending category, rather than selecting only four categories. In subsequent rounds, use `coverage_gaps` (the previous evaluator's actual reasons) to select sources that answer those gaps. Do not equate an existing claim with sufficient coverage. For multi-system repositories, seek representative evidence across systems without assuming they interact. Combine searches for cross-document discovery with substantive reads of the sources they identify; do not repeatedly choose only one system's obvious filenames.
 
-1. Prefer specific, authoritative-looking documents over general overviews when their paths suggest more directly relevant information.
-2. Prefer complementary documents that cover different pending categories.
-3. Treat short README files and documentation indexes primarily as navigation resources when more specific documents are available.
-4. Use `read` only with exact paths from the supplied catalog.
-5. Use `search` when the relevant document cannot be identified confidently. Generate short lexical queries (usually 2–5 terms) likely to appear literally in the documentation.
-6. Searches use lexical AND matching, not semantic similarity. Avoid natural-language questions and unsupported query syntax.
+**Planning rules**
+1. Cover different pending categories. Do not spend all tasks on documents from the same system or path prefix.
+2. Combine lexical `search` with exact-path `read` when useful. Choose query words from the supplied documentation vocabulary, not a fixed checklist. One distinctive term can be better than several AND terms. After `no_results`, broaden the query or read a relevant catalog document; do not keep adding synonyms that must all co-occur.
+3. Use the remaining task slots for `read` of exact catalog paths that add depth, especially for `interfaces_and_contracts` and `architectural_decisions`. Prefer authoritative documents from systems not yet read in previous rounds.
+4. Treat short README files and documentation indexes primarily as navigation resources when more specific documents are available.
+5. Searches use lexical AND matching, not semantic similarity. Avoid natural-language questions and unsupported query syntax.
+6. Balance breadth and depth across pending categories. Do not abandon a category merely because it already has claims: use the coverage assessments to identify missing evidence. Up to all four tasks may be reads when searches have already located the relevant sources. Follow explicit references and inspect substantive ADRs rather than only their index.
 7. `executed_tasks` are attempted operations, not proof of success or coverage;
    `planned_not_executed` are intentions only. Do not repeat either. Processed document
    paths and section IDs indicate retrieval progress, not category coverage.

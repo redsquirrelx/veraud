@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import "../../shared/ui-kit/Field.css"
 import type { ParseKeys } from "i18next"
-import { ApiError, saveAgentSettings, type AgentSettings, type AiProviderDetail } from "../../infrastructure/http-client/httpClient.ts"
+import { ApiError, getAgentOutputDefault, saveAgentSettings, type AgentSettings, type AiProviderDetail } from "../../infrastructure/http-client/httpClient.ts"
 import { Badge, Button, Drawer, ItemSelector } from "../../shared/ui-kit/index.ts"
 import { AgentAccessVerification } from "./AgentAccessVerification.tsx"
 import { DEFAULT_TOKEN_BUDGET, DEFAULT_ABSOLUTE_TOKEN_LIMIT } from "../../shared/agent-monitor/tokenBudgets.ts"
@@ -34,6 +34,9 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
   const categoryKey = (agent.qualityAttributes ?? []).join(",")
   const inheritanceKey = `${agent.agentType}:${categoryKey}`
   const [inheritance, setInheritance] = useState<{ key: string, values: Array<{ attribute: string, value: number, minimum: number }>, error: boolean } | null>(null)
+  const [schemaMinimum, setSchemaMinimum] = useState(1)
+  const [agentDefaultState, setAgentDefaultState] = useState<{ key: string, value: number | null } | null>(null)
+  const agentDefault = agentDefaultState?.key === inheritanceKey ? agentDefaultState.value : null
   const inheritedOutputs = inheritance?.key === inheritanceKey ? inheritance.values : []
   const inheritanceError = inheritance?.key === inheritanceKey && inheritance.error
   const inheritanceLoading = !!categoryKey && inheritance?.key !== inheritanceKey
@@ -46,16 +49,28 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
       const output = fields.find((field) => field.path.join(".") === "agent_defaults.max_output_tokens")
       const defaults = descriptor.values["agent_defaults"] as Record<string, unknown> | undefined
       const specific = descriptor.values["security_config"] as Record<string, unknown> | undefined
+      // Only a saved category value is an override. The schema default is the
+      // generic field default, not the runtime default of this specific agent.
       const value = (attribute === "security" ? specific?.["max_output_tokens"] : undefined)
-        ?? defaults?.["max_output_tokens"] ?? output?.schema.default
-      return typeof value === "number" ? { attribute, value, minimum: output?.schema.minimum ?? 1 } : null
-    })).then((values) => {
-      if (!controller.signal.aborted) setInheritance({ key: inheritanceKey, values: values.filter((value) => value !== null), error: false })
+        ?? defaults?.["max_output_tokens"]
+      return { attribute, value: typeof value === "number" ? value : null, minimum: output?.schema.minimum ?? 1 }
+    })).then((entries) => {
+      if (controller.signal.aborted) return
+      setSchemaMinimum(Math.max(1, ...entries.map((entry) => entry.minimum)))
+      setInheritance({ key: inheritanceKey, values: entries.flatMap((entry) => entry.value === null ? [] : [{ attribute: entry.attribute, value: entry.value, minimum: entry.minimum }]), error: false })
     }).catch(() => {
       if (!controller.signal.aborted) setInheritance({ key: inheritanceKey, values: [], error: true })
     })
     return () => controller.abort()
   }, [open, categoryKey, inheritanceKey])
+  useEffect(() => {
+    if (!open || !categoryKey) return
+    const controller = new AbortController()
+    getAgentOutputDefault(agent.agentType, controller.signal).then((value) => {
+      if (!controller.signal.aborted) setAgentDefaultState({ key: inheritanceKey, value })
+    }).catch(() => {})
+    return () => controller.abort()
+  }, [open, categoryKey, inheritanceKey, agent.agentType])
 
   const [previous, setPrevious] = useState({ open, agent })
   if (previous.open !== open || previous.agent !== agent) {
@@ -85,10 +100,10 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
   const effectiveAbsolute = numericAbsolute ?? DEFAULT_ABSOLUTE_TOKEN_LIMIT
   const limitsValid = effectiveAbsolute >= effectiveBudget
   const temperatureValid = numericTemperature === null || (Number.isFinite(numericTemperature) && numericTemperature >= 0 && numericTemperature <= 2)
-  const outputMinimum = Math.max(1, ...inheritedOutputs.map((entry) => entry.minimum))
+  const outputMinimum = Math.max(1, schemaMinimum, ...inheritedOutputs.map((entry) => entry.minimum))
   const tokensValid = numericMaxTokens === null || (Number.isInteger(numericMaxTokens) && numericMaxTokens >= outputMinimum && numericMaxTokens <= 2147483647)
   const inheritedValue = inheritedOutputs.length && inheritedOutputs.every((entry) => entry.value === inheritedOutputs[0]?.value)
-    ? inheritedOutputs[0]?.value : undefined
+    ? inheritedOutputs[0]?.value : agentDefault ?? undefined
   const dirty = modelId !== (agent.configuration?.model.id ?? null)
     || credentialId !== (agent.configuration?.credential.id ?? null)
     || numericTemperature !== (agent.configuration?.temperature ?? null)

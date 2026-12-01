@@ -60,12 +60,12 @@ def llm_repository(tmp_path):
     })
 
 
-def test_abstraction_shell_is_registered_with_reusability_and_uses_40k_output():
+def test_abstraction_shell_is_registered_with_reusability_and_uses_32k_output():
     specs = registered_investigators()
     assert specs["abstraction"].agent_class is AbstractionAgent
     assert specs["abstraction"].request_class is AbstractionRequest
     config = AbstractionConfig()
-    assert config.max_output_tokens == 40_000
+    assert config.max_output_tokens == 32_000
     assert config.max_planned_investigations >= 1
     assert set(config.prompt_nodes) == {"plan_investigation", "investigate", "synthesize", "finalize"}
     assert describe_agent_config("abstraction", level="developer")["prompt_nodes"] == list(config.prompt_nodes)

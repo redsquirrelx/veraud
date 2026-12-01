@@ -1,0 +1,29 @@
+import { afterEach, beforeAll, describe, expect, it } from "vitest"
+import { render, screen } from "@testing-library/react"
+import { changeLanguage, initializeI18n } from "../../shared/i18n/index.ts"
+import { HelpPage } from "./HelpPage.tsx"
+
+beforeAll(async () => {
+  await initializeI18n("es")
+})
+
+afterEach(async () => {
+  await initializeI18n("en")
+})
+
+describe("HelpPage", () => {
+  it("muestra el manual en español con índice y secciones", () => {
+    render(<HelpPage />)
+    expect(screen.getByRole("heading", { level: 1, name: "Manual de usuario" })).toBeVisible()
+    expect(screen.getByRole("link", { name: "1. Inicio rápido" })).toHaveAttribute("href", "#quickstart")
+    expect(screen.getByRole("heading", { name: "4. Auditorías" })).toBeVisible()
+    expect(screen.queryByText(/FindingTestGenerationAgent|TestabilityProbeAgent/)).toBeNull()
+  })
+
+  it("muestra el mismo manual en inglés", async () => {
+    await changeLanguage("en")
+    render(<HelpPage />)
+    expect(screen.getByRole("heading", { level: 1, name: "User manual" })).toBeVisible()
+    expect(screen.getByRole("heading", { name: "6. Verification suite" })).toBeVisible()
+  })
+})

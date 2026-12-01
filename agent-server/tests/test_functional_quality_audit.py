@@ -4,8 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from test_quality_audit_pipeline import _committed_checkout, _RecordingSink
-
+from server.agents.functional_adequacy import exploratory
 from server.agents.functional_adequacy.agent import FunctionalAdequacyAgent
 from server.agents.functional_adequacy.schemas import CodeEvidence
 from server.api.schemas import ExecutionConfig
@@ -16,6 +15,7 @@ from server.app.pipeline_service import GenericPipelineService
 from server.blackboard.impls.memory import MemoryBlackboard
 from server.blackboard.models import Assessment
 from server.infrastructure.tracing import NoOpTracingBackend
+from test_quality_audit_pipeline import _committed_checkout, _RecordingSink
 
 pytest_plugins = ["test_audits"]
 
@@ -128,6 +128,7 @@ def test_functional_requirements_are_validated_before_audit_execution(requiremen
 def test_exploration_reuses_snapshot_and_publishes_identical_agent_output_without_functional_model(
         audit_environment, monkeypatch, requirements, with_security, tmp_path):
     monkeypatch.setenv("VERAUD_ARTIFACT_DIR", str(tmp_path / "audit-artifacts"))
+    monkeypatch.setenv("VERAUD_SNAPSHOT_CACHE_DIR", str(tmp_path / "snapshot-cache"))
     from server.agents.functional_adequacy.config import FunctionalAdequacyConfig
     from server.agents.functional_adequacy.repository_adapter import (
         prepare_snapshot_input,
@@ -139,6 +140,7 @@ def test_exploration_reuses_snapshot_and_publishes_identical_agent_output_withou
     commit = _committed_checkout(root)
     monkeypatch.setattr(quality_audit_definition, "resolve_workspace_root", lambda: root.parent)
     analyze = audit_service.RepositoryAnalysisService.analyze
+    analyze_cached = audit_service.RepositoryAnalysisService.analyze_cached
     snapshots = []
 
     async def retain(self, request):
@@ -146,7 +148,13 @@ def test_exploration_reuses_snapshot_and_publishes_identical_agent_output_withou
         snapshots.append(snapshot)
         return snapshot
 
+    async def retain_cached(self, request):
+        snapshot = await analyze_cached(self, request)
+        snapshots.append(snapshot)
+        return snapshot
+
     monkeypatch.setattr(audit_service.RepositoryAnalysisService, "analyze", retain)
+    monkeypatch.setattr(audit_service.RepositoryAnalysisService, "analyze_cached", retain_cached)
     attributes = [*(["security"] if with_security else []), "functional_adequacy"]
     configs = {"security": ExecutionConfig(model={"provider": "openai", "name": "security"}, api_key="private-key")} if with_security else {}
     if not with_security:
@@ -173,6 +181,10 @@ def test_exploration_reuses_snapshot_and_publishes_identical_agent_output_withou
         assert len(published) == len(expected.findings)
         assert {item["details"]["subcharacteristic"] for item in published} == {
             "functional_completeness", "functional_correctness", "functional_appropriateness"}
+        assert assessment["status"] == "completed"
+        assert assessment["termination_reason"] == "capabilities_evaluated"
+        assert all("validation_status" not in item["details"] for item in published)
+        assert any("Clasificaciones estáticas conservadas" in item for item in assessment["limitations"])
         evidence_ids = {item["id"] for item in payload["blackboard"]["evidence"]}
         assert all(set(item["evidence_ids"]) <= evidence_ids for item in published)
         assert any(item["evidence_ids"] for item in published)
@@ -194,6 +206,36 @@ def test_exploration_reuses_snapshot_and_publishes_identical_agent_output_withou
     asyncio.run(run())
     if not with_security:
         audit_environment.factory.assert_not_called()
+
+
+def test_exploration_with_unverified_classifications_does_not_degrade_status(audit_environment, monkeypatch, tmp_path):
+    monkeypatch.setenv("VERAUD_ARTIFACT_DIR", str(tmp_path / "audit-artifacts"))
+    root = audit_environment.root
+    (root / "main.py").write_text("def entry():\n    return 1\n", encoding="utf-8")
+    commit = _committed_checkout(root)
+    monkeypatch.setattr(quality_audit_definition, "resolve_workspace_root", lambda: root.parent)
+    for name in ("_classify_completeness", "_classify_correction", "_classify_pertinence"):
+        monkeypatch.setattr(exploratory, name, lambda *args, **kwargs: "no_verificado")
+
+    async def run():
+        return (await GenericPipelineService(callbacks_factory=lambda: None, tracing_backend=NoOpTracingBackend()).run(
+            "quality-audit", {"root_path": str(root), "commit_hash": commit, "attributes": ["functional_adequacy"],
+                "include_blackboard": True}, ExecutionConfig(), stage_configs={},
+            execution_ids={"functional_adequacy": 42}))["audit"]
+
+    payload = asyncio.run(run())
+    assessment = next(item for item in payload["blackboard"]["assessments"] if item["agent_id"] == "functional_adequacy")
+    assert payload["status"] == "completed"
+    assert assessment["status"] == "completed"
+    assert assessment["termination_reason"] == "capabilities_evaluated"
+    assert any("no verificadas" in item and "no se elevan" in item for item in assessment["limitations"])
+    published = [item for item in payload["blackboard"]["findings"] if item["agent_id"] == "functional_adequacy"]
+    assert published and all("validation_status" not in item["details"] for item in published)
+    report = json.loads((tmp_path / "audit-artifacts" / payload["run_id"] / "report.json").read_text(encoding="utf-8"))
+    attribute = next(item for item in report["quality_results"]["attributes"] if item["id"] == "functional_adequacy")
+    assert attribute["status"] == "completed"
+    findings = [item for item in report["quality_results"]["findings"] if item["quality_attribute"] == "functional_adequacy"]
+    assert findings and all(item["verification_status"] == "unreviewed" for item in findings)
 
 
 def test_exploration_without_source_retains_uncertainty_in_audit_status(audit_environment, monkeypatch, tmp_path):

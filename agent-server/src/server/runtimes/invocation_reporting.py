@@ -115,6 +115,7 @@ def phase_node(name, operation):
 
 async def observe_invocation(operation, *, agent_id, invocation_id, run_id, status_resolver=None):
     """Wrap actual execution, preserving results, exceptions and cancellation."""
+    began = monotonic()
     try:
         check_cancellation()
     except asyncio.CancelledError:
@@ -160,6 +161,13 @@ async def observe_invocation(operation, *, agent_id, invocation_id, run_id, stat
         receipt["finished_at"] = datetime.now(UTC).isoformat()
         receipt["phase"] = None
         receipt["phase_sequence"] += 1
+        trace_event("invocation.completed", status=receipt["status"],
+                    duration_ms=round((monotonic() - began) * 1000, 3),
+                    details={"agentId": agent_id, "invocationId": invocation_id,
+                             "status": receipt["status"], "phaseSequence": receipt["phase_sequence"],
+                             "inputReported": receipt.get("input_tokens"),
+                             "outputReported": receipt.get("output_tokens"),
+                             "error": bool(receipt.get("error"))})
         try:
             record_event("invocation.finished", action_id=invocation_id, name=agent_id, status=receipt["status"])
             await _send(receipt)

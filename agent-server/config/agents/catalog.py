@@ -31,7 +31,7 @@ class AgentConfigSpec:
 
 AGENT_CONFIGS = {
     "architecture_boundary": AgentConfigSpec("maintainability.v2.modularity.architecture_boundary_doc_driven", "BoundaryConfig", "AuditRequest", "investigator"),
-    "responsibility": AgentConfigSpec("maintainability.v1.modularity.responsibility", "ResponsibilityConfig", "ResponsibilityRequest", "investigator", InvestigationConfig),
+    "responsibility": AgentConfigSpec("maintainability.v2.modularity.responsibility_doc_driven", "ResponsibilityConfig", "AuditRequest", "investigator"),
     "dependency_impact": AgentConfigSpec("maintainability.v1.modularity.dependency_impact", "DependencyImpactConfig", "DependencyImpactRequest", "investigator"),
     "abstraction": AgentConfigSpec("maintainability.v2.reusability.abstraction_doc_driven", "AbstractionConfig", "AbstractionRequest", "investigator"),
     "reuse_opportunity_doc_driven": AgentConfigSpec("maintainability.v2.reusability.reuse_opportunity_doc_driven", "ReuseOpportunityConfig", "ReuseOpportunityDocDrivenRequest", "investigator"),

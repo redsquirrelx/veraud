@@ -382,7 +382,7 @@ class AuditService:
             check_cancellation()
             nonlocal model
             with timing.stage("repository_snapshot"):
-                snapshot = await RepositoryAnalysisService().analyze(RepositoryAnalysisInput(root_path=str(root)))
+                snapshot = await RepositoryAnalysisService().analyze_cached(RepositoryAnalysisInput(root_path=str(root)))
             documented = getattr(request, "documented_architecture", None) if "maintainability" in attributes else None
             if documented is not None and (
                 documented.document_index is None

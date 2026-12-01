@@ -136,6 +136,23 @@ export class AgentServerClient implements AgentInvoker, ModelAccessVerifier, Age
     }
   }
 
+  /** Read-only display value: the agent's runtime default output limit.
+   *  Never used to dispatch or to override a saved configuration. */
+  async getAgentOutputDefault(agentType: string): Promise<number | null> {
+    try {
+      const response = await fetch(
+        `${this.baseUrl.replace(/\/$/, "")}/api/agents/catalog/${encodeURIComponent(agentType)}`,
+        { signal: AbortSignal.timeout(Math.min(this.timeoutMs, 5000)) },
+      )
+      if (!response.ok) return null
+      const body = await response.json() as { output_token_default?: unknown }
+      const value = body.output_token_default
+      return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null
+    } catch {
+      return null
+    }
+  }
+
   async verify(config: AgentRunConfig): Promise<void> {
     let response: Response
     try {

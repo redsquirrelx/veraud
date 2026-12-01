@@ -176,18 +176,36 @@ def validate_and_finalize(state: ArchitectureContextState) -> ArchitectureContex
         if section_id in sections and section_status.get(section_id) == "completed"
     ]
     categories = list(get_args(RetrievalCategory))
+    partial_assessments = [
+        _revalidate(item, CategoryAssessment)
+        for item in state.get("coverage_assessments", [])
+    ] if state.get("coverage_assessment_status") == "failed" else []
+    confirmed_partial = {
+        item.category for item in partial_assessments if item.sufficient
+        and sum(other.category == item.category for other in partial_assessments) == 1
+    }
     covered = [
         category for category in categories
-        if state.get("coverage_assessment_status") == "completed"
+        if (state.get("coverage_assessment_status") == "completed" or category in confirmed_partial)
         and category in state.get("covered_categories", [])
         and category not in state.get("pending_categories", [])
         and category not in rejected_categories
         and any(claim.category == category for claim in claims)
     ]
-    incomplete = bool(sections.keys() - set(processed_ids)) or any(
-        status == "failed" for status in section_status.values()
-    )
-    if incomplete or any(item.target in {"index", "document", "section", "execution"} for item in diagnostics):
+    incomplete_sections = {
+        section_id for section_id, status in section_status.items()
+        if status != "completed"
+    }
+    incomplete = bool(incomplete_sections)
+    covered = [
+        category for category in covered
+        if all(
+            evidence.section_id not in incomplete_sections
+            for claim in claims if claim.category == category
+            for evidence in claim.evidence
+        )
+    ]
+    if any(item.target in {"index", "document", "section", "execution"} for item in diagnostics):
         covered = []
     pending = [category for category in categories if category not in covered]
     discovery_failed = state.get("document_discovery_status") == "error"
@@ -196,6 +214,10 @@ def validate_and_finalize(state: ArchitectureContextState) -> ArchitectureContex
         for record in state.get("retrieval_history", [])
     )
     stop_reason = state.get("context_stop_reason") or ("retrieval_incomplete" if retrieval_failed else None)
+    coverage_status = state.get("coverage_assessment_status") or "not_run"
+    if coverage_status == "deferred":
+        coverage_status = "not_run"
+        covered = []
     if (not incomplete and not diagnostics and not stop_reason and not discovery_failed
             and state.get("coverage_assessment_status") == "completed"):
         # Documentary gaps describe the repository, not a failed exploration.
@@ -230,7 +252,7 @@ def validate_and_finalize(state: ArchitectureContextState) -> ArchitectureContex
         knowledge_issues=issues,
         covered_categories=covered,
         pending_categories=pending,
-        coverage_assessment_status=state.get("coverage_assessment_status", "not_run"),
+        coverage_assessment_status=coverage_status,
         coverage_assessments=list(state.get("coverage_assessments", [])),
         comments=[
             f"{assessment.category}: {assessment.rationale}"
@@ -253,7 +275,7 @@ def validate_and_finalize(state: ArchitectureContextState) -> ArchitectureContex
         "knowledge_issues": issues,
         "covered_categories": covered,
         "pending_categories": pending,
-        "coverage_assessment_status": state.get("coverage_assessment_status", "not_run"),
+        "coverage_assessment_status": coverage_status,
         "evaluated_categories": list(state.get("evaluated_categories", [])),
         "processed_section_ids": processed_ids,
         "extraction_section_status": section_status,

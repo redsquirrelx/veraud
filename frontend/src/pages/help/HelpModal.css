@@ -1,0 +1,220 @@
+/* Same fixed dimensions as the app-wide Settings modal (SettingsModal.css),
+   scoped to this modal so other modals are unaffected. */
+.ui-modal:has(.help-explorer) {
+  max-width: min(1360px, calc(100vw - 2rem));
+  height: min(820px, calc(100dvh - 2rem));
+  overflow: hidden;
+}
+
+.help-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Search aligns with the sidebar column; description stays out of it. */
+.help-explorer-head {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.help-explorer-search {
+  min-width: 0;
+}
+
+.help-explorer-intro-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.help-explorer-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-brand);
+}
+
+.help-explorer-intro-copy .settings-hint {
+  margin: 0;
+  max-width: 44rem;
+}
+
+.help-explorer-body {
+  display: flex;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+}
+
+.help-explorer-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 13rem;
+  gap: var(--space-1);
+  min-height: 0;
+  padding-right: var(--space-2);
+  border-right: 1px solid var(--color-border);
+  box-sizing: border-box;
+}
+
+.help-explorer-index-label {
+  margin: 0;
+}
+
+.help-explorer-index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.help-explorer-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1-5) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-md);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.help-explorer-nav-item:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.help-explorer-nav-item-active,
+.help-explorer-nav-item-active:hover {
+  background: var(--color-surface-tint);
+  color: var(--color-brand);
+  font-weight: var(--font-weight-medium);
+}
+
+.help-explorer-nav-item svg {
+  flex: none;
+}
+
+.help-explorer-mobile-select {
+  display: none;
+}
+
+.help-reader {
+  flex: 1;
+  min-width: 0;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding-right: var(--space-2);
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  font-size: var(--font-size-md);
+  color: var(--color-text-description);
+}
+
+.help-reader h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.help-reader p {
+  margin: 0 0 var(--space-2);
+  line-height: var(--line-height-relaxed);
+}
+
+.help-reader ul,
+.help-reader ol {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-6);
+}
+
+.help-reader li {
+  margin-bottom: var(--space-1);
+  line-height: var(--line-height-relaxed);
+}
+
+.help-reader li::marker {
+  color: var(--color-brand);
+}
+
+.help-reader-note {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--status-info-solid);
+  border-radius: var(--radius-control);
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+
+.help-reader-warning {
+  border-left-color: var(--status-warning-text);
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.help-explorer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.help-explorer-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 760px) {
+  .help-explorer-head {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .help-explorer-search {
+    flex: 1 1 100%;
+  }
+
+  .help-explorer-body {
+    flex-direction: column;
+  }
+
+  .help-explorer-sidebar {
+    display: none;
+  }
+
+  .help-explorer-mobile-select {
+    display: block;
+    flex: none;
+  }
+
+  .help-explorer-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .help-explorer-footer-actions {
+    justify-content: flex-start;
+  }
+}

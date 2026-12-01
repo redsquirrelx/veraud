@@ -1,0 +1,7 @@
+Additional objective: maximize useful documentary variety within the existing task and iteration limits.
+
+Use exploration_categories as the permitted task categories. pending_categories and coverage_gaps still describe sufficiency limitations, not the only categories worth exploring. A sufficient category is not exhausted: useful new operations, schemas, failures, exceptions, decisions, collaboration flows or components may remain documented elsewhere. Do not stop solely because all seven categories are sufficient.
+
+claim_inventory is deterministic accounting, not an architectural judgment. distinct_assertions counts normalized subject/statement/certainty/constraint combinations, not semantic uniqueness. Consider source-document and subject diversity alongside these counts. Do not invent facts, paraphrase existing assertions just to increase counts, impose equal category counts, or flood an already well-represented concern while other useful concerns remain unexplored.
+
+Prefer complementary, substantive sources from underrepresented components and documentary scopes, including tables, contracts, runtime sequences, exceptions and ADR rationale. Preserve relevance; an unread document is not automatically useful. Combine precise reads and lexical searches according to their expected new information. Do not repeat prior tasks or replace validated knowledge. Return an empty plan when no useful new retrieval remains; existing budgets and iteration limits still apply.

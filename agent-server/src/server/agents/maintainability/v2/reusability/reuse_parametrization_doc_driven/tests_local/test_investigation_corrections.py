@@ -1,6 +1,8 @@
 """Regression tests for the investigation-loop corrections (auditable behavior)."""
 
 import asyncio
+import re
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -407,3 +409,17 @@ def test_investigation_context_recovers_earlier_source_via_get_evidence(tmp_path
     tool, arguments = execution._resolve_evidence_query("get_evidence", {"evidence_id": first_source_id})
     assert tool == "get_source_excerpt"
     assert arguments["path"] == "handler.py"
+
+
+def test_every_emitted_validation_code_has_a_contract_feedback_message():
+    """A code without feedback degrades to a generic hint the model cannot correct."""
+    package = Path(__file__).resolve().parents[1]
+    source = (package / "investigation.py").read_text(encoding="utf-8")
+    emitted = set(re.findall(r'_record_error\(\s*errors\s*,\s*"([a-z_]+)"', source))
+    emitted |= set(re.findall(r'PydanticCustomError\(\s*"([a-z_]+)"', source))
+    emitted |= set(re.findall(r'_invalid\(\s*"([a-z_]+)"', source))
+    feedback = ParametrizationInvestigationTurn.validation_feedback
+
+    assert emitted <= feedback.keys()
+    assert "documentary_claims_unresolved" in feedback
+    assert "inconclusive" in feedback["documentary_claims_unresolved"].lower()

@@ -1,0 +1,21 @@
+.help-contents ul {
+  columns: 2;
+  padding-left: 1.25rem;
+}
+
+.help-contents a {
+  color: var(--ui-color-accent, inherit);
+}
+
+.help-section > :first-child {
+  margin-top: 0;
+}
+
+.help-section p,
+.help-section li {
+  line-height: 1.6;
+}
+
+.help-section ul {
+  padding-left: 1.25rem;
+}

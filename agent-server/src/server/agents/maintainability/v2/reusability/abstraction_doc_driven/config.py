@@ -9,7 +9,7 @@ from config.agents import InvestigationConfig
 
 class AbstractionConfig(InvestigationConfig):
     prompt_nodes: ClassVar = ("plan_investigation", "investigate", "synthesize", "finalize")
-    defaults: ClassVar = {"max_iterations": 5, "max_output_tokens": 40_000, "tools": [
+    defaults: ClassVar = {"max_iterations": 5, "max_output_tokens": 32_000, "tools": [
         "list_files", "find_symbols", "list_relationships", "get_source_excerpt",
         "search_repository_text", "get_evidence", "get_infrastructure",
     ]}

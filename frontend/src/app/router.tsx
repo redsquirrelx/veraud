@@ -3,6 +3,7 @@ import { AppLayout } from "./layout.tsx"
 import { StandardLayout } from "./StandardLayout.tsx"
 import { ProjectLayout } from "./ProjectLayout.tsx"
 import { HomePage } from "../pages/home/HomePage.tsx"
+import { HelpPage } from "../pages/help/HelpPage.tsx"
 import { ProjectDetailPage } from "../pages/project/ProjectDetailPage.tsx"
 import { SettingsPage } from "../pages/settings/SettingsPage.tsx"
 import { ComponentTestPage } from "../pages/test/ComponentTestPage.tsx"
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
         element: <StandardLayout />,
         children: [
           { index: true, element: <HomePage /> },
+          { path: "ayuda", element: <HelpPage /> },
           { path: "settings", element: <SettingsPage /> },
           { path: "test", element: <TestIndexPage /> },
           { path: "test/components", element: <ComponentTestPage /> },

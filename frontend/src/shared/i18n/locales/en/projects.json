@@ -466,6 +466,9 @@
         "reason": "Finalization reason",
         "coverageTitle": "Coverage",
         "coveredStatus": "Covered",
+        "reviewedStatus": "Completed",
+        "areasReviewed": "{{covered}}/{{total}} areas reviewed",
+        "explorationNote": "Completed means the documentary exploration finished successfully, not that all technical details are documented. Any limitations remain in the category comments.",
         "pendingStatus": "Pending",
         "areasCovered": "{{covered}}/{{total}} areas covered",
         "coverageComplete": "Complete",
@@ -535,6 +538,7 @@
         },
         "reasonValues": {
           "coverageComplete": "Coverage complete",
+          "explorationComplete": "Documentary exploration completed",
           "incompleteCoverage": "Incomplete coverage",
           "pendingCategories": "Pending categories",
           "retrievalIncomplete": "Retrieval incomplete",

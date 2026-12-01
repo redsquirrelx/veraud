@@ -1,7 +1,9 @@
 ﻿"""Evidence-validated incremental extraction of architectural context."""
 
+import asyncio
 import json
 import logging
+import random
 import re
 from importlib.resources import files
 from typing import get_args
@@ -10,6 +12,7 @@ from server.infrastructure.tracing_sink import trace_event
 from server.runtimes.investigation.structured import parse_structured
 from server.runtimes.repository.telemetry import measured_prompt
 
+from .diversity import assertion_key
 from .observability import architecture_context_event, reason_slug
 from .schemas import (
     CategoryAssessment,
@@ -19,8 +22,19 @@ from .schemas import (
 from .state import ArchitectureContextState
 
 logger = logging.getLogger(__name__)
-_MAX_SECTIONS_PER_BATCH = 4
+_MAX_SECTIONS_PER_BATCH = 12
+_MAX_EXTRACTION_ATTEMPTS = 3
 _QUOTE_SAMPLE_LIMIT = 160
+
+
+def _metadata_only(section):
+    """Recognize navigation-only sections, never infer a decision from its title."""
+    lines = [line.strip() for line in section.content.splitlines() if line.strip()]
+    return any(line.casefold().startswith("**status:**") for line in lines) and all(
+        re.fullmatch(r"#{1,6}(?:\s+.*)?|(?:=+|-+)", line)
+        or re.fullmatch(r"\*\*Status:\*\*\s*(?:Accepted|Proposed|Deprecated|Superseded)", line, re.IGNORECASE)
+        for line in lines
+    )
 
 
 def _section_payload(section):
@@ -39,8 +53,8 @@ def _section_payload(section):
     }
 
 
-def _prompt(instructions, schema, label, payload, stage):
-    return measured_prompt(
+def _prompt(instructions, schema, label, payload, stage, max_output_tokens=None):
+    prompted = measured_prompt(
         [
             (instructions + "\n", "instructions"),
             ("Response schema:\n", "framing"),
@@ -50,6 +64,9 @@ def _prompt(instructions, schema, label, payload, stage):
         ],
         stage=stage,
     )
+    if max_output_tokens is not None:
+        prompted.max_output_tokens = max_output_tokens
+    return prompted
 
 
 def _validate_section(item, section, sections_by_id):
@@ -196,6 +213,50 @@ def _coverage_claim(claim):
     }
 
 
+def _relationship_support(claims, section_status):
+    """Expose accepted context without recategorizing it or manufacturing edges."""
+    return [
+        {**_coverage_claim(claim), "related_subjects": list(claim.related_subjects)}
+        for claim in claims
+        if claim.category != "relationships"
+        and all(section_status.get(item.section_id) == "completed" for item in claim.evidence)
+    ]
+
+
+def _relationship_sources(documentary_sources, section_status):
+    """Lossless source metadata without duplicated paths, keys or status maps."""
+    indexed = {
+        section["section_id"]
+        for item in documentary_sources["documents"]
+        for section in item["retrieved_sections"]
+    }
+    return {
+        "catalog_available": documentary_sources["catalog_available"],
+        "documents": [
+            [item["path"], item["line_count"], [
+                [section["section_id"], section["start_line"], section["end_line"], section["processing_status"]]
+                for section in item["retrieved_sections"]
+            ]]
+            for item in documentary_sources["documents"]
+        ],
+        "other_section_processing": {
+            key: value for key, value in section_status.items() if key not in indexed
+        },
+    }
+
+
+def _structured_units(section):
+    """A navigation hint for dense sources, never proof of missing claims."""
+    lines = section.content.splitlines()
+    numbered = sum(bool(re.match(r"\s*\d+[.)]\s+", line)) for line in lines)
+    table_rows = [line for line in lines if re.fullmatch(r"\s*\|.*\|\s*", line)]
+    substantive_rows = [
+        row for row in table_rows
+        if not all(re.fullmatch(r":?-+:?", cell.strip()) for cell in row.strip().strip("|").split("|"))
+    ]
+    return max(numbered, max(0, len(substantive_rows) - 1))
+
+
 async def extract_knowledge(
     state: ArchitectureContextState, *, model
 ) -> ArchitectureContextState:
@@ -228,6 +289,14 @@ async def extract_knowledge(
     section_status = dict(state.get("extraction_section_status", {}))
     for section_id in processed_ids:
         section_status.setdefault(section_id, "completed")
+    substantive_sections = []
+    for section in pending_sections:
+        if _metadata_only(section):
+            processed_ids.append(section.section_id)
+            section_status[section.section_id] = "completed"
+        else:
+            substantive_sections.append(section)
+    pending_sections = substantive_sections
     stop_reason = None
     package = files(__package__).joinpath("prompts")
     extraction_instructions = package.joinpath("extract_knowledge.md").read_text(encoding="utf-8")
@@ -264,29 +333,71 @@ async def extract_knowledge(
     if batch:
         batches.append(batch)
 
+    recovery_attempted = set()
+    detail_review_sections = set()
+    detail_reviews_used = state.get("detail_reviews_used", 0)
+    scheduled_detail_reviews = detail_reviews_used
+    detail_reviews_started = set()
+    detail_limit = (
+        getattr(model.limits, "max_detail_reviews", 0)
+        if getattr(model.limits, "maximize_claim_diversity", False) else 0
+    )
     for batch in batches:
+        is_detail_review = all(item.section_id in detail_review_sections for item in batch)
+        before_review = {assertion_key(item) for item in claims} if is_detail_review else set()
+        instructions = extraction_instructions
+        payload = [_section_payload(item) for item in batch]
+        if is_detail_review:
+            instructions += "\n" + package.joinpath("review_details.md").read_text(encoding="utf-8")
+            for item, source in zip(payload, batch, strict=True):
+                item["accepted_claims"] = [
+                    _coverage_claim(claim) for claim in claims if source.section_id in claim.section_ids
+                ]
         prompt = _prompt(
-            extraction_instructions, KnowledgeExtraction, "Retrieved sections",
-            [_section_payload(item) for item in batch], "initial_extraction",
+            instructions, KnowledgeExtraction, "Retrieved sections",
+            payload, "section_reexamination" if is_detail_review else "initial_extraction",
         )
-        try:
-            response = await model.call(prompt, schema=KnowledgeExtraction)
-            result = parse_structured(response, KnowledgeExtraction, native=False)
-        except Exception as error:  # log and leave failed sections unprocessed
-            trace_event("architecture_context.provider_failed", status="error",
-                        error_code=f"http_{getattr(error, 'code', type(error).__name__)}" if getattr(error, 'code', None) is not None else type(error).__name__,
-                        message=f"Knowledge extraction failed for {len(batch)} section(s)",
-                        details={"sections": len(batch), "sectionIds": [section.section_id for section in batch]})
-            architecture_context_event(
-                "architecture_context.section_extraction_failed",
-                status="error",
-                error_code="provider_failed",
-                message="Batch failed at provider/parse stage",
-                details={"sections": len(batch)},
-            )
-            logger.exception("knowledge extraction failed for sections=%s", [s.section_id for s in batch])
-            stop_reason = "extraction_failed"
-            section_status.update({section.section_id: "failed" for section in batch})
+        if len(prompt) > limit:
+            stop_reason = "extraction_context_exhausted"
+            for item in batch:
+                section_status[item.section_id] = "partial" if is_detail_review else "failed"
+            continue
+        result = None
+        for attempt in range(1, _MAX_EXTRACTION_ATTEMPTS + 1):
+            try:
+                if (is_detail_review and batch[0].section_id not in detail_reviews_started
+                        and not getattr(getattr(model, "gateway", None), "stopped", False)):
+                    detail_reviews_started.add(batch[0].section_id)
+                    detail_reviews_used += 1
+                response = await model.call(prompt, schema=KnowledgeExtraction)
+                result = parse_structured(response, KnowledgeExtraction, native=False)
+                break
+            except Exception as error:  # transient provider/parse failures are retried
+                if attempt < _MAX_EXTRACTION_ATTEMPTS and not getattr(getattr(model, "gateway", None), "stopped", False):
+                    logger.warning(
+                        "knowledge extraction attempt %s/%s failed for sections=%s: %s",
+                        attempt,
+                        _MAX_EXTRACTION_ATTEMPTS,
+                        [s.section_id for s in batch],
+                        type(error).__name__,
+                    )
+                    await asyncio.sleep((2 * attempt) + random.uniform(0, 0.5))
+                    continue
+                trace_event("architecture_context.provider_failed", status="error",
+                            error_code=f"http_{getattr(error, 'code', type(error).__name__)}" if getattr(error, 'code', None) is not None else type(error).__name__,
+                            message=f"Knowledge extraction failed for {len(batch)} section(s)",
+                            details={"sections": len(batch), "sectionIds": [section.section_id for section in batch]})
+                architecture_context_event(
+                    "architecture_context.section_extraction_failed",
+                    status="error",
+                    error_code="provider_failed",
+                    message="Batch failed at provider/parse stage",
+                    details={"sections": len(batch)},
+                )
+                logger.exception("knowledge extraction failed for sections=%s", [s.section_id for s in batch])
+                stop_reason = "extraction_failed"
+                section_status.update({section.section_id: "failed" for section in batch})
+        if result is None:
             continue
         try:
             outputs, invalid_ids = _validate_batch(result, batch)
@@ -313,8 +424,12 @@ async def extract_knowledge(
                     details={"section_id": section.section_id},
                 )
                 logger.error("knowledge extraction omitted section %s", section.section_id)
-                stop_reason = "extraction_failed"
                 section_status[section.section_id] = "failed"
+                if section.section_id not in recovery_attempted:
+                    recovery_attempted.add(section.section_id)
+                    batches.append([section])
+                else:
+                    stop_reason = "extraction_failed"
                 continue
             if section.section_id in invalid_ids:
                 architecture_context_event(
@@ -342,16 +457,37 @@ async def extract_knowledge(
                         details={"section_id": section.section_id},
                     )
                 if valid_claims or valid_issues:
-                    # Rejected items are dropped; a section surviving with usable evidence is complete.
-                    processed_ids.append(section.section_id)
-                    section_status[section.section_id] = "completed"
+                    section_status[section.section_id] = "partial"
                 else:
                     section_status[section.section_id] = "failed"
+                if section.section_id not in recovery_attempted:
+                    # Retry only this section; retain accepted evidence and batch peers.
+                    recovery_attempted.add(section.section_id)
+                    batches.append([section])
             else:
                 processed_ids.append(section.section_id)
                 section_status[section.section_id] = "completed"
+                units = _structured_units(section)
+                accepted_count = sum(section.section_id in item.section_ids for item in claims)
+                if (not is_detail_review and scheduled_detail_reviews < detail_limit
+                        and section.section_id not in detail_review_sections
+                        and units >= 2 and accepted_count < units):
+                    scheduled_detail_reviews += 1
+                    detail_review_sections.add(section.section_id)
+                    batches.append([section])
+        if is_detail_review:
+            architecture_context_event(
+                "architecture_context.detail_review_completed",
+                status="ok" if all(section_status.get(item.section_id) == "completed" for item in batch) else "warning",
+                details={"sections": len(batch), "new_assertions": len({assertion_key(item) for item in claims} - before_review),
+                         "prompt_characters": len(prompt)},
+            )
 
+    processed_ids = [key for key in dict.fromkeys(processed_ids) if section_status.get(key) == "completed"]
     categories = list(get_args(RetrievalCategory))
+    previous_assertions = {assertion_key(item) for item in state.get("knowledge", [])}
+    added_assertions = {assertion_key(item) for item in claims} - previous_assertions
+    novelty = {category: sum(key[0] == category for key in added_assertions) for category in categories}
     if not claims:
         architecture_context_event(
             "architecture_context.coverage_not_run",
@@ -363,6 +499,8 @@ async def extract_knowledge(
         categories = list(get_args(RetrievalCategory))
         return {
             "knowledge": claims,
+            "new_assertions_by_category": novelty,
+            "detail_reviews_used": detail_reviews_used,
             "knowledge_issues": issues,
             "processed_section_ids": list(dict.fromkeys(processed_ids)),
             "extraction_section_status": section_status,
@@ -380,10 +518,12 @@ async def extract_knowledge(
     issues_payload = [issue.model_dump(mode="json") for issue in issues]
     section_payload = dict(section_status)
     documentary_sources = _documentary_sources(state, section_status)
+    previous_assessments = {item.category: item for item in state.get("coverage_assessments", [])}
     assessments = {}
     coverage_exhausted_prompt = None
-    try:
-        for category in categories:
+    coverage_status = "completed"
+    for category in categories:
+        try:
             payload = {
                 "category": category,
                 "claims": [
@@ -395,8 +535,22 @@ async def extract_knowledge(
                 "section_processing": section_payload,
                 "documentary_sources": documentary_sources,
             }
+            instructions = category_instructions
+            if category == "relationships":
+                support_fields = ("category", "subject", "statement", "certainty", "constraint", "references", "related_subjects")
+                payload["supporting_claim_fields"] = support_fields
+                payload["supporting_claims"] = [
+                    [item[key] for key in support_fields]
+                    for item in _relationship_support(claims, section_status)
+                ]
+                payload["documentary_sources"] = _relationship_sources(documentary_sources, section_status)
+                payload["section_processing"] = "Processing statuses are retained in documentary_sources.documents section entries."
+                for item, claim in zip(payload["claims"], (c for c in claims if c.category == category), strict=True):
+                    item["related_subjects"] = list(claim.related_subjects)
+                instructions += "\n" + package.joinpath("assess_relationships.md").read_text(encoding="utf-8")
             category_prompt = _prompt(
-                category_instructions, CategoryAssessment, "Accumulated knowledge", payload, "coverage_assessment",
+                instructions, CategoryAssessment, "Accumulated knowledge", payload, "coverage_assessment",
+                max_output_tokens=2000,
             )
             architecture_context_event(
                 "architecture_context.category_coverage_started",
@@ -410,43 +564,53 @@ async def extract_knowledge(
             assessment = parse_structured(response, CategoryAssessment, native=False)
             if assessment.category != category:
                 raise ValueError("category_assessment_mismatch")
+            previous = previous_assessments.get(category)
+            if previous is not None and previous.sufficient != assessment.sufficient:
+                architecture_context_event(
+                    "architecture_context.category_coverage_changed",
+                    details={"category": category, "previous_sufficient": previous.sufficient,
+                             "sufficient": assessment.sufficient,
+                             "previous_claims": sum(claim.category == category for claim in state.get("knowledge", [])),
+                             "claims": len(payload["claims"])},
+                )
             assessments[category] = assessment
             architecture_context_event(
                 "architecture_context.category_coverage_completed", status="ok",
                 details={"category": category, "sufficient": assessment.sufficient,
                          "claims": len(payload["claims"]), "prompt_characters": len(category_prompt)},
             )
-        coverage_status = "completed"
+        except Exception as error:  # isolate a category failure, never invent its assessment
+            is_exhausted = str(error) == "coverage_context_exhausted"
+            if is_exhausted and coverage_exhausted_prompt is not None:
+                logger.warning(
+                    "compact coverage context exceeds limit: prompt_characters=%s max_context_characters=%s "
+                    "claims=%s issues=%s; coverage not run, no claims omitted",
+                    coverage_exhausted_prompt, limit, len(claims), len(issues),
+                )
+            architecture_context_event(
+                "architecture_context.coverage_not_run" if is_exhausted else "architecture_context.coverage_failed",
+                status="error",
+                error_code="coverage_context_exhausted" if is_exhausted else str(getattr(error, "code", type(error).__name__)),
+                message="Knowledge coverage assessment failed" if not is_exhausted else "Coverage prompt exceeded the context budget",
+                details={
+                    "errorType": type(error).__name__,
+                    "category": category,
+                    "prompt_characters": len(category_prompt),
+                    "limit": limit,
+                    "claims": len(payload["claims"]),
+                    "issues": len(issues),
+                },
+            )
+            logger.exception("knowledge coverage assessment failed category=%s", category)
+            stop_reason = stop_reason or ("coverage_context_exhausted" if is_exhausted else "coverage_assessment_failed")
+            coverage_status = "not_run" if is_exhausted and not assessments else "failed"
+            if not isinstance(error, ValueError) or getattr(getattr(model, "gateway", None), "stopped", False):
+                break  # Shared runtime exhausted recovery; do not submit doomed calls.
+    if coverage_status == "completed":
         architecture_context_event(
-            "architecture_context.coverage_completed",
-            status="ok",
+            "architecture_context.coverage_completed", status="ok",
             details={"claims": len(claims), "issues": len(issues)},
         )
-    except Exception as error:  # fail closed without inventing coverage
-        is_exhausted = str(error) == "coverage_context_exhausted"
-        if is_exhausted and coverage_exhausted_prompt is not None:
-            logger.warning(
-                "compact coverage context exceeds limit: prompt_characters=%s max_context_characters=%s "
-                "claims=%s issues=%s; coverage not run, no claims omitted",
-                coverage_exhausted_prompt, limit, len(claims), len(issues),
-            )
-        architecture_context_event(
-            "architecture_context.coverage_not_run" if is_exhausted else "architecture_context.coverage_failed",
-            status="error",
-            error_code="coverage_context_exhausted" if is_exhausted else str(getattr(error, "code", type(error).__name__)),
-            message="Knowledge coverage assessment failed" if not is_exhausted else "Coverage prompt exceeded the context budget",
-            details={
-                "errorType": type(error).__name__,
-                "category": category,
-                "prompt_characters": len(category_prompt),
-                "limit": limit,
-                "claims": len(payload["claims"]),
-                "issues": len(issues),
-            },
-        )
-        logger.exception("knowledge coverage assessment failed")
-        stop_reason = stop_reason or ("coverage_context_exhausted" if is_exhausted else "coverage_assessment_failed")
-        coverage_status = "not_run" if is_exhausted else "failed"
 
     evaluated = [
         category for category in categories
@@ -454,9 +618,18 @@ async def extract_knowledge(
         and assessments[category].sufficient
         and any(claim.category == category for claim in claims)
     ]
-    covered = evaluated
+    covered = [
+        category for category in evaluated
+        if all(
+            section_status.get(evidence.section_id, "completed") == "completed"
+            for claim in claims if claim.category == category
+            for evidence in claim.evidence
+        )
+    ]
     return {
         "knowledge": claims,
+        "new_assertions_by_category": novelty,
+        "detail_reviews_used": detail_reviews_used,
         "knowledge_issues": issues,
         "processed_section_ids": list(dict.fromkeys(processed_ids)),
         "extraction_section_status": section_status,

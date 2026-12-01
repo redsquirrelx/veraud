@@ -83,7 +83,8 @@ class ParametrizationClaimAssessment(Contract):
     status: Literal["supported", "contradicted", "not_applicable", "inconclusive"]
     rationale: str = Field(min_length=1, max_length=4000)
     code_evidence_ids: list[str] = Field(default_factory=list, max_length=80)
-    scope_paths: list[str] = Field(default_factory=list, max_length=40)
+    scope_paths: list[str] = Field(default_factory=list, max_length=40,
+        description="Exact paths already delivered as source in this investigation; get_source_excerpt them first, then include each path in conclusion.components.")
     exceptions_examined: list[str] = Field(default_factory=list, max_length=20)
     limitations: list[str] = Field(default_factory=list, max_length=20)
     assessment_origin: Literal["investigator", "host_pending", "unknown"] = "unknown"
@@ -99,18 +100,22 @@ class ParametrizationEvidenceAssessment(Contract):
     scope_paths: list[str] = Field(default_factory=list, max_length=40)
     exclusion_basis: Literal["not_code_dependent", "code_verified"] | None = Field(
         default=None,
-        description="Required for not_applicable: code_verified needs cited source; not_code_dependent is only valid when the exclusion does not depend on inspecting code.",
+        description="Required for not_applicable: code_verified needs cited source; not_code_dependent is only valid when the exclusion does not depend on inspecting code. Requirements that ask to inspect source or behavior are code-dependent: use code_verified with source or close inconclusive.",
     )
 
 
 class ParametrizationInvestigationCandidate(CandidateFinding):
-    symbol_ids: list[str] = Field(default_factory=list, max_length=80)
-    relationship_ids: list[str] = Field(default_factory=list, max_length=80)
+    symbol_ids: list[str] = Field(default_factory=list, max_length=80,
+        description="Only symbol IDs overlapping delivered source excerpts.")
+    relationship_ids: list[str] = Field(default_factory=list, max_length=80,
+        description="Only IDs returned by list_relationships in this investigation; retrieval/source evidence IDs are invalid here.")
     document_claim_ids: list[str] = Field(default_factory=list)
     variation_mechanism: str = Field(min_length=1, max_length=120)
     selected_alternatives: list[str] = Field(min_length=1, max_length=6)
-    implementations: list[str] = Field(default_factory=list, max_length=20)
-    consumers: list[str] = Field(default_factory=list, max_length=20)
+    implementations: list[str] = Field(default_factory=list, max_length=20,
+        description="Exact source-inspected file paths of alternatives; class names and uninspected paths are rejected.")
+    consumers: list[str] = Field(default_factory=list, max_length=20,
+        description="Exact source-inspected file paths of consumers; class names and uninspected paths are rejected.")
 
 
 SelectionPhase = Literal["assembly", "startup", "runtime", "mixed", "unknown"]
@@ -127,10 +132,14 @@ class ParametrizationInvestigationResult(Contract):
     status: Literal["finding_candidate", "no_finding", "inconclusive"]
     summary: str = Field(min_length=1, max_length=2000)
     justification: str = Field(min_length=1, max_length=4000)
-    components: list[str] = Field(default_factory=list, max_length=40)
-    symbol_ids: list[str] = Field(default_factory=list, max_length=80)
-    relationship_ids: list[str] = Field(default_factory=list, max_length=80)
-    evidence_ids: list[str] = Field(default_factory=list, max_length=80)
+    components: list[str] = Field(default_factory=list, max_length=40,
+        description="Exact file paths of delivered source records inspected in this investigation; never documentation paths or invented paths.")
+    symbol_ids: list[str] = Field(default_factory=list, max_length=80,
+        description="Only symbol IDs overlapping delivered source excerpts.")
+    relationship_ids: list[str] = Field(default_factory=list, max_length=80,
+        description="Only IDs returned by list_relationships and inspected in this investigation; never retrieval: or source evidence IDs.")
+    evidence_ids: list[str] = Field(default_factory=list, max_length=80,
+        description="Only delivered evidence IDs from tool results; retrieval IDs belong here, never in relationship_ids.")
     candidates: list[ParametrizationInvestigationCandidate] = Field(default_factory=list, max_length=8)
     limitations: list[str] = Field(default_factory=list, max_length=40)
     claim_assessments: list[ParametrizationClaimAssessment] = Field(default_factory=list,
@@ -139,7 +148,8 @@ class ParametrizationInvestigationResult(Contract):
     document_claim_delivery: dict[str, Literal["delivered", "unavailable", "not_delivered"]] = Field(default_factory=dict,
         description="Host-recorded prompt delivery, not applicability or evaluation. Absent entries in legacy results mean unknown.")
     selection_phase: SelectionPhase = "unknown"
-    selection_sites: list[str] = Field(default_factory=list, max_length=20)
+    selection_sites: list[str] = Field(default_factory=list, max_length=20,
+        description="Exact delivered source paths that establish the selection phase; each must also appear in components.")
     consumer_impact: Literal["not_required", "required", "not_verified"] = "not_verified"
 
 
@@ -181,6 +191,7 @@ class ParametrizationInvestigationTurn(Contract):
         "selection_phase_uninspected": "Every selection_site must be delivered as source and listed in conclusion.components.",
         "consumer_impact_unresolved": "A parametrization finding must state whether current consumer code must change to select an alternative.",
         "documentary_no_finding_requires_resolution": "no_finding needs every claim resolved.",
+        "documentary_claims_unresolved": "A no_finding conclusion cannot leave a delivered claim inconclusive. Assess each claim as supported, contradicted or not_applicable with inspected source, or change status to inconclusive and list the limitation.",
         "no_finding_with_contradiction": "no_finding cannot contain contradicted assessments; use finding_candidate, inconclusive, or correct the assessment.",
         "coverage_incomplete": "finding/no_finding cannot close with an uncovered capability frontier: request tools or close inconclusive with the gap.",
     }
@@ -237,5 +248,5 @@ class ReuseParametrizationDocDrivenResult(AuditResult):
     candidates: list[ParametrizationInvestigationCandidate] = Field(default_factory=list)
     candidate_origins: dict[str, list[dict]] = Field(default_factory=dict)
     findings: list[ParametrizationFinding] = Field(default_factory=list)
-    status: Literal["planning_only", "investigation_completed"] = "planning_only"
+    status: Literal["planning_only", "investigation_completed", "completed"] = "planning_only"
     planning_diagnostics: dict[str, Any] = Field(default_factory=dict)

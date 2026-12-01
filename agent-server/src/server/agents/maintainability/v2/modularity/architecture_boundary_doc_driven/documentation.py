@@ -56,28 +56,28 @@ def _domain(claim):
         return None, "description without a normative boundary obligation"
     if claim.category not in {"constraints", "relationships", "interfaces_and_contracts", "architectural_decisions", "architectural_style", "components", "responsibilities"}:
         return None, "outside boundary planning categories"
-    if re.search(r"\b(private state|private storage|backing|encapsulat\w*|public api|public contract|public port|"
-                 r"estado privado|almacenamiento privado|interfaz pública|contrato público)\b", text):
+    if re.search(r"\b(private state|private storage|private attributes?|private map|private structures?|internal representation\w*|backing|encapsulat\w*|public api|public contract|public port|"
+                  r"estado privado|almacenamiento privado|estructuras privadas|atributos privados|métodos públicos|interfaz pública|contrato público)\b", text):
         return "encapsulation", "explicit access/ownership boundary"
     if re.search(r"\b(cyclic|acyclic|cycles?|ciclo|cíclic[oa]|acíclic[oa]|dependencias circulares)\b", text):
         return "acyclicity", "explicit cyclic-dependency boundary"
-    if re.search(r"\b(composition|construct\w*|inject\w*|assembl\w*|composición|ensambl\w*|construye)\b", text) and re.search(r"\b(adapters?|ports?|layers?|composition|adaptador\w*|puertos?|capas?|composición)\b", text):
+    if re.search(r"\b(composition|construct\w*|build\w*|instantiat\w*|inject\w*|assembl\w*|composición|ensambl\w*|construye)\b", text) and re.search(r"\b(adapters?|ports?|layers?|infrastructure|composition|outbound clients?|external providers?|concrete (?:clients?|providers?|implementations?)|adaptador\w*|puertos?|capas?|infraestructura|composición)\b", text):
         return "composition", "explicit construction/composition boundary"
     # Explicit import/dependency verbs only. In particular, Spanish
     # ``importes`` (amounts) deliberately does not match this pattern.
     import_pattern = (
         r"\b(?:import(?:s|ed|ing|er|ers)?|importar|importa(?:n)?|importen|importo|importas|importamos|"
         r"dependen(?:cy|cies)?|dependen|depende|dependan|dependa|dependencia(?:s)?|depends?|depended|depending|"
-        r"ports?|composition|composición|layers?|capas?|cyclic|acyclic|cycle)\b"
+        r"independent of|independent from|independiente de|ports?|composition|composición|layers?|capas?|cyclic|acyclic|cycle)\b"
     )
     if re.search(import_pattern, text):
         return "dependency", "explicit dependency/interface boundary"
-    if re.search(r"\b(adapters?|integration|transport|adaptador\w*|integración|transporte)\b", text) and re.search(r"\b(interfaces?|boundar\w*|implement\w*|access|isolat\w*|frontera|interfaz\w*|aislam\w*|acceso)\b", text):
+    if re.search(r"\b(adapters?|integration|transport|adaptador\w*|integración|transporte)\b", text) and re.search(r"\b(interfaces?|boundar\w*|access|isolat\w*|frontera|interfaz\w*|aislam\w*|acceso)\b", text):
         return "integration", "explicit adapter/integration boundary"
     return None, "no boundary mechanism; functional/security/data obligations are not boundary tasks"
 
 
-def prepare_documentation(snapshot, request, files, seeds, file_projects, *, check):
+def prepare_documentation(snapshot, request, files, seeds, file_projects, *, check, owner_mappings=None):
     context = getattr(request, "documented_architecture", None)
     records, tasks = {}, []
     if context is None:
@@ -153,6 +153,12 @@ def prepare_documentation(snapshot, request, files, seeds, file_projects, *, che
             # existing unique-suffix resolver, never through fuzzy vocabulary.
             owner_list = re.search(r"\b(?:among|between|entre)\s+(.+?)(?=\b(?:must|shall|should|debe|deben)\b|[;]|$)",
                                    claim.statement, re.IGNORECASE)
+            if not owner_list:
+                # A heading can explicitly enumerate the regulated owners while
+                # the extracted statement is only 'Must be acyclic'. Preserve
+                # that literal scope instead of treating individual files as
+                # independently owned features.
+                owner_list = re.search(r"\(([^()]+,[^()]+)\)", claim.subject)
             if owner_list:
                 for name in re.split(r",|\s+(?:and|y)\s+", owner_list.group(1), flags=re.IGNORECASE):
                     name = name.strip(" `\"'.")
@@ -161,6 +167,21 @@ def prepare_documentation(snapshot, request, files, seeds, file_projects, *, che
                         text += " " + name.rstrip("/") + "/"
         mapping = resolver.resolve(text)
         subject = resolver.resolve(claim.subject)
+        proposed = (owner_mappings or {}).get(claim_id)
+        if proposed:
+            # Only caller-validated indexed files are navigation candidates.
+            # Keep this distinct from exact/corroborated documentary ownership.
+            by_path = {file.path: key for key, file in files.items()}
+            source_ids = {by_path[path] for path in proposed.subject_paths if path in by_path}
+            resource_ids = {by_path[path] for path in proposed.resource_paths if path in by_path}
+            if source_ids:
+                grouped = getattr(proposed, "owner_groups", None) or {
+                    path: [path] for path in [*proposed.subject_paths, *proposed.resource_paths]}
+                mapping = {"ids": source_ids | resource_ids, "symbols": set(), "basis": "inferred",
+                    "unresolved": mapping["unresolved"], "ambiguous": [],
+                    "matches": {owner: {by_path[path] for path in paths if path in by_path}
+                        for owner, paths in grouped.items()}}
+                subject = {"ids": source_ids}
         # An explicit documented layer in the statement is the regulated
         # party; the imported resource is not. This layer clause overrides a
         # generic title and prevents destination-to-subject inversion.
@@ -217,6 +238,9 @@ def prepare_documentation(snapshot, request, files, seeds, file_projects, *, che
             by_project[file_projects[key]].append(key)
         records[claim_id] = records[claim_id].model_copy(update={"status": "applicable", "reason": reason,
             "scope_paths": sorted(files[key].path for key in matched)})
+        if mapping["basis"] == "inferred":
+            records[claim_id] = records[claim_id].model_copy(update={"reason":
+                "Provisional model-resolved ownership; investigator must verify applicability: " + proposed.rationale})
         cross_project_edge = any(a in matched and b in matched for a, b in cross_project_pairs)
         groups = [(tuple(sorted(by_project)), matched)] if cross_project_edge else [
             ((project,), ids) for project, ids in sorted(by_project.items())]
@@ -341,8 +365,8 @@ def prepare_documentation(snapshot, request, files, seeds, file_projects, *, che
 
 
 def _structural_match(task, record):
-    kinds = {"cycle": {"acyclicity"}, "direction": {"dependency"},
-        "encapsulation": {"encapsulation"}, "component_boundary": {"dependency", "encapsulation"},
+    kinds = {"cycle": {"acyclicity"}, "direction": {"dependency", "composition"},
+        "encapsulation": {"encapsulation"}, "component_boundary": {"dependency", "composition", "encapsulation"},
         "integration": {"integration", "encapsulation", "dependency"}}
     if record.status != "applicable" or record.boundary_family not in kinds.get(task.structural_signal.kind, set()):
         return False
@@ -455,7 +479,7 @@ def documentary_diagnostics(inventory, menu, selected):
         uncertain_claim_ids=sorted(statuses["uncertain"]),
         not_selected_claim_ids=sorted(menu_ids - selected_ids),
         mapping_counts={basis: sum(records[key].mapping_basis == basis for key in applicable_ids)
-            for basis in ("exact", "corroborated", "ambiguous", "unmapped")})
+             for basis in ("exact", "corroborated", "inferred", "ambiguous", "unmapped")})
     output["partially_omitted_claim_ids"] = sorted(key for key, record in records.items()
         if key in menu_ids and set(record.opportunity_ids) - {task.id for task in menu})
     output["by_status"] = {status: sorted(ids) for status, ids in statuses.items()}

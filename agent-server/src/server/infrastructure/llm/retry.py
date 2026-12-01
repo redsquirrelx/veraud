@@ -127,8 +127,9 @@ class RequestPacer:
         # Pause after a completed adapter attempt, not merely between starts.
         self.next_allowed = max(self.next_allowed, time.monotonic() + self.interval)
 
-    def cooldown(self, error: Exception, retry_index: int) -> float:
-        delay = max(retry_after(error), min(120.0, self.backoff * 2 ** min(retry_index, 10)))
+    def cooldown(self, error: Exception, retry_index: int, *, retry_after_seconds=None) -> float:
+        provider_delay = retry_after(error) if retry_after_seconds is None else retry_after_seconds
+        delay = max(provider_delay, min(120.0, self.backoff * 2 ** min(retry_index, 10)))
         self.next_allowed = max(self.next_allowed, time.monotonic() + delay)
         record_event("provider.retry", name="provider_backoff", metadata={"retry": retry_index + 1,
             "delay_seconds": delay, "http_status": http_status(error)})

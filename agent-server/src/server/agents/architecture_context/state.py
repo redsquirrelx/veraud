@@ -36,6 +36,8 @@ class ArchitectureContextState(TypedDict, total=False):
     retrieval_usage: BudgetUsage
     pending_categories: list[RetrievalCategory]
     knowledge: list[KnowledgeClaim]
+    new_assertions_by_category: dict[RetrievalCategory, int]
+    detail_reviews_used: int
     knowledge_issues: list[KnowledgeIssue]
     covered_categories: list[RetrievalCategory]
     processed_section_ids: list[str]

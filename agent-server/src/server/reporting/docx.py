@@ -8,6 +8,7 @@ from io import BytesIO
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -18,7 +19,7 @@ from server.reporting.references import ReferenceCatalog
 from server.reporting.schemas import SoftwareAuditReport
 
 DOCX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-DOCX_RENDERER_VERSION = "2.0.0"
+DOCX_RENDERER_VERSION = "2.1.0"
 LABELS = {
     "completed": "Completada", "partial": "Parcial", "failed": "Fallida", "not_evaluated": "No evaluado",
     "verified": "Verificado", "inconclusive": "Inconcluso", "discarded": "Descartado", "unreviewed": "Sin revisión",
@@ -34,6 +35,18 @@ LABELS = {
     "accepted": "Aceptado", "rejected": "Rechazado", "insufficient_evidence": "Evidencia insuficiente",
     "explicit": "Explícito", "heuristic": "Heurístico", "source": "Código fuente",
     "confirmado": "Confirmado", "probable": "Probable", "no_verificado": "No verificado",
+    "functional_completeness": "Completitud funcional", "functional_correctness": "Corrección funcional",
+    "functional_appropriateness": "Pertinencia funcional", "functional_adequacy_manager": "Gestor de adecuación funcional",
+    "maintainability_manager": "Gestor de mantenibilidad", "architecture_boundary": "Frontera arquitectónica",
+    "current": "Vigente", "historical": "Histórico", "inferred": "Inferido",
+    "commit_attribution_unverified": "Atribución de revisión no verificada",
+    "no_technical_evidence": "Sin evidencia técnica", "incomplete_evidence": "Evidencia incompleta",
+    "security_retrieval_limit": "Límite de recuperación de seguridad",
+    "same_run_record_identity": "Identidad de registro de la misma ejecución",
+    "record_reference_provenance": "Proveniencia de referencia de registro",
+    "provider_failure": "Fallo del proveedor", "source_evidence_inventory": "Inventario de evidencias de origen",
+    "assessment_selection": "Selección de evaluaciones", "finding_evidence": "Evidencia del hallazgo",
+    "audit_execution": "Ejecución de la auditoría", "repository_analysis": "Análisis del repositorio",
 }
 FIELD_LABELS = {
     "id": "Identificador", "agent_id": "Agente", "invocation_id": "Invocación",
@@ -86,6 +99,24 @@ def text(value):
     if isinstance(value, bool):
         return "Sí" if value else "No"
     return INVALID_XML.sub("\ufffd", str(value))
+
+
+def human_label(value):
+    """Human-facing label for enumerated values; unknown snake_case loses its underscores."""
+    label = text(value)
+    if label in LABELS:
+        return LABELS[label]
+    if re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)+", label):
+        return label.replace("_", " ").capitalize()
+    return label
+
+
+def humanize_prose(value):
+    """Replace known internal codes inside generated prose without touching source excerpts."""
+    result = text(value)
+    for key in sorted((key for key in LABELS if "_" in key), key=len, reverse=True):
+        result = re.sub(rf"\b{re.escape(key)}\b", LABELS[key], result)
+    return result
 
 
 def field_label(key):
@@ -166,6 +197,14 @@ class ReportDocument:
         style.font.name = "Calibri"
         style.font.size = Pt(10)
         style.paragraph_format.space_after = Pt(6)
+        code = (self.doc.styles["Code"] if "Code" in self.doc.styles
+            else self.doc.styles.add_style("Code", WD_STYLE_TYPE.PARAGRAPH))
+        code.font.name = "Consolas"
+        code.font.size = Pt(9)
+        code.paragraph_format.left_indent = Cm(0.5)
+        code.paragraph_format.right_indent = Cm(0.3)
+        code.paragraph_format.space_after = Pt(6)
+        code.paragraph_format.line_spacing = 1
         for name in ("Heading 1", "Heading 2", "Heading 3"):
             self.doc.styles[name].font.color.rgb = RGBColor.from_string("17365D")
         props = self.doc.core_properties
@@ -265,6 +304,41 @@ class ReportDocument:
             paragraph._p.get_or_add_pPr().append(wrap)
         return paragraph
 
+    def code_block(self, value):
+        """Monospaced, shaded block for literal source excerpts."""
+        paragraph = self.write(self.doc, value, style="Code", linked=False)
+        properties = paragraph._p.get_or_add_pPr()
+        shade = OxmlElement("w:shd")
+        shade.set(qn("w:val"), "clear")
+        shade.set(qn("w:fill"), "F2F4F8")
+        properties.append(shade)
+        border = OxmlElement("w:pBdr")
+        left = OxmlElement("w:left")
+        left.set(qn("w:val"), "single")
+        left.set(qn("w:sz"), "12")
+        left.set(qn("w:space"), "6")
+        left.set(qn("w:color"), "17365D")
+        border.append(left)
+        properties.append(border)
+        return paragraph
+
+    def subtitle(self, title):
+        """Non-outline label that groups short finding fields without clutter."""
+        paragraph = self.doc.add_paragraph()
+        run = paragraph.add_run(title)
+        run.bold = True
+        paragraph.paragraph_format.space_before = Pt(6)
+        paragraph.paragraph_format.space_after = Pt(3)
+        return paragraph
+
+    def qualifications(self, rows):
+        """Render qualifications as one labelled block each, without repeated headings."""
+        for label, values in rows:
+            if values in (None, "", [], {}):
+                continue
+            self.subtitle(label)
+            self.value(self.doc, values)
+
     def value(self, container, value):
         """Render structured values as Word elements, never serialized JSON cells."""
         if hasattr(value, "model_dump"):
@@ -273,7 +347,10 @@ class ReportDocument:
             excerpt = value.value
             if excerpt and len(excerpt) > self.config.max_excerpt_characters:
                 excerpt = excerpt[:self.config.max_excerpt_characters] + "\n[Fragmento abreviado; completo en el JSON canónico.]"
-            self.write(container, excerpt, linked=False)
+            if container is self.doc:
+                self.code_block(excerpt)
+            else:
+                self.write(container, excerpt, linked=False)
             return
         if isinstance(value, ReferenceTarget):
             label = value.caption or self.targets[value.identifier][0]
@@ -343,24 +420,21 @@ class ReportDocument:
             if len(value) > self.config.max_list_items:
                 self.write(container, f"{prefix}: {len(value)} elementos; se muestran {self.config.max_list_items}. Resto en el JSON canónico.")
         else:
-            formatted = LABELS.get(value, value) if isinstance(value, str) else value
+            formatted = human_label(value) if isinstance(value, str) else value
             if isinstance(value, (dict, list, tuple)):
                 formatted = "Sin registros publicados."
             self.write(container, f"{prefix}: {text(formatted)}" if prefix else formatted)
 
-    def table(self, headers, rows, container=None):
+    def table(self, headers, rows, container=None, *, limit=None):
         container = container if container is not None else self.doc
         rows = list(rows)
         if not rows:
             self.write(container, "Sin registros publicados.")
             return
         total_rows = len(rows)
-        rows = rows[:self.config.max_table_rows]
+        rows = rows[:self.config.max_table_rows if limit is None else limit]
         if total_rows > len(rows):
             self.write(container, f"Se muestran {len(rows)} de {total_rows} registros; detalle completo en el JSON canónico.")
-        if container is self.doc and len(rows) > 12:
-            self.paragraph(f"Detalle extenso: {len(rows)} registros. Puede contraer o expandir el encabezado siguiente en Word compatible.")
-            self.heading(f"Detalle de tabla — {headers[0]} ({len(rows)} registros)", 4, collapsed=True)
         table = container.add_table(rows=1, cols=len(headers))
         if container is not self.doc and len(container.paragraphs) > 1 and not container.paragraphs[0].text:
             empty = container.paragraphs[0]._p
@@ -368,8 +442,8 @@ class ReportDocument:
         table.style = "Light Shading Accent 1"
         table.autofit = False
         available = self.doc.sections[0].page_width - self.doc.sections[0].left_margin - self.doc.sections[0].right_margin
-        proportions = {2: (0.27, 0.73), 3: (0.25, 0.35, 0.40), 4: (0.31, 0.23, 0.23, 0.23)}.get(
-            len(headers), tuple(1 / len(headers) for _ in headers))
+        proportions = {2: (0.27, 0.73), 3: (0.25, 0.35, 0.40), 4: (0.31, 0.23, 0.23, 0.23),
+            5: (0.12, 0.40, 0.18, 0.15, 0.15)}.get(len(headers), tuple(1 / len(headers) for _ in headers))
         for column, proportion in zip(table.columns, proportions, strict=True):
             column.width = int(available * proportion)
         width = table._tbl.tblPr.find(qn("w:tblW"))
@@ -405,7 +479,8 @@ class ReportDocument:
         self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
     def fields(self, rows):
-        self.table(("Elemento", "Detalle"), [(key, value) for key, value in rows if value not in (None, "", [], {})])
+        self.table(("Elemento", "Detalle"), [(key, humanize_prose(value) if isinstance(value, str) else value)
+            for key, value in rows if value not in (None, "", [], {})])
 
     def listing(self, values):
         if not values:
@@ -417,7 +492,7 @@ class ReportDocument:
         if not values:
             self.paragraph("Sin resultados publicados.")
         for value in values[:self.config.max_list_items]:
-            self.paragraph(value.text)
+            self.paragraph(humanize_prose(value.text))
             if value.source_refs:
                 refs = list(dict.fromkeys(item.record_id for item in value.source_refs))
                 self.paragraph("Fuentes: " + "; ".join(refs[:self.config.max_list_items])
@@ -456,13 +531,7 @@ class ReportDocument:
         self.doc.add_heading(text(identity.title), 0)
         self.paragraph("Las referencias azules enlazan con su sección en este documento. "
             "La información emergente del enlace conserva el identificador de origen.")
-        self.paragraph("Versión de lectura: prioriza conclusiones, hallazgos y acciones. "
-            "Los inventarios extensos se resumen y las selecciones se indican expresamente. "
-            "El JSON canónico asociado conserva todos los hallazgos, evidencias, configuraciones, "
-            "diagnósticos y registros originales; la selección editorial no cambia sus estados ni sus conteos.")
-        self.paragraph("Los bloques extensos tienen encabezados plegables: use la flecha junto al título o "
-            "Expandir/contraer desde su menú contextual en Word de escritorio compatible. "
-            "Otros visores pueden mostrar todo el contenido expandido.")
+        self.paragraph("Versión de lectura: conclusiones, hallazgos y acciones primero. Los inventarios extensos se resumen en tablas y se indican las selecciones; el registro completo permanece disponible en el JSON canónico.")
         self.heading("1. Portada e identificación de la auditoría")
         self.fields([("Auditoría", identity.audit_id), ("Proyecto", identity.project_name),
             ("Repositorio", identity.repository_url or identity.repository_location),
@@ -531,13 +600,13 @@ class ReportDocument:
             self.paragraph("Estado: " + LABELS[attribute.status])
             self.statements(attribute.summary)
             for subnumber, sub in enumerate(attribute.subcharacteristics, 1):
-                self.heading(f"6.{number}.{subnumber}. {sub.title}", 3)
+                self.heading(f"6.{number}.{subnumber}. {human_label(sub.title)}", 3)
                 self.fields([("Estado", LABELS[sub.status]), ("Temas de referencia (la cobertura se detalla por compromiso)", sub.evaluation_topics),
                     ("Hallazgos", sub.finding_ids), ("Limitaciones", (
                         f"Se conservan {len(sub.limitations)} limitaciones originales en los anexos de ejecución y trazabilidad."
                         if sub.limitations else "Sin limitaciones adicionales publicadas."))])
                 self.statements(sub.assessments)
-                self.paragraph(sub.conclusion)
+                self.paragraph(humanize_prose(sub.conclusion))
             self.heading(f"Conclusión general de {attribute.title.lower()}", 3)
             self.paragraph(attribute.conclusion)
         self.heading("Inventario resumido de hallazgos", 2)
@@ -547,30 +616,44 @@ class ReportDocument:
             groups[(finding.quality_attribute, finding.criterion.id, finding.severity,
                 finding.verification_status, finding.lifecycle)].append(finding)
         self.table(("Criterio / atributo", "Severidad / verificación / vigencia", "Registros", "Ejemplos"), (
-            (f"{items[0].criterion.description} · {LABELS.get(key[0], key[0])}",
-                f"{LABELS.get(key[2], key[2]) or 'No determinada'} / {LABELS[key[3]]} / {key[4]}", len(items),
+            (f"{items[0].criterion.description} · {human_label(key[0])}",
+                f"{LABELS.get(key[2], 'No determinada')} / {human_label(key[3])} / {human_label(key[4])}", len(items),
                 [item.id for item in items[:3]]) for key, items in groups.items()))
         self.heading("Hallazgos prioritarios", 2)
         self.paragraph(f"Se desarrollan {len(detailed_findings)} de {len(ordered_findings)} hallazgos. "
             "Se priorizan registros vigentes, verificados y de mayor severidad; después los candidatos inconclusos. "
             "Los candidatos de seguridad repetidos por criterio, severidad, estado y vigencia se ilustran con un representante. "
-            "Los demás registros permanecen en el JSON canónico, incluidos los históricos y descartados.")
+            "Los demás figuran en el índice y permanecen en el JSON canónico, incluidos los históricos y descartados.")
         for finding in detailed_findings:
             self.heading(f"{self.targets[finding.id][0]} — {finding.title}", 3, target=finding.id)
-            self.fields([("Atributo / subcaracterística", f"{finding.quality_attribute} / {finding.subcharacteristic}"),
+            self.subtitle("Identificación")
+            self.fields([
+                ("Atributo / subcaracterística", f"{human_label(finding.quality_attribute)} / {human_label(finding.subcharacteristic)}"),
                 ("Severidad", LABELS.get(finding.severity, "No determinada")),
-                ("Estado de verificación", LABELS[finding.verification_status]),
-                ("Vigencia", finding.lifecycle),
-                ("Tipo / clasificación", f"{finding.kind} / {finding.classification}"), ("Descripción", finding.description),
-                ("Criterio", finding.criterion.model_dump(mode="json")), ("Justificación", finding.justification),
-                ("Componentes", finding.components), ("Evidencias", finding.evidence_ids), ("Impacto", finding.impact),
-                ("Recomendación", finding.recommendation), ("Revisión", finding.verification_rationale),
-                ("Problemas de validación", finding.validation_issues),
-                ("Contexto y condiciones de interpretación", {key: value for key, value in {
-                    "assessed_context": finding.assessed_context, "sharing_boundary": finding.sharing_boundary,
-                    "conditions": finding.conditions, "assumptions": finding.assumptions,
-                    "unknowns": finding.unknowns, "limitations": finding.limitations}.items() if value}),
-                ])
+                ("Estado de verificación", human_label(finding.verification_status)),
+                ("Vigencia", human_label(finding.lifecycle)),
+                ("Tipo / clasificación", f"{human_label(finding.kind)} / {human_label(finding.classification)}"),
+            ])
+            self.subtitle("Contenido")
+            self.fields([
+                ("Descripción", finding.description),
+                ("Justificación", finding.justification),
+                ("Impacto", finding.impact), ("Recomendación", finding.recommendation),
+                ("Revisión", humanize_prose(finding.verification_rationale)),
+            ])
+            self.subtitle("Referencias y validación")
+            self.fields([
+                ("Criterio", finding.criterion.model_dump(mode="json")),
+                ("Componentes", finding.components), ("Evidencias", finding.evidence_ids),
+                ("Problemas de validación", [human_label(item) for item in finding.validation_issues]),
+            ])
+            self.subtitle("Contexto y condiciones de interpretación")
+            self.qualifications([
+                ("Contexto evaluado", finding.assessed_context),
+                ("Frontera de compartición", finding.sharing_boundary),
+                ("Condiciones", finding.conditions), ("Supuestos", finding.assumptions),
+                ("Desconocidos", finding.unknowns), ("Limitaciones", finding.limitations),
+            ])
             security = finding.technical_details.get("security_finding", {})
             if isinstance(security, dict) and security:
                 self.fields([("Ubicación del candidato", f"{security.get('file_path', '')}:{security.get('line_number', '')}"),
@@ -582,7 +665,7 @@ class ReportDocument:
                 self.heading("Detalle de adecuación funcional exploratoria", 4)
                 self.fields([("Capacidad evaluada", functional.get("capability_name")),
                     ("Atributo evaluado", functional.get("attribute")),
-                    ("Clasificación", LABELS.get(functional.get("classification"), functional.get("classification"))),
+                    ("Clasificación", human_label(functional.get("classification"))),
                     ("Criterio de evaluación", functional.get("criteria")),
                     ("Justificación", functional.get("justification"))])
                 evidences = [item for item in functional.get("evidence") or [] if isinstance(item, dict)]
@@ -605,6 +688,12 @@ class ReportDocument:
                 self.paragraph("Clasificación exploratoria: 'probable' y 'no verificado' reflejan evidencia "
                     "parcial o insuficiente; no constituyen defectos confirmados. Las evidencias citadas se "
                     "desarrollan en el inventario de trazabilidad.")
+        self.heading("Índice de hallazgos", 2)
+        self.paragraph("Todos los hallazgos del registro figuran aquí con su referencia interna; los desarrollos anteriores amplían solo los prioritarios.")
+        self.table(("Referencia", "Título", "Atributo", "Verificación", "Severidad"), (
+            (ReferenceTarget(item.id), item.title, human_label(item.quality_attribute),
+                human_label(item.verification_status), human_label(item.severity)) for item in ordered_findings),
+            limit=len(ordered_findings))
 
         self.heading("7. Análisis consolidado de riesgos")
         risk = report.consolidated_risks
@@ -616,12 +705,12 @@ class ReportDocument:
             (([ReferenceTarget(item.id), *item.finding_ids], ", ".join(item.components), item.description,
                   LABELS.get(item.priority, item.priority)) for item in ordered_risks))
         for item in ordered_risks[:self.config.max_table_rows]:
-            self.fields([("Riesgo", ReferenceTarget(item.id)), ("Tipo", item.risk_type),
+            self.fields([("Riesgo", ReferenceTarget(item.id)), ("Tipo", human_label(item.risk_type)),
                 ("Contexto evaluado", item.assessed_context), ("Condiciones", item.conditions),
                 ("Supuestos", item.assumptions), ("Desconocidos", item.unknowns), ("Limitaciones", item.limitations)])
         self.heading("Relaciones entre hallazgos", 2)
         self.table(("Relación / estado", "Hallazgos", "Justificación", "Fuentes"),
-            ((f"{item.kind} / {item.status}", item.finding_ids, item.rationale,
+            ((f"{human_label(item.kind)} / {human_label(item.status)}", item.finding_ids, item.rationale,
                 [ref.model_dump(mode="json") for ref in item.source_refs]) for item in risk.relationships))
 
         self.heading("8. Conclusiones generales de la auditoría")
@@ -643,7 +732,7 @@ class ReportDocument:
         for item in ordered_actions[:self.config.max_table_rows]:
             self.heading(self.targets[item.id][0], 2, target=item.id)
             self.fields([("Hallazgos", item.finding_ids), ("Acción", item.action),
-                ("Tipo de acción", item.action_type), ("Contexto evaluado", item.assessed_context),
+                ("Tipo de acción", human_label(item.action_type)), ("Contexto evaluado", item.assessed_context),
                 ("Frontera de compartición", item.sharing_boundary), ("Condiciones", item.conditions),
                 ("Supuestos", item.assumptions), ("Desconocidos", item.unknowns), ("Limitaciones", item.limitations),
                 ("Justificación técnica", item.technical_justification), ("Prioridad", LABELS[item.priority]),
@@ -664,7 +753,7 @@ class ReportDocument:
             self.paragraph(f"{len(generation.decisions)} decisiones documentales conservadas en el JSON canónico.")
         self.heading(f"Cobertura de compromisos ({len(annexes.coverage_commitments)} registros)", 2, collapsed=True)
         self.table(("Agente / hipótesis", "Sujetos / evidencias", "Estado / vigencia", "Pregunta / limitaciones"),
-            ((f"{c.agent_id} / {c.hypothesis_id}", [*c.subject_ids, *c.evidence_ids], f"{c.status} / {c.lifecycle}",
+            ((f"{c.agent_id} / {c.hypothesis_id}", [*c.subject_ids, *c.evidence_ids], f"{human_label(c.status)} / {human_label(c.lifecycle)}",
                 [c.question, *c.validation_issues]) for c in annexes.coverage_commitments))
         self.heading("Diagnóstico de la ejecución", 2, collapsed=True)
         self.paragraph("Las incidencias de ejecución limitan la auditoría; no son defectos confirmados del software evaluado.")
@@ -672,7 +761,7 @@ class ReportDocument:
         for item in annexes.execution_issues:
             issue_groups[(item.agent_id, item.termination_reason, item.explanation)].append(item)
         self.table(("Agente / causa", "Efecto sobre la auditoría", "Ejecuciones / diagnósticos"), (
-            (f"{key[0]} / {key[1] or 'Sin motivo publicado'}", key[2],
+            (f"{human_label(key[0])} / {human_label(key[1]) if key[1] else 'Sin motivo publicado'}", humanize_prose(key[2]),
                 (f"{len(items)} ejecuciones; {sum(len(item.diagnostics) for item in items)} diagnósticos. "
                 "Registro completo en el JSON canónico.")) for key, items in issue_groups.items()))
         self.paragraph("Los intentos repetidos y las trazas del proveedor no se reproducen individualmente. "
@@ -683,7 +772,7 @@ class ReportDocument:
             ("Referencias sin resolver", annexes.unresolved_references)])
         self.heading("Evaluaciones de origen", 2)
         for item in annexes.assessments[:self.config.max_list_items]:
-            self.heading(f"{self.targets[item.record_id][0]} — {item.agent_id}", 3, target=item.record_id)
+            self.heading(f"{self.targets[item.record_id][0]} — {human_label(item.agent_id)}", 3, target=item.record_id)
             self.fields([("Agente", item.agent_id), ("Ejecución", self.execution_targets.get(item.invocation_id, item.invocation_id)),
                 ("Registro de origen", item.record_id)])
         self.heading(f"Inventario de evidencias ({len(annexes.evidence_inventory)} registros)", 2, collapsed=True)
@@ -700,11 +789,11 @@ class ReportDocument:
                 ("Símbolos", item.symbol_ids), ("Registro de origen", item.id)])
         self.heading("Registros de ejecución y validación", 2, collapsed=True)
         self.table(("Agente / invocación", "Estado / terminación", "Recursos"),
-            ((f"{item.agent_id}\n{self.execution_targets[item.invocation_id]}", f"{LABELS.get(item.status, item.status)} / {item.termination_reason or 'No consta'}",
+            ((f"{human_label(item.agent_id)}\n{self.execution_targets[item.invocation_id]}", f"{LABELS.get(item.status, item.status)} / {human_label(item.termination_reason)}",
                 item.consumption) for item in annexes.executions))
         for item in annexes.executions[:self.config.max_list_items]:
             target = self.execution_targets[item.invocation_id]
-            self.heading(f"{self.targets[target][0]} — {item.agent_id}", 3, target=target, collapsed=True)
+            self.heading(f"{self.targets[target][0]} — {human_label(item.agent_id)}", 3, target=target, collapsed=True)
             self.fields([("Evaluaciones", item.assessment_ids),
                 ("Limitaciones del análisis", [value for value in item.limitations if not any(marker in value for marker in
                     ("security_source_read:", "security_remediation:", "provider_request:", "response_schema"))]),
@@ -719,6 +808,8 @@ class ReportDocument:
                 "el catálogo completo se conserva en el JSON canónico.")
         for identifier in shown_entities[:self.config.max_table_rows]:
             self.value(self.doc, ReferenceTarget(identifier))
+        self.heading("Registro canónico y selección editorial", 2)
+        self.paragraph("El JSON canónico asociado conserva todos los hallazgos, evidencias, configuraciones, diagnósticos y registros originales; la selección editorial de esta versión no cambia sus estados ni sus conteos. Los bloques extensos tienen encabezados plegables: use la flecha junto al título o Expandir/contraer en Word de escritorio compatible. Otros visores pueden mostrar todo el contenido expandido.")
         self.heading("Referencias al registro completo", 2)
         destination = self.write(self.doc, "Los enlaces a registros no desarrollados en esta versión remiten a este índice. "
             "Consulte su ID de origen en la información emergente y localícelo en el JSON canónico asociado. "

@@ -8,8 +8,9 @@ def complete_citation_links(conclusion, catalog):
 
     No source is retrieved or selected from prose. Only exact component/scope
     paths and examined relationship IDs chosen by the investigator can anchor
-    candidate citation completion. An assessment must still choose its own source
-    IDs; only an omitted scope can be derived from those exact citations.
+    candidate citation completion. An assessment must first select actual source;
+    only its explicitly named, already delivered scope can complete partial links.
+    A source-free assessment never receives evidence from the host.
     """
     if len(conclusion.limitations) >= 40:
         return conclusion
@@ -33,11 +34,31 @@ def complete_citation_links(conclusion, catalog):
         candidates.append(candidate.model_copy(update={"evidence_ids": ids}))
     assessments = []
     for assessment in conclusion.claim_assessments:
+        assessment_ids = assessment.code_evidence_ids
+        # Complete only a partially cited assessment that already selected real
+        # delivered source and explicitly named the other inspected paths. A
+        # source-free assessment is never given technical support by the host.
+        if assessment_ids and all(key in source_paths for key in assessment_ids):
+            assessment_ids = citations(assessment_ids, assessment.scope_paths)
+            if assessment_ids != assessment.code_evidence_ids:
+                changes.append(f"claim:{assessment.claim_id}: code_evidence_ids={assessment.code_evidence_ids} -> {assessment_ids}")
         scope = assessment.scope_paths or list(dict.fromkeys(source_paths[key]
-            for key in assessment.code_evidence_ids if key in source_paths))
+            for key in assessment_ids if key in source_paths))
         if scope != assessment.scope_paths:
             changes.append(f"claim:{assessment.claim_id}: scope={assessment.scope_paths} -> {scope}")
-        assessments.append(assessment.model_copy(update={"scope_paths": scope}))
+        assessments.append(assessment.model_copy(update={"scope_paths": scope, "code_evidence_ids": assessment_ids}))
+    # A candidate explicitly linked by the model to a contradicted assessment
+    # must retain that assessment's already selected technical citations. This
+    # completes provenance only; it never chooses a claim or changes its status.
+    for index, candidate in enumerate(candidates):
+        linked = [item for item in assessments if item.status == "contradicted"
+            and item.claim_id in candidate.document_claim_ids]
+        selected_ids = [key for item in linked for key in item.code_evidence_ids]
+        if selected_ids and all(key in source_paths for key in selected_ids):
+            completed = list(dict.fromkeys([*candidate.evidence_ids, *selected_ids]))
+            if completed != candidate.evidence_ids:
+                changes.append(f"{candidate.id}.evidence_ids: linked assessment source -> {completed}")
+                candidates[index] = candidate.model_copy(update={"evidence_ids": completed})
     ids = citations(conclusion.evidence_ids, conclusion.components)
     delivered = {ref["id"] for ref in catalog["evidence"]}
     ids = list(dict.fromkeys([*ids, *(key for candidate in candidates for key in candidate.evidence_ids if key in delivered),
@@ -127,6 +148,35 @@ def initial_queries(snapshot, task, enabled):
     return [query for query in queries if query.tool in enabled]
 
 
+def source_recovery_queries(snapshot, turn, catalog, allowed_paths, enabled):
+    """Retrieve missing model-named owners through the normal tools node.
+
+    A rejected conclusion is not evidence. These queries merely recover exact
+    indexed source that its chosen components/relationships require; they never
+    promote the rejected candidate or select new subjects from narrative text.
+    """
+    if "get_source_excerpt" not in enabled or turn.conclusion is None:
+        return []
+    result = turn.conclusion
+    wanted = set(result.components)
+    relationship_ids = set(result.relationship_ids)
+    for candidate in result.candidates:
+        wanted.update(candidate.components)
+        relationship_ids.update(candidate.relationship_ids)
+    for assessment in result.claim_assessments:
+        wanted.update(assessment.scope_paths)
+    for edge in catalog["examined_relationships"]:
+        if edge["id"] in relationship_ids:
+            wanted.update(path for path in (edge["source_path"], edge["target_path"]) if path)
+    files = {file.path: file for file in snapshot.files}
+    missing = sorted(wanted & set(allowed_paths) - set(catalog["source_evidence_by_component"]))
+    return [BoundaryToolQuery(tool="get_source_excerpt", arguments={
+        "path": path, "start_line": 1, "end_line": min(40, files[path].line_count)},
+        reason="Inspect missing indexed source explicitly named by the provisional conclusion; re-evaluate after retrieval.",
+        scope_expansion="The provisional conclusion names this indexed dependency owner; its source is still missing.")
+        for path in missing[:4] if path in files and files[path].line_count]
+
+
 def examined_relationships(snapshot, state):
     indexed = {item.id: item for item in snapshot.relationships}
     result = {}
@@ -203,11 +253,13 @@ def reference_errors(turn, code, catalog):
         elif code == "candidate_document_claim_mismatch" and subject_id != "conclusion":
             assessments = {item.claim_id: item for item in conclusion.claim_assessments}
             errors.append({"subject_id": subject_id, "field": "document_claim_ids",
+                "candidate_evidence_ids": subject.evidence_ids,
                 "claim_statuses": {key: assessments[key].status if key in assessments else "missing"
                                    for key in subject.document_claim_ids},
                 "contradicted_claim_evidence": {key: item.code_evidence_ids for key, item in assessments.items()
                                                if item.status == "contradicted"},
-                "rule": "Link only independently contradicted claims and cite their source. Permissions, supported and not_applicable assessments are not contradictions. Never change assessment status to repair a candidate."})
+                 "allowed_corrections": ["document_claim_ids", "evidence_ids"],
+                 "rule": "Patch this candidate's document_claim_ids to the independently contradicted claims it actually describes, and retain their delivered source in evidence_ids. Do not return the full narrative. Permissions, supported and not_applicable assessments are not contradictions. Never change assessment status to repair a candidate."})
         else:
             errors.append({"subject_id": subject_id, "code": code,
                 "current_references": {field: getattr(subject, field) for field in

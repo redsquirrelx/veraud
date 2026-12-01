@@ -61,11 +61,11 @@ def registered_investigators() -> dict[str, InvestigatorSpec]:
     parametrization_capability = InvestigatorCapability(
         id="reuse_parametrization_doc_driven",
         agent_name="ReuseParametrizationDocDrivenAgent",
-        capability="Plan source-supported opportunities to parametrize reusable behavior, with documentary context available.",
+        capability="Investigate source-supported opportunities to parametrize reusable behavior, with documentary context available.",
         problem_types=["parametrized reuse", "shared behavior parameters", "reusable implementation settings"],
         constraints=[
             "Documentary context is input context, not implementation evidence.",
-            "This investigator currently performs planning only; implementation evidence and findings are not produced.",
+            "Consolidated findings are provisional host lifts; they are not critical-review verdicts.",
         ],
     )
     parametrization_spec = InvestigatorSpec(
@@ -73,7 +73,7 @@ def registered_investigators() -> dict[str, InvestigatorSpec]:
         ReuseParametrizationDocDrivenRequest,
         ReuseParametrizationDocDrivenResult,
         parametrization_capability,
-        completed_reasons=(),
+        completed_reasons=("investigations_completed", "sufficient_evidence"),
     )
     specs = {
         capability.id: spec,

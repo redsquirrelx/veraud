@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from config.agents.catalog import describe_agent_config
+from config.agents.catalog import configuration_type, describe_agent_config
 
 from .agent_registry import UnknownAgentError
 
@@ -39,6 +39,9 @@ class AgentDetail(AgentDescriptor):
     input_schema: dict[str, Any] | None = None
     output_schema: dict[str, Any] | None = None
     configuration: dict[str, Any] | None = None
+    # Derived from the same effective config class the runtime uses. Display-only:
+    # publishing the full developer contract here would expose internal controls.
+    output_token_default: int | None = None
 
 
 class WorkflowSelection(BaseModel):
@@ -212,7 +215,13 @@ def describe_catalog_agent(service, agent_id: str) -> AgentDetail:
     descriptor = entries[agent_id]
     request, result = contracts[agent_id]
     schemas = service.describe_agent(agent_id) if "direct" in descriptor.execution_modes else {}
+    output_default = None
+    if descriptor.configuration_id:
+        configured = configuration_type(descriptor.configuration_id)()
+        value = getattr(configured, "max_output_tokens", None)
+        output_default = value if isinstance(value, int) else None
     return AgentDetail(**descriptor.model_dump(),
         input_schema=request.model_json_schema() if request else schemas.get("input_schema"),
         output_schema=result.model_json_schema() if result else schemas.get("output_schema"),
-        configuration=describe_agent_config(descriptor.configuration_id) if descriptor.configuration_id else None)
+        configuration=describe_agent_config(descriptor.configuration_id) if descriptor.configuration_id else None,
+        output_token_default=output_default)

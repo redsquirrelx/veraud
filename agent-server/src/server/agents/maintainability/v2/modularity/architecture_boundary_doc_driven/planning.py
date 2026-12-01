@@ -60,7 +60,7 @@ def _documentary_profile(task, documents):
     # interactions out of the bounded menu. An obligation is not a violation.
     restrictive_requirement = any(record.claim.constraint == "required" and (
         record.boundary_family != "dependency" or re.search(
-            r"\b(?:only|exclusively|never|must not|shall not|solo|solamente|únicamente|nunca)\b",
+            r"\b(?:never|must not|shall not|nunca|no debe[n]?)\b",
             record.claim.statement, re.IGNORECASE)) for record in records_)
     if "prohibited" in constraints or restrictive_requirement:
         normative = "strong"
@@ -73,6 +73,8 @@ def _documentary_profile(task, documents):
     bases = {record.mapping_basis for record in records_}
     if bases & {"corroborated", "exact"}:
         mapping_quality = "strong"
+    elif bases & {"inferred"}:
+        mapping_quality = "provisional"
     elif bases & {"ambiguous"}:
         mapping_quality = "weak"
     else:
@@ -128,8 +130,9 @@ def _documentary_profile(task, documents):
     global_partial = any(record.unresolved_references or record.unrepresented_paths for record in records_)
     if normative == "strong" and mapping_quality == "strong" and local_association:
         tier = "strong" if has_directed_relation and not local_partial else "moderate"
-    elif (normative == "moderate" and mapping_quality == "strong"
-            and local_association and has_directed_relation):
+    elif local_association and (
+            (normative == "moderate" and mapping_quality == "strong" and has_directed_relation)
+            or (normative in {"strong", "moderate"} and mapping_quality == "provisional")):
         tier = "moderate"
     else:
         tier = "weak"
@@ -151,7 +154,13 @@ def _rank_documentary_tasks(candidates, documents):
         if profile is None:
             updated.append(task)
             continue
-        if profile["tier"] == "strong":
+        if profile["tier"] == "strong" or (
+                profile["tier"] == "moderate" and profile["mapping_quality"] == "provisional"
+                and profile["normative"] == "strong" and profile["subject_clear"] and profile["has_directed_relation"]):
+            # An explicit restriction plus a concrete indexed interaction is a
+            # better investigation lead than a generic neutral component edge,
+            # even when ownership needs semantic verification. Priority is not
+            # a finding or a promotion of inferred mapping to exact ownership.
             priority = "high"
         elif profile["tier"] == "moderate":
             priority = "medium"
@@ -332,7 +341,7 @@ def planning_diagnostics(inventory, menu, selected, model_selected, *, maximum=1
         "documentation": documentary_diagnostics(inventory, menu, selected)}
 
 
-def prepare_planning(snapshot, request, *, limit, check, config=None, character_limit=150_000):
+def prepare_planning(snapshot, request, *, limit, check, config=None, character_limit=150_000, owner_mappings=None):
     """Keep source bodies, comments, narrative signals and normative guesses out."""
     check()
     config = config or BoundaryConfig()
@@ -585,7 +594,7 @@ def prepare_planning(snapshot, request, *, limit, check, config=None, character_
         snapshot, files, file_projects, seeds, config, check, character_limit)
     candidates.extend(integration_tasks)
     documentary_tasks, document_claims, documentary_status, documentary_limits = prepare_documentation(
-        snapshot, request, files, seeds, file_projects, check=check)
+        snapshot, request, files, seeds, file_projects, check=check, owner_mappings=owner_mappings)
     candidates.extend(documentary_tasks)
     limitations.extend(documentary_limits)
     limitations.append("Import absence does not exclude HTTP/RPC/WebSocket integration. Lightweight discovery supports literal clients/routes/listeners only; dynamic wiring, mounts and unscanned files remain unresolved.")

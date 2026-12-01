@@ -53,7 +53,9 @@ def build_workflow(service, managed, retrieval_budget, *, node_runner=run_node,
         graph.add_edge("discover_documents", "validate_and_finalize")
         return graph.compile()
 
-    add("plan_retrieval", plan_retrieval, model=managed, schema=RetrievalPlan)
+    maximize_diversity = getattr(getattr(managed, "limits", None), "maximize_claim_diversity", False)
+    add("plan_retrieval", plan_retrieval, model=managed, schema=RetrievalPlan,
+        maximize_claim_diversity=maximize_diversity)
     graph.add_conditional_edges(
         "discover_documents",
         discovery_router or (lambda state: "plan_retrieval" if state["document_discovery_status"] == "ready"
@@ -70,6 +72,7 @@ def build_workflow(service, managed, retrieval_budget, *, node_runner=run_node,
     )
     graph.add_conditional_edges("extract_knowledge", partial(
         route_after_extraction, trace=trace,
+        maximize_claim_diversity=maximize_diversity,
         max_iterations=getattr(getattr(managed, "limits", None), "max_iterations", None)),
                                {END: "validate_and_finalize", "plan_retrieval": "plan_retrieval"})
     return graph.compile()
