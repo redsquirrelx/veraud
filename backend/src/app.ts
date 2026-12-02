@@ -39,7 +39,7 @@ import { AgentExecutionService } from "./modules/agent-execution/agent-execution
 import { registerAgentExecutionRoutes } from "./modules/agent-execution/agent-execution.controller.js"
 import { ExecutionEventRepository, registerExecutionEventRoutes } from "./modules/agent-execution/execution-events.js"
 import { AiProviderRepository } from "./modules/ai-provider/ai-provider.repository.js"
-import { AiProviderService, SEEDED_AI_PROVIDERS } from "./modules/ai-provider/ai-provider.service.js"
+import { AiProviderService, SEEDED_AI_MODELS, SEEDED_AI_PROVIDERS } from "./modules/ai-provider/ai-provider.service.js"
 import { registerAiProviderRoutes } from "./modules/ai-provider/ai-provider.controller.js"
 import { registerSecurityScanRoutes, SecurityScanService } from "./modules/security-scan/security-scan.controller.js"
 import { AgentSettingsRepository } from "./modules/agent-settings/agent-settings.repository.js"
@@ -145,6 +145,7 @@ export async function buildApp(options: BuildAppOptions) {
   app.addHook("onClose", async () => { await agentExecutionService.stopAuditCancellations() })
   const aiProviderRepository = new AiProviderRepository(db)
   await aiProviderRepository.ensureSeeded(SEEDED_AI_PROVIDERS)
+  await aiProviderRepository.ensureModelsSeeded(SEEDED_AI_MODELS)
   const aiProviderService = new AiProviderService(aiProviderRepository)
 
   await registerOpenApi(app)

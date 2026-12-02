@@ -37,6 +37,7 @@ export interface AiProviderStore {
   countSettingsForModel(modelId: number): Promise<number>
   countSettingsForCredential(credentialId: number): Promise<number>
   ensureSeeded(names: Array<string>): Promise<void>
+  ensureModelsSeeded(modelsByProvider: Readonly<Record<string, readonly string[]>>): Promise<void>
 }
 
 export class AiProviderRepository implements AiProviderStore {
@@ -161,6 +162,22 @@ export class AiProviderRepository implements AiProviderStore {
       }
 
       await this.db.aiProvider.create({ data: { name } })
+    }
+  }
+
+  async ensureModelsSeeded(modelsByProvider: Readonly<Record<string, readonly string[]>>): Promise<void> {
+    for (const [providerName, modelNames] of Object.entries(modelsByProvider)) {
+      const provider = await this.db.aiProvider.findFirst({ where: { name: providerName } })
+      if (provider === null) {
+        throw new Error(`Cannot seed models: AI provider '${providerName}' does not exist`)
+      }
+
+      for (const name of modelNames) {
+        const existing = await this.db.aiModel.findFirst({ where: { aiProviderId: provider.id, name } })
+        if (existing === null) {
+          await this.db.aiModel.create({ data: { aiProviderId: provider.id, name } })
+        }
+      }
     }
   }
 }
