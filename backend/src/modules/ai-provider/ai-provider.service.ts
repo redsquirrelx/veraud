@@ -9,6 +9,9 @@ export class DuplicateAiError extends Error {}
 export class AiInUseError extends Error {}
 
 export const SEEDED_AI_PROVIDERS: Array<string> = ["OpenAI", "Anthropic", "Google", "Groq"]
+export const SEEDED_AI_MODELS: Readonly<Record<string, readonly string[]>> = {
+  Google: ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"],
+}
 
 export interface AiModelView {
   id: number

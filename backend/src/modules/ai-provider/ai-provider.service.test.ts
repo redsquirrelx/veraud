@@ -77,6 +77,7 @@ function makeStore(options: {
       return options.settingsForCredential ?? 0
     },
     async ensureSeeded(): Promise<void> {},
+    async ensureModelsSeeded(): Promise<void> {},
   }
 
   return { store, state, service: new AiProviderService(store) }

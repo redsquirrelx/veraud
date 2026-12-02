@@ -7,6 +7,8 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import type { AddressInfo } from "node:net"
 import { buildApp } from "../../app.js"
+import { AiProviderRepository } from "./ai-provider.repository.js"
+import { SEEDED_AI_MODELS } from "./ai-provider.service.js"
 import { auditResponseSerialization } from "../../tests/helpers/responseSerializationAudit.js"
 
 const backendRoot = fileURLToPath(new URL("../../../", import.meta.url))
@@ -29,14 +31,17 @@ const noopRunner = {
 describe("ai providers API", () => {
   let baseUrl = ""
   let close = async () => {}
+  let db: Awaited<ReturnType<typeof buildApp>>["db"]
 
   before(async () => {
-    const { app, db } = await buildApp({
+    const built = await buildApp({
       databaseUrl: freshDatabase(),
       workspaceDir: mkdtempSync(join(tmpdir(), "veraud-ai-ws-")),
       silent: true,
       makeRunner: () => noopRunner,
     })
+    const { app } = built
+    db = built.db
 
     auditResponseSerialization(app)
     await app.listen({ port: 0, host: "127.0.0.1" })
@@ -60,6 +65,29 @@ describe("ai providers API", () => {
 
     assert.equal(response.status, 200)
     assert.deepEqual(providers.map((provider) => provider.name), ["Anthropic", "Google", "Groq", "OpenAI"])
+  })
+
+  it("seeds both Gemini Flash Lite models under Google and remains idempotent", async () => {
+    const providers = await (await fetch(`${baseUrl}/api/ai-providers`)).json() as Array<{
+      id: number
+      name: string
+      models: Array<{ id: number; name: string }>
+    }>
+    const google = providers.find((provider) => provider.name === "Google")
+    assert.ok(google)
+    assert.deepEqual(google.models.map((model) => model.name), ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"])
+
+    const seededModelIds = google.models.map((model) => model.id)
+    await db.aiModel.create({ data: { aiProviderId: google.id, name: "custom-google-model" } })
+    await new AiProviderRepository(db).ensureModelsSeeded(SEEDED_AI_MODELS)
+
+    const models = await db.aiModel.findMany({ where: { aiProviderId: google.id }, orderBy: { name: "asc" } })
+    assert.deepEqual(models.map((model) => model.name), [
+      "custom-google-model",
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite",
+    ])
+    assert.deepEqual(models.filter((model) => model.name.startsWith("gemini-")).map((model) => model.id), seededModelIds)
   })
 
   it("allows browser deletes through CORS", async () => {
