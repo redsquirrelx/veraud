@@ -17,7 +17,12 @@ from pathlib import Path
 from ..sast_scanner.agent import SASTScannerAgent
 from ..sca_dependency.agent import SCADependencyAgent
 from ..secret_scanner.agent import SecretScannerAgent
-from ..security_verifier.agent import NOT_VERIFIED, PERSISTS, RESOLVED, SecurityVerifierAgent
+from ..security_verifier.agent import (
+    NOT_VERIFIED,
+    PERSISTS,
+    RESOLVED,
+    SecurityVerifierAgent,
+)
 
 BENCHMARK = Path(__file__).parent / "benchmark"
 
@@ -182,42 +187,65 @@ SCENARIOS = [
 ]
 
 
-def run_reviewer(root: Path, cases: list[dict], found: dict):
-    """Re-ejecuta el reviewer sobre cada hallazgo tras aplicar cada variante del código."""
+def reviewed_cases(cases, found):
+    """Casos con hallazgos y con las tres variantes; devuelve (casos, hallazgos en orden, caso de cada hallazgo)."""
+    selected = [c for c in cases if found.get(c["id"]) and all(
+        (BENCHMARK / c["id"] / v).is_dir() for v, _, _ in SCENARIOS)]
+    findings = [f for c in selected for f in found[c["id"]]]
+    owners = [c["id"] for c in selected for _ in found[c["id"]]]
+    return selected, findings, owners
+
+
+def run_reviewer(root: Path, cases: list[dict], found: dict, seed_path: Path):
+    """Escenario A crea la semilla sobre el código original (genera y ejecuta las pruebas).
+    B y C aplican los parches y reverifican partiendo de una copia de esa semilla."""
     reviewer = SecurityVerifierAgent(target_repo_path=str(root))
+    selected, findings, owners = reviewed_cases(cases, found)
     results = []
     for variant, expected, label in SCENARIOS:
-        started = time.perf_counter()
-        rows = []
-        for case in cases:
-            findings = found.get(case["id"]) or []
-            if not findings or not (BENCHMARK / case["id"] / variant).is_dir():
-                continue
+        for case in selected:
             place(root, case, variant)
-            for review in reviewer.review_all_findings(findings)["findings_status"]:
-                rows.append({"case": case["id"], "review": review, "expected": expected,
-                             "correct": review["status"] == expected})
+        started = time.perf_counter()
+        if variant == "vulnerable":
+            report = reviewer.create_seed(findings, seed_path)
+            baseline = seed_path.read_text(encoding="utf-8")
+        else:
+            seed_path.write_text(baseline, encoding="utf-8")  # cada escenario parte de la semilla original
+            report = reviewer.review_from_seed(seed_path)
+        rows = [{"case": owner, "review": review, "expected": expected, "correct": review["status"] == expected}
+                for owner, review in zip(owners, report["findings_status"])]
         results.append({"variant": variant, "label": label, "expected": expected, "rows": rows,
                         "seconds": time.perf_counter() - started})
-        for case in cases:  # restaurar el código original antes del siguiente escenario
-            if (BENCHMARK / case["id"] / "vulnerable").is_dir():
-                place(root, case, "vulnerable")
+    for case in selected:  # restaurar el código original
+        place(root, case, "vulnerable")
+    seed_path.write_text(baseline, encoding="utf-8")
     return results
+
+
+def method_label(review):
+    evidence = review["evidence"]
+    if evidence.get("method") == "generated_test":
+        return f"Prueba pytest ({evidence['test_kind']})"
+    if evidence.get("generated_test"):
+        return "Reescaneo (respaldo)"
+    return {"sandbox_rescan": "Reescaneo SAST", "seed_unchanged": "Semilla (sin cambios)"}.get(
+        evidence.get("method"), evidence.get("method", "—"))
 
 
 def show_part1(results, found):
     total = sum(len(v) for v in found.values())
     title("SecurityVerifierAgent · Reviewer de hallazgos de seguridad",
-          f"Re-ejecuta el escáner en sandbox y decide si cada hallazgo PERSISTE o fue RESUELTO · "
+          "Genera una prueba pytest por hallazgo, la ejecuta en sandbox y decide si PERSISTE o fue RESUELTO · "
           f"{total} hallazgos de partida · 0 llamadas a modelos (0 tokens)")
     for scenario in results:
         rows = []
         for row in scenario["rows"]:
             review = row["review"]
             rows.append((row["case"], f"{review['file_path']}:{review['line_number']}", review["rule_id"],
-                         status_label(row["expected"]), status_label(review["status"]), check(row["correct"]),
-                         review["justification"]))
-        table(scenario["label"], ["Caso", "Ubicación", "Regla", "Esperado", "Reviewer", "", "Justificación"], rows)
+                         method_label(review), status_label(row["expected"]), status_label(review["status"]),
+                         check(row["correct"]), review["justification"]))
+        table(scenario["label"], ["Caso", "Ubicación", "Regla", "Verificación", "Esperado", "Reviewer", "",
+                                  "Justificación"], rows)
 
     title("Resumen del Reviewer por escenario")
     rows = []
@@ -236,11 +264,109 @@ def show_part1(results, found):
                 r["review"]["justification"]) for s in results for r in s["rows"] if not r["correct"]])
 
 
+# ----------------------------------------------------------------- parte 3
+SEED_PATCHED = ("V01", "V05", "V11")  # casos que se corrigen antes de la reverificación con semilla
+
+
+def readable_test(code: str) -> str:
+    """Docstring y cuerpo de la prueba; omite las utilidades comunes de carga del módulo."""
+    docstring_end = code.index('"""', 3) + 3
+    body_start = code.index("\n\n\n", code.index("def load_target"))
+    return (code[:docstring_end] + "\n\n# … utilidades comunes: stub de dependencias ausentes y load_target() …"
+            + code[body_start:].rstrip() + "\n")
+
+
+def run_part3(root: Path, cases: list[dict], found: dict, seed_path: Path, export: Path | None):
+    reviewer = SecurityVerifierAgent(target_repo_path=str(root))
+    selected, findings, owners = reviewed_cases(cases, found)
+    started = time.perf_counter()
+    baseline = reviewer.create_seed(findings, seed_path)
+    baseline_seconds = time.perf_counter() - started
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+
+    title("Pruebas generadas por el SecurityVerifierAgent",
+          "Plantillas deterministas (sin LLM) → archivos pytest de integración / caja negra que ejercitan el código real")
+    shown = set()
+    for owner, entry in zip(owners, seed["entries"]):
+        test = entry["test"]
+        family = entry["finding"]["rule_id"].split("-")[0]  # SQLI, DESER, SEC, CVE: un ejemplo por familia
+        if not test or family in shown:
+            continue
+        shown.add(family)
+        caption = f"{owner} · {entry['finding']['rule_id']} · prueba de {test['kind']} · {test['target']}"
+        if console:
+            from rich.syntax import Syntax
+            console.print(Panel(Syntax(readable_test(test["code"]), "python", line_numbers=True, word_wrap=True),
+                                title=caption, title_align="left", border_style="green", expand=False))
+        else:
+            print(f"\n--- {caption}\n{readable_test(test['code'])}")
+
+    title("Ejecución de las pruebas en sandbox (código original)",
+          "pytest en subproceso aislado: copia temporal, tiempo límite, entorno sin credenciales · "
+          "FALLA = el defecto se reproduce")
+    rows = []
+    for owner, review in zip(owners, baseline["findings_status"]):
+        evidence = review["evidence"]
+        if evidence.get("method") == "generated_test":
+            rows.append((owner, review["rule_id"], evidence["test_kind"], evidence["command"],
+                         evidence["outcome"].upper(), status_label(review["status"]), f"{evidence['seconds']:.2f} s"))
+        else:
+            rows.append((owner, review["rule_id"], "—", "reescaneo SAST (sin plantilla para el lenguaje)", "—",
+                         status_label(review["status"]), "—"))
+    table("", ["Caso", "Regla", "Tipo de prueba", "Comando", "Resultado pytest", "Estado", "Duración (prom. lote)"],
+          rows)
+    sample = next(r for r in baseline["findings_status"] if r["evidence"].get("method") == "generated_test")
+    if console:
+        console.print(Panel(sample["evidence"]["output"], title=f"Salida de pytest · {sample['finding_id']} "
+                            f"({sample['file_path']})", title_align="left", border_style="red"))
+
+    title("Reverificación incremental con semilla",
+          f"Se corrigen solo {', '.join(SEED_PATCHED)}; el reviewer parte de la semilla y no vuelve a escanear el repositorio")
+    for case in selected:
+        if case["id"] in SEED_PATCHED:
+            place(root, case, "patch_ok")
+    started = time.perf_counter()
+    report = reviewer.review_from_seed(seed_path)
+    incremental_seconds = time.perf_counter() - started
+    rows = []
+    for owner, review in zip(owners, report["findings_status"]):
+        reused = review["evidence"].get("method") == "seed_unchanged"
+        rows.append((owner, review["file_path"], "No" if reused else "Sí",
+                     "Reutilizado de la semilla" if reused else "Prueba re-ejecutada", status_label(review["status"]),
+                     review["justification"]))
+    table("", ["Caso", "Archivo", "¿Cambió?", "Acción", "Estado", "Justificación"], rows)
+    summary = report["summary"]
+    table("Resumen de la reverificación", ["Hallazgos", "Reutilizados", "Re-ejecutados", "Resueltos", "Persisten",
+                                           "Tiempo (completa)", "Tiempo (con semilla)"],
+          [(summary["total_findings_reviewed"], summary["reused_from_seed"], summary["re_executed"],
+            summary["resolved"], summary["persisting"], f"{baseline_seconds:.2f} s", f"{incremental_seconds:.2f} s")])
+    entry = json.loads(seed_path.read_text(encoding="utf-8"))["entries"][0]
+    excerpt = {**entry, "test": {**entry["test"], "code": entry["test"]["code"][:160] + " …"}}
+    if console:
+        from rich.syntax import Syntax
+        console.print(Panel(Syntax(json.dumps(excerpt, indent=2, ensure_ascii=False), "json", word_wrap=True),
+                            title="Extracto de la semilla (verification-seed.json)", title_align="left",
+                            border_style="cyan"))
+
+    if export:
+        export.mkdir(parents=True, exist_ok=True)
+        (export / "tests").mkdir(exist_ok=True)
+        for owner, entry in zip(owners, json.loads(seed_path.read_text(encoding="utf-8"))["entries"]):
+            if entry["test"]:
+                name = f"test_{owner}_{entry['finding']['rule_id'].lower().replace('-', '_')}.py"
+                (export / "tests" / name).write_text(entry["test"]["code"], encoding="utf-8")
+        shutil.copyfile(seed_path, export / "verification-seed.json")
+        print(f"\nSuite exportada en: {export.resolve()}")
+
+
 # ----------------------------------------------------------------- main
 def main():
     parser = argparse.ArgumentParser(description="Corrida y métricas del módulo de seguridad")
-    parser.add_argument("--parte", choices=["1", "2"], default="1",
-                        help="1 = Reviewer de hallazgos · 2 = Benchmark y corrida del pipeline")
+    parser.add_argument("--parte", choices=["1", "2", "3"], default="1",
+                        help="1 = Reviewer de hallazgos · 2 = Benchmark y corrida del pipeline · "
+                             "3 = Pruebas generadas, sandbox y semilla")
+    parser.add_argument("--exportar", type=Path, default=None,
+                        help="(parte 3) carpeta donde guardar las pruebas generadas y la semilla")
     args = parser.parse_args()
 
     cases = load_cases()
@@ -250,9 +376,11 @@ def main():
             place(root, case, "vulnerable" if case["vulnerable"] else "safe")
         found, timing = scan(root, cases)
         if args.parte == "1":
-            show_part1(run_reviewer(root, cases, found), found)
+            show_part1(run_reviewer(root, cases, found, root / "verification-seed.json"), found)
         elif args.parte == "2":
             show_part2(cases, found, timing)
+        else:
+            run_part3(root, cases, found, root / "verification-seed.json", args.exportar)
 
 
 if __name__ == "__main__":
