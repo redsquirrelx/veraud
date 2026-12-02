@@ -103,7 +103,7 @@ describe("audit findings list", () => {
 
   it.each([
     ["inconclusive", "Inconclusive", "warning"], ["discarded", "Discarded", "neutral"], ["unreviewed", "Unreviewed", "neutral"], ["pending_review", "pending review", "neutral"],
-  ])("does not mark the reported %s validation status as verified", (status, label, tone) => {
+  ])("does not mark the reported %s validation status as verified", (status) => {
     render(<QualityAuditFindings findings={[{ ...finding("S1", "security"), subcharacteristic: "custom_dimension", verification_status: status }]}
       renderDetails={renderDetails} />)
     expect(screen.queryByText(/Validation:/)).not.toBeInTheDocument()
