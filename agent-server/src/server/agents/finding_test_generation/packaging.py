@@ -1,24 +1,12 @@
-"""Build the portable Verification Suite ZIP (`.tallercito/` layout).
+"""Export generated verification sources and metadata to a result directory.
 
-Deterministic and offline: no LLM, no network access, no dependency on the
-audited repository's own build. The ZIP roots exactly one folder,
-``.tallercito/``, designed to be extracted at the repository root.
+The verification-suite composition owns portable layout and ZIP creation.
 """
 
 import json
-import shutil
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
-
-from server.runtimes.verification.zip_pack import (
-    SUITE_ROOT_NAME,
-    TEMPLATES_DIR,
-    copy_templates,
-    stage_suite_root,
-    try_uv_lock,
-    write_suite_zip,
-)
 
 from .schemas import (
     AuditDocument,
@@ -31,7 +19,7 @@ from .test_templates import render_helper, render_test_file
 
 GENERATOR_VERSION = "prototype-0.1"
 
-__all__ = ["SUITE_ROOT_NAME", "TEMPLATES_DIR", "build_suite"]
+__all__ = ["build_suite"]
 
 
 def _documentary_digest(document: AuditDocument) -> list[dict]:
@@ -269,81 +257,64 @@ def build_suite(
     specs: list[VerificationSpec],
     validation_records: list[ValidationRecord],
     limitations: list[str],
-    output_zip: Path,
+    output_dir: Path,
     test_contents: dict[str, str] | None = None,
     generation_sources: dict[str, str] | None = None,
 ) -> tuple[VerificationSuiteManifest, Path]:
-    output_zip = Path(output_zip)
-    output_zip.parent.mkdir(parents=True, exist_ok=True)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=False)
+    (output_dir / "tests").mkdir()
+    (output_dir / "docs").mkdir()
     suite_id = f"audit-{document.audit_id}-{uuid.uuid4().hex[:8]}"
+    test_files = []
+    for spec in specs:
+        content = (test_contents or {}).get(spec.verification_id)
+        test_files.append((spec.test_path, content) if content is not None else render_test_file(spec))
+    has_python = any(spec.language == "python" for spec in specs)
+    has_node = any(spec.language != "python" for spec in specs)
+    helpers = [render_helper("python") for _ in [None] if has_python] + [render_helper("typescript") for _ in [None] if has_node]
+    for name, content in (*helpers, *test_files):
+        target = output_dir / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
 
-    stage, root = stage_suite_root()
-    try:
-        # Portable launcher scripts and runner come from maintained templates.
-        copy_templates(root, readme_replacements={
-            "__AUDIT_ID__": str(document.audit_id),
-            "__SOURCE_COMMIT__": document.commit_hash,
-        })
-
-        # Resolve the suite lock at packaging time when possible; never ship a fake one.
-        if any(spec.language != "python" for spec in specs) and not any(spec.language == "python" for spec in specs):
-            lock_limitation = None
-        else:
-            lock_limitation = try_uv_lock(root)
-        if lock_limitation:
-            limitations = [*limitations, lock_limitation]
-
-        test_files = []
-        for spec in specs:
-            content = (test_contents or {}).get(spec.verification_id)
-            test_files.append((spec.test_path, content) if content is not None else render_test_file(spec))
-        has_python = any(spec.language == "python" for spec in specs)
-        has_node = any(spec.language != "python" for spec in specs)
-        helpers = [render_helper("python") for _ in [None] if has_python] + [render_helper("typescript") for _ in [None] if has_node]
-        for name, content in (*helpers, *test_files):
-            (root / name).write_text(content, encoding="utf-8")
-
-        records_by_id = {record.verification_id: record for record in validation_records}
-        sources = dict(generation_sources or {})
-        verifications = [
-            ManifestVerification(
-                finding_id=spec.finding_id,
-                verification_id=spec.verification_id,
-                test_path=spec.test_path,
-                test_name=spec.test_name,
-                strategy=spec.strategy,
-                covered_property=spec.property,
-                target_components=spec.target_components,
-                document_claim_ids=spec.rule_source.document_claim_ids,
-                rule_id=spec.rule_kind,
-                rule_params=spec.rule_params,
-                generated_by=sources.get(spec.verification_id),
-                generation_status=records_by_id.get(spec.verification_id, ValidationRecord(verification_id=spec.verification_id, status="generated")).status,
-                coverage_limitations=spec.limits,
-                language=spec.language,
-                framework="vitest" if spec.language != "python" else "pytest",
-            )
-            for spec in specs
-        ]
-        suite_language = ("mixed" if has_python and has_node else "python") if has_python else ("node" if has_node else "python")
-        runner_language = "mixed" if has_python and has_node else suite_language
-
-        manifest = VerificationSuiteManifest(
-            audit_id=document.audit_id,
-            source_commit=document.commit_hash,
-            suite_id=suite_id,
-            generator_version=GENERATOR_VERSION,
-            documentary_references=_documentary_digest(document),
-            verifications=verifications,
-            limitations=limitations,
-            project_language=suite_language,
-            runner=runner_language,
+    records_by_id = {record.verification_id: record for record in validation_records}
+    sources = dict(generation_sources or {})
+    verifications = [
+        ManifestVerification(
+            finding_id=spec.finding_id,
+            verification_id=spec.verification_id,
+            test_path=spec.test_path,
+            test_name=spec.test_name,
+            strategy=spec.strategy,
+            covered_property=spec.property,
+            target_components=spec.target_components,
+            document_claim_ids=spec.rule_source.document_claim_ids,
+            rule_id=spec.rule_kind,
+            rule_params=spec.rule_params,
+            generated_by=sources.get(spec.verification_id),
+            generation_status=records_by_id.get(spec.verification_id, ValidationRecord(verification_id=spec.verification_id, status="generated")).status,
+            coverage_limitations=spec.limits,
+            language=spec.language,
+            framework="vitest" if spec.language != "python" else "pytest",
         )
-        (root / "manifest.json").write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
-        (root / "docs" / "verification-report.md").write_text(
-            _report_markdown(document, specs, manifest), encoding="utf-8")
-        # results/ is written when the developer runs the suite; it is not part of the ZIP.
-        write_suite_zip(stage, root, output_zip)
-        return manifest, output_zip
-    finally:
-        shutil.rmtree(stage, ignore_errors=True)
+        for spec in specs
+    ]
+    suite_language = ("mixed" if has_python and has_node else "python") if has_python else ("node" if has_node else "python")
+    runner_language = "mixed" if has_python and has_node else suite_language
+
+    manifest = VerificationSuiteManifest(
+        audit_id=document.audit_id,
+        source_commit=document.commit_hash,
+        suite_id=suite_id,
+        generator_version=GENERATOR_VERSION,
+        documentary_references=_documentary_digest(document),
+        verifications=verifications,
+        limitations=limitations,
+        project_language=suite_language,
+        runner=runner_language,
+    )
+    (output_dir / "manifest.json").write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    (output_dir / "docs" / "verification-report.md").write_text(
+        _report_markdown(document, specs, manifest), encoding="utf-8")
+    return manifest, output_dir

@@ -57,7 +57,9 @@ def test_null_sandbox_blocks_execution_but_packages(tmp_path):
     assert result.ok is True
     assert result.validation_status == "environment_blocked"
     assert any("Local execution is disabled" in limitation for limitation in result.limitations)
-    assert result.output_zip and Path(result.output_zip).is_file()
+    assert result.output_dir and (Path(result.output_dir) / "manifest.json").is_file()
+    assert Path(result.output_dir).name.startswith("finding-test-")
+    assert not list(Path(result.output_dir).glob("*.zip"))
     # The audited repository is untouched by the blocked run.
     assert not (repo / ".tallercito").exists()
 

@@ -102,6 +102,30 @@ class TestResolveModelSettings:
         with pytest.raises(InvalidConfigError, match="model.name is required"):
             service.resolve_model_settings("orientation", ExecutionConfig())
 
+    def test_explicit_config_works_without_development_defaults(self, monkeypatch):
+        from server.app import execution_service
+
+        monkeypatch.setattr(execution_service, "default_model_configuration", dict)
+        service = AgentExecutionService(
+            tracing_backend=NoOpTracingBackend(), callbacks_factory=lambda: None
+        )
+        settings, credentials, timeout = service.resolve_model_settings(
+            "orientation", _config()
+        )
+        assert (settings.provider, settings.name) == ("openrouter", "org/model")
+        assert credentials.api_key == "test-key"
+        assert timeout == 60
+
+    def test_missing_development_defaults_still_reject_incomplete_config(self, monkeypatch):
+        from server.app import execution_service
+
+        monkeypatch.setattr(execution_service, "default_model_configuration", dict)
+        service = AgentExecutionService(
+            tracing_backend=NoOpTracingBackend(), callbacks_factory=lambda: None
+        )
+        with pytest.raises(InvalidConfigError, match="model.name is required"):
+            service.resolve_model_settings("orientation", ExecutionConfig())
+
 
 class TestWorkspaceGuard:
     def test_root_outside_workspace_is_422(self, monkeypatch):

@@ -255,7 +255,7 @@ def _circular_import_test(spec: VerificationSpec) -> str:
         + 'import fs from "node:fs";\n'
         + 'import path from "node:path";\n\n'
         + f"it({json.dumps(spec.test_name)}, () => {{\n"
-        + f"  const root = path.resolve(process.env.TALLERCITO_REPO_ROOT ?? '.');\n"
+        + "  const root = path.resolve(process.env.TALLERCITO_REPO_ROOT ?? '.');\n"
         + f"  const entries = fs.readdirSync(path.join(root, {quoted}), {{ withFileTypes: true }});\n"
         + "  const target = entries.filter((entry) => /\\.(ts|tsx|mts|js|jsx|mjs|cjs)$/.test(entry.name)).map((entry) => entry.name);\n"
         + "  expect(target.length, 'Scope must contain TypeScript/JavaScript sources to analyze').toBeGreaterThanOrEqual(0);\n"

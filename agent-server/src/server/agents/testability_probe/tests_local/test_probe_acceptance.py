@@ -1,7 +1,6 @@
 """Acceptance tests for the TestabilityProbeAgent (offline, scripted LLM)."""
 
 import json
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -29,6 +28,23 @@ def _repo_and_findings(tmp_path: Path):
     repo = make_repo(tmp_path / "repo")
     findings = make_findings(tmp_path / "findings.json")
     return repo, findings
+
+
+def _compose_artifact_zip(result, tmp_path):
+    from server.runtimes.verification.merge import (
+        compose_suite_zip,
+        load_agent_directory,
+    )
+
+    artifact = load_agent_directory(result.output_dir, "testability_probe", limitations=result.limitations)
+    groups = {entry["finding_id"]: "testability" for entry in artifact.manifest["verifications"]}
+    categories = {f"testability_probe:{entry['test_path']}": {"category": "unclassified"}
+                  for entry in artifact.manifest["verifications"]}
+    destination = tmp_path / "verification-suite.zip"
+    compose_suite_zip(destination, [artifact], audit_id=artifact.manifest["audit_id"],
+                      source_commit=artifact.manifest["source_commit"],
+                      verification_groups=groups, classifications=categories)
+    return destination
 
 
 def test_readme_loads():
@@ -84,9 +100,10 @@ def test_empty_findings_finish_validly(tmp_path):
     assert result.termination_reason == "no_findings"
     assert result.total_findings == 0
     assert result.verifications == []
-    assert result.output_zip and Path(result.output_zip).is_file()
-    with zipfile.ZipFile(result.output_zip) as archive:
-        manifest = json.loads(archive.read(".tallercito/manifest.json"))
+    assert result.output_dir and Path(result.output_dir).is_dir()
+    assert Path(result.output_dir).name.startswith("testability-probe-")
+    assert not list(Path(result.output_dir).glob("*.zip"))
+    manifest = json.loads((Path(result.output_dir) / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["verifications"] == []
     assert manifest["generator"] == "testability-probe"
 
@@ -103,22 +120,22 @@ def test_scripted_end_to_end_red_violation(tmp_path):
                            architecture_context_path=None, output_path=str(tmp_path / "out"))
     result = agent.run_sync(request)
     assert result.ok
-    assert result.termination_reason == "suite_packaged"
+    assert result.termination_reason == "artifacts_exported"
     assert len(result.verifications) == 1
     verdict = result.verifications[0]
     assert verdict.outcome == "violation_present"
     assert result.validation_records[0].status == "validated_red"
-    assert result.output_zip and Path(result.output_zip).is_file()
-    with zipfile.ZipFile(result.output_zip) as archive:
-        manifest = json.loads(archive.read(".tallercito/manifest.json"))
-        tests = [name for name in archive.namelist() if name.startswith(".tallercito/tests/")]
+    assert result.output_dir and Path(result.output_dir).is_dir()
+    artifact_root = Path(result.output_dir)
+    manifest = json.loads((artifact_root / "manifest.json").read_text(encoding="utf-8"))
+    tests = [path.relative_to(artifact_root).as_posix() for path in (artifact_root / "tests").rglob("*") if path.is_file()]
     assert len(manifest["verifications"]) == 1
     verification = manifest["verifications"][0]
     assert verification["finding_id"] == "barrier:clock-1"
     assert verification["generation_status"] == "validated_red"
     assert verification["language"] == "python"
     assert verification["framework"] == "pytest"
-    assert tests == [verification["test_path"].replace("/", "/")] or tests == [f".tallercito/{verification['test_path']}"]
+    assert tests == [verification["test_path"]]
 
 
 def test_technical_failure_is_repaired_once_then_kept(tmp_path):
@@ -156,10 +173,10 @@ def test_trivial_test_is_rejected_without_execution(tmp_path):
     assert result.ok
     assert result.verifications[0].outcome == "invalid_test"
     assert result.validation_records[0].status == "invalid"
-    with zipfile.ZipFile(result.output_zip) as archive:
-        manifest = json.loads(archive.read(".tallercito/manifest.json"))
-        assert len(manifest["verifications"]) == 1
-        assert archive.read(".tallercito/" + manifest["verifications"][0]["test_path"]).decode().splitlines() == trivial.splitlines()
+    artifact_root = Path(result.output_dir)
+    manifest = json.loads((artifact_root / "manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest["verifications"]) == 1
+    assert (artifact_root / manifest["verifications"][0]["test_path"]).read_text(encoding="utf-8").splitlines() == trivial.splitlines()
 
 
 @pytest.mark.parametrize("initial,classification", [
@@ -183,9 +200,8 @@ def test_presence_oracle_is_repaired_and_history_preserved(tmp_path, initial, cl
     candidates = json.loads((output / "candidates.json").read_text(encoding="utf-8"))
     assert candidates[0]["history"][0]["content"] == initial
     assert candidates[0]["history"][0]["classification"] == classification
-    with zipfile.ZipFile(result.output_zip) as archive:
-        manifest = json.loads(archive.read(".tallercito/manifest.json"))
-        assert manifest["verifications"][0]["generation_status"] == "validated_red"
+    manifest = json.loads((Path(result.output_dir) / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["verifications"][0]["generation_status"] == "validated_red"
 
 
 def test_repaired_oracle_passes_corrected_control_without_llm(tmp_path):
@@ -206,8 +222,9 @@ def test_repaired_oracle_passes_corrected_control_without_llm(tmp_path):
         green_control_dir=str(green)))
     assert result.validation_records[0].status == "validated_red_green"
     calls_before = len(llm.calls)
-    red_report = validate_zip(Path(result.output_zip), repo, green, config)
-    green_report = validate_zip(Path(result.output_zip), green, None, config)
+    final_zip = _compose_artifact_zip(result, tmp_path)
+    red_report = validate_zip(final_zip, repo, green, config)
+    green_report = validate_zip(final_zip, green, None, config)
     assert red_report["verifications"][0]["status"] == "VIOLATION_PRESENT"
     assert red_report["verifications"][0]["validated_red_green"] is True
     assert green_report["verifications"][0]["status"] == "VERIFIED_FIXED"
@@ -246,11 +263,12 @@ def test_packaged_suite_executes_without_llm(tmp_path):
     request = ProbeRequest(findings_path=str(findings), repo_path=str(repo),
                            architecture_context_path=None, output_path=str(tmp_path / "out"))
     result = agent.run_sync(request)
-    assert result.output_zip
+    assert result.output_dir
 
     from server.agents.testability_probe.validate import validate_zip
 
-    report = validate_zip(Path(result.output_zip), Path(repo), None,
+    final_zip = _compose_artifact_zip(result, tmp_path)
+    report = validate_zip(final_zip, Path(repo), None,
                           TestabilityProbeConfig(), target_commit=None)
     entries = report["verifications"]
     assert len(entries) == 1
@@ -282,4 +300,4 @@ def test_input_invalid_never_packages(tmp_path):
     result = agent.run_sync(request)
     assert not result.ok
     assert result.termination_reason == "input_invalid"
-    assert result.output_zip is None
+    assert result.output_dir is None

@@ -2,7 +2,26 @@
 
 Veraud te ayuda a revisar la calidad de un repositorio a partir de una revisión concreta: una rama y un commit. Esta guía está pensada para quien está empezando: explica qué ves en pantalla y qué puedes hacer en cada paso, sin entrar en detalles técnicos.
 
-Los textos entre comillas (« ») son etiquetas, botones o mensajes tal como aparecen en la interfaz en español.
+Los textos entre comillas (« ») son etiquetas, botones o mensajes tal como aparecen en la interfaz en español. Las capturas proceden de una instalación de prueba con datos sintéticos; las encontrarás también dentro de la aplicación, en **Manual de usuario**.
+
+## Puntos clave
+
+Antes de empezar, diez ideas que conviene tener presentes:
+
+1. **«Analizar» comprueba el acceso antes de trabajar**: verifica el modelo y la credencial de Architecture Context, genera o reutiliza el grafo estructural y después ejecuta el agente. Si no hay configuración válida, **no se genera el grafo**.
+2. Si «Analizar» se detiene al verificar, configura la tarjeta **Contexto arquitectónico** en **Configuración → Agentes** (o en **Auditoría**, según tu instalación), pulsa **Verificar acceso** y vuelve a intentarlo.
+3. **«Completada» no significa «todo documentado»**; **«Cubierta» no evalúa el cumplimiento** de la arquitectura.
+4. **«Parcial» no es un fracaso**: se conservan los resultados útiles. Revisa **Incidentes** y **Cronología**.
+5. **Crear o descargar una suite no ejecuta pruebas**; ejecutarla no la regenera; una prueba aprobada no confirma por sí sola una corrección.
+6. Una auditoría siempre se aplica a una **rama y un commit concretos**: comprueba la cabecera antes de lanzarla.
+7. **Clon superficial** descarga solo la versión más reciente: desmárcalo en el siguiente registro si necesitas historial.
+8. Los **cambios de configuración** solo afectan a ejecuciones nuevas; cada auditoría conserva la suya.
+9. **Eliminar un proyecto es irreversible**: hay que escribir el nombre completo `propietario/repositorio`.
+10. Los hallazgos **inconclusos** y **descartados** no son defectos confirmados: son pistas que requieren tu criterio.
+
+![Flujo de «Analizar»: verificar acceso, generar grafo y extraer contexto](../frontend/public/manual/flujo-analizar.svg)
+
+*Figura 1. «Analizar» comprueba el acceso antes de crear el grafo.*
 
 ## Índice
 
@@ -60,6 +79,10 @@ Si el registro termina bien verás una notificación de éxito y el proyecto apa
 
 > No pongas credenciales en la URL: solo se acepta la dirección del repositorio.
 
+![Pantalla de inicio con el campo Repository URL y el botón Registrar proyecto](../frontend/public/manual/registro.png)
+
+*Figura 2. Registro de un repositorio desde la pantalla de inicio.*
+
 ---
 
 ## 3. La lista de proyectos y las tareas
@@ -75,6 +98,10 @@ La lista muestra el número de proyectos registrados y te permite:
 - Pasar de página: se muestran 10 proyectos por página y, al cambiar un filtro, vuelves a la primera.
 
 Si aún no has registrado nada verás *Aún no hay proyectos*.
+
+![Lista de proyectos con búsqueda, filtros y panel de tareas](../frontend/public/manual/proyectos.png)
+
+*Figura 3. Lista de proyectos y panel de tareas.*
 
 ### El panel de tareas
 
@@ -94,7 +121,13 @@ Las notificaciones aparecen sobre el panel, se retiran solas, se pausan al pasar
 Al pulsar **Inspeccionar** se abre la página de detalle. La cabecera muestra el nombre del repositorio, la rama y el commit (`En {rama} en {hash}`), además de dos acciones:
 
 - **Sincronizar**: actualiza la copia local desde el remoto. Muestra *Sincronizando* mientras corre y avisa al terminar.
-- **Analizar**: prepara la arquitectura y habilita las perspectivas del proyecto. Muestra *Analizando* mientras está en curso.
+- **Analizar**: comprueba primero el modelo y la credencial de Architecture Context, genera o reutiliza el grafo estructural y, solo después, extrae el contexto. Muestra *Analizando* mientras está en curso y habilita las perspectivas del proyecto.
+
+> **Importante:** si no hay un modelo y credencial válidos para Architecture Context, el análisis se detiene **antes de generar el grafo** y aparece un mensaje que indica dónde configurarlos. No se crea ninguna tarea de grafo ni ejecución del agente. No es un fallo del grafo.
+
+![Cabecera del proyecto con Sincronizar, Analizar y los selectores de versión](../frontend/public/manual/cabecera.png)
+
+*Figura 4. Cabecera del proyecto: acciones y elección de versión.*
 
 ### Elegir la versión
 
@@ -131,6 +164,10 @@ Muestra la fecha de registro, la última sincronización (*Nunca sincronizado* s
 
 Las **Perspectivas del proyecto** se activan después de **Analizar**. Los accesos rápidos son **Contexto de arquitectura** y **Grafo estructural**. Si todavía no hay resultados verás *Aún no analizado — ejecuta Analizar para habilitar estas secciones.*
 
+![Resumen con las perspectivas Contexto de arquitectura y Grafo estructural bloqueadas](../frontend/public/manual/resumen.png)
+
+*Figura 5. Resumen y perspectivas bloqueadas hasta pulsar Analizar.*
+
 ### 5.2 Contexto de arquitectura
 
 Presenta la documentación recuperada para la versión seleccionada:
@@ -139,12 +176,16 @@ Presenta la documentación recuperada para la versión seleccionada:
 - La **Cobertura** de las áreas revisadas.
 - El motivo de finalización y las limitaciones de cada categoría.
 
-Dos aclaraciones importantes:
-
-- **Completada** significa que la exploración terminó correctamente, no que todos los detalles estén documentados.
-- **Cubierta** significa que se recuperó información documentada, no que se haya evaluado el cumplimiento arquitectónico.
+> **Importante:** dos aclaraciones que se confunden con frecuencia:
+>
+> - **Completada** significa que la exploración terminó correctamente, **no** que todos los detalles estén documentados.
+> - **Cubierta** significa que se recuperó información documentada, **no** que se haya evaluado el cumplimiento arquitectónico.
 
 Si no hay datos para la versión verás *Aún no hay contexto de arquitectura para esta versión*.
+
+![Contexto de arquitectura sin datos para la versión seleccionada](../frontend/public/manual/contexto.png)
+
+*Figura 6. Estado sin contexto de arquitectura para esta versión.*
 
 ### 5.3 Grafo estructural
 
@@ -154,7 +195,11 @@ Explora el código en varios niveles: vista general, módulos, clases y funcione
 - Seleccionar un nodo para ver su nombre, tipo, ruta, grupo y grados de entrada y salida.
 - Abrir el visor de código en el fragmento registrado cuando el elemento tiene archivo y línea.
 
-El relleno de los nodos indica la confianza en la información y el borde si ha sido revisada. «Sin revisar» no significa rechazado. Las notas ámbar son desviaciones informadas, no defectos automáticos.
+> **Importante:** el relleno de los nodos indica la confianza en la información y el borde si ha sido revisada. «Sin revisar» **no** significa rechazado, y las notas ámbar son **desviaciones informadas**, no defectos automáticos.
+
+![Grafo estructural vacío con el botón Generar grafo](../frontend/public/manual/grafo.png)
+
+*Figura 7. Estado inicial del grafo: se genera desde Analizar.*
 
 ### 5.4 Análisis
 
@@ -194,9 +239,17 @@ Para confirmar hay que escribir el nombre completo del repositorio (`propietario
 4. En **Adecuación funcional**, no hay requisitos que cargar: la aplicación realiza una exploración estática y no calcula un porcentaje de cumplimiento.
 5. Pulsa **Iniciar auditoría** (*Iniciando…* mientras arranca).
 
-Antes de empezar, la aplicación comprueba que haya un modelo y una credencial disponibles. Si falta algo verás un mensaje como *Configura un modelo y credenciales compatibles antes de iniciar* y podrás volver a comprobarlo con **Volver a comprobar agentes**.
+![Formulario Configurar auditoría con las categorías disponibles](../frontend/public/manual/configurar-auditoria.png)
+
+*Figura 8. Configuración de una auditoría.*
+
+> **Importante:** antes de empezar, la aplicación comprueba que haya un modelo y una credencial disponibles. Si falta algo verás un mensaje como *Configura un modelo y credenciales compatibles antes de iniciar* y podrás volver a comprobarlo con **Volver a comprobar agentes**.
 
 Durante la ejecución verás *Auditoría en curso. Los resultados se conservarán aunque la evaluación sea parcial.*
+
+![Estados de una auditoría: En espera, En ejecución, Completada, Parcial y Fallida](../frontend/public/manual/estados-auditoria.svg)
+
+*Figura 9. Estados posibles de una auditoría.*
 
 ### El historial
 
@@ -206,15 +259,23 @@ El bloque **Auditorías del proyecto** lista cada ejecución con su fecha y esta
 - Filtro **Filtrar por estado**: *Todas*, *Completadas*, *Parciales*, *Fallidas*.
 - Menú **Más acciones para la auditoría #…**, con *Ver configuración*, *Descargar informe Word* y la opción de consultar el detalle de la ejecución.
 
-**Parcial** no es un fracaso: significa que hay resultados útiles, aunque no se cubriera todo. Consulta *Incidentes* y *Cronología* para entender el motivo.
+> **Importante:** **Parcial** no es un fracaso: significa que hay resultados útiles, aunque no se cubriera todo. Consulta *Incidentes* y *Cronología* para entender el motivo.
 
-> Los cambios de configuración se aplican solo a ejecuciones nuevas. La configuración usada queda registrada para cada auditoría.
+> **Precaución:** los cambios de configuración se aplican solo a ejecuciones nuevas. La configuración usada queda registrada para cada auditoría.
+
+![Historial de auditorías del proyecto con sus estados y filtros](../frontend/public/manual/historial-auditorias.png)
+
+*Figura 10. Historial y filtros por estado.*
 
 ---
 
 ## 7. Leer los resultados
 
 Al abrir una auditoría verás **Resultados de auditoría · #{id}**, con la fecha, el estado final y las acciones para descargar el informe Word o exportar los hallazgos.
+
+![Detalle de resultados de auditoría con sus pestañas](../frontend/public/manual/resultados.png)
+
+*Figura 11. Resultados de una auditoría y sus pestañas.*
 
 Las pestañas son:
 
@@ -228,7 +289,7 @@ Las pestañas son:
 | **Incidentes** | Motivos de un resultado parcial o fallido y opción de reintentar la carga. |
 | **Cronología** | Eventos de la ejecución, con filtro y **Actualizar eventos**. |
 
-Los hallazgos se clasifican como **Verificados**, **Inconclusos**, **Descartados** o **Sin revisión**. Los inconclusos y descartados no son defectos confirmados: son pistas que requieren tu criterio.
+> **Importante:** los hallazgos se clasifican como **Verificados**, **Inconclusos**, **Descartados** o **Sin revisión**. Los inconclusos y descartados **no son defectos confirmados**: son pistas que requieren tu criterio.
 
 ### Descargas
 
@@ -241,7 +302,7 @@ Los hallazgos se clasifican como **Verificados**, **Inconclusos**, **Descartados
 
 La pestaña **Verificación** convierte los hallazgos de una auditoría en una suite de pruebas que puedes ejecutar sobre otra revisión.
 
-> Crear y descargar una suite **no ejecuta** las pruebas. Ejecutar no regenera la suite.
+> **Importante:** crear y descargar una suite **no ejecuta** las pruebas. Ejecutar no regenera la suite.
 
 ### Crear y descargar
 
@@ -257,11 +318,15 @@ La pestaña **Verificación** convierte los hallazgos de una auditoría en una s
 
 La verificación se ejecuta sobre el commit elegido sin cambiar tu proyecto ni incluir cambios sin guardar.
 
+![Pestaña Verificación con la suite creada y sus resultados](../frontend/public/manual/suite.png)
+
+*Figura 12. Suite de verificación y lectura de sus resultados.*
+
 ### Leer los resultados
 
 Verás el commit baseline, el commit realmente verificado y los totales de **Aprobadas**, **Violaciones**, **Errores** y **Otros / sin veredicto**. Puedes filtrar los casos y abrir **Ver mensaje completo**.
 
-> Una prueba aprobada solo indica que no observó la condición dentro de su alcance; no confirma por sí sola una corrección. El código de referencia pertenece a la revisión baseline.
+> **Precaución:** una prueba aprobada solo indica que no observó la condición dentro de su alcance; **no confirma por sí sola una corrección**. El código de referencia pertenece a la revisión baseline.
 
 ---
 
@@ -282,7 +347,14 @@ Tarjetas con el modelo y la credencial asignados. Desde la tarjeta o el cajón l
 - Tarjetas por categoría de calidad para elegir modelo y credencial; al guardar se aplican a todos los agentes de la categoría y se conservan sus ajustes.
 - **Sincronizar catálogo de agentes** para actualizar las opciones disponibles.
 - Cajón **Configurar auditoría · {categoría}** con ajustes avanzados, si tu instalación los habilita.
+- **Contexto arquitectónico**: tarjeta propia con su modelo y credencial, independiente de Mantenibilidad. Aparece en **Agentes** o, si tu instalación lo habilita, en **Auditoría**. Es la que usa **Analizar**; configúrala y pulsa **Verificar acceso** allí.
 - **Suite de verificación**: modelo usado para crear la suite. Ejecutar una suite ya creada no requiere modelo.
+
+> **Importante:** si **Analizar** se detiene al verificar el acceso, ajusta la tarjeta **Contexto arquitectónico** antes de volver a pulsar **Analizar**.
+
+![Pestaña Agentes de Configuración con la tarjeta Contexto arquitectónico](../frontend/public/manual/configuracion.png)
+
+*Figura 13. Tarjeta «Contexto arquitectónico» en Configuración → Agentes.*
 
 ### 9.3 Modelos y credenciales
 
@@ -310,7 +382,7 @@ No hace falta salir de la aplicación para consultar esta guía:
 - El botón **Manual de usuario** de la navegación abre un **explorador de documentación** con índice lateral, búsqueda y navegación entre secciones.
 - Desde su pie puedes pulsar **Abrir manual completo** para leerlo en una página propia, con más espacio y opción de imprimir o buscar en el navegador.
 
-En el explorador puedes buscar por título o contenido, ocultar/mostrar el índice y pasar de una sección a otra con **Anterior** y **Siguiente**.
+En el explorador puedes buscar por título o contenido —incluidas las captiones de las figuras—, ocultar/mostrar el índice y pasar de una sección a otra con **Anterior** y **Siguiente**. Las mismas figuras de esta guía aparecen dentro de la aplicación.
 
 ---
 
@@ -342,6 +414,7 @@ En el explorador puedes buscar por título o contenido, ocultar/mostrar el índi
 | No ves ningún proyecto | Registra una URL de repositorio desde la pantalla de inicio. |
 | Solo aparece una rama y un commit | Desmarca **Clon superficial** en el siguiente registro. |
 | No hay versiones analizadas | Pulsa **Analizar** en la cabecera del proyecto. |
+| **Analizar** se detiene antes del grafo | Revisa la tarjeta **Contexto arquitectónico** en **Configuración → Agentes** (o en **Auditoría**, según tu instalación), verifica el acceso y vuelve a pulsar **Analizar**. |
 | La auditoría quedó **Parcial** | Revisa **Incidentes** y **Cronología**; los resultados útiles se conservan. |
 | El informe dice *No se identificaron hallazgos en esta auditoría* | Puede ser un resultado válido. Los hallazgos inconclusos no cuentan como defectos confirmados. |
 | Falta configuración antes de auditar | Revisa modelos y credenciales en **Configuración** y vuelve a comprobarlo. |

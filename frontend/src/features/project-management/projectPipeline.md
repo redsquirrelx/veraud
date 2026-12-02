@@ -2,8 +2,9 @@
 
 The project header's **Analyze** button runs `PROJECT_PIPELINE` in
 `projectPipeline.ts`. This is separate from the legacy `project-architecture`
-agent pipeline and from quality audits. The ordered steps are structural-graph
-extraction, then the independent `architecture_context` agent. No audit is launched.
+agent pipeline and from quality audits. The ordered steps are Architecture Context
+configuration/access preflight, structural-graph extraction, then the independent
+`architecture_context` agent. No audit is launched.
 
 To add a step, append a `ProjectPipelineStep` to `PROJECT_PIPELINE`:
 
@@ -27,9 +28,16 @@ commit and task identity, and reuses existing completed graphs or running tasks.
 It never treats submission, a failed regeneration's previous artifact, or an
 artifact for another commit as successful completion.
 
-The context step calls `POST /api/agent-executions/direct` with
-`{ agentType: "architecture_context", project: { projectId, branch, commitHash } }`.
-The backend resolves the path and associates the execution with a project version.
+The preflight calls `POST /api/agent-executions/architecture-context/preflight`
+before graph work. The backend checks the saved model and credential with the
+provider, then returns a short-lived, one-use token bound to this project version.
+The token contains no credential and is not reusable for another commit. If the
+saved configuration changes before dispatch, the backend rejects it.
+
+After the graph step, the context step calls `POST /api/agent-executions/direct`
+with `{ agentType: "architecture_context", project: { projectId, branch, commitHash }, preflightToken }`.
+The backend resolves the path and associates the execution with a project version,
+reusing the already verified configuration rather than checking provider access twice.
 The frontend waits for completion: the backend stores the canonical artifact and
 terminal execution state atomically. Native `partial` coverage is shown explicitly;
 failed or mismatched outputs stop the run. A new Analyze run starts a new context
@@ -43,10 +51,10 @@ Security/functional adequacy do not require this context. Analyze never starts a
 audit automatically.
 
 Architecture Context has its own model/credential card in **Settings → Audit**;
-it does not inherit maintainability's category assignment. A configuration refusal
-is reported as a context-step error with a settings link, not as graph failure.
-No execution row exists for a launch rejected before configuration validation.
-Retrying Analyze reuses the completed graph and retries context extraction.
+it does not inherit maintainability's category assignment. A configuration/access
+refusal is reported before graph extraction and creates no graph or agent execution.
+A later context-dispatch failure is reported as a context-step error; retrying Analyze
+reuses the completed graph and revalidates access.
 
 The global monitor discovers active/recent execution IDs from
 `GET /api/agent-executions/recent` on mount, reconnect and every ten seconds,

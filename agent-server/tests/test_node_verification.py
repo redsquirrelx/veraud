@@ -73,10 +73,12 @@ def test_portable_node_execution_does_not_install_into_checkout(tmp_path):
     original = '{"name":"untouched"}'
     (repo / "package.json").write_text(original)
     (repo / ".env").write_text("TOP_SECRET=must-not-copy")
+    (tests / "helper.mjs").write_text("export const answer = 42;")
     (tests / "check.test.mjs").write_text(
         "import {test} from 'node:test'; import assert from 'node:assert/strict';"
         "import fs from 'node:fs'; import path from 'node:path';"
-        "test('safe copy', () => assert.equal(fs.existsSync(path.join(process.env.TALLERCITO_REPO_ROOT, '.env')), false));")
+        "import {answer} from './helper.mjs';"
+        "test('safe copy', () => { assert.equal(answer, 42); assert.equal(fs.existsSync(path.join(process.env.TALLERCITO_REPO_ROOT, '.env')), false); });")
     observed, receipt = node.run_exported(repo, repo / ".tallercito", [{
         "verification_id": "probe-1", "test_path": "tests/check.test.mjs", "framework": "node:test"}], install=False)
     assert observed["probe-1"]["classification"] == "pass"

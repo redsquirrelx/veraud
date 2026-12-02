@@ -19,13 +19,19 @@
       "title": "1. Inicio rápido",
       "paragraphs": [
         "Veraud te acompaña en cuatro pasos: registrar un repositorio, analizar la versión que te interesa, lanzar una auditoría de calidad y revisar lo que encontró. Si después haces cambios, puedes comprobarlos sobre otra revisión.",
+        "Importante: «Analizar» sigue tres pasos en orden: verificar que Architecture Context tenga modelo y credencial válidos, generar o reutilizar el grafo estructural y, solo entonces, ejecutar el agente de contexto. Si falta configuración o falla el acceso, se detiene antes de generar el grafo.",
         "Una auditoría no se limita a decir «correcto» o «incorrecto». Muestra observaciones con distintos grados de certeza, sus evidencias y un informe que puedes descargar.",
         "Nota: esta guía describe solo lo que ves y puedes hacer en pantalla."
       ],
       "bullets": [
         "Empieza en la pantalla de inicio y pega la URL de tu repositorio de GitHub, en formato https o git@.",
         "Decide si quieres «Clon superficial». Viene activado, descarga solo la versión más reciente y se recuerda en este dispositivo.",
-        "Pulsa «Registrar proyecto». Si el clon tarda, verás la tarea en el panel de tareas y podrás seguir trabajando."
+        "Pulsa «Registrar proyecto». Si el clon tarda, verás la tarea en el panel de tareas y podrás seguir trabajando.",
+        "Si «Analizar» se detiene al verificar el acceso, abre Configuración → Agentes y ajusta la tarjeta «Contexto arquitectónico» —o la de Auditoría, si tu instalación la muestra allí—, verifica el acceso y vuelve a pulsar «Analizar»."
+      ],
+      "images": [
+        { "src": "/manual/flujo-analizar.svg", "alt": "Diagrama del flujo de Analizar: verificar acceso, generar el grafo y extraer el contexto", "caption": "Figura 1. «Analizar» comprueba el acceso antes de crear el grafo." },
+        { "src": "/manual/registro.png", "alt": "Pantalla de inicio con el campo Repository URL y el botón Registrar proyecto", "caption": "Figura 2. Registro de un repositorio desde la pantalla de inicio." }
       ]
     },
     {
@@ -34,12 +40,17 @@
       "paragraphs": [
         "La lista de proyectos es tu punto de partida. Busca por nombre, filtra por estado u ordena por título o fecha para encontrar rápido lo que necesitas.",
         "Puedes fijar un proyecto para tenerlo siempre a mano y usar «Abrir en GitHub» para visitar el repositorio original. La lista se muestra de diez en diez.",
-        "Abajo a la derecha, el panel de tareas te dice qué está ocurriendo. Expándelo para ver el historial y ciérralo con la X cuando ya no lo necesites. Los avisos aparecen encima y se retiran solos."
+        "Abajo a la derecha, el panel de tareas te dice qué está ocurriendo. Expándelo para ver el historial y ciérralo con la X cuando ya no lo necesites. Los avisos aparecen encima y se retiran solos.",
+        "Importante: una auditoría siempre se aplica a una versión concreta, formada por una rama y un commit. Comprueba la cabecera del proyecto antes de lanzarla."
       ],
       "bullets": [
         "«Sincronizar» trae los cambios del remoto a tu copia local. «Analizar» prepara la arquitectura y habilita las perspectivas del proyecto.",
         "En el selector de versión alterna entre una rama y un commit de Git, o elige una versión ya analizada.",
         "Si seleccionas un commit histórico aparece «HEAD desvinculado». Elige una rama para volver a vincularlo."
+      ],
+      "images": [
+        { "src": "/manual/proyectos.png", "alt": "Lista de proyectos con filtros, búsqueda y panel de tareas", "caption": "Figura 3. Lista de proyectos y panel de tareas." },
+        { "src": "/manual/cabecera.png", "alt": "Cabecera del proyecto con los botones Sincronizar y Analizar y los selectores de versión", "caption": "Figura 4. Cabecera del proyecto: acciones y elección de versión." }
       ]
     },
     {
@@ -48,12 +59,18 @@
       "paragraphs": [
         "Al entrar en un proyecto, la barra lateral te ofrece siete secciones. Puedes ir de una a otra sin perder la revisión seleccionada.",
         "Resumen reúne la ficha del proyecto: cuándo se registró, cuándo se sincronizó por última vez y los accesos a arquitectura y grafo. Estos accesos se activan después de «Analizar».",
-        "Contexto de arquitectura muestra la documentación encontrada y qué partes quedaron cubiertas. «Completada» significa que la exploración terminó; «Cubierta» significa que existe información documentada. Ninguna de las dos evalúa si el sistema cumple con su arquitectura.",
-        "Grafo estructural te deja recorrer módulos, clases y funciones. El relleno indica cuánta confianza hay en la información y el borde si fue revisada. Las notas ámbar son avisos de desviación, no defectos.",
+        "Importante: en «Contexto de arquitectura», «Completada» significa que la exploración terminó; «Cubierta» significa que existe información documentada. Ninguna de las dos evalúa si el sistema cumple con su arquitectura.",
+        "Grafo estructural te deja recorrer módulos, clases y funciones. El relleno indica cuánta confianza hay en la información y el borde si fue revisada.",
+        "Precaución: las notas ámbar son avisos de desviación, no defectos automáticos. «Sin revisar» no significa rechazado.",
         "Análisis reúne la orientación, la arquitectura con su diagrama y la validación semántica. Si una ejecución se interrumpe, verás «Resultados parciales disponibles — incompletos» cuando haya algo útil.",
         "Archivos muestra el árbol de directorios y una vista previa de solo lectura. En Configuración del proyecto está la opción para borrar el proyecto de forma permanente."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/resumen.png", "alt": "Sección Resumen con las perspectivas Contexto de arquitectura y Grafo estructural bloqueadas", "caption": "Figura 5. Resumen y perspectivas bloqueadas hasta pulsar Analizar." },
+        { "src": "/manual/contexto.png", "alt": "Sección Contexto de arquitectura sin datos para la versión seleccionada", "caption": "Figura 6. Estado sin contexto de arquitectura para esta versión." },
+        { "src": "/manual/grafo.png", "alt": "Sección Grafo estructural vacía con el botón Generar grafo", "caption": "Figura 7. Estado inicial del grafo: se genera desde Analizar." }
+      ]
     },
     {
       "id": "audits",
@@ -61,12 +78,18 @@
       "paragraphs": [
         "Para lanzar una auditoría, abre la sección «Auditorías» y pulsa «Configurar auditoría». Activa al menos una categoría: Mantenibilidad, Seguridad o Adecuación funcional.",
         "En Mantenibilidad marca al menos una de Modularidad, Reusabilidad o Testabilidad. En Adecuación funcional no hay requisitos que cargar: la aplicación hace una exploración estática y no calcula un porcentaje de cumplimiento.",
-        "Antes de empezar, Veraud comprueba que haya un modelo y una credencial disponibles. Si falta algo, verás un aviso claro y podrás volver a comprobarlo.",
-        "El historial cuenta la historia de cada ejecución: En espera, En ejecución, Completada, Parcial o Fallida. «Parcial» no es un fracaso: significa que hay resultados útiles, aunque no se cubriera todo."
+        "Importante: antes de empezar, Veraud comprueba que haya un modelo y una credencial disponibles. Si falta algo, verás un aviso claro y podrás volver a comprobarlo con «Volver a comprobar agentes».",
+        "El historial cuenta la historia de cada ejecución: En espera, En ejecución, Completada, Parcial o Fallida.",
+        "Importante: «Parcial» no es un fracaso; significa que hay resultados útiles, aunque no se cubriera todo. Consulta «Incidentes» y «Cronología» para entender el motivo.",
+        "Precaución: los cambios de configuración solo afectan a las auditorías nuevas. Cada auditoría conserva la configuración con la que se lanzó."
       ],
       "bullets": [
-        "Desde cada fila puedes consultar la configuración utilizada, descargar el informe Word y abrir el detalle de la ejecución.",
-        "Nota: los cambios de configuración solo afectan a las auditorías nuevas."
+        "Desde cada fila puedes consultar la configuración utilizada, descargar el informe Word y abrir el detalle de la ejecución."
+      ],
+      "images": [
+        { "src": "/manual/configurar-auditoria.png", "alt": "Formulario Configurar auditoría con las categorías disponibles", "caption": "Figura 8. Configuración de una auditoría." },
+        { "src": "/manual/estados-auditoria.svg", "alt": "Diagrama de estados: En espera, En ejecución, Completada, Parcial y Fallida", "caption": "Figura 9. Estados posibles de una auditoría." },
+        { "src": "/manual/historial-auditorias.png", "alt": "Historial de auditorías del proyecto con sus estado", "caption": "Figura 10. Historial y filtros por estado." }
       ]
     },
     {
@@ -76,22 +99,29 @@
         "Al abrir una auditoría terminada verás un resumen, las pestañas de resultados y las acciones para descargar el informe Word o exportar los hallazgos.",
         "En «Resumen General» tienes el informe organizado por secciones. Es el lugar recomendado para empezar a leer.",
         "En «Hallazgos» aparecen las observaciones con sus evidencias. En «Evidencias» puedes filtrar por agente ejecutado y ver el archivo, el fragmento y los hallazgos relacionados del commit auditado.",
-        "Los hallazgos se clasifican como Verificados, Inconclusos, Descartados o Sin revisión. Los inconclusos y descartados no son defectos confirmados: son pistas que requieren tu criterio.",
+        "Importante: los hallazgos se clasifican como Verificados, Inconclusos, Descartados o Sin revisión. Los inconclusos y descartados no son defectos confirmados: son pistas que requieren tu criterio.",
         "«Incidentes» explica por qué un resultado es parcial o fallido, y «Cronología» muestra los eventos con filtro y actualización manual. «Iniciar revalidación» abre una nueva ejecución; el historial que aparece debajo es una vista de ejemplo."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/resultados.png", "alt": "Detalle de resultados de auditoría con sus pestañas", "caption": "Figura 11. Resultados de una auditoría y sus pestañas." }
+      ]
     },
     {
       "id": "suite",
       "title": "6. Suite de verificación",
       "paragraphs": [
         "La pestaña «Verificación» convierte los hallazgos de una auditoría en una suite de pruebas que puedes ejecutar sobre otra revisión.",
-        "Primero pulsa «Crear suite de verificación» y después «Descargar suite» para guardar el archivo ZIP. Nota: crear o descargar no ejecuta ninguna prueba.",
-        "Para ejecutarla, elige «Usar baseline» o un commit de «Versiones posteriores a la auditada» —usa «Cargar más commits» si no ves el que buscas— y pulsa «Ejecutar suite de verificación». Ejecutar no regenera la suite.",
+        "Primero pulsa «Crear suite de verificación» y después «Descargar suite» para guardar el archivo ZIP.",
+        "Importante: crear o descargar no ejecuta ninguna prueba, y ejecutar no regenera la suite.",
+        "Para ejecutarla, elige «Usar baseline» o un commit de «Versiones posteriores a la auditada» —usa «Cargar más commits» si no ves el que buscas— y pulsa «Ejecutar suite de verificación».",
         "Los resultados muestran Aprobadas, Violaciones, Errores y Otros / sin veredicto. Puedes filtrarlos y abrir el mensaje completo de cada caso.",
         "Precaución: una prueba aprobada solo indica que no observó la condición dentro de su alcance; no confirma por sí sola una corrección. El código de referencia pertenece a la revisión baseline."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/suite.png", "alt": "Pestaña Verificación con la suite creada y los totales de aprobadas y violaciones", "caption": "Figura 12. Suite de verificación y lectura de sus resultados." }
+      ]
     },
     {
       "id": "settings",
@@ -100,10 +130,14 @@
         "La página «Configuración» recuerda la pestaña en la que estabas. Tiene cuatro: Agentes, Auditoría, Modelos y credenciales, y Preferencias.",
         "En «Modelos y credenciales» das de alta modelos y claves por proveedor. La clave siempre se muestra de forma parcial; no hace falta configurarla fuera de Veraud.",
         "En «Agentes» asignas modelo y credencial, compruebas el acceso y ajustas los parámetros de generación. Si dejas vacío el máximo de tokens de salida, se usa el valor predeterminado.",
-        "En «Auditoría» puedes asignar el modelo de una categoría completa. Las opciones avanzadas solo aparecen si tu instalación las habilita.",
+        "Importante: hay una tarjeta propia de «Contexto arquitectónico» con su modelo y credencial, independiente de Mantenibilidad. La verás en Configuración → Agentes o, si tu instalación lo habilita, en la pestaña Auditoría. Configúrala y pulsa «Verificar acceso» allí; si «Analizar» se detiene al verificar, ajusta esta tarjeta antes de volver a intentarlo.",
+        "En «Auditoría» también puedes asignar el modelo de una categoría completa. Las opciones avanzadas solo aparecen si tu instalación las habilita.",
         "En «Preferencias» cambias el idioma y decides qué avisos de tareas quieres recibir. El «Estado de los servicios» del lateral te dice si todo lo necesario está disponible."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/configuracion.png", "alt": "Pestaña Agentes de Configuración con la tarjeta Contexto arquitectónico", "caption": "Figura 13. Tarjeta «Contexto arquitectónico» en Configuración → Agentes." }
+      ]
     },
     {
       "id": "glossary",
@@ -130,6 +164,7 @@
         "No ves ningún proyecto: registra una URL de repositorio desde la pantalla de inicio.",
         "Solo aparece una rama y un commit: desmarca «Clon superficial» en el siguiente registro.",
         "No hay versiones analizadas: pulsa «Analizar» en la cabecera del proyecto.",
+        "«Analizar» se detiene antes del grafo: revisa la tarjeta «Contexto arquitectónico» en Configuración → Agentes (o en Auditoría, según tu instalación), verifica el acceso y vuelve a pulsar «Analizar».",
         "La auditoría quedó Parcial: revisa «Incidentes» y «Cronología»; los resultados útiles se conservan.",
         "La suite no produce resultados: acuérdate de pulsar «Ejecutar suite de verificación».",
         "La interfaz está en inglés: «Configuración → Preferencias → Idioma → Español».",

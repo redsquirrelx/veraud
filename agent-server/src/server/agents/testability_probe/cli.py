@@ -1,7 +1,7 @@
 """CLI for the TestabilityProbeAgent.
 
 Subcommands:
-  generate  Read a testability investigation export and produce a portable suite ZIP.
+  generate  Read a testability investigation export and produce a result folder.
   validate  Execute an existing suite ZIP against a checkout (no LLM involved).
 """
 
@@ -73,7 +73,7 @@ def _generate(args) -> int:
     else:
         print(f"[testability-probe] termination={result.termination_reason} findings={result.total_findings} "
               f"verifications={len(result.verifications)} validation={result.validation_status}")
-        print(f"  ZIP: {result.output_zip}")
+        print(f"  Artifacts: {result.output_dir}")
         for item in result.verifications:
             print(f"  {item.verification_id} -> {item.finding_id}: {item.outcome}")
         if result.limitations:
@@ -106,11 +106,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="testability-probe", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    generate = sub.add_parser("generate", help="Generate a portable verification suite from testability findings.")
+    generate = sub.add_parser("generate", help="Generate test files and metadata from testability findings.")
     generate.add_argument("--findings", required=True, help="Testability investigation result JSON (artifacts/test-*.json).")
     generate.add_argument("--repo", required=True, help="Checkout of the audited repository (read-only; never modified).")
     generate.add_argument("--architecture-context", default=None, help="Optional architecture_context.json for complementary context.")
-    generate.add_argument("--output", required=True, help="Output directory (or target .zip path).")
+    generate.add_argument("--output", required=True, help="Parent directory for a timestamped artifact folder (not a ZIP path).")
     generate.add_argument("--audit-id", default=None, help="Identifier recorded in the manifest (default: repository_id).")
     _add_common(generate)
     generate.set_defaults(func=_generate)

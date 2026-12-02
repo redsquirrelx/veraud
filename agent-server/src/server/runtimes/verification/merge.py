@@ -1,7 +1,7 @@
-"""Merge agent-built verification-suite ZIPs into one unified deliverable.
+"""Compose agent result folders into one unified verification-suite ZIP.
 
-Each agent builds its own ``.tallercito/`` package (same runner, same layout).
-The merge copies their test suites into a fresh, template-provided root,
+Each agent exports tests, a manifest and a report to a timestamped folder.
+The composition copies those sources into a fresh, template-provided root,
 rewrites the manifest (union of verifications, generator-aware ``group``
 tagging), renders one combined report, resolves one ``uv.lock`` and writes the
 unified ZIP. Deterministic and offline; called by the verification-suite
@@ -10,22 +10,22 @@ composition only.
 
 import json
 import shutil
-import zipfile
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from .classification import load_categories
 from .zip_pack import copy_templates, stage_suite_root, try_uv_lock, write_suite_zip
 
 DEFAULT_GROUP = "other"
 
-__all__ = ["AgentArtifact", "load_agent_zip", "merge_suite_zips"]
+__all__ = ["AgentArtifact", "compose_suite_zip", "load_agent_directory"]
 
 
 @dataclass
 class AgentArtifact:
     generator: str
-    zip_path: Path
+    artifact_dir: Path
     manifest: dict
     suite_id: str
     termination_reason: str = ""
@@ -38,16 +38,15 @@ class AgentArtifact:
         return len(self.manifest.get("verifications", []))
 
 
-def load_agent_zip(zip_path: str | Path, generator: str, *, termination_reason: str = "",
-                   validation_status: str = "not_run", limitations: list[str] | None = None,
-                   verification_results: list[dict] | None = None) -> AgentArtifact:
-    zip_path = Path(zip_path)
-    with zipfile.ZipFile(zip_path) as archive:
-        manifest = json.loads(archive.read(".tallercito/manifest.json"))
+def load_agent_directory(artifact_dir: str | Path, generator: str, *, termination_reason: str = "",
+                         validation_status: str = "not_run", limitations: list[str] | None = None,
+                         verification_results: list[dict] | None = None) -> AgentArtifact:
+    artifact_dir = Path(artifact_dir).resolve()
+    manifest = json.loads((artifact_dir / "manifest.json").read_text(encoding="utf-8"))
     limitations = list(limitations if limitations is not None else manifest.get("limitations", []))
     return AgentArtifact(
         generator=generator,
-        zip_path=zip_path,
+        artifact_dir=artifact_dir,
         manifest=manifest,
         suite_id=str(manifest.get("suite_id") or "unknown"),
         termination_reason=termination_reason,
@@ -57,16 +56,86 @@ def load_agent_zip(zip_path: str | Path, generator: str, *, termination_reason: 
     )
 
 
-def _extract(zip_path: Path, destination: Path) -> None:
-    destination_resolved = destination.resolve()
-    with zipfile.ZipFile(zip_path) as archive:
-        for member in archive.namelist():
-            candidate = (destination_resolved / member).resolve()
-            try:
-                candidate.relative_to(destination_resolved)
-            except ValueError as error:
-                raise ValueError(f"Archive entry escapes destination: {member!r}") from error
-        archive.extractall(destination)
+def _copy_artifact_tests(artifact: AgentArtifact, root: Path, classifications: dict[str, dict],
+                         mapped_paths: dict[str, str], claimed: dict[Path, tuple[bytes, str]],
+                         renamed: set[str]) -> None:
+    source_tests = (artifact.artifact_dir / "tests").resolve()
+    entries = artifact.manifest.get("verifications", [])
+    if not source_tests.is_dir():
+        if entries:
+            raise ValueError(f"Artifact has verifications but no tests directory: {artifact.artifact_dir}")
+        return
+
+    def category_for(entry: dict) -> str:
+        item = classifications.get(f"{artifact.generator}:{entry.get('test_path')}", {})
+        category = item.get("category")
+        return category if isinstance(category, str) and category in load_categories() else "unclassified"
+
+    entry_paths: set[Path] = set()
+    for entry in entries:
+        old_path = Path(entry["test_path"])
+        try:
+            relative = old_path.relative_to("tests")
+        except ValueError as error:
+            raise ValueError(f"Verification test path must be relative to tests/: {old_path}") from error
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"Verification test path escapes tests/: {old_path}")
+        entry_paths.add(relative)
+        source = (artifact.artifact_dir / old_path).resolve()
+        if not source.is_relative_to(source_tests) or not source.is_file():
+            raise ValueError(f"Verification test path is missing or escapes artifact: {old_path}")
+
+        category = category_for(entry)
+        destination = root / "tests" / category / relative
+        content = source.read_bytes()
+        prior = claimed.get(destination)
+        if prior is not None and prior[1] != "test":
+            raise ValueError(f"Test path collides with a support file: {destination.relative_to(root)}")
+        if prior is not None and prior[0] != content:
+            original = destination
+            suffix = 2
+            while destination in claimed:
+                destination = original.with_name(_collision_filename(original.name, suffix))
+                suffix += 1
+            renamed.add(f"{original.relative_to(root).as_posix()} -> {destination.relative_to(root).as_posix()}")
+            prior = None
+        if prior is None:
+            claimed[destination] = (content, "test")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(content)
+        mapped_paths[f"{artifact.generator}:{entry['verification_id']}"] = destination.relative_to(root).as_posix()
+
+    # Preserve helpers/resources at the same category-relative path; share only identical content.
+    categories = {category_for(entry) for entry in entries}
+    for category in categories:
+        for source in source_tests.rglob("*"):
+            if not source.is_file():
+                continue
+            resolved = source.resolve()
+            if not resolved.is_relative_to(source_tests):
+                raise ValueError(f"Support file escapes artifact tests/: {source}")
+            relative = source.relative_to(source_tests)
+            if relative in entry_paths:
+                continue
+            destination = root / "tests" / category / relative
+            content = resolved.read_bytes()
+            prior = claimed.get(destination)
+            if prior is not None:
+                if prior[0] == content and prior[1] == "support":
+                    continue
+                raise ValueError(f"Conflicting support-file path in verification category: {destination.relative_to(root)}")
+            claimed[destination] = (content, "support")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(content)
+
+
+def _collision_filename(filename: str, suffix: int) -> str:
+    for marker in (".test.", ".spec."):
+        if marker in filename:
+            stem, extension = filename.rsplit(marker, 1)
+            return f"{stem}__{suffix}{marker}{extension}"
+    path = Path(filename)
+    return f"{path.stem}__{suffix}{path.suffix}"
 
 
 def _generator_label(generator: str) -> str:
@@ -108,13 +177,14 @@ def _report_markdown(audit_id: str, source_commit: str, suite_id: str,
         "",
         "## Índice de verificaciones",
         "",
-        "| Verificación | Grupo | Generador | Hallazgo | Condición |",
-        "|---|---|---|---|---|",
+        "| Verificación | Categoría | Grupo | Generador | Hallazgo | Condición |",
+        "|---|---|---|---|---|---|",
     ]
     for verification in verifications:
         generator = verification.get("generator", "")
         condition = (verification.get("condition") or verification.get("covered_property") or "").replace("|", "\\|").replace("\n", " ")[:160]
-        lines.append(f"| `{verification.get('verification_id')}` | `{verification.get('group') or DEFAULT_GROUP}` | "
+        lines.append(f"| `{verification.get('verification_id')}` | `{verification.get('category') or 'other'}` | "
+                     f"`{verification.get('group') or DEFAULT_GROUP}` | "
                      f"{_generator_label(generator)} | `{verification.get('finding_id')}` | {condition} |")
     lines.append("")
     if agent_docs:
@@ -159,13 +229,15 @@ def build_empty_suite(output_zip: str | Path, *, audit_id: str, source_commit: s
         shutil.rmtree(stage, ignore_errors=True)
 
 
-def merge_suite_zips(output_zip: str | Path, artifacts: list[AgentArtifact], *,
-                     audit_id: str, source_commit: str,
-                     verification_groups: dict[str, str],
-                     extra_limitations: list[str] | None = None) -> tuple[dict, list[str]]:
-    """Build the unified suite ZIP; return (merged manifest, limitations)."""
+def compose_suite_zip(output_zip: str | Path, artifacts: list[AgentArtifact], *,
+                      audit_id: str, source_commit: str,
+                      verification_groups: dict[str, str],
+                      classifications: dict[str, dict] | None = None,
+                      verification_criteria: dict[str, str | None] | None = None,
+                      extra_limitations: list[str] | None = None) -> tuple[dict, list[str]]:
+    """Organize agent result folders and build the one unified suite ZIP."""
     if not artifacts:
-        raise ValueError("merge_suite_zips requires at least one agent artifact")
+        raise ValueError("compose_suite_zip requires at least one agent artifact")
     output_zip = Path(output_zip)
     output_zip.parent.mkdir(parents=True, exist_ok=True)
 
@@ -180,44 +252,39 @@ def merge_suite_zips(output_zip: str | Path, artifacts: list[AgentArtifact], *,
         "__SOURCE_COMMIT__": str(source_commit or ""),
     })
     agent_docs: dict[str, str] = {}
-    renamed_paths: dict[str, str] = {}
     try:
-        for position, artifact in enumerate(artifacts):
-            extracted = stage / f".extract-{position}"
-            extracted.mkdir(parents=True, exist_ok=True)
-            _extract(artifact.zip_path, extracted)
-            src = extracted / ".tallercito"
-            for path in (src / "tests").rglob("*") if (src / "tests").is_dir() else []:
-                if not path.is_file():
-                    continue
-                rel = path.relative_to(src)
-                rel_posix = rel.as_posix()
-                destination = root / rel
-                if destination.exists():
-                    destination = destination.with_name(f"{destination.stem}_{artifact.generator}{destination.suffix}")
-                    renamed_paths[rel_posix] = destination.relative_to(root).as_posix()
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(path, destination)
-            docs = src / "docs" / "verification-report.md"
+        path_by_verification: dict[str, str] = {}
+        claimed_paths: dict[Path, tuple[bytes, str]] = {}
+        renamed_paths: set[str] = set()
+        classification_map = classifications or {}
+        for artifact in sorted(artifacts, key=lambda item: item.generator):
+            _copy_artifact_tests(artifact, root, classification_map, path_by_verification,
+                                 claimed_paths, renamed_paths)
+            docs = artifact.artifact_dir / "docs" / "verification-report.md"
             if docs.is_file():
                 agent_docs[artifact.generator] = docs.read_text(encoding="utf-8")
-            shutil.rmtree(extracted, ignore_errors=True)
 
         verifications: list[dict] = []
         limitations: list[str] = []
-        for artifact in artifacts:
+        for artifact in sorted(artifacts, key=lambda item: item.generator):
             for entry in artifact.manifest.get("verifications", []):
                 merged = dict(entry)
                 merged["generator"] = artifact.generator
                 merged["group"] = verification_groups.get(entry.get("finding_id", "")) or DEFAULT_GROUP
-                if merged.get("test_path") in renamed_paths:
-                    merged["test_path"] = renamed_paths[merged["test_path"]]
+                merged["criterion"] = (verification_criteria or {}).get(entry.get("finding_id", ""))
+                key = f"{artifact.generator}:{entry.get('verification_id')}"
+                merged["test_path"] = path_by_verification.get(key, "")
+                classification = classification_map.get(f"{artifact.generator}:{entry.get('test_path')}", {})
+                merged["category"] = classification.get("category", "unclassified")
+                merged["design_technique"] = classification.get("design_technique", "unspecified")
+                merged["classification_status"] = classification.get("classification_status", "unclassified")
+                merged["classification_reason"] = classification.get("classification_reason", "")
                 verifications.append(merged)
             limitations.extend(artifact.limitations)
-        if renamed_paths:
-            limitations.append(f"Renamed tests to avoid collisions: {', '.join(sorted(renamed_paths))}")
         if extra_limitations:
             limitations.extend(extra_limitations)
+        if renamed_paths:
+            limitations.append("Renamed colliding verification files: " + "; ".join(sorted(renamed_paths)))
 
         merged_manifest = {
             "schema_version": "1.1",

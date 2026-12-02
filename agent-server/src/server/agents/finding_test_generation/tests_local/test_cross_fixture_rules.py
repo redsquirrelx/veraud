@@ -17,9 +17,12 @@ import zipfile
 from pathlib import Path
 
 import pytest
+from _artifact_test_helper import build_test_zip
 
 from server.agents.finding_test_generation.input_adapter import load_audit_document
-from server.agents.finding_test_generation.packaging import build_suite
+from server.agents.finding_test_generation.packaging import (
+    build_suite as export_artifacts,
+)
 from server.agents.finding_test_generation.schemas import (
     RuleSource,
     ValidationRecord,
@@ -239,7 +242,7 @@ def _run_suite(tmp_path: Path, spec: VerificationSpec, fixed: bool) -> tuple[int
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status=generation_status)]
     zip_path = tmp_path / ("fixed.zip" if fixed else "red.zip")
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     result = subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -357,7 +360,7 @@ def test_layer_import_detects_violation_after_file_rename(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "renamed.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     result = subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -380,7 +383,7 @@ def test_missing_scope_reports_not_verifiable_not_violation(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "missing-scope.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -411,7 +414,7 @@ def test_alias_import_of_forbidden_layer_is_detected(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "alias-layer.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -443,7 +446,7 @@ def test_alias_import_of_private_attribute_is_detected(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "alias-attr.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -494,7 +497,7 @@ def test_dynamic_no_assess_variants_is_not_verifiable(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "no-variants.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -521,7 +524,7 @@ def test_dynamic_missing_dependency_is_not_verifiable(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "missing-dep.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],
@@ -547,7 +550,7 @@ def test_suite_executes_in_paths_with_spaces(tmp_path):
     _write_tree(repo, tree)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated")]
     zip_path = tmp_path / "space.zip"
-    build_suite(document, [spec], records, [], zip_path)
+    build_test_zip(export_artifacts, document, [spec], records, [], zip_path)
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(repo)
     subprocess.run([sys.executable, str(repo / ".tallercito" / "runner.py")],

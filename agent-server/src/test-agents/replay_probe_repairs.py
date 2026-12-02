@@ -16,6 +16,7 @@ from server.agents.testability_probe.execution import TestabilityProbeExecution
 from server.agents.testability_probe.llm_client import ProviderProbeLLMClient
 from server.agents.testability_probe.schemas import PlannedVerification, ProbeRequest
 from server.agents.testability_probe.validate import validate_zip
+from server.runtimes.verification.merge import compose_suite_zip, load_agent_directory
 
 
 async def main(args):
@@ -60,7 +61,17 @@ async def main(args):
         state.update(execution.finalize(state))
         result = state["result"]
         (output / "result.json").write_text(result.model_dump_json(indent=2), encoding="utf-8")
-        report = validate_zip(Path(result.output_zip), args.repo, None, config)
+        artifact = load_agent_directory(result.output_dir, "testability_probe",
+                                        limitations=result.limitations)
+        classifications = {f"testability_probe:{entry['test_path']}": {"category": "unclassified"}
+                           for entry in artifact.manifest["verifications"]}
+        final_zip = output / "verification-suite.zip"
+        compose_suite_zip(final_zip, [artifact], audit_id=artifact.manifest["audit_id"],
+                          source_commit=artifact.manifest["source_commit"],
+                          verification_groups={entry["finding_id"]: "testability"
+                                               for entry in artifact.manifest["verifications"]},
+                          classifications=classifications)
+        report = validate_zip(final_zip, args.repo, None, config)
         (output / "execution.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         print(output, [(v["verification_id"], v["status"]) for v in report["verifications"]], flush=True)
     finally:

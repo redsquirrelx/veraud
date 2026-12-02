@@ -2,7 +2,7 @@
  * not backend tasks already submitted. Add steps to PROJECT_PIPELINE below. */
 import { getProjectGraph, startProjectGraph, type ProjectGraph } from "./projectGraphApi.ts"
 import type { ParseKeys } from "i18next"
-import { startArchitectureContext, getArchitectureContextExecution, type ArchitectureContextOutput } from "./architectureContextApi.ts"
+import { preflightArchitectureContext, startArchitectureContext, getArchitectureContextExecution, type ArchitectureContextOutput } from "./architectureContextApi.ts"
 import { ProjectPipelineError } from "./projectPipelineErrors.ts"
 
 export interface ProjectPipelineContext {
@@ -93,13 +93,24 @@ export const structuralGraphStep: ProjectPipelineStep = {
   },
 }
 
+export const architectureContextPreflightStep: ProjectPipelineStep = {
+  id: "architecture-context-preflight",
+  labelKey: "analyze.pipeline.contextPreflight",
+  async run(context, _results, signal) {
+    signal.throwIfAborted()
+    return await preflightArchitectureContext(context, signal)
+  },
+}
+
 export const architectureContextStep: ProjectPipelineStep = {
   id: "architecture-context",
   labelKey: "analyze.pipeline.architectureContext",
   failureKey: "analyze.pipeline.contextStepFailed",
-  async run(context, _results, signal): Promise<ArchitectureContextOutput> {
+  async run(context, results, signal): Promise<ArchitectureContextOutput> {
     signal.throwIfAborted()
-    let execution = await startArchitectureContext(context, signal)
+    const preflightToken = results.get("architecture-context-preflight")
+    if (typeof preflightToken !== "string") throw new Error("Architecture context preflight is missing")
+    let execution = await startArchitectureContext(context, preflightToken, signal)
     const id = execution.id
     const evaluationId = execution.evaluationId
     while (true) {
@@ -125,4 +136,4 @@ export const architectureContextStep: ProjectPipelineStep = {
 }
 
 /** Append subsequent steps here; their inputs include preceding step results. */
-export const PROJECT_PIPELINE: readonly ProjectPipelineStep[] = [structuralGraphStep, architectureContextStep]
+export const PROJECT_PIPELINE: readonly ProjectPipelineStep[] = [architectureContextPreflightStep, structuralGraphStep, architectureContextStep]

@@ -1,7 +1,6 @@
 """Verification-suite generators are wrapped in stable LangSmith spans without changing logic."""
 
 import json
-import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -12,16 +11,16 @@ from server.api import verification_suite as suite
 from server.config import tracing as tracing_config
 
 
-def _mk_zip(path: Path, generator: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w") as archive:
-        manifest = {"schema_version": "1.1", "generator": generator,
-                    "generator_version": "0.1", "audit_id": "7",
-                    "source_commit": "a" * 40, "suite_id": f"suite-{generator}",
-                    "runner": "uv", "root_layout": ".tallercito",
-                    "language": "python", "framework": "pytest",
-                    "verifications": [], "limitations": []}
-        archive.writestr(".tallercito/manifest.json", json.dumps(manifest))
+def _mk_artifact_dir(path: Path, generator: str) -> None:
+    (path / "tests").mkdir(parents=True)
+    (path / "docs").mkdir()
+    manifest = {"schema_version": "1.1", "generator": generator,
+                "generator_version": "0.1", "audit_id": "7",
+                "source_commit": "a" * 40, "suite_id": f"suite-{generator}",
+                "runner": "uv", "root_layout": ".tallercito",
+                "language": "python", "framework": "pytest",
+                "verifications": [], "limitations": []}
+    (path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
 
 def test_create_spans_wrap_both_generator_coroutines(tmp_path, monkeypatch):
@@ -41,16 +40,16 @@ def test_create_spans_wrap_both_generator_coroutines(tmp_path, monkeypatch):
     })
     artifacts = tmp_path / "sentinels"
     artifacts.mkdir()
-    _mk_zip(artifacts / "ftg.zip", "finding_test_generation")
-    _mk_zip(artifacts / "probe.zip", "testability_probe")
+    _mk_artifact_dir(artifacts / "ftg", "finding_test_generation")
+    _mk_artifact_dir(artifacts / "probe", "testability_probe")
 
-    async def _sentinel(output_zip):
-        return SimpleNamespace(output_zip=str(output_zip), verification_results=[],
+    async def _sentinel(output_dir):
+        return SimpleNamespace(output_dir=str(output_dir), verification_results=[],
                                validation_status="generated",
-                               limitations=[], ok=True, termination_reason="suite_packaged")
+                               limitations=[], ok=True, termination_reason="artifacts_exported")
 
-    monkeypatch.setattr(suite, "_run_finding_test_generation", lambda *a, **kw: _sentinel(artifacts / "ftg.zip"))
-    monkeypatch.setattr(suite, "_run_probe", lambda *a, **kw: _sentinel(artifacts / "probe.zip"))
+    monkeypatch.setattr(suite, "_run_finding_test_generation", lambda *a, **kw: _sentinel(artifacts / "ftg"))
+    monkeypatch.setattr(suite, "_run_probe", lambda *a, **kw: _sentinel(artifacts / "probe"))
 
     spans = []
 

@@ -19,13 +19,19 @@
       "title": "1. Quick start",
       "paragraphs": [
         "Veraud guides you through four steps: register a repository, analyze the revision you care about, run a quality audit and review what it found. If you make changes later, you can check them against another revision.",
-        "An audit is not just right or wrong. It shows observations with different degrees of certainty, their evidence and a report you can download.",
-        "Note: this guide describes only what you can see and do on screen."
+        "Important: Analyze follows three steps in order: verify that Architecture Context has a valid model and credential, generate or reuse the structural graph, and only then run the context agent. If configuration is missing or access fails, it stops before generating the graph.",
+        "An audit does not just say «correct» or «incorrect». It shows observations with different degrees of certainty, their evidence and a report you can download.",
+        "Note: this guide describes only what you see and can do on screen."
       ],
       "bullets": [
-        "Start on the home screen and paste the URL of your GitHub repository, either https or git@.",
-        "Decide whether to use \"Shallow clone\". It is enabled by default, downloads only the latest version and is remembered on this device.",
-        "Click \"Register project\". If cloning takes a while, the task appears in the task panel and you can keep working."
+        "Start on the home screen and paste the URL of your GitHub repository, in https or git@ format.",
+        "Decide whether to use «Shallow clone». It is on by default, downloads only the latest version and is remembered on this device.",
+        "Click «Register project». If cloning takes a while, you will see the task in the task panel and can keep working.",
+        "If Analyze stops during access verification, open Settings → Agents and adjust the Architecture context card —or the one in Audit, if your installation shows it there—, verify access and click Analyze again."
+      ],
+      "images": [
+        { "src": "/manual/flujo-analizar-en.svg", "alt": "Analyze flow diagram: verify access, generate the graph and extract the context", "caption": "Figure 1. Analyze checks access before creating the graph." },
+        { "src": "/manual/registro.png", "alt": "Home screen with the Repository URL field and the Register project button", "caption": "Figure 2. Registering a repository from the home screen." }
       ]
     },
     {
@@ -33,107 +39,136 @@
       "title": "2. Your projects",
       "paragraphs": [
         "The project list is your starting point. Search by name, filter by status or sort by title or date to find what you need quickly.",
-        "You can pin a project to keep it close at hand and use \"Open on GitHub\" to visit the original repository. The list is shown ten at a time.",
-        "At the bottom right, the task panel tells you what is happening. Expand it to see the history and close it with the X when you no longer need it. Notifications appear above it and clear automatically."
+        "You can pin a project to keep it close at hand and use «Open in GitHub» to visit the original repository. The list shows ten projects at a time.",
+        "At the bottom right, the task panel tells you what is happening. Expand it to see the history and close it with the X when you no longer need it. Notifications appear above it and dismiss themselves.",
+        "Important: an audit always applies to a specific revision, made of a branch and a commit. Check the project header before starting one."
       ],
       "bullets": [
-        "\"Sync\" brings changes from the remote into your local copy. \"Analyze\" prepares the architecture and enables project insights.",
+        "«Sync» brings remote changes into your local copy. Analyze prepares the architecture and enables the project perspectives.",
         "In the version selector, switch between a Git branch and commit, or choose an already analyzed version.",
-        "If you pick a historical commit you will see \"Detached HEAD\". Choose a branch to attach it again."
+        "If you select a historical commit, «Detached HEAD» appears. Choose a branch to attach it again."
+      ],
+      "images": [
+        { "src": "/manual/proyectos.png", "alt": "Project list with filters, search and task panel", "caption": "Figure 3. Project list and task panel." },
+        { "src": "/manual/cabecera.png", "alt": "Project header with Sync and Analyze buttons and the version selectors", "caption": "Figure 4. Project header: actions and version choice." }
       ]
     },
     {
       "id": "sections",
       "title": "3. Project sections",
       "paragraphs": [
-        "When you open a project, the sidebar offers seven sections. You can move between them without losing the selected revision.",
-        "Overview gathers the project sheet: when it was registered, when it was last synced and the links to architecture and the graph. These links become available after \"Analyze\".",
-        "Architecture context shows the documentation that was found and which parts were covered. \"Completed\" means the exploration finished; \"Covered\" means documented information exists. Neither one judges whether the system complies with its architecture.",
-        "Structural graph lets you browse modules, classes and functions. The fill shows how much confidence there is in the information and the border whether it was reviewed. Amber notes are deviation warnings, not defects.",
-        "Analysis brings together orientation, architecture with its diagram, and semantic validation. If a run is interrupted, you will see \"Partial results available — incomplete\" when there is anything useful.",
-        "Files shows the directory tree and a read-only preview. In Project settings you will find the option to delete the project permanently."
+        "When you enter a project, the sidebar offers seven sections. You can move between them without losing the selected revision.",
+        "Overview gathers the project details: when it was registered, when it was last synced and the shortcuts to architecture and graph. These shortcuts become active after Analyze.",
+        "Important: in Architecture context, «Completed» means the exploration finished; «Covered» means documented information exists. Neither evaluates whether the system complies with its architecture.",
+        "Structural graph lets you browse modules, classes and functions. The fill shows how confident the information is and the border whether it was reviewed.",
+        "Caution: amber notes are deviation warnings, not automatic defects. «Not reviewed» does not mean rejected.",
+        "Analysis gathers orientation, architecture with its diagram and semantic validation. If a run is interrupted, you will see «Partial results available — incomplete» when there is something useful.",
+        "Files shows the directory tree and a read-only preview. Project settings contain the option to permanently delete the project."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/resumen.png", "alt": "Overview section with the Architecture context and Structural graph shortcuts locked", "caption": "Figure 5. Overview and perspectives locked until Analyze is run." },
+        { "src": "/manual/contexto.png", "alt": "Architecture context section with no data for the selected revision", "caption": "Figure 6. No architecture context available for this revision." },
+        { "src": "/manual/grafo.png", "alt": "Empty structural graph section with the Generate graph button", "caption": "Figure 7. Initial graph state: generated from Analyze." }
+      ]
     },
     {
       "id": "audits",
       "title": "4. Audits",
       "paragraphs": [
-        "To run an audit, open the \"Audits\" section and click \"Configure audit\". Enable at least one category: Maintainability, Security or Functional adequacy.",
-        "In Maintainability, choose at least one of Modularity, Reusability or Testability. Functional adequacy has no requirements to load: the application performs a static exploration and does not calculate a compliance percentage.",
-        "Before starting, Veraud checks that a model and credential are available. If something is missing, you will see a clear message and can check again.",
-        "The history tells the story of each run: Waiting, Running, Completed, Partial or Failed. \"Partial\" is not a failure: it means there are useful results even though not everything could be covered."
+        "To launch an audit, open the Audits section and click Configure audit. Enable at least one category: Maintainability, Security or Functional adequacy.",
+        "For Maintainability, select at least one of Modularity, Reusability or Testability. Functional adequacy has no requirements to load: the application performs a static exploration and does not calculate a compliance percentage.",
+        "Important: before starting, Veraud checks that a model and credential are available. If something is missing, you will see a clear notice and can check again with Re-check agents.",
+        "The history tells the story of each run: Waiting, Running, Completed, Partial or Failed.",
+        "Important: Partial is not a failure; it means there are useful results even though not everything was covered. Check Incidents and Timeline to understand why.",
+        "Caution: configuration changes only affect new audits. Each audit keeps the configuration it was launched with."
       ],
       "bullets": [
-        "From each row you can view the configuration used, download the Word report and open the run details.",
-        "Note: configuration changes only affect new audits."
+        "From each row you can review the configuration used, download the Word report and open the run details."
+      ],
+      "images": [
+        { "src": "/manual/configurar-auditoria.png", "alt": "Configure audit form with the available categories", "caption": "Figure 8. Configuring an audit." },
+        { "src": "/manual/estados-auditoria-en.svg", "alt": "State diagram: Waiting, Running, Completed, Partial and Failed", "caption": "Figure 9. Possible audit states." },
+        { "src": "/manual/historial-auditorias.png", "alt": "Project audit history with its statuses", "caption": "Figure 10. History and status filters." }
       ]
     },
     {
       "id": "results",
       "title": "5. Audit results",
       "paragraphs": [
-        "When you open a finished audit you will see a summary, the results tabs and the actions to download the Word report or export the findings as JSON.",
-        "In \"General summary\" you will find the report organized into sections. It is the best place to start reading.",
-        "In \"Findings\" you will see the observations with their evidence. In \"Evidence\" you can filter by executed agent and view the file, the fragment and the related findings from the audited commit.",
-        "Findings are classified as Verified, Inconclusive, Dismissed or Unreviewed. Inconclusive and dismissed findings are not confirmed defects: they are leads that need your judgment.",
-        "\"Incidents\" explains why a result is partial or failed, and \"Chronology\" shows the events with filtering and manual refresh. \"Start revalidation\" opens a new run; the history shown below it is a sample view."
+        "When you open a finished audit you see a summary, the result tabs and the actions to download the Word report or export the findings.",
+        "General summary contains the report organized into sections. It is the recommended place to start reading.",
+        "Findings shows the observations with their evidence. Evidence lets you filter by executing agent and see the file, snippet and related findings from the audited commit.",
+        "Important: findings are classified as Verified, Inconclusive, Dismissed or Not reviewed. Inconclusive and dismissed findings are not confirmed defects: they are leads that need your judgement.",
+        "Incidents explains why a result is partial or failed, and Timeline shows events with filtering and manual refresh. Start revalidation opens a new run; the history below it is a sample view."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/resultados.png", "alt": "Audit detail with its result tabs", "caption": "Figure 11. Audit results and their tabs." }
+      ]
     },
     {
       "id": "suite",
       "title": "6. Verification suite",
       "paragraphs": [
-        "The \"Verification\" tab turns the findings of an audit into a test suite that you can run against another revision.",
-        "First click \"Create verification suite\" and then \"Download suite\" to save the ZIP file. Note: creating or downloading does not run any tests.",
-        "To run it, choose \"Use baseline\" or a commit from \"Versions after the audited one\" —use \"Load more commits\" if you cannot see the one you want— and click \"Run verification suite\". Running does not regenerate the suite.",
-        "Results show Passed, Violations, Errors and Other / no verdict. You can filter them and open the full message for each case.",
-        "Caution: a passing test only means it did not observe the condition within its scope; it does not by itself confirm a fix. The reference code belongs to the baseline revision."
+        "The Verification tab turns an audit's findings into a test suite you can run against another revision.",
+        "First click Create verification suite, then Download suite to save the ZIP file.",
+        "Important: creating or downloading does not run any test, and running does not regenerate the suite.",
+        "To run it, choose Use baseline or a commit from Later versions than the audited one —use Load more commits if you cannot find it— and click Run verification suite.",
+        "Results show Passed, Violations, Errors and Other / no verdict. You can filter them and open the full message of each case.",
+        "Caution: a passed test only means it did not observe the condition within its scope; it does not by itself confirm a fix. The reference code belongs to the baseline revision."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/suite.png", "alt": "Verification tab with the created suite and the passed and violation totals", "caption": "Figure 12. Verification suite and how to read its results." }
+      ]
     },
     {
       "id": "settings",
       "title": "7. Settings and status",
       "paragraphs": [
-        "The \"Settings\" page remembers the tab you were on. It has four tabs: Agents, Audit, Models & credentials and Preferences.",
-        "In \"Models & credentials\" you register models and keys per provider. The key is always shown partially; you do not need to configure it outside Veraud.",
-        "In \"Agents\" you assign a model and credential, verify access and adjust generation parameters. If you leave the maximum output tokens field empty, the default value is used.",
-        "In \"Audit\" you can assign the model for a whole category. Advanced options only appear if your installation enables them.",
-        "In \"Preferences\" you change the language and decide which task notifications to receive. The \"Service status\" in the sidebar tells you whether everything you need is available."
+        "The Settings page remembers the tab you were on. It has four: Agents, Audit, Models & credentials, and Preferences.",
+        "In Models & credentials you register models and keys per provider. The key is always shown partially; it does not need to be configured outside Veraud.",
+        "In Agents you assign a model and credential, verify access and adjust generation parameters. If you leave the max output tokens field empty, the default value is used.",
+        "Important: there is its own Architecture context card with a model and credential, independent of Maintainability. You will find it in Settings → Agents or, if your installation enables it, in the Audit tab. Configure it there and click Verify access; if Analyze stops during verification, adjust this card before trying again.",
+        "Audit also lets you assign the model of a whole category. Advanced options only appear if your installation enables them.",
+        "In Preferences you change the language and decide which task notices to receive. Service status in the sidebar tells you whether everything needed is available."
       ],
-      "bullets": []
+      "bullets": [],
+      "images": [
+        { "src": "/manual/configuracion.png", "alt": "Agents tab of Settings with the Architecture context card", "caption": "Figure 13. Architecture context card in Settings → Agents." }
+      ]
     },
     {
       "id": "glossary",
       "title": "8. Glossary and quick help",
       "paragraphs": [
-        "Some terms you will see while using the app:",
-        "If something does not work as expected:"
+        "Some terms you will see while using Veraud:",
+        "If something does not go as expected:"
       ],
       "bullets": [
-        "Project: a registered repository, with its local copy on this device.",
-        "Sync: bringing changes from the remote into that local copy.",
+        "Project: a registered repository, with its local copy on this machine.",
+        "Sync: bringing remote changes into that local copy.",
         "Analyzed version: a saved analysis of a specific branch and commit.",
         "Detached HEAD: a version pointing to a historical commit with no active branch.",
-        "Audit: a quality evaluation run on the selected version.",
+        "Audit: a quality evaluation launched on the selected version.",
         "Evaluation: the final result of an audit: Completed, Partial or Failed.",
         "Finding: an observation with evidence and a verification status.",
-        "Evidence: a code or document fragment cited by a finding, tied to the audited revision.",
+        "Evidence: a code fragment or document cited by a finding, tied to the audited revision.",
         "Baseline: the revision the suite was created from.",
-        "Target commit: the revision against which the suite is run.",
+        "Target commit: the revision the suite is run against.",
         "Verification suite: a reusable file generated from the baseline findings.",
         "Inconclusive: a finding with partial evidence; not a confirmed defect.",
-        "Unreviewed: an item that was not reviewed; it does not mean rejected.",
+        "Not reviewed: an element that was not reviewed; it does not mean rejected.",
         "Shallow clone: a clone that downloads only the latest version of the default branch.",
-        "No projects appear: register a repository URL from the home screen.",
-        "Only one branch and commit appear: uncheck \"Shallow clone\" on your next registration.",
-        "No analyzed versions: click \"Analyze\" in the project header.",
-        "An audit ended up Partial: check \"Incidents\" and \"Chronology\"; useful results are retained.",
-        "The suite produces no results: remember to click \"Run verification suite\".",
-        "The interface is in Spanish: \"Settings → Preferences → Language → English\".",
-        "You want to delete a project: \"Project settings → Delete project\". This cannot be undone."
+        "No projects visible: register a repository URL from the home screen.",
+        "Only one branch and one commit appear: disable Shallow clone on the next registration.",
+        "No analyzed versions: click Analyze in the project header.",
+        "Analyze stops before the graph: check the Architecture context card in Settings → Agents (or Audit, depending on your installation), verify access and click Analyze again.",
+        "The audit ended Partial: check Incidents and Timeline; useful results are kept.",
+        "The suite produces no results: remember to click Run verification suite.",
+        "The interface is in Spanish: Settings → Preferences → Language → English.",
+        "You want to delete a project: Project settings → Delete project. It cannot be undone."
       ]
     }
   ]
