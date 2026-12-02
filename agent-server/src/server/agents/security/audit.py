@@ -210,7 +210,8 @@ async def run_security_audit(tools, request, limits, model, board, identity):
         for source in candidates}
     page_lines = min(limits.max_source_lines, tools.limits.max_source_lines)
     for source in candidates:
-        file_coverage[source.path]["minimum_tool_calls"] = max(1, ((source.line_count or 0) + page_lines - 1) // page_lines)
+        file_coverage[source.path]["minimum_tool_calls"] = 0 if not source.line_count else max(1, (
+            source.line_count + page_lines - 1) // page_lines)
     remaining_calls = max(0, min(limits.max_tool_calls, tools.context.input.budget.max_tool_calls) - tools.budget_usage.tool_calls)
     scope_minimum = sum(item["minimum_tool_calls"] for item in file_coverage.values())
     scheduled_minimum = sum(file_coverage[source.path]["minimum_tool_calls"] for source in candidates[:limits.max_scan_files])
@@ -325,6 +326,14 @@ async def run_security_audit(tools, request, limits, model, board, identity):
                 if budgets_enabled() and tools.budget_usage.tool_calls >= limits.max_tool_calls:
                     record_incident("tool_call_limit", exhausted_read_budget())
                     break
+                if not source.line_count:
+                    # An empty file cannot contain a candidate and has no valid
+                    # 1-based range for the repository toolset.
+                    coverage = file_coverage[source.path]
+                    coverage["complete"] = True
+                    coverage["pending_ranges"] = []
+                    scanned.append(source.path)
+                    continue
                 staged, source_refs = await stage_source(source, temporary)
                 if staged is None:
                     continue

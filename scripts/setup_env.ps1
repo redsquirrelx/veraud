@@ -1,8 +1,8 @@
-# setup_dev_env.ps1 - prepara Veraud de forma repetible desde un checkout del proyecto.
+# setup_env.ps1 - prepara el entorno compartido de Veraud para desarrollo o demo local.
 # Uso:
-#   .\scripts\setup_dev_env.ps1              # entorno completo, incluido E2E
-#   .\scripts\setup_dev_env.ps1 -Ci          # migraciones con deploy, para CI
-#   .\scripts\setup_dev_env.ps1 -SkipE2E     # omitir dependencias y navegador de E2E
+#   .\scripts\setup_env.ps1              # entorno completo, incluido E2E; migraciones dev
+#   .\scripts\setup_env.ps1 -Ci          # migraciones deploy, para CI o demo local de produccion
+#   .\scripts\setup_env.ps1 -SkipE2E     # omitir dependencias y navegador de E2E
 param(
     [switch]$Ci,
     [switch]$SkipE2E

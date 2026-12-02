@@ -175,6 +175,31 @@ def test_security_scanners_publish_portable_candidates_without_claiming_verifica
     asyncio.run(execute())
 
 
+def test_security_scans_typescript_and_skips_empty_files(audit_environment):
+    root = audit_environment.root
+    (root / "bad.ts").write_text("const query = `SELECT * FROM users WHERE id = ${id}`;\n", encoding="utf-8")
+    (root / "empty.py").write_text("", encoding="utf-8")
+    model = audit_environment.model
+    model.bind = lambda **kwargs: model
+    model.ainvoke = AsyncMock(return_value='{"patch_code": "safe()", "explanation": "Revisar"}')
+
+    async def execute():
+        service = AuditService(MemoryBlackboard())
+        state = service.start(str(root), SecurityAuditRequest(), ExecutionConfig(), "security")
+        await service.wait(state.run_id)
+        snapshot = service.snapshot(state.run_id)
+        assert snapshot.status == "completed", snapshot
+        assert {item.criterion_id for item in snapshot.findings} >= {"SQLI-001"}
+        assessment = next(item for item in snapshot.assessments if item.agent_id == "security")
+        analysis = assessment.details["security_analysis"]
+        assert "security_source_range_invalid" not in analysis["incomplete_reasons"]
+        assert assessment.coverage["files"]["empty.py"]["complete"]
+        assert assessment.coverage["files"]["empty.py"]["pending_ranges"] == []
+        await service.aclose()
+
+    asyncio.run(execute())
+
+
 def test_cancellation_keeps_the_candidate_and_closes_provider(audit_environment):
     (audit_environment.root / "main.py").write_text('password = "example-secret"\n', encoding="utf-8")
     model = audit_environment.model
@@ -208,7 +233,7 @@ def test_cancellation_keeps_the_candidate_and_closes_provider(audit_environment)
 def test_token_budget_falls_back_without_losing_detection(audit_environment, monkeypatch, local, shared, reason):
     from server.config import token_budget
 
-    monkeypatch.setattr(token_budget, "token_budget_policy", lambda: token_budget.TokenBudgetPolicy(unlimited_token_budget=False))
+    monkeypatch.setattr(token_budget, "token_budget_policy", lambda: token_budget.TokenBudgetPolicy(budgets_enabled=True))
     (audit_environment.root / "main.py").write_text('password = "example-secret"\n', encoding="utf-8")
     model = audit_environment.model
     model.bind = lambda **kwargs: model
@@ -352,7 +377,7 @@ def test_paginated_security_scans_can_exceed_200_calls_and_publish_a_preflight_p
             assert snapshot["execution_issues"][0]["diagnostics"] == []
 
 
-@pytest.mark.parametrize("overrides", [{"max_scan_files": 501}, {"max_model_calls": 101}, {"max_tool_calls": 10001},
+@pytest.mark.parametrize("overrides", [{"max_scan_files": 5001}, {"max_model_calls": 101}, {"max_tool_calls": 10001},
     {"max_source_lines": 0}, {"max_retrieved_characters": 0}, {"timeout_seconds": -1}, {"api_key": "must-not-be-a-control"},
     {"prompts": {"unused_node": "ignored"}}])
 def test_security_overrides_reject_invalid_or_ineffective_controls_before_execution(audit_environment, overrides):
@@ -499,17 +524,18 @@ def test_security_retries_smaller_ranges_when_serialized_response_is_too_large(a
         assert errors and all(error["retrying"] for error in errors)
 
 
-@pytest.mark.parametrize("content, reason, code", [
-    ("#" + "x" * 13000, "security_source_line_limit", "source_limit_exceeded"),
-    ('value = "' + '\\' * 9000 + '"', "security_source_response_limit", "response_limit_exceeded"),
-    (("#" + "x" * 8000 + "\n") * 25, "security_retrieval_limit", "content_budget_exhausted"),
+@pytest.mark.parametrize("content, reason, code, budget", [
+    ("#" + "x" * 13000, "security_source_line_limit", "source_limit_exceeded", {"max_source_characters": 12000}),
+    ('value = "' + '\\' * 9000 + '"', "security_source_response_limit", "response_limit_exceeded", {}),
+    (("#" + "x" * 8000 + "\n") * 25, "security_retrieval_limit", "content_budget_exhausted",
+     {"max_retrieved_characters": 150_000}),
 ], ids=["source-line-limit", "response-limit", "retrieval-limit"])
-def test_security_read_errors_expose_real_tool_cause_and_resource_usage(audit_environment, content, reason, code):
+def test_security_read_errors_expose_real_tool_cause_and_resource_usage(audit_environment, content, reason, code, budget):
     audit_environment.model.bind = lambda **kwargs: audit_environment.model
     (audit_environment.root / "main.py").write_text(content, encoding="utf-8")
     with TestClient(app) as client:
         started = client.post("/api/audits", json={"repository_path": str(audit_environment.root),
-            "attributes": ["security"], "security_config": {"max_source_lines": 1, "max_tool_calls": 200}})
+            "attributes": ["security"], "security_config": {"max_source_lines": 1, "max_tool_calls": 200, **budget}})
         assert started.status_code == 202, started.text
         run_id = started.json()["run_id"]
         client.portal.call(app.state.audit_service.wait, run_id)

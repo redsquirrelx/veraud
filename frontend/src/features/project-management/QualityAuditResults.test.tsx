@@ -41,9 +41,9 @@ describe("dedicated audit results", () => {
     const execute = await screen.findByRole("button", { name: "Run verification suite" })
     await waitFor(() => expect(execute).toBeEnabled())
     // Switch the target from the default (audited commit) to the descendant list commit.
-    await user.click(screen.getByRole("button", { name: "Select a target commit" }))
+    await user.click(screen.getByRole("button", { name: "bbbbbbbbbb" }))
     await user.click(screen.getByRole("option", { name: new RegExp(`^${"c".repeat(10)}`) }))
-    expect(screen.getAllByText("d".repeat(40)).length).toBe(2)
+    expect(document.querySelectorAll(`.verification-actual-commit code[title="${"d".repeat(40)}"]`)).toHaveLength(1)
     await user.click(execute)
     expect(api.requestVerificationSuite).toHaveBeenCalledExactlyOnceWith(5, 8, { action: "execute", targetCommit: "c".repeat(40) })
   })
@@ -77,7 +77,7 @@ describe("dedicated audit results", () => {
     await user.click(execute)
     await waitFor(() => expect(api.requestVerificationSuite).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(execute).toBeEnabled())
-    expect(screen.getByRole("button", { name: "Download suite" })).toBeEnabled()
+    expect(screen.getAllByRole("button", { name: "Download suite" }).some((button) => !button.hasAttribute("disabled"))).toBe(true)
     await user.click(execute)
     await waitFor(() => expect(api.requestVerificationSuite).toHaveBeenCalledTimes(2))
     await waitFor(() => expect(execute).toBeEnabled())
@@ -93,29 +93,36 @@ describe("dedicated audit results", () => {
       validation_status: "not_run", limitations: [], verifications: [] })
     show("/?tab=verification")
     expect(await screen.findByRole("button", { name: "Run verification suite" })).toBeDisabled()
-    expect(screen.getByRole("button", { name: "Download suite" })).toBeDisabled()
+    expect(screen.getAllByRole("button", { name: "Download suite" }).every((button) => button.hasAttribute("disabled"))).toBe(true)
   })
-  it("separates suite controls and results from finding revalidation", async () => {
+  it("places suite creation and download in the audit header while keeping execution in verification", async () => {
     await changeLanguage("es")
     vi.mocked(api.getVerificationSuite).mockResolvedValue({ status: "ready", ok: true, action: "create",
       run_id: "original-run", termination_reason: "suite_packaged", zip_path: "suite.zip",
       validation_status: "generated", limitations: ["Límite de la suite"],
       verifications: [{ verification_id: "suite-test", rule_id: null, strategy: "static_ast",
         covered_property: "Propiedad verificada", status: "generated", generated_by: "llm" }] })
+    vi.mocked(api.requestVerificationSuite).mockResolvedValue({ status: "ready", ok: true, action: "create",
+      run_id: "original-run", termination_reason: "suite_packaged", zip_path: "suite.zip",
+      validation_status: "generated", limitations: [], verifications: [] })
     show()
     const user = userEvent.setup()
-    await user.click(await screen.findByRole("tab", { name: "Revalidación de hallazgos" }))
-    expect(screen.getByRole("button", { name: "Iniciar revalidación" })).toBeVisible()
-    expect(screen.queryByRole("button", { name: "Crear suite de verificación" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("tab", { name: "Revalidación de hallazgos" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Iniciar revalidación" })).not.toBeInTheDocument()
+    const create = await screen.findByRole("button", { name: "Crear suite de verificación" })
+    expect(create.closest("header")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Descargar suite" })).toBeVisible()
+    expect(screen.getByText("Crear la suite prepara el artefacto; no ejecuta las verificaciones.")).toBeVisible()
     await user.click(screen.getByRole("tab", { name: "Verificación" }))
     const panel = within(screen.getByRole("tabpanel", { name: "Verificación" }))
-    expect(panel.getByRole("button", { name: "Crear suite de verificación" })).toBeVisible()
+    expect(panel.queryByRole("button", { name: "Crear suite de verificación" })).not.toBeInTheDocument()
     expect(panel.getByRole("button", { name: "Ejecutar suite de verificación" })).toBeEnabled()
-    expect(panel.getByRole("button", { name: "Descargar suite" })).toBeVisible()
     expect(panel.getByText(/Todavía no hay resultados de ejecución/)).toBeVisible()
     await user.click(panel.getByText("Limitaciones (1)"))
     expect(panel.getByText("Límite de la suite")).toBeVisible()
     expect(panel.queryByRole("button", { name: "Iniciar revalidación" })).not.toBeInTheDocument()
+    await user.click(create)
+    expect(api.requestVerificationSuite).toHaveBeenCalledExactlyOnceWith(5, 8, { action: "create" })
   })
 
   it("opens the verification tab directly from the URL", async () => {
@@ -138,10 +145,10 @@ describe("dedicated audit results", () => {
     try {
       await act(async () => { show() })
       fireEvent.click(screen.getByRole("tab", { name: "Verification" }))
-      expect(screen.getByText(/Connection interrupted/)).toBeVisible()
+      expect(screen.getAllByText(/Connection interrupted/).length).toBeGreaterThan(0)
       finished = true
       await act(async () => { await vi.advanceTimersByTimeAsync(4000) })
-      expect(screen.getByRole("button", { name: "Download suite" })).toBeVisible()
+      expect(screen.getAllByRole("button", { name: "Download suite" }).some((button) => !button.hasAttribute("disabled"))).toBe(true)
       expect(api.requestVerificationSuite).not.toHaveBeenCalled()
     } finally { cleanup(); vi.useRealTimers() }
   })
@@ -161,7 +168,7 @@ describe("dedicated audit results", () => {
             covered_property: "Current generated property", status: "generated", generated_by: "llm" }] })
       await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Create verification suite" })) })
       await act(async () => { await vi.advanceTimersByTimeAsync(4000) })
-      expect(screen.getByText(/Connection interrupted/)).toBeVisible()
+      expect(screen.getAllByText(/Connection interrupted/).length).toBeGreaterThan(0)
       await act(async () => { await vi.advanceTimersByTimeAsync(8000) })
       expect(screen.getByRole("button", { name: "Run verification suite" })).toBeEnabled()
       expect(screen.getByText(/No execution results are available yet/)).toBeVisible()
@@ -349,11 +356,10 @@ describe("dedicated audit results", () => {
     await screen.findByRole("region", { name: "Findings summary" })
     screen.getByRole("tab", { name: "General Overview" }).focus()
     await user.keyboard("{ArrowRight}")
-    expect(screen.getByRole("tab", { name: "Findings revalidation" })).toHaveFocus()
-    expect(screen.getByRole("tabpanel", { name: "Findings revalidation" })).toBeVisible()
-    await user.keyboard("{ArrowRight}")
     expect(screen.getByRole("tab", { name: "Verification" })).toHaveFocus()
     expect(screen.getByRole("tabpanel", { name: "Verification" })).toBeVisible()
+    await user.keyboard("{ArrowRight}")
+    expect(screen.getByRole("tab", { name: "Security Verification" })).toHaveFocus()
     await user.keyboard("{ArrowRight}")
     expect(screen.getByRole("tab", { name: "Findings" })).toHaveFocus()
     const panel = within(screen.getByRole("tabpanel", { name: "Findings" }))
@@ -368,49 +374,17 @@ describe("dedicated audit results", () => {
     expect(screen.getByRole("tabpanel", { name: "General Overview" })).toBeVisible()
   })
 
-  it("places revalidation immediately after the overview and opens its section without fetching findings", async () => {
-    const user = userEvent.setup()
-    show()
+  it("does not expose finding revalidation and falls back to the overview for its URL", async () => {
+    show("/?tab=revalidation")
     await screen.findByRole("region", { name: "Findings summary" })
-    expect(screen.getAllByRole("tab").slice(0, 2).map((tab) => tab.textContent))
-      .toEqual(["General Overview", "Findings revalidation"])
+    expect(screen.queryByRole("tab", { name: "Findings revalidation" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("tabpanel", { name: "Findings revalidation" })).not.toBeInTheDocument()
+    expect(screen.getByRole("tab", { name: "General Overview" })).toHaveAttribute("aria-selected", "true")
+    expect(screen.getByRole("tabpanel", { name: "General Overview" })).toBeVisible()
     const requests = vi.mocked(api.getQualityAuditReportSection).mock.calls.length
-    await user.click(screen.getByRole("tab", { name: "Findings revalidation" }))
-    expect(screen.getByRole("tab", { name: "Findings revalidation" })).toHaveAttribute("aria-selected", "true")
-    expect(screen.getByRole("tabpanel", { name: "Findings revalidation" }))
-      .toHaveTextContent("Initial Audit")
-    expect(screen.getByRole("region", { name: "Validation history" })).toBeVisible()
-    expect(api.getQualityAuditReportSection).toHaveBeenCalledTimes(requests)
     await changeLanguage("es")
-    expect(screen.getByRole("tab", { name: "Revalidación de hallazgos" })).toHaveAttribute("aria-selected", "true")
-    expect(screen.getByRole("tabpanel", { name: "Revalidación de hallazgos" }))
-      .toHaveTextContent("Initial Audit")
-    expect(screen.getByRole("region", { name: "Historial de validación" })).toBeVisible()
-  })
-
-  it("opens revalidation from its URL parameter", async () => {
-    render(<MemoryRouter initialEntries={["/?tab=revalidation"]}>
-      <QualityAuditResults projectId={5} auditId={8} projectName="acme/Shop" />
-    </MemoryRouter>)
-    expect(screen.getByRole("tab", { name: "Findings revalidation" })).toHaveAttribute("aria-selected", "true")
-    expect(screen.getByRole("tabpanel", { name: "Findings revalidation" })).toBeVisible()
-    await screen.findByLabelText("Audit details")
-    await waitFor(() => expect(api.getQualityAudit).toHaveBeenCalledOnce())
-    expect(api.getQualityAuditReportSection).not.toHaveBeenCalledWith(5, 8, "quality_results", expect.anything())
-  })
-
-  it("shows the revalidation mockup even while real audit metadata is unavailable", async () => {
-    vi.mocked(api.getQualityAudit).mockRejectedValue(new Error("offline"))
-    render(<MemoryRouter initialEntries={["/?tab=revalidation"]}>
-      <QualityAuditResults projectId={5} auditId={8} projectName="acme/Shop" />
-    </MemoryRouter>)
-    const panel = within(screen.getByRole("tabpanel", { name: "Findings revalidation" }))
-    expect(panel.getByText("Sample data")).toBeVisible()
-    expect(panel.getByText("Initial Audit")).toBeVisible()
-    expect(panel.getByText("Revalidation #7")).toBeVisible()
-    await screen.findByRole("alert")
-    expect(panel.getAllByRole("listitem")).toHaveLength(8)
-    expect(api.getQualityAuditReportSection).not.toHaveBeenCalled()
+    expect(screen.queryByRole("tab", { name: "Revalidación de hallazgos" })).not.toBeInTheDocument()
+    expect(api.getQualityAuditReportSection).toHaveBeenCalledTimes(requests)
   })
 
   it("does not request findings when the audit has no report", async () => {

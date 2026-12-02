@@ -22,6 +22,11 @@ import { downloadQualityAuditFindings, downloadQualityAuditReport, downloadVerif
 import "./QualityAudits.css"
 import { publicErrorText } from "../../infrastructure/http-client/publicErrors.ts"
 import { VerificationWorkspace } from "./VerificationWorkspace.tsx"
+import { SecurityScanWorkspace } from "./SecurityScanWorkspace.tsx"
+
+/** Finding revalidation is not offered in this installation. Rebuild with
+ *  VITE_ENABLE_FINDING_REVALIDATION=1 to restore the tab and its mockup history. */
+const FINDINGS_REVALIDATION_ENABLED = import.meta.env.VITE_ENABLE_FINDING_REVALIDATION === "1"
 
 type ResultsError = { key: ParseKeys<"projects"> } | { detail: string }
 const evaluationLabels: Record<string, ParseKeys<"projects">> = {
@@ -51,6 +56,7 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
   const [suiteReconnecting, setSuiteReconnecting] = useState(false)
   const [suiteAction, setSuiteAction] = useState<SuiteAction | null>(null)
   const [suiteError, setSuiteError] = useState<string | null>(null)
+  const [suiteErrorAction, setSuiteErrorAction] = useState<SuiteAction | "download" | null>(null)
   const [suiteSummary, setSuiteSummary] = useState<VerificationSuitePage | null>(null)
   const [suiteDefinition, setSuiteDefinition] = useState<VerificationSuitePage | null>(null)
   const [suiteExecution, setSuiteExecution] = useState<VerificationSuitePage | null>(null)
@@ -62,15 +68,18 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
   const [suiteDownloading, setSuiteDownloading] = useState(false)
   const [search, setSearch] = useSearchParams()
   const requestedTab = search.get("tab")
-  const activeTab = requestedTab === "revalidation" || requestedTab === "verification" || requestedTab === "findings" || requestedTab === "evidence" || requestedTab === "incidents" || requestedTab === "chronology" ? requestedTab : "general"
+  const knownTabs = ["general", "verification", "securityScan", "findings", "evidence", "incidents", "chronology",
+    ...(FINDINGS_REVALIDATION_ENABLED ? ["revalidation"] : [])]
+  const activeTab = requestedTab !== null && knownTabs.includes(requestedTab) ? requestedTab : "general"
   const requestedEvidenceId = search.get("evidence") || undefined
   const [evidenceVisited, setEvidenceVisited] = useState(false)
   const [qualityResultsOpen, setQualityResultsOpen] = useState(false)
   const tabsId = useId()
   const tabs = [
     { id: "general", label: t("qualityAudits.results.generalTab") },
-    { id: "revalidation", label: revalidationLabels.tab },
+    ...(FINDINGS_REVALIDATION_ENABLED ? [{ id: "revalidation", label: revalidationLabels.tab }] : []),
     { id: "verification", label: t("qualityAudits.results.verificationTab") },
+    { id: "securityScan", label: t("securityScanWorkspace.title") },
     { id: "findings", label: t("qualityAudits.results.findingsTab") },
     { id: "evidence", label: tEvidence("tab") },
     { id: "incidents", label: incidentLabels.tab },
@@ -191,6 +200,7 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
     setSuiteBusy(true)
     setSuiteAction(action)
     setSuiteError(null)
+    setSuiteErrorAction(null)
     setSuiteSummary(null)
     setSuiteReconnecting(false)
     try {
@@ -204,7 +214,7 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
         setSuiteArtifactKey(kicked.zip_path ? `${projectId}:${auditId}` : null)
         return
       }
-      if (kicked.status === "failed") { setSuiteError(kicked.message ?? t("verificationWorkspace.actionError")); return }
+      if (kicked.status === "failed") { setSuiteError(kicked.message ?? t("verificationWorkspace.actionError")); setSuiteErrorAction(action); return }
       let failures = 0
       // The backend owns the build; this polls until the artifact is ready, failed or the attempt budget runs out (~10 min).
       for (let attempt = 0; attempt < 150; attempt += 1) {
@@ -220,15 +230,16 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
             setSuiteArtifactKey(state.zip_path ? `${projectId}:${auditId}` : null)
             return
           }
-          if (state.status === "failed") { setSuiteError(state.message ?? t("verificationWorkspace.actionError")); return }
+           if (state.status === "failed") { setSuiteError(state.message ?? t("verificationWorkspace.actionError")); setSuiteErrorAction(action); return }
         } catch {
           failures += 1
           if (failures >= 1) setSuiteReconnecting(true)
         }
       }
-      setSuiteError(t("verificationWorkspace.actionError"))
+      setSuiteError(t("verificationWorkspace.actionError")); setSuiteErrorAction(action)
     } catch (cause) {
       setSuiteError(cause instanceof Error ? cause.message : t("verificationWorkspace.actionError"))
+      setSuiteErrorAction(action)
     } finally {
       setSuiteBusy(false)
       setSuiteReconnecting(false)
@@ -240,8 +251,9 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
     if (!suiteAvailable) return
     setSuiteDownloading(true)
     setSuiteError(null)
+    setSuiteErrorAction(null)
     try { await downloadVerificationSuite(projectId, auditId) }
-    catch (cause) { setSuiteError(cause instanceof Error ? cause.message : t("verificationWorkspace.actionError")) }
+    catch (cause) { setSuiteError(cause instanceof Error ? cause.message : t("verificationWorkspace.actionError")); setSuiteErrorAction("download") }
     finally { setSuiteDownloading(false) }
   }
 
@@ -269,6 +281,21 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
       </dd></div>
       {audit.runId && <div><dt>{t("qualityAudits.runId.label")}</dt><dd><code>{audit.runId}</code></dd></div>}
     </dl>}
+    {audit && <div className="quality-audit-suite-actions" aria-label={t("verificationWorkspace.suiteTitle")}>
+      <div className="quality-audit-suite-action-buttons">
+        <Button variant="primary" disabled={pending || !audit.reportAvailable || !audit.commitHash || suiteBusy || suiteDownloading}
+          loading={suiteBusy && suiteAction === "create"} onClick={() => void runSuiteAction("create")}>
+          {suiteBusy && suiteAction === "create" ? t("verificationWorkspace.creating") : t("verificationWorkspace.create")}
+        </Button>
+        <Button variant="secondary" disabled={!suiteAvailable || suiteBusy || suiteDownloading} loading={suiteDownloading}
+          onClick={() => void downloadSuite()}>
+          {suiteDownloading ? t("verificationWorkspace.downloading") : t("verificationWorkspace.download")}
+        </Button>
+      </div>
+      <p>{t("verificationWorkspace.createHeaderNotice")}</p>
+      {suiteReconnecting && suiteBusy && <p role="status">{t("verificationWorkspace.reconnecting")}</p>}
+      {suiteErrorAction !== "execute" && suiteError && <p role="alert">{suiteError}</p>}
+    </div>}
     </header>
     <div className="quality-audit-results-tabs" role="tablist" aria-label={t("qualityAudits.results.tabsLabel")}>
       {tabs.map((tab, index) => <button key={tab.id} id={`${tabsId}-tab-${tab.id}`} type="button" role="tab"
@@ -299,7 +326,7 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
       </>}
     </>}
     </div>
-    <div role="tabpanel" id={`${tabsId}-panel-revalidation`} aria-labelledby={`${tabsId}-tab-revalidation`} hidden={activeTab !== "revalidation"} tabIndex={0}>
+    {FINDINGS_REVALIDATION_ENABLED && <div role="tabpanel" id={`${tabsId}-panel-revalidation`} aria-labelledby={`${tabsId}-tab-revalidation`} hidden={activeTab !== "revalidation"} tabIndex={0}>
       {activeTab === "revalidation" && <>
         <div className="quality-audit-history-actions">
           <Button variant="primary" disabled={!audit || pending || !audit.reportAvailable || !audit.commitHash || revalidationStarting}
@@ -311,20 +338,24 @@ export function QualityAuditResults({ projectId, auditId, projectName, repositor
         {revalidationError && <p role="alert">{revalidationError}</p>}
         <AuditValidationHistoryPreview />
       </>}
-    </div>
+    </div>}
     <div role="tabpanel" id={`${tabsId}-panel-verification`} aria-labelledby={`${tabsId}-tab-verification`} hidden={activeTab !== "verification"} tabIndex={0}>
       {activeTab === "verification" && <VerificationWorkspace
         key={`${projectId}:${auditId}`}
         projectId={projectId} auditId={auditId} baseline={audit?.commitHash ?? null}
-        branch={audit?.branch ?? null} targetCommit={suiteTargetCommit}
+        targetCommit={suiteTargetCommit}
         onTargetChange={(commit) => setSuiteTarget({ key: `${projectId}:${auditId}`, commit })}
         suite={suiteDefinition ?? suiteSummary} execution={suiteExecution}
         suiteScope={suiteScope} onSuiteScopeChange={setSuiteScope}
         available={suiteAvailable} enabled={!!audit && !pending && audit.reportAvailable && !!audit.commitHash}
         busy={suiteBusy} action={suiteAction} downloading={suiteDownloading}
-        error={suiteError} reconnecting={suiteReconnecting}
-        create={() => void runSuiteAction("create")} execute={() => void runSuiteAction("execute")}
-        download={() => void downloadSuite()} />}
+        error={suiteErrorAction === "execute" ? suiteError : null}
+        execute={() => void runSuiteAction("execute")} download={() => void downloadSuite()} />}
+    </div>
+    <div role="tabpanel" id={`${tabsId}-panel-securityScan`} aria-labelledby={`${tabsId}-tab-securityScan`} hidden={activeTab !== "securityScan"} tabIndex={0}>
+      {activeTab === "securityScan" && <SecurityScanWorkspace key={`${projectId}:${auditId}`}
+        projectId={projectId} auditId={auditId} baseline={audit?.commitHash ?? null}
+        enabled={!!audit && !pending && audit.reportAvailable && !!audit.commitHash} />}
     </div>
     <div role="tabpanel" id={`${tabsId}-panel-findings`} aria-labelledby={`${tabsId}-tab-findings`} hidden={activeTab !== "findings"} tabIndex={0}>
       {activeTab === "findings" && (loading ? <Spinner /> : pending || (error !== null && audit === null) ? null : audit?.reportAvailable

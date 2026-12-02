@@ -282,7 +282,6 @@ Las pestañas son:
 | Pestaña | Qué encontrarás |
 | --- | --- |
 | **Resumen General** | El informe organizado por secciones. Es el mejor punto de partida. |
-| **Revalidación de hallazgos** | El botón **Iniciar revalidación**. El historial mostrado debajo es una vista de ejemplo. |
 | **Verificación** | El espacio de trabajo de la [suite de verificación](#8-la-suite-de-verificación). |
 | **Hallazgos** | Las observaciones con sus referencias a evidencias. |
 | **Evidencias** | Selector **Agente ejecutado**, archivos, símbolos, fragmentos y hallazgos vinculados del commit auditado. |

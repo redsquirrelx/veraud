@@ -41,6 +41,7 @@ import { ExecutionEventRepository, registerExecutionEventRoutes } from "./module
 import { AiProviderRepository } from "./modules/ai-provider/ai-provider.repository.js"
 import { AiProviderService, SEEDED_AI_PROVIDERS } from "./modules/ai-provider/ai-provider.service.js"
 import { registerAiProviderRoutes } from "./modules/ai-provider/ai-provider.controller.js"
+import { registerSecurityScanRoutes, SecurityScanService } from "./modules/security-scan/security-scan.controller.js"
 import { AgentSettingsRepository } from "./modules/agent-settings/agent-settings.repository.js"
 import { AgentSettingsService } from "./modules/agent-settings/agent-settings.service.js"
 import { registerAgentSettingsRoutes } from "./modules/agent-settings/agent-settings.controller.js"
@@ -161,6 +162,7 @@ export async function buildApp(options: BuildAppOptions) {
   const auditSettings = new AuditSettingsService(db, options.agentServerUrl)
   registerAuditSettingsRoutes(app, auditSettings)
   registerQualityAuditRoutes(app, new QualityAuditService(new QualityAuditRepository(db), projectService, agentExecutionService, auditSettings, agentInvoker, new AuditArtifactStore(options.workspaceDir), agentSettingsService))
+  registerSecurityScanRoutes(app, new SecurityScanService(db, options.agentServerUrl, options.workspaceDir))
   registerAiProviderRoutes(app, aiProviderService)
   registerAgentSettingsRoutes(app, agentSettingsService)
   registerTaskRoutes(app, taskService)

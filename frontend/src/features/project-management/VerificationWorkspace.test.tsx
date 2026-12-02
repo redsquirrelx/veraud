@@ -25,13 +25,13 @@ const execution: VerificationSuitePage = { ...suite, action: "execute", validati
 ] }
 
 function show(result: VerificationSuitePage | null = execution, available = true) {
-  const handlers = { create: vi.fn(), execute: vi.fn(), download: vi.fn() }
+  const handlers = { execute: vi.fn(), download: vi.fn() }
   const onTargetChange = vi.fn()
   const onSuiteScopeChange = vi.fn()
   render(<VerificationWorkspace projectId={1} auditId={2} baseline={"b".repeat(40)} suite={suite} execution={result}
-    branch="main" targetCommit={"c".repeat(40)} onTargetChange={onTargetChange}
+    targetCommit={"c".repeat(40)} onTargetChange={onTargetChange}
     suiteScope="all" onSuiteScopeChange={onSuiteScopeChange}
-    available={available} enabled busy={false} action={null} downloading={false} error={null} reconnecting={false} {...handlers} />)
+    available={available} enabled busy={false} action={null} downloading={false} error={null} {...handlers} />)
   return { ...handlers, onTargetChange, onSuiteScopeChange }
 }
 
@@ -53,21 +53,17 @@ it("keeps the descendant commit list visible and selecting one targets execution
   await user.click(screen.getByRole("button", { name: "Select a target commit" }))
   await user.click(screen.getByRole("option", { name: new RegExp(`^${"d".repeat(10)}`) }))
   expect(handlers.onTargetChange).toHaveBeenCalledWith("d".repeat(40))
-  expect(handlers.create).not.toHaveBeenCalled()
   expect(handlers.execute).not.toHaveBeenCalled()
 })
 
-it("shows no execution metrics for a created-only suite and keeps the actions separate", async () => {
+it("shows no execution metrics for a created-only suite and keeps execution distinct", async () => {
   const handlers = show(null)
   expect(screen.getByText(/No execution results are available yet/)).toBeVisible()
   expect(screen.queryByRole("tab", { name: /Total/ })).not.toBeInTheDocument()
   const user = userEvent.setup()
   await user.click(screen.getByRole("button", { name: "Run verification suite" }))
   expect(handlers.execute).toHaveBeenCalledOnce()
-  expect(handlers.create).not.toHaveBeenCalled()
-  await user.click(screen.getByRole("button", { name: "Download suite" }))
-  expect(handlers.download).toHaveBeenCalledOnce()
-  expect(screen.getByText("b".repeat(40))).toBeVisible()
+  expect(document.querySelector(".verification-metadata code")?.textContent).toBe("bbbbbbbbbbbb")
   expect(screen.getByText(/temporary copy of the selected commit/)).toBeVisible()
 })
 
@@ -102,7 +98,6 @@ it("opens only supplied relative file references through the existing baseline s
 it("keeps running disabled without an available artifact", () => {
   show(null, false)
   expect(screen.getByRole("button", { name: "Run verification suite" })).toBeDisabled()
-  expect(screen.getByRole("button", { name: "Download suite" })).toBeDisabled()
 })
 
 it("exposes dynamic group scope tabs from the unified suite and forwards scope changes", async () => {
@@ -110,12 +105,12 @@ it("exposes dynamic group scope tabs from the unified suite and forwards scope c
     { verification_id: "m1", covered_property: "p", rule_id: "r", strategy: "static_ast", status: "VIOLATION_PRESENT", group: "modularity", generator: "finding_test_generation" },
     { verification_id: "t1", covered_property: "p", rule_id: null, strategy: "static_ast", status: "VERIFIED_FIXED", group: "testability", generator: "testability_probe" },
   ] }
-  const handlers = { create: vi.fn(), execute: vi.fn(), download: vi.fn() }
+  const handlers = { execute: vi.fn() }
   const onSuiteScopeChange = vi.fn()
   render(<VerificationWorkspace projectId={1} auditId={2} baseline={"b".repeat(40)} suite={groupedSuite} execution={null}
-    branch="main" targetCommit={"c".repeat(40)} onTargetChange={vi.fn()}
+    targetCommit={"c".repeat(40)} onTargetChange={vi.fn()}
     suiteScope="all" onSuiteScopeChange={onSuiteScopeChange}
-    available={true} enabled busy={false} action={null} downloading={false} error={null} reconnecting={false} {...handlers} />)
+    available={true} enabled busy={false} action={null} downloading={false} error={null} download={vi.fn()} {...handlers} />)
   const user = userEvent.setup()
   expect(screen.getByRole("tab", { name: /All/ })).toBeVisible()
   expect(screen.getByRole("tab", { name: "modularity (2)" })).toBeVisible()
@@ -131,4 +126,21 @@ it("renders a group badge per row in the results table", () => {
   ] }
   show(groupedExecution)
   expect(screen.getByText("testability")).toBeVisible()
+})
+
+it("keeps technical identifiers collapsed and paginates large result lists", async () => {
+  const many: VerificationSuitePage = { ...execution, run_id: "run-technical", attempt_id: "attempt-technical",
+    suite_id: "suite-technical", suite_sha256: "f".repeat(64), checkout_commit: "d".repeat(40), target_commit: "c".repeat(40),
+    verifications: Array.from({ length: 63 }, (_, index) => ({ verification_id: `check-${index}`,
+      covered_property: `Property ${index}`, rule_id: null, strategy: "static_ast", status: index % 2 ? "VERIFIED_FIXED" : "VIOLATION_PRESENT" })) }
+  show(many)
+  expect(screen.getByText("dddddddddddd")).toBeVisible()
+  expect(screen.getByText("run-technical")).not.toBeVisible()
+  expect(screen.getByRole("tab", { name: "Total (63)" })).toBeVisible()
+  expect(document.querySelectorAll(".verification-row > summary .verification-description")).toHaveLength(50)
+  const user = userEvent.setup()
+  await user.click(screen.getByText("Technical details"))
+  expect(screen.getByText("run-technical")).toBeVisible()
+  await user.click(screen.getByRole("button", { name: "Next page" }))
+  expect(document.querySelectorAll(".verification-row > summary .verification-description")).toHaveLength(13)
 })
