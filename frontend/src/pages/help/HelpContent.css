@@ -19,3 +19,49 @@
 .help-section ul {
   padding-left: 1.25rem;
 }
+
+.help-reader-note {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--status-info-solid, var(--color-brand));
+  border-radius: var(--radius-control);
+  background: var(--status-info-bg, var(--color-surface-tint));
+  color: var(--status-info-text, inherit);
+}
+
+.help-reader-warning {
+  border-left-color: var(--status-warning-text, var(--color-brand));
+  background: var(--status-warning-bg, var(--color-surface-tint));
+  color: var(--status-warning-text, inherit);
+}
+
+.help-reader-important {
+  border-left-color: var(--color-brand);
+  background: var(--color-surface-tint);
+  color: var(--color-text);
+}
+
+.help-figure {
+  margin: var(--space-3) 0;
+}
+
+.help-figure img {
+  display: block;
+  width: 100%;
+  max-width: 46rem;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.help-figure figcaption {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 760px) {
+  .help-contents ul {
+    columns: 1;
+  }
+}

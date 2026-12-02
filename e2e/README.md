@@ -32,6 +32,19 @@ pnpm test:debug    # step-by-step inspector
 
 `pnpm test` rebuilds the fixture environment, boots all three services in the background, runs in order (`workers: 1`: tests share one running stack by design) and tears them down. Traces and screenshots are retained only on failure.
 
+### Regenerating the user manual figures
+
+`tests/manual-screenshots.spec.ts` is skipped by default. To overwrite the PNG figures used by `docs/manual-usuario.md` and the in-app manual with fresh captures from the synthetic stack:
+
+```bash
+cd e2e
+VERAUD_MANUAL_SCREENSHOTS=1 pnpm exec playwright test tests/manual-screenshots.spec.ts
+```
+
+Windows PowerShell: `$env:VERAUD_MANUAL_SCREENSHOTS = "1"; pnpm exec playwright test tests/manual-screenshots.spec.ts`.
+
+The captures are written to `frontend/public/manual/`; the SVG flow diagrams in that folder are maintained by hand.
+
 ## Seeds (seed-state.json)
 
 `e2e/.appdata/seed-state.json` pins the identifiers (project, versions, evaluations and executions) the suite asserts against. The seeded commit hashes are filled in at setup time from `git rev-parse` in the synthetic repository, with fixed author/committer dates.

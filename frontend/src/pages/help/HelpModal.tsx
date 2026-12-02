@@ -5,7 +5,7 @@ import {
   ActivityIcon, Button, CheckIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, DatabaseIcon,
   GridIcon, IconButton, ItemSelector, ListIcon, Modal, ShieldIcon, SlidersIcon,
 } from "../../shared/ui-kit/index.ts"
-import type { HelpSection } from "./HelpContent.tsx"
+import { noteClass, type HelpSection } from "./helpSection.ts"
 import "./HelpModal.css"
 
 interface Props {
@@ -25,13 +25,8 @@ const sectionIcons: Record<string, ComponentType<{ size?: number }>> = {
 }
 
 function searchable(section: HelpSection): string {
-  return [section.title, ...section.paragraphs, ...section.bullets].join(" ").toLocaleLowerCase()
-}
-
-function noteClass(text: string): string | undefined {
-  if (/^(Precaución|Caution):/.test(text)) return "help-reader-note help-reader-warning"
-  if (/^(Nota|Note):/.test(text)) return "help-reader-note"
-  return undefined
+  const captions = (section.images ?? []).flatMap((image) => [image.alt, image.caption ?? ""])
+  return [section.title, ...section.paragraphs, ...section.bullets, ...captions].join(" ").toLocaleLowerCase()
 }
 
 /** Documentation Explorer: persistent section index plus a single-section reader.
@@ -106,6 +101,10 @@ export function HelpModal({ open, onClose }: Props) {
             {active.bullets.length > 0 && (active.id === "quickstart"
               ? <ol className="help-reader-steps">{active.bullets.map((bullet, index) => <li key={index}>{bullet}</li>)}</ol>
               : <ul>{active.bullets.map((bullet, index) => <li key={index}>{bullet}</li>)}</ul>)}
+            {active.images?.map((image, index) => <figure className="help-figure" key={index}>
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>)}
           </> : <p>{t("noResults")}</p>}
         </div>
       </div>

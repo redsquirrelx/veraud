@@ -18,6 +18,8 @@ describe("HelpPage", () => {
     expect(screen.getByRole("link", { name: "1. Inicio rápido" })).toHaveAttribute("href", "#quickstart")
     expect(screen.getByRole("heading", { name: "4. Auditorías" })).toBeVisible()
     expect(screen.queryByText(/FindingTestGenerationAgent|TestabilityProbeAgent/)).toBeNull()
+    expect(screen.getByRole("img", { name: /Diagrama del flujo de Analizar/ })).toHaveAttribute("src", "/manual/flujo-analizar.svg")
+    expect(screen.getByText(/Figura 13\. Tarjeta/)).toBeVisible()
   })
 
   it("muestra el mismo manual en inglés", async () => {

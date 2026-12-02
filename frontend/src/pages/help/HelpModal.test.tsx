@@ -52,6 +52,13 @@ describe("HelpModal", () => {
     expect(screen.getByRole("navigation", { name: "Contenido" })).toBeVisible()
   })
 
+  it("muestra las figuras con texto alternativo y captión en el explorador", () => {
+    const { modal } = renderModal()
+    expect(within(modal).getByRole("img", { name: /Diagrama del flujo de Analizar/ })).toHaveAttribute("src", "/manual/flujo-analizar.svg")
+    expect(within(modal).getByText("Figura 1. «Analizar» comprueba el acceso antes de crear el grafo.")).toBeVisible()
+    expect(within(modal).getByText(/Importante: «Analizar» sigue tres pasos/)).toHaveClass("help-reader-important")
+  })
+
   it("navega con Anterior/Siguiente y abre el manual completo", async () => {
     const { user, onClose, modal } = renderModal()
 

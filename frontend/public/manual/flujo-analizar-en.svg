@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+  <title id="t">Analyze flow</title>
+  <desc id="d">Verify access, generate or reuse the structural graph and extract the context. Without valid configuration, the process stops before the graph.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#006194"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="380" fill="#ffffff"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="24" y="96" width="320" height="120" rx="12" fill="#eef5fb" stroke="#006194" stroke-width="2"/>
+    <text x="184" y="132" font-size="22" font-weight="700" fill="#0b2942">1. Verify access</text>
+    <text x="184" y="163" font-size="16" fill="#37536b">Model and credential of</text>
+    <text x="184" y="186" font-size="16" fill="#37536b">Architecture Context</text>
+
+    <rect x="438" y="96" width="300" height="120" rx="12" fill="#eef5fb" stroke="#006194" stroke-width="2"/>
+    <text x="588" y="132" font-size="22" font-weight="700" fill="#0b2942">2. Structural graph</text>
+    <text x="588" y="163" font-size="16" fill="#37536b">Generate or reuse the</text>
+    <text x="588" y="186" font-size="16" fill="#37536b">graph of this revision</text>
+
+    <rect x="832" y="96" width="344" height="120" rx="12" fill="#eef5fb" stroke="#006194" stroke-width="2"/>
+    <text x="1004" y="132" font-size="22" font-weight="700" fill="#0b2942">3. Extract context</text>
+    <text x="1004" y="163" font-size="16" fill="#37536b">Run the Architecture</text>
+    <text x="1004" y="186" font-size="16" fill="#37536b">Context agent</text>
+
+    <line x1="348" y1="156" x2="430" y2="156" stroke="#006194" stroke-width="3" marker-end="url(#a)"/>
+    <line x1="742" y1="156" x2="824" y2="156" stroke="#006194" stroke-width="3" marker-end="url(#a)"/>
+
+    <line x1="184" y1="220" x2="184" y2="270" stroke="#92400e" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a)"/>
+    <rect x="24" y="274" width="1152" height="86" rx="12" fill="#fffbeb" stroke="#92400e" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="600" y="308" font-size="19" font-weight="700" fill="#7c2d12">Without a valid model or credential, it stops before the graph</text>
+    <text x="600" y="338" font-size="16" fill="#92400e">Configure them in Settings → Audit → Architecture context and click Analyze again.</text>
+  </g>
+</svg>
