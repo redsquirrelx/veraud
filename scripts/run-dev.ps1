@@ -48,12 +48,12 @@ function Start-DevWindow {
 }
 
 if (-not (Test-Path -LiteralPath $envFile)) {
-    throw "Falta $envFile. Ejecuta primero scripts/setup_dev_env.ps1 desde la raiz del repo."
+    throw "Falta $envFile. Ejecuta primero scripts/setup_env.ps1 desde la raiz del repo."
 }
 
 foreach ($tool in @("uv", "pnpm")) {
     if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
-        throw "No se encontro '$tool' en PATH. Ejecuta scripts/setup_dev_env.ps1."
+        throw "No se encontro '$tool' en PATH. Ejecuta scripts/setup_env.ps1."
     }
 }
 

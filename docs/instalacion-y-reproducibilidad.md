@@ -42,14 +42,14 @@ Las comprobaciones de este manual no ejecutan modelos reales. Las credenciales d
 Desde la raíz del repositorio, en PowerShell:
 
 ```powershell
-.\scripts\setup_dev_env.ps1
+.\scripts\setup_env.ps1
 ```
 
 El script crea `.env` desde `.env.template` si no existe, instala los runtimes fijados, las dependencias con lock estricto, el cliente y las migraciones de la base de datos, y las dependencias y el navegador de E2E. Detiene la ejecución si algún paso falla.
 
 Opciones:
 
-- `-Ci`: usa `prisma migrate deploy` en lugar de `prisma migrate dev`.
+- `-Ci`: usa `prisma migrate deploy` en lugar de `prisma migrate dev`; útil para preparar una demo local de producción.
 - `-SkipE2E`: omite dependencias y navegador de Playwright.
 
 La plantilla ya incluye los valores necesarios para la aplicación web, entre ellos `HOST=http://localhost`. `LLM_API_KEY` aparece comentada: es opcional para la web, donde la credencial se registra en *Configuración → Modelos y credenciales*. Solo descoméntala para runners standalone del agent-server.
