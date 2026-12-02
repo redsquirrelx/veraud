@@ -32,7 +32,7 @@ class SecurityAuditConfig(AgentExecutionConfig, ExecutionTimingConfig, SourceLin
         "timeout_seconds": 1800,
         "max_wall_time_seconds": 3600,
     }
-    max_scan_files: int = Field(default=24, ge=1, le=500)
+    max_scan_files: int = Field(default=2000, ge=1, le=5000)
 
 
 # Derive the transport patch from effective owning fields, including their bounds.

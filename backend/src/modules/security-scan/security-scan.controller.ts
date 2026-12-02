@@ -83,7 +83,8 @@ export function registerSecurityScanRoutes(app: FastifyInstance, service: Securi
   })
 
   app.get("/api/projects/:id/audits/:auditId/security-scan", { schema: {
-    tags: ["Projects"], summary: "Read the deterministic SAST scan result", params, response,
+    tags: ["Projects"], summary: "Read the deterministic SAST scan result",
+    description: "Returns the latest deterministic SAST scan status and findings for the audited commit.", params, response,
   } }, async (request, reply) => {
     const { id, auditId } = request.params as { id: string, auditId: string }
     try { return await service.status(Number(id), Number(auditId)) }
@@ -94,7 +95,8 @@ export function registerSecurityScanRoutes(app: FastifyInstance, service: Securi
   })
 
   app.get("/api/projects/:id/audits/:auditId/security-scan.json", { schema: {
-    tags: ["Projects"], summary: "Download the deterministic SAST scan result", params,
+    tags: ["Projects"], summary: "Download the deterministic SAST scan result",
+    description: "Downloads the complete JSON result from the latest deterministic SAST scan.", params,
     response: { 200: { type: "string", format: "binary" }, ...errorResponses([400, 404, 409, 422, 503]) },
   } }, async (request, reply) => {
     const { id, auditId } = request.params as { id: string, auditId: string }
