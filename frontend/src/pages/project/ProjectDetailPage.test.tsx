@@ -652,12 +652,14 @@ describe("ProjectDetailPage", () => {
     const extractions: unknown[] = []
     const graph = { taskId: 81, projectId: 2, branch: "main", commitHash: "a".repeat(40), status: "Running", phase: "extracting", graphAvailable: false, error: null }
     stubFetch((url, init) => {
+      if (url.endsWith("/api/agent-executions/architecture-context/preflight")) return new Response(JSON.stringify({ token: "p".repeat(43) }), { status: 200 })
       if (url.endsWith("/graph") && init?.method === "POST") {
         extractions.push(JSON.parse(String(init.body)))
         return new Response(JSON.stringify(graph), { status: 202 })
       }
       if (url.includes("/graph?")) return new Response(JSON.stringify(extractions.length ? graph : null), { status: 200 })
-      if (init?.method === "POST" && (url.includes("/audits") || url.includes("/agent-executions"))) executions.push(url)
+      if (init?.method === "POST" && (url.includes("/audits") || url.includes("/agent-executions"))
+        && !url.endsWith("/architecture-context/preflight")) executions.push(url)
       if (url.includes("/api/tasks/active") || url.includes("/api/agent-settings") || url.endsWith("/api/projects/2/audits")) {
         return new Response("[]", { status: 200 })
       }
@@ -668,15 +670,17 @@ describe("ProjectDetailPage", () => {
     expect(analyze).not.toHaveAttribute("aria-haspopup")
     await waitFor(() => expect(analyze).toBeEnabled())
     await userEvent.click(analyze)
-    expect(await screen.findByText(/Project analysis pipeline: Running/)).toBeInTheDocument()
+    const initialPipelineMessages = await screen.findAllByText(/Project analysis pipeline: Running/)
+    expect(initialPipelineMessages.some((message) => message.textContent?.includes("Step 1 of 3: Verify Architecture Context model and credential"))).toBe(true)
     expect(screen.queryByRole("heading", { name: "Quality audit" })).not.toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Overview" })).toHaveAttribute("aria-current", "page")
     expect(screen.getByRole("button", { name: "Structural graph" })).not.toHaveAttribute("aria-current")
-    expect(screen.getByRole("button", { name: "Analyzing" })).toBeDisabled()
-    const pipelineMessage = await screen.findByText(/Project analysis pipeline: Running/)
+    expect(screen.getByRole("button", { name: /Analyz/ })).toBeDisabled()
+    const pipelineMessages = await screen.findAllByText(/Project analysis pipeline: Running/)
+    const pipelineMessage = pipelineMessages.find((message) => message.textContent?.includes("Step 2 of 3: Generate structural graph"))!
     const pipelineToast = pipelineMessage.closest(".ui-toast")
     expect(pipelineToast).toHaveAttribute("role", "status")
-    expect(pipelineToast).toHaveTextContent("Step 1 of 2: Generate structural graph")
+    expect(pipelineToast).toHaveTextContent("Step 2 of 3: Generate structural graph")
     expect(screen.queryByText("Project analysis pipeline: Running", { selector: ":not(.ui-toast *)" })).not.toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Sync" })).toBeDisabled()
     expect(screen.getByRole("button", { name: "main" })).toBeDisabled()
@@ -687,13 +691,14 @@ describe("ProjectDetailPage", () => {
     expect(executions).toEqual([])
   })
 
-  it("explains missing context model settings in an error toast after reusing the graph", async () => {
+  it("explains missing context model settings before starting graph extraction", async () => {
     const posted: string[] = []
     stubFetch((url, init) => {
       if (init?.method === "POST") posted.push(url)
-      if (url.endsWith("/api/agent-executions/direct")) return new Response(JSON.stringify({ error: "Configuration rejected",
+      if (url.endsWith("/api/agent-executions/architecture-context/preflight")) return new Response(JSON.stringify({ error: "Configuration rejected",
         agents: [{ agentType: "architecture_context", reason: "Model and credential required" }],
       }), { status: 422 })
+      if (url.endsWith("/api/agent-executions/direct")) throw new Error("Direct execution must not start after failed preflight")
       if (url.includes("/graph?")) return new Response(JSON.stringify({ taskId: 81, projectId: 2, branch: "main",
         commitHash: "a".repeat(40), status: "Succeded", phase: "completed", graphAvailable: true, error: null,
       }), { status: 200 })
@@ -705,13 +710,14 @@ describe("ProjectDetailPage", () => {
     const button = await screen.findByRole("button", { name: "Analyze" })
     await waitFor(() => expect(button).toBeEnabled())
     await userEvent.click(button)
-    const errorMessage = await screen.findByText(/The graph step finished. Architecture Context could not start: configure/)
+    const errorMessage = await screen.findByText(/Analysis did not start: Architecture Context has no valid model and credential/)
     const errorToast = errorMessage.closest(".ui-toast")
     expect(errorToast).toHaveAttribute("role", "alert")
-    expect(errorToast).toHaveTextContent(/The graph step finished. Architecture Context could not start: configure/)
-    expect(errorToast).toHaveTextContent("Step 2 of 2: Extract architecture context")
+    expect(errorToast).toHaveTextContent(/Analysis did not start: Architecture Context has no valid model and credential/)
+    expect(errorToast).toHaveTextContent("Step 1 of 3: Verify Architecture Context model and credential")
     expect(posted.some((url) => url.endsWith("/graph"))).toBe(false)
-    expect(posted.filter((url) => url.endsWith("/api/agent-executions/direct"))).toHaveLength(1)
+    expect(posted.filter((url) => url.endsWith("/api/agent-executions/direct"))).toHaveLength(0)
+    expect(posted.filter((url) => url.endsWith("/architecture-context/preflight"))).toHaveLength(1)
   })
 
   it("reuses saved graphs, regenerates explicitly, retries descriptive failures and confirms completion once", async () => {
@@ -724,6 +730,7 @@ describe("ProjectDetailPage", () => {
     }
     let graph = { taskId: 81, projectId: 2, branch: "main", commitHash: "a".repeat(40), status: "Succeded", phase: "completed", graphAvailable: true, previousGraphTaskId: null as number | null, error: null as string | null }
     stubFetch((url, init) => {
+      if (url.endsWith("/api/agent-executions/architecture-context/preflight")) return new Response(JSON.stringify({ token: "p".repeat(43) }), { status: 200 })
       if (url.endsWith("/api/agent-executions/direct")) {
         contexts.push(JSON.parse(String(init?.body)))
         return new Response(JSON.stringify({
@@ -757,10 +764,10 @@ describe("ProjectDetailPage", () => {
     const completionMessage = await screen.findByText(/Project analysis pipeline: Completed/)
     const completionToast = completionMessage.closest(".ui-toast")
     expect(completionToast).toHaveAttribute("role", "status")
-    expect(completionToast).toHaveTextContent("Step 2 of 2: Extract architecture context")
+    expect(completionToast).toHaveTextContent("Step 3 of 3: Extract architecture context")
     expect(completionToast).toHaveTextContent(/Architecture context saved for this version with partial documentary coverage/)
     expect(screen.queryByText("Project analysis pipeline: Completed", { selector: ":not(.ui-toast *)" })).not.toBeInTheDocument()
-    expect(contexts).toEqual([{ agentType: "architecture_context", project: { projectId: 2, branch: "main", commitHash: "a".repeat(40) } }])
+    expect(contexts).toEqual([{ agentType: "architecture_context", project: { projectId: 2, branch: "main", commitHash: "a".repeat(40) }, preflightToken: "p".repeat(43) }])
     expect(posts).toEqual([])
     await userEvent.click(screen.getByRole("button", { name: "Regenerate graph" }))
     expect(await screen.findByText("Extracting graph with Graphify")).toBeVisible()

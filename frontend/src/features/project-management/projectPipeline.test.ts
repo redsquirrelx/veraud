@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { getProjectGraph, startProjectGraph, type ProjectGraph } from "./projectGraphApi.ts"
-import { PROJECT_PIPELINE, architectureContextStep, runProjectPipeline, structuralGraphStep, type ProjectPipelineStep } from "./projectPipeline.ts"
-import { startArchitectureContext, getArchitectureContextExecution } from "./architectureContextApi.ts"
+import { PROJECT_PIPELINE, architectureContextStep, architectureContextPreflightStep, runProjectPipeline, structuralGraphStep, type ProjectPipelineStep } from "./projectPipeline.ts"
+import { preflightArchitectureContext, startArchitectureContext, getArchitectureContextExecution } from "./architectureContextApi.ts"
 import type { AgentExecution } from "../../infrastructure/http-client/httpClient.ts"
 import { ProjectPipelineError } from "./projectPipelineErrors.ts"
 
 vi.mock("./projectGraphApi.ts", () => ({ getProjectGraph: vi.fn(), startProjectGraph: vi.fn() }))
-vi.mock("./architectureContextApi.ts", () => ({ startArchitectureContext: vi.fn(), getArchitectureContextExecution: vi.fn() }))
+vi.mock("./architectureContextApi.ts", () => ({ preflightArchitectureContext: vi.fn(), startArchitectureContext: vi.fn(), getArchitectureContextExecution: vi.fn() }))
 const context = { projectId: 2, branch: "main", commitHash: "a".repeat(40) }
 const running: ProjectGraph = { ...context, taskId: 8, status: "Running", phase: "extracting", graphAvailable: false, error: null }
 const completed: ProjectGraph = { ...running, status: "Succeded", phase: "completed", graphAvailable: true }
@@ -14,25 +14,25 @@ const contextOutput = { schema_version: "1", execution_status: "partial", docume
 const waitingContext = { id: 42, agentType: "architecture_context", evaluationId: 10, status: "Running", result: null } as AgentExecution
 const completedContext = { ...waitingContext, status: "Completed", result: JSON.stringify(contextOutput) } as AgentExecution
 
-beforeEach(() => vi.resetAllMocks())
+beforeEach(() => {
+  vi.resetAllMocks()
+  vi.mocked(preflightArchitectureContext).mockResolvedValue("p".repeat(43))
+})
 afterEach(() => vi.useRealTimers())
 
 describe("project pipeline", () => {
-  it("reuses an existing graph and reaches context; a missing model is not reported as a graph failure", async () => {
+  it("blocks before graph extraction when context model access is missing", async () => {
     vi.mocked(getProjectGraph).mockResolvedValue(completed)
-    vi.mocked(startArchitectureContext).mockRejectedValue(new ProjectPipelineError("analyze.pipeline.contextConfigurationError"))
+    vi.mocked(preflightArchitectureContext).mockRejectedValue(new ProjectPipelineError("analyze.pipeline.contextConfigurationError"))
     const progress = vi.fn()
     await expect(runProjectPipeline(PROJECT_PIPELINE, context, new AbortController().signal, progress)).rejects
       .toMatchObject({ labelKey: "analyze.pipeline.contextConfigurationError" })
     expect(startProjectGraph).not.toHaveBeenCalled()
-    expect(startArchitectureContext).toHaveBeenCalledOnce()
-    expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ index: 2, stepId: "architecture-context" }))
-    vi.mocked(startArchitectureContext).mockResolvedValue(completedContext)
-    expect((await runProjectPipeline(PROJECT_PIPELINE, context, new AbortController().signal, vi.fn())).get("architecture-context"))
-      .toEqual(contextOutput)
-    expect(startProjectGraph).not.toHaveBeenCalled()
+    expect(startArchitectureContext).not.toHaveBeenCalled()
+    expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ index: 1, stepId: "architecture-context-preflight" }))
+    expect(getProjectGraph).not.toHaveBeenCalled()
   })
-  it("runs architecture context only after graph completion and awaits its persisted output", async () => {
+  it("preflights before the graph, then runs context after graph completion using the preflight token", async () => {
     vi.useFakeTimers()
     vi.mocked(getProjectGraph).mockResolvedValueOnce(running).mockResolvedValue(completed)
     vi.mocked(startArchitectureContext).mockResolvedValue(waitingContext)
@@ -43,8 +43,8 @@ describe("project pipeline", () => {
     await vi.advanceTimersByTimeAsync(0)
     expect(startArchitectureContext).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(3000)
-    expect(startArchitectureContext).toHaveBeenCalledWith(context, controller.signal)
-    expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ stepId: "architecture-context", index: 2, total: 2 }))
+    expect(startArchitectureContext).toHaveBeenCalledWith(context, "p".repeat(43), controller.signal)
+    expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ stepId: "architecture-context", index: 3, total: 3 }))
     expect(getArchitectureContextExecution).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(3000)
     expect((await pending).get("architecture-context")).toEqual(contextOutput)
@@ -60,7 +60,7 @@ describe("project pipeline", () => {
   ])("stops without another step for failed or invalid context output: %j", async (execution) => {
     vi.mocked(startArchitectureContext).mockResolvedValue(execution)
     const next = vi.fn()
-    await expect(runProjectPipeline([architectureContextStep, { id: "next", run: next }], context,
+    await expect(runProjectPipeline([architectureContextPreflightStep, architectureContextStep, { id: "next", run: next }], context,
       new AbortController().signal, vi.fn())).rejects.toThrow()
     expect(next).not.toHaveBeenCalled()
   })
@@ -69,7 +69,7 @@ describe("project pipeline", () => {
     vi.useFakeTimers()
     vi.mocked(startArchitectureContext).mockResolvedValue(waitingContext)
     const controller = new AbortController()
-    const pending = architectureContextStep.run(context, new Map(), controller.signal)
+    const pending = architectureContextStep.run(context, new Map([["architecture-context-preflight", "p".repeat(43)]]), controller.signal)
     const failed = expect(pending).rejects.toThrow()
     await vi.advanceTimersByTimeAsync(0)
     controller.abort()

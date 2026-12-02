@@ -19,6 +19,25 @@ export interface ArchitectureContextAvailability {
   executionStatus: "complete" | "partial" | null
 }
 
+export async function preflightArchitectureContext(context: { projectId: number; branch: string; commitHash: string }, signal?: AbortSignal): Promise<string> {
+  const response = await fetch(`${backendHttpUrl()}/api/agent-executions/architecture-context/preflight`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project: context }), signal,
+  })
+  const body: unknown = await response.json().catch(() => null)
+  if (!response.ok) {
+    const agents = (body as { agents?: unknown } | null)?.agents
+    if (response.status === 422 && Array.isArray(agents)) {
+      throw new ProjectPipelineError("analyze.pipeline.contextConfigurationError")
+    }
+    const message = typeof (body as { error?: unknown } | null)?.error === "string" ? ((body as { error: string }).error) : "Could not verify architecture context configuration"
+    throw new ApiError(response.status, message, "client")
+  }
+  const token = (body as { token?: unknown } | null)?.token
+  if (typeof token !== "string" || token.length < 40) throw new Error("Invalid architecture context preflight response")
+  return token
+}
+
 export interface ArchitectureContextContent {
   projectId: number
   commitHash: string
@@ -29,11 +48,11 @@ export interface ArchitectureContextContent {
   data: Record<string, unknown>
 }
 
-export async function startArchitectureContext(context: { projectId: number; branch: string; commitHash: string }, signal?: AbortSignal): Promise<AgentExecution> {
+export async function startArchitectureContext(context: { projectId: number; branch: string; commitHash: string }, preflightToken: string, signal?: AbortSignal): Promise<AgentExecution> {
   const response = await fetch(`${backendHttpUrl()}/api/agent-executions/direct`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ agentType: "architecture_context", project: { projectId: context.projectId, branch: context.branch, commitHash: context.commitHash } }),
+    body: JSON.stringify({ agentType: "architecture_context", project: { projectId: context.projectId, branch: context.branch, commitHash: context.commitHash }, preflightToken }),
     signal,
   })
   const body: unknown = await response.json().catch(() => null)
