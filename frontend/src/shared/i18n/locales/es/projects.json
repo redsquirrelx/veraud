@@ -15,6 +15,7 @@
     "effectiveCommit": "Commit efectivamente verificado", "notReported": "No reportado", "checks": "Verificaciones en la suite",
     "available": "Disponible", "noSuite": "Sin suite", "createFirst": "Crea una suite para poder descargarla o ejecutarla.",
     "create": "Crear suite de verificación", "creating": "Creando suite…", "download": "Descargar suite", "downloading": "Descargando…",
+    "createHeaderNotice": "Crear la suite prepara el artefacto; no ejecuta las verificaciones.",
     "execute": "Ejecutar suite de verificación", "running": "Ejecutando suite…",
     "passedExplanation": "Una prueba aprobada solo indica que no observó la condición en su alcance; no confirma por sí sola una corrección.",
     "noRuns": "Todavía no hay resultados de ejecución disponibles. Crear una suite no equivale a ejecutarla.",
@@ -27,7 +28,28 @@
     "limitations": "Limitaciones", "reconnecting": "Conexión interrumpida. Seguimos consultando el resultado sin volver a generar la suite.",
     "scopeLabel": "Alcance de la verificación",
     "scopeAll": "Todas las verificaciones",
-    "groups": "Grupos"
+    "groups": "Grupos", "levelSuite": "Suite de verificación", "levelRun": "Ejecutar verificación", "levelResults": "Explorar resultados",
+    "copyBaseline": "Copiar commit baseline", "copied": "Copiado", "suiteReuseNotice": "Generada desde el baseline de la auditoría; puedes reutilizar esta suite para verificar otros commits.",
+    "useBaselineOption": "Usar baseline auditado", "resultsSummary": "Resumen de resultados de verificación", "technicalDetails": "Detalles técnicos", "resultsPages": "Páginas de resultados de verificación"
+  },
+  "securityScanWorkspace": {
+    "title": "Verificación de seguridad", "description": "Ejecuta las reglas SAST sobre el commit auditado, sin modelo ni nueva auditoría.",
+    "status": { "complete": "Escaneo completo", "running": "Escaneando…", "failed": "Escaneo fallido", "notRun": "Sin ejecutar" },
+    "run": "Ejecutar escaneo SAST", "download": "Descargar resultados", "downloading": "Descargando…",
+    "actionError": "No se pudo completar el escaneo de seguridad.", "loadError": "No se pudo cargar el escaneo de seguridad.", "loading": "Cargando resultados…",
+    "copyError": "No se pudo copiar al portapapeles.", "copyCommit": "Copiar hash del commit", "copyDigest": "Copiar huella", "copied": "Copiado",
+    "commit": "Commit escaneado", "files": "Archivos examinados", "findings": "Candidatos", "digest": "Huella del resultado", "notReported": "No reportado",
+    "disclaimer": "Los candidatos SAST son indicadores heurísticos y no necesariamente representan vulnerabilidades confirmadas.",
+    "previousResultKept": "El resultado del escaneo anterior sigue disponible.", "explorerEyebrow": "EXPLORADOR DE CANDIDATOS", "candidates": "Candidatos SAST",
+    "resultCount": "{{visible}} de {{total}} candidatos", "searchLabel": "Buscar candidatos", "searchPlaceholder": "Regla, archivo o ruta…",
+    "severityFilter": "Severidad", "ruleFilter": "Regla", "all": "Todas", "groupBy": "Agrupar por", "groupRule": "Regla", "groupFile": "Archivo",
+    "groupCandidateCount": "{{count}} candidatos", "line": "Línea {{line}}", "noMatches": "Ningún candidato coincide con estos filtros.",
+    "noFindings": "No se detectaron candidatos con las reglas actuales.", "pagination": "Páginas de candidatos",
+    "candidateDetail": "DETALLE DEL CANDIDATO", "backToCandidates": "Volver a candidatos", "backToDetail": "Volver al detalle",
+    "category": "Categoría", "owasp": "OWASP", "file": "Archivo", "lineNumber": "Línea", "evidence": "Evidencia registrada",
+    "matchedText": "Texto coincidente", "viewSource": "Ver código en el commit escaneado", "sourceViewer": "Código del commit escaneado",
+    "notRunHelp": "Todavía no hay un escaneo SAST. Ejecuta el escaneo para explorar candidatos.",
+    "limitations": "Limitaciones", "showMore": "Mostrar {{count}} más"
   },
   "home": {
     "title": "Proyectos y repositorios",

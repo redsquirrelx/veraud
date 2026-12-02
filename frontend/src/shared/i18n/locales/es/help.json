@@ -100,7 +100,7 @@
         "En «Resumen General» tienes el informe organizado por secciones. Es el lugar recomendado para empezar a leer.",
         "En «Hallazgos» aparecen las observaciones con sus evidencias. En «Evidencias» puedes filtrar por agente ejecutado y ver el archivo, el fragmento y los hallazgos relacionados del commit auditado.",
         "Importante: los hallazgos se clasifican como Verificados, Inconclusos, Descartados o Sin revisión. Los inconclusos y descartados no son defectos confirmados: son pistas que requieren tu criterio.",
-        "«Incidentes» explica por qué un resultado es parcial o fallido, y «Cronología» muestra los eventos con filtro y actualización manual. «Iniciar revalidación» abre una nueva ejecución; el historial que aparece debajo es una vista de ejemplo."
+        "«Incidentes» explica por qué un resultado es parcial o fallido, y «Cronología» muestra los eventos con filtro y actualización manual."
       ],
       "bullets": [],
       "images": [

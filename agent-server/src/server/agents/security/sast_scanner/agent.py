@@ -32,7 +32,7 @@ class SASTScannerAgent:
         count = 1
 
         for f in files:
-            if not f.is_file() or f.suffix.lower() not in ('.py', '.js', '.java'):
+            if not f.is_file() or f.suffix.lower() not in ('.py', '.js', '.java', '.ts', '.tsx'):
                 continue
             try:
                 with open(f, "r", encoding="utf-8", errors="ignore") as fp:

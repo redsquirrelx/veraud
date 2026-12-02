@@ -58,10 +58,15 @@ La API directa, el input del pipeline `quality-audit` y
 - `call_limits`: exclusivo de la jerarquía de mantenibilidad. Para seguridad se
   utilizan `agent_defaults` o `security_config`.
 
+Por omisión, seguridad escanea todo el alcance: `max_scan_files = 2000`,
+`max_retrieved_characters = 10.000.000`, `max_tool_calls = 5000`,
+`max_source_lines = 2000` y `max_source_characters = 200.000`, con
+`timeout_seconds = 1800` y `max_wall_time_seconds = 3600`. Estos valores son
+presets de `SecurityAuditConfig` sobre campos heredados, no redeclaraciones.
 Seguridad admite hasta **10.000 llamadas a herramientas** mediante
-`security_config.max_tool_calls`; por ejemplo, `"security_config":
-{"max_tool_calls": 2000, "max_retrieved_characters": 10000000}`. El esquema y la
-validación del catálogo derivan este techo del preset exclusivo de seguridad.
+`security_config.max_tool_calls` y hasta 5000 archivos por `max_scan_files`.
+El esquema y la validación del catálogo derivan estos techos del preset
+exclusivo de seguridad.
 Los límites comunes de `agent_defaults` y los de investigadores de mantenibilidad
 conservan su máximo de 200; para presupuestos mayores de seguridad debe utilizarse
 `security_config`. Un límite explícito de 200 sigue significando 200 lecturas,
@@ -131,10 +136,11 @@ rango no disponible (`security_source_range_invalid`). Los errores desconocidos
 conservan `security_source_read_failed` junto con su detalle. Estos diagnósticos
 viajan al seguimiento y al informe JSON/Word con el archivo y las líneas afectadas.
 `security_config.max_retrieved_characters` controla el presupuesto acumulado de
-respuestas serializadas del toolset (150.000 caracteres por defecto), tanto en
-auditorías individuales como conjuntas. Para inspeccionar un alcance mayor, por
-ejemplo, se puede enviar `"max_retrieved_characters": 2000000` junto con un
-presupuesto suficiente de `max_tool_calls`. No es un límite de tokens del modelo:
+respuestas serializadas del toolset (10.000.000 caracteres por defecto), tanto en
+auditorías individuales como conjuntas. Para reducir el alcance, por ejemplo, se
+puede enviar `"max_retrieved_characters": 2000000` junto con un presupuesto
+suficiente de `max_tool_calls`. Los archivos vacíos se omiten sin producir
+`security_source_range_invalid`. No es un límite de tokens del modelo:
 aumentar `max_total_tokens` o `max_context_characters` no lo modifica.
 El timeout de `config` acota la ejecución completa; un timeout específico menor en
 `security_config` puede acortar seguridad. En ejecución conjunta, cada atributo
@@ -183,8 +189,10 @@ de archivos/lecturas, errores de lectura, fragmentos truncados o propuestas del 
 sin completar, con sus motivos específicos en `security_analysis.incomplete_reasons`.
 La cancelación conserva el motivo `security_interrupted`.
 
-El alcance heurístico se conserva como limitación independiente del estado de
-ejecución: SCA compara nombres sin resolver versiones y DAST no se ejecuta. Completar
+El escáner SAST aplica sus dos reglas a `.py`, `.js`, `.java`, `.ts` y `.tsx`;
+los candidatos siguen siendo heurísticos. El alcance heurístico se conserva como
+limitación independiente del estado de ejecución: SCA compara nombres sin resolver
+versiones y DAST no se ejecuta. Completar
 la ejecución no verifica los candidatos ni certifica seguridad. JSON y Word documentan
 estas limitaciones. El análisis se exporta e importa con los mismos endpoints/CLI del
 flujo existente; el generador documental no necesita acceso al repositorio ni al

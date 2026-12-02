@@ -15,6 +15,7 @@
     "effectiveCommit": "Actually verified commit", "notReported": "Not reported", "checks": "Checks in the suite",
     "available": "Available", "noSuite": "No suite", "createFirst": "Create a suite before downloading or running it.",
     "create": "Create verification suite", "creating": "Creating suite…", "download": "Download suite", "downloading": "Downloading…",
+    "createHeaderNotice": "Creating the suite prepares the artifact; it does not run the checks.",
     "execute": "Run verification suite", "running": "Running suite…",
     "passedExplanation": "A passed test only means the condition was not observed within its scope; it does not by itself confirm a fix.",
     "noRuns": "No execution results are available yet. Creating a suite is not the same as running it.",
@@ -27,7 +28,28 @@
     "limitations": "Limitations", "reconnecting": "Connection interrupted. Still checking the result without regenerating the suite.",
     "scopeLabel": "Verification scope",
     "scopeAll": "All verifications",
-    "groups": "Groups"
+    "groups": "Groups", "levelSuite": "Verification suite", "levelRun": "Run verification", "levelResults": "Explore results",
+    "copyBaseline": "Copy baseline commit", "copied": "Copied", "suiteReuseNotice": "Generated from the audit baseline; this suite can be reused to check other commits.",
+    "useBaselineOption": "Use audited baseline", "resultsSummary": "Verification result summary", "technicalDetails": "Technical details", "resultsPages": "Verification result pages"
+  },
+  "securityScanWorkspace": {
+    "title": "Security Verification", "description": "Runs the SAST rules against the audited commit, with no model and no audit rerun.",
+    "status": { "complete": "Scan complete", "running": "Scanning…", "failed": "Scan failed", "notRun": "Not run" },
+    "run": "Run SAST scan", "download": "Download results", "downloading": "Downloading…",
+    "actionError": "Could not complete the security scan.", "loadError": "Could not load the security scan.", "loading": "Loading scan results…",
+    "copyError": "Could not copy to clipboard.", "copyCommit": "Copy commit hash", "copyDigest": "Copy result digest", "copied": "Copied",
+    "commit": "Scanned commit", "files": "Files inspected", "findings": "Candidates", "digest": "Result digest", "notReported": "Not reported",
+    "disclaimer": "SAST candidates are heuristic indicators and do not necessarily represent confirmed vulnerabilities.",
+    "previousResultKept": "The previous scan result is still available.", "explorerEyebrow": "CANDIDATE EXPLORER", "candidates": "SAST candidates",
+    "resultCount": "{{visible}} of {{total}} candidates", "searchLabel": "Search candidates", "searchPlaceholder": "Rule, file, or path…",
+    "severityFilter": "Severity", "ruleFilter": "Rule", "all": "All", "groupBy": "Group by", "groupRule": "Rule", "groupFile": "File",
+    "groupCandidateCount": "{{count}} candidates", "line": "Line {{line}}", "noMatches": "No candidates match these filters.",
+    "noFindings": "No candidates were detected by the current rules.", "pagination": "Candidate pages",
+    "candidateDetail": "CANDIDATE DETAIL", "backToCandidates": "Back to candidates", "backToDetail": "Back to detail",
+    "category": "Category", "owasp": "OWASP", "file": "File", "lineNumber": "Line", "evidence": "Recorded evidence",
+    "matchedText": "Matched text", "viewSource": "View source at scanned commit", "sourceViewer": "Source at scanned commit",
+    "notRunHelp": "No SAST scan is available yet. Run the scan to explore candidates.",
+    "limitations": "Limitations", "showMore": "Show {{count}} more"
   },
   "home": {
     "title": "Projects and repositories",

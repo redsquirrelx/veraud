@@ -16,15 +16,22 @@ from config.agents.budgets import (
 from config.agents.catalog import validate_developer_agent_config
 from config.agents.execution import AgentExecutionConfig
 from config.agents.provider import ProviderRetryConfig
-from config.agents.tools import ToolLimits
 
 
 class SecurityAuditConfig(AgentExecutionConfig, ExecutionTimingConfig, SourceLineConfig, SourceReadConfig, RetrievalBudgetConfig):
-    # Paginated static scans can require thousands of reads. This exclusive
-    # bound does not widen the maintainability investigators' call envelopes.
-    bounds: ClassVar = {"max_tool_calls": {"le": 10000}}
-    defaults: ClassVar = {name: field.default for name, field in ToolLimits.model_fields.items()
-        if name in {"max_source_lines", "max_source_characters"}}
+    # Paginated static scans cover the whole snapshot by default. These presets
+    # apply to inherited fields without redeclaring them; the exclusive bound
+    # does not widen the maintainability investigators' call envelopes.
+    bounds: ClassVar = {"max_tool_calls": {"le": 10000}, "max_scan_files": {"le": 5000}}
+    defaults: ClassVar = {
+        "max_scan_files": 2000,
+        "max_retrieved_characters": 10_000_000,
+        "max_tool_calls": 5000,
+        "max_source_lines": 2000,
+        "max_source_characters": 200_000,
+        "timeout_seconds": 1800,
+        "max_wall_time_seconds": 3600,
+    }
     max_scan_files: int = Field(default=24, ge=1, le=500)
 
 

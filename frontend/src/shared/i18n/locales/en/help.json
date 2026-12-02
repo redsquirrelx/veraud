@@ -100,7 +100,7 @@
         "General summary contains the report organized into sections. It is the recommended place to start reading.",
         "Findings shows the observations with their evidence. Evidence lets you filter by executing agent and see the file, snippet and related findings from the audited commit.",
         "Important: findings are classified as Verified, Inconclusive, Dismissed or Not reviewed. Inconclusive and dismissed findings are not confirmed defects: they are leads that need your judgement.",
-        "Incidents explains why a result is partial or failed, and Timeline shows events with filtering and manual refresh. Start revalidation opens a new run; the history below it is a sample view."
+        "Incidents explains why a result is partial or failed, and Timeline shows events with filtering and manual refresh."
       ],
       "bullets": [],
       "images": [

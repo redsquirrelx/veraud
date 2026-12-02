@@ -37,3 +37,61 @@
 
 .verification-scope { display: flex; flex-direction: column; gap: 6px; }
 
+/* Compact hierarchy for the three existing workspace cards. */
+.verification-workspace-card { gap: var(--space-3); }
+.verification-eyebrow { display: block; margin-bottom: var(--space-1); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); letter-spacing: .07em; text-transform: uppercase; }
+.verification-metadata { align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border); }
+.verification-metadata > div { min-width: 0; }
+.verification-metadata dd { display: flex; align-items: center; gap: var(--space-1); }
+.verification-metadata dd > code { max-width: min(22rem, 55vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verification-copy { display: inline-grid; place-items: center; min-width: 30px; min-height: 30px; padding: var(--space-1); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-text-muted); cursor: pointer; }
+.verification-copy:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.verification-copy:focus-visible { outline: var(--focus-width) solid var(--color-focus-strong); outline-offset: 2px; }
+.verification-copy-status { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.verification-download { margin-inline-start: auto; }
+.verification-commit-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.verification-commit-context > div, .verification-actual-commit { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); min-width: 0; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-recessed); }
+.verification-commit-context span, .verification-actual-commit span { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.verification-commit-context code, .verification-actual-commit code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verification-commit-context > div:last-child { border-color: var(--color-selection-border); background: var(--color-selection-soft); }
+.verification-run-footer { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }
+.verification-run-footer [role="alert"] { margin: 0; color: var(--color-error-text); }
+.verification-run-footer [role="status"] { display: flex; align-items: center; gap: var(--space-2); }
+.verification-run-footer .verification-actions { justify-content: flex-end; }
+.verification-run-footer .verification-actions > button { min-width: 12rem; }
+.verification-actual-commit { justify-content: flex-start; border-inline-start: 3px solid var(--color-brand); }
+.verification-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+.verification-metric { display: grid; gap: var(--space-1); min-width: 0; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-recessed); }
+.verification-metric span { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.verification-metric strong { font-size: var(--font-size-xl); font-variant-numeric: tabular-nums; }
+.verification-metric-passed { border-top: 2px solid var(--color-success-text, var(--color-brand)); }
+.verification-metric-violation, .verification-metric-error { border-top: 2px solid var(--color-error-border); }
+.verification-technical { padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border); }
+.verification-technical > summary, .verification-workspace-card > details > summary { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; color: var(--color-text-secondary); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.verification-technical dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; }
+.verification-technical dl > div { min-width: 0; padding: var(--space-2); border-radius: var(--radius-control); background: var(--color-surface-recessed); }
+.verification-technical dt { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.verification-technical dd { margin: var(--space-1) 0 0; overflow-wrap: anywhere; font-size: var(--font-size-sm); }
+.verification-rows { max-height: min(62vh, 720px); overflow: auto; overscroll-behavior: contain; }
+.verification-row > summary { min-height: 52px; padding-inline: var(--space-2); }
+.verification-row-main { grid-template-columns: minmax(8rem, auto) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-3); }
+.verification-row-main > code { font-size: var(--font-size-xs); }
+.verification-badges { justify-content: flex-end; }
+.verification-row-detail { margin: 0 var(--space-2) var(--space-2); border: var(--border-width) solid var(--color-border); }
+.verification-row-detail dl { gap: var(--space-2) var(--space-4); }
+.verification-row-detail dl > div { min-width: 7rem; }
+.verification-message > summary { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+@media (max-width: 760px) {
+  .verification-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .verification-metric:first-child { grid-column: span 1; }
+  .verification-row-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .verification-commit-context { grid-template-columns: minmax(0, 1fr); }
+  .verification-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verification-download { width: 100%; margin-inline-start: 0; }
+  .verification-download .ui-button { width: 100%; }
+  .verification-run-footer .verification-actions > button { width: 100%; }
+  .verification-badges { justify-content: flex-start; }
+}
+

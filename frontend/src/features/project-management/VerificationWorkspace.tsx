@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
-import { Badge, Button, Card, CodeIcon, CodeViewer, FilterTabs, ItemSelector, ListIcon, ShieldIcon, Spinner } from "../../shared/ui-kit/index.ts"
+import { Badge, Button, Card, CodeIcon, CodeViewer, FilterTabs, ItemSelector, ListIcon, Pagination, ShieldIcon, Spinner } from "../../shared/ui-kit/index.ts"
+import { CloneIcon } from "../../shared/ui-kit/icons.tsx"
 import { listVerificationCommits, type VerificationCommitEntry } from "./qualityAuditApi.ts"
 import type { SuiteAction, VerificationEntry, VerificationSuitePage } from "./qualityAuditApi.ts"
 import { useAuditSourceFile } from "./useAuditSourceFile.ts"
@@ -14,7 +15,7 @@ function verificationOutcome(status: string): Outcome {
   return "other"
 }
 
-function CommitAncestorSelector(props: { projectId: number, auditId: number, disabled: boolean, selected: string | null, onSelect: (hash: string) => void }) {
+function CommitAncestorSelector(props: { projectId: number, auditId: number, baseline: string | null, disabled: boolean, selected: string | null, onSelect: (hash: string) => void }) {
   const { t } = useTranslation("projects")
   const [commits, setCommits] = useState<VerificationCommitEntry[]>([])
   const [offset, setOffset] = useState(0)
@@ -50,7 +51,9 @@ function CommitAncestorSelector(props: { projectId: number, auditId: number, dis
     <ItemSelector
       label={t("verificationWorkspace.descendantsLabel")}
       placeholder={failed ? t("verificationWorkspace.commitLoadError") : t("verificationWorkspace.noRequestedCommit")}
-      items={commits.map((commit) => ({ id: commit.commitHash, label: commit.commitHash.slice(0, 10), detail: commit.subject }))}
+      items={[...(props.baseline ? [{ id: props.baseline, label: props.baseline.slice(0, 10), detail: t("verificationWorkspace.useBaselineOption") }] : []),
+        ...commits.filter((commit) => commit.commitHash.toLowerCase() !== props.baseline?.toLowerCase())
+          .map((commit) => ({ id: commit.commitHash, label: commit.commitHash.slice(0, 10), detail: commit.subject }))]}
       selectedId={props.selected}
       onSelect={props.onSelect}
       hasMore={hasMore}
@@ -109,7 +112,6 @@ interface Props {
   projectId: number
   auditId: number
   baseline: string | null
-  branch: string | null
   targetCommit: string
   onTargetChange: (commit: string) => void
   suiteScope: string
@@ -120,10 +122,8 @@ interface Props {
   enabled: boolean
   busy: boolean
   action: SuiteAction | null
-  downloading: boolean
+  downloading?: boolean
   error: string | null
-  reconnecting: boolean
-  create: () => void
   execute: () => void
   download: () => void
 }
@@ -131,30 +131,45 @@ interface Props {
 export function VerificationWorkspace(props: Props) {
   const { t } = useTranslation("projects")
   const [filter, setFilter] = useState("all")
+  const [page, setPage] = useState(1)
+  const [copied, setCopied] = useState(false)
+  const pageSize = 50
   const targetValid = /^[a-f0-9]{40}$/i.test(props.targetCommit)
   const entries = props.execution?.verifications ?? []
   const counts = { all: entries.length, passed: 0, violation: 0, error: 0, other: 0 }
   for (const entry of entries) counts[verificationOutcome(entry.status)] += 1
   const filtered = entries.filter((entry) => filter === "all" || verificationOutcome(entry.status) === filter)
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const paged = filtered.slice((page - 1) * pageSize, page * pageSize)
+  async function copyBaseline() {
+    if (!props.baseline) return
+    try {
+      await navigator.clipboard.writeText(props.baseline)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch { /* Clipboard access is optional; the full hash remains available in the selector. */ }
+  }
   return <div className="verification-workspace">
     <Card layout="stack" gap="md" align="stretch" className="verification-workspace-card">
-      <header className="verification-heading"><ListIcon /><div><h3>{t("verificationWorkspace.suiteTitle")}</h3><p>{t("verificationWorkspace.suiteDescription")}</p></div>
-        <Badge tone={props.available ? "success" : "info"}>{props.busy && props.action === "create" ? t("verificationWorkspace.creating") : props.available ? t("verificationWorkspace.available") : t("verificationWorkspace.noSuite")}</Badge></header>
-      <dl className="verification-metadata"><div><dt>{t("verificationWorkspace.baseline")}</dt><dd><code>{props.baseline ?? t("verificationWorkspace.notReported")}</code></dd></div>
-        <div><dt>{t("verificationWorkspace.checks")}</dt><dd>{props.suite ? props.suite.verifications.length : "—"}</dd></div>
-        {!!props.suite?.groups?.length && <div><dt>{t("verificationWorkspace.groups")}</dt><dd>{props.suite.groups.map((group) => `${group.name} (${group.count})`).join(", ")}</dd></div>}</dl>
-      {!props.available && <p className="verification-muted">{t("verificationWorkspace.createFirst")}</p>}
-      <div className="verification-actions"><Button variant="primary" disabled={!props.enabled || props.busy} onClick={props.create}>{props.busy && props.action === "create" ? t("verificationWorkspace.creating") : t("verificationWorkspace.create")}</Button>
-        <Button variant="secondary" disabled={!props.available || props.busy || props.downloading} onClick={props.download}>{props.downloading ? t("verificationWorkspace.downloading") : t("verificationWorkspace.download")}</Button></div>
+      <header className="verification-heading"><ListIcon /><div><span className="verification-eyebrow">01 · {t("verificationWorkspace.levelSuite")}</span><h3>{t("verificationWorkspace.suiteTitle")}</h3><p>{t("verificationWorkspace.suiteDescription")}</p></div>
+        <Badge tone={props.available ? "success" : "info"}>{props.available ? t("verificationWorkspace.available") : t("verificationWorkspace.noSuite")}</Badge></header>
+      <dl className="verification-metadata"><div><dt>{t("verificationWorkspace.baseline")}</dt><dd><code title={props.baseline ?? undefined}>{props.baseline?.slice(0, 12) ?? t("verificationWorkspace.notReported")}</code>
+        {props.baseline && <button type="button" className="verification-copy" aria-label={t("verificationWorkspace.copyBaseline")} onClick={() => void copyBaseline()}><CloneIcon /></button>}{copied && <span role="status" className="verification-copy-status">{t("verificationWorkspace.copied")}</span>}</dd></div>
+        <div><dt>{t("verificationWorkspace.checks")}</dt><dd><strong>{props.suite ? props.suite.verifications.length : "—"}</strong></dd></div>
+        {!!props.suite?.groups?.length && <div><dt>{t("verificationWorkspace.groups")}</dt><dd>{props.suite.groups.map((group) => `${group.name} (${group.count})`).join(", ")}</dd></div>}
+        <div className="verification-download"><Button variant="secondary" disabled={!props.available || props.busy || props.downloading} loading={props.downloading} onClick={props.download}>{props.downloading ? t("verificationWorkspace.downloading") : <><CodeIcon />{t("verificationWorkspace.download")}</>}</Button></div></dl>
+      <p className="verification-muted">{t("verificationWorkspace.suiteReuseNotice")}</p>
       {!!props.suite?.limitations.length && <details><summary>{t("verificationWorkspace.limitations")} ({props.suite.limitations.length})</summary><ul className="verification-limitations">{props.suite.limitations.map((item, index) => <li key={index}>{item}</li>)}</ul></details>}
     </Card>
 
     <Card layout="stack" gap="md" align="stretch" className="verification-workspace-card">
-      <header className="verification-heading"><ShieldIcon /><div><h3>{t("verificationWorkspace.runTitle")}</h3><p>{t("verificationWorkspace.runDescription")}</p></div></header>
-      <CommitAncestorSelector projectId={props.projectId} auditId={props.auditId} disabled={props.busy}
+      <header className="verification-heading"><ShieldIcon /><div><span className="verification-eyebrow">02 · {t("verificationWorkspace.levelRun")}</span><h3>{t("verificationWorkspace.runTitle")}</h3><p>{t("verificationWorkspace.runDescription")}</p></div></header>
+      <div className="verification-commit-context">
+        <div><span>{t("verificationWorkspace.baseline")}</span><code title={props.baseline ?? undefined}>{props.baseline?.slice(0, 12) ?? t("verificationWorkspace.notReported")}</code></div>
+        <div><span>{t("verificationWorkspace.targetCommit")}</span><code title={props.targetCommit}>{props.targetCommit?.slice(0, 12) || t("verificationWorkspace.notReported")}</code></div>
+      </div>
+      <CommitAncestorSelector projectId={props.projectId} auditId={props.auditId} baseline={props.baseline} disabled={props.busy}
         selected={props.targetCommit.toLowerCase()} onSelect={props.onTargetChange} />
-      {props.baseline && <div className="verification-actions"><Button variant="secondary" disabled={props.busy} onClick={() => props.onTargetChange(props.baseline!)}>{t("verificationWorkspace.useBaseline")}</Button></div>}
-      {props.targetCommit && <p className="verification-muted">{t("verificationWorkspace.targetCommit")}: <code>{props.targetCommit}</code></p>}
       <div className="verification-scope">
         <FilterTabs label={t("verificationWorkspace.scopeLabel")} value={props.suiteScope} onChange={props.onSuiteScopeChange}
           options={(props.suite?.groups?.length ? [{ id: "all", count: props.suite.verifications.length, label: t("verificationWorkspace.scopeAll") },
@@ -162,26 +177,32 @@ export function VerificationWorkspace(props: Props) {
                     : [{ id: "all", count: props.suite?.verifications.length ?? 0, label: t("verificationWorkspace.scopeAll") }])} />
       </div>
       <p className="verification-muted">{t("verificationWorkspace.commitExecution")}</p>
+      <div className="verification-run-footer">{props.error && <p role="alert">{props.error}</p>}
+      {props.busy && props.action === "execute" && <p role="status" className="verification-muted"><Spinner /> {t("verificationWorkspace.running")}</p>}
       <div className="verification-actions"><Button variant="primary" disabled={!props.enabled || !props.available || props.busy || !targetValid} onClick={props.execute}>{props.busy && props.action === "execute" ? t("verificationWorkspace.running") : t("verificationWorkspace.execute")}</Button>
         {props.busy && <Spinner />}</div>
+      </div>
     </Card>
 
-    {props.error && <p role="alert">{props.error}</p>}
-    {props.reconnecting && <p role="status">{t("verificationWorkspace.reconnecting")}</p>}
-
     <Card layout="stack" gap="md" align="stretch" className="verification-workspace-card">
-      <header className="verification-heading"><CodeIcon /><div><h3>{t("verificationWorkspace.resultsTitle")}</h3><p>{t("verificationWorkspace.passedExplanation")}</p></div>
-        {props.execution && <Badge tone="info">{props.execution.validation_status}</Badge>}</header>
+      <header className="verification-heading"><CodeIcon /><div><span className="verification-eyebrow">03 · {t("verificationWorkspace.levelResults")}</span><h3>{t("verificationWorkspace.resultsTitle")}</h3><p>{t("verificationWorkspace.passedExplanation")}</p></div>
+        {props.execution && <Badge tone={props.execution.validation_status === "passed" || props.execution.validation_status === "complete" ? "success" : props.execution.validation_status === "failed" ? "danger" : "info"}>{props.execution.validation_status}</Badge>}</header>
       {!props.execution ? <p className="verification-empty">{t("verificationWorkspace.noRuns")}</p> : <>
-        <p className="verification-muted">{t("verificationWorkspace.latestRun")} · {t("verificationWorkspace.auditRun")}: <code>{props.execution.run_id}</code>
-          {props.execution.attempt_id && <> · {t("verificationWorkspace.attempt")}: <code>{props.execution.attempt_id}</code></>}
-          {" · "}{t("verificationWorkspace.effectiveCommit")}: <code>{props.execution.checkout_commit ?? t("verificationWorkspace.notReported")}</code>
-          {" · "}{t("verificationWorkspace.targetCommit")}: <code>{props.execution.target_commit ?? t("verificationWorkspace.notReported")}</code>
-          {props.execution.suite_id && <> · {t("verificationWorkspace.suiteTitle")}: <code>{props.execution.suite_id}</code></>}
-          {props.execution.suite_sha256 && <> · SHA-256: <code>{props.execution.suite_sha256}</code></>}</p>
-        <FilterTabs label={t("verificationWorkspace.filterLabel")} value={filter} onChange={setFilter}
+        <div className="verification-actual-commit"><span>{t("verificationWorkspace.effectiveCommit")}</span><code title={props.execution.checkout_commit ?? props.execution.target_commit ?? undefined}>{(props.execution.checkout_commit ?? props.execution.target_commit)?.slice(0, 12) ?? t("verificationWorkspace.notReported")}</code></div>
+        <div className="verification-metrics" aria-label={t("verificationWorkspace.resultsSummary")}>
+          {(["all", "passed", "violation", "error", "other"] as const).map((id) => <div className={`verification-metric verification-metric-${id}`} key={id}><span>{t(`verificationWorkspace.${id}`)}</span><strong>{counts[id]}</strong></div>)}
+        </div>
+        <details className="verification-technical"><summary>{t("verificationWorkspace.technicalDetails")}</summary><dl>
+          <div><dt>{t("verificationWorkspace.latestRun")}</dt><dd>{props.execution.run_id}</dd></div>
+          {props.execution.attempt_id && <div><dt>{t("verificationWorkspace.attempt")}</dt><dd>{props.execution.attempt_id}</dd></div>}
+          {props.execution.target_commit && <div><dt>{t("verificationWorkspace.targetCommit")}</dt><dd><code>{props.execution.target_commit}</code></dd></div>}
+          {props.execution.suite_id && <div><dt>{t("verificationWorkspace.suiteTitle")}</dt><dd><code>{props.execution.suite_id}</code></dd></div>}
+          {props.execution.suite_sha256 && <div><dt>SHA-256</dt><dd><code>{props.execution.suite_sha256}</code></dd></div>}
+        </dl></details>
+        <FilterTabs compact label={t("verificationWorkspace.filterLabel")} value={filter} onChange={(value) => { setFilter(value); setPage(1) }}
           options={(["all", "passed", "violation", "error", "other"] as const).map((id) => ({ id, count: counts[id], label: counts[id] ? t(`verificationWorkspace.${id}`) : `${t(`verificationWorkspace.${id}`)} (0)` }))} />
-        <div className="verification-rows">{filtered.map((entry) => <VerificationRow key={entry.verification_id} entry={entry} projectId={props.projectId} auditId={props.auditId} baseline={props.baseline ?? ""} />)}</div>
+        <div className="verification-rows">{paged.map((entry) => <VerificationRow key={entry.verification_id} entry={entry} projectId={props.projectId} auditId={props.auditId} baseline={props.baseline ?? ""} />)}</div>
+        <Pagination page={page} pageCount={pageCount} onChange={setPage} label={t("verificationWorkspace.resultsPages")} />
         {!filtered.length && <p className="verification-empty">{t("verificationWorkspace.noMatches")}</p>}
         {!!props.execution.limitations.length && <details><summary>{t("verificationWorkspace.limitations")} ({props.execution.limitations.length})</summary><ul className="verification-limitations">{props.execution.limitations.map((item, index) => <li key={index}>{item}</li>)}</ul></details>}
       </>}
