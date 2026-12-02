@@ -50,6 +50,16 @@ const openDirectBody = {
       projectId: { type: "integer", minimum: 1 }, branch: { type: "string", minLength: 1 },
       commitHash: { type: "string", pattern: "^[a-fA-F0-9]{40}$" },
     } },
+    preflightToken: { type: "string", minLength: 40, maxLength: 64, description: "Short-lived, one-time authorization from the project-analysis preflight." },
+  },
+} as const
+
+const architectureContextPreflightBody = {
+  type: "object", additionalProperties: false, required: ["project"], properties: {
+    project: { type: "object", additionalProperties: false, required: ["projectId", "branch", "commitHash"], properties: {
+      projectId: { type: "integer", minimum: 1 }, branch: { type: "string", minLength: 1 },
+      commitHash: { type: "string", pattern: "^[a-fA-F0-9]{40}$" },
+    } },
   },
 } as const
 
@@ -82,6 +92,26 @@ export function registerAgentExecutionRoutes(
   service: AgentExecutionService,
   gateway: RealtimeGateway,
 ): void {
+  app.post("/api/agent-executions/architecture-context/preflight", { schema: { body: architectureContextPreflightBody,
+    tags: ["Agent Executions"], summary: "Verify Architecture Context access before project analysis",
+    description: "Checks the saved model and credential with the provider before the structural graph starts. Returns a short-lived, one-time token bound to the project version; no credentials are returned.",
+    response: { 200: { type: "object", required: ["token"], properties: { token: { type: "string" } } },
+      ...errorResponses([400], "ExecutionError", false),
+      422: { type: "object", required: ["error", "agents"], properties: { error: { type: "string" }, agents: configurationIssuesSchema } } },
+  } }, async (request, reply) => {
+    const body = request.body as { project: import("./agent-execution.service.js").DirectProjectTarget }
+    try {
+      const token = await service.preflightArchitectureContext({
+        ...body.project, commitHash: body.project.commitHash.toLowerCase(),
+      })
+      reply.header("Cache-Control", "no-store")
+      return reply.code(200).send({ token })
+    } catch (error) {
+      if (error instanceof AgentConfigurationError) return reply.code(422).send({ error: error.message, agents: error.agents })
+      throw error
+    }
+  })
+
   /**
    * Registers an agent invocation and returns its id.
    *
@@ -129,12 +159,12 @@ export function registerAgentExecutionRoutes(
     description: "Starts an independent agent with either explicit input (no evaluation/version) or an architecture_context project target (projectId, branch, commitHash). The backend resolves the repository path for project targets and persists the canonical output with that version. Configuration is validated before execution; workspace traversal is rejected.",
     response: { 201: { $ref: "AgentExecution#" }, ...errorResponses([400], "ExecutionError", false), 422: { type: "object", required: ["error"], properties: { error: { type: "string" }, agents: configurationIssuesSchema } } },
   } }, async (request, reply) => {
-    const body = request.body as { agentType: string; input?: Record<string, unknown>; project?: import("./agent-execution.service.js").DirectProjectTarget }
+    const body = request.body as { agentType: string; input?: Record<string, unknown>; project?: import("./agent-execution.service.js").DirectProjectTarget; preflightToken?: string }
 
     try {
       const execution = await service.openDirect(body.agentType, body.input ?? {}, body.project ? {
         ...body.project, commitHash: body.project.commitHash.toLowerCase(),
-      } : undefined)
+      } : undefined, body.preflightToken)
 
       logger
         .withTag("agent-execution")

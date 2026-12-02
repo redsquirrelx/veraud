@@ -27,6 +27,7 @@ describe("version-bound architecture context", () => {
     execSync("pnpm prisma migrate deploy", { cwd: fileURLToPath(new URL("../../", import.meta.url)),
       env: { ...process.env, DATABASE_URL: databaseUrl }, stdio: "ignore" })
     const calls: { input: AgentInput; id: number }[] = []
+    const verifications: string[] = []
     const workspaceDir = join(directory, "workspace")
     const root = join(workspaceDir, "777-acme-demo")
     mkdirSync(root, { recursive: true })
@@ -37,7 +38,7 @@ describe("version-bound architecture context", () => {
     const { app, db } = await buildApp({ databaseUrl, workspaceDir, silent: true,
       makeRunner: () => ({ enqueue: async () => ({ status: "Succeded", exitCode: 0, logTrail: "" }) }),
       makeAgentCatalogSource: () => ({ getAgentCatalog: async () => catalog }),
-      makeModelAccessVerifier: () => ({ verify: async () => {} }),
+      makeModelAccessVerifier: () => ({ verify: async (config) => { verifications.push(config.model.name) } }),
       makeAgentInvoker: () => ({ run: async (_type, input, id) => {
         calls.push({ input, id })
         return new Promise<AgentInput>(() => {})
@@ -53,12 +54,16 @@ describe("version-bound architecture context", () => {
     await db.agentSettings.update({ where: { agentType: "architecture_context" }, data: {
       aiModelId: model.id, aiCredentialId: credential.id,
     } })
-    const open = (hash = commit) => app.inject({ method: "POST", url: "/api/agent-executions/direct", payload: {
+    const preflight = (hash = commit) => app.inject({ method: "POST", url: "/api/agent-executions/architecture-context/preflight", payload: {
+      project: { projectId: project.id, branch: "main", commitHash: hash },
+    } })
+    const open = (hash = commit, preflightToken?: string) => app.inject({ method: "POST", url: "/api/agent-executions/direct", payload: {
       agentType: "architecture_context", project: { projectId: project.id, branch: "main", commitHash: hash },
+      ...(preflightToken ? { preflightToken } : {}),
     } })
     const finish = (id: number, output = result()) => app.inject({ method: "POST",
       url: `/api/agent-executions/${id}/completion`, payload: { status: "Completed", result: output } })
-    return { app, db, project, root, calls, open, finish }
+    return { app, db, project, root, calls, verifications, preflight, open, finish }
   }
 
   it("discovers active context even when newer completed executions fill the recent window", async () => {
@@ -105,6 +110,56 @@ describe("version-bound architecture context", () => {
     assert.equal(JSON.parse(monitor.result).execution_status, "partial")
     assert.equal("knowledge" in JSON.parse(monitor.result), false)
     assert.equal((await db.project.findUniqueOrThrow({ where: { id: project.id } })).selectedVersionId, null)
+  })
+
+  it("preflights model access before the graph and reuses its verified config exactly once", async () => {
+    const { verifications, preflight, open, calls } = await start()
+    const checked = await preflight()
+    assert.equal(checked.statusCode, 200, checked.body)
+    const { token } = checked.json<{ token: string }>()
+    assert.equal(token.length, 43)
+    assert.doesNotMatch(checked.body, /test-provider|test-model|apiKey|test"/)
+    assert.deepEqual(verifications, ["test-model"])
+
+    const started = await open(commit, token)
+    assert.equal(started.statusCode, 201, started.body)
+    assert.deepEqual(verifications, ["test-model"])
+    const execution = started.json<{ id: number }>()
+    const deadline = Date.now() + 3000
+    while (!calls.length && Date.now() < deadline) await new Promise((resolve) => setTimeout(resolve, 10))
+    assert.equal(calls[0]?.id, execution.id)
+
+    const replay = await open(commit, token)
+    assert.equal(replay.statusCode, 422)
+  })
+
+  it("rejects an unconfigured agent during preflight without creating project execution records", async () => {
+    const { db, preflight } = await start()
+    await db.agentSettings.update({ where: { agentType: "architecture_context" }, data: {
+      aiModelId: null, aiCredentialId: null,
+    } })
+    const response = await preflight()
+    assert.equal(response.statusCode, 422)
+    assert.match(response.json<{ agents: { reason: string }[] }>().agents[0]!.reason, /Assign a model and credential/)
+    assert.equal(await db.agentExecution.count(), 0)
+    assert.equal(await db.projectVersion.count(), 0)
+    assert.equal(await db.evaluation.count(), 0)
+  })
+
+  it("invalidates preflight when the saved configuration changes before dispatch", async () => {
+    const { db, preflight, open } = await start()
+    const checked = await preflight()
+    const { token } = checked.json<{ token: string }>()
+    const provider = await db.aiProvider.create({ data: { name: "second-provider" } })
+    const model = await db.aiModel.create({ data: { name: "replacement", aiProviderId: provider.id } })
+    const credential = await db.aiCredential.create({ data: { name: "replacement", apiKey: "secret", aiProviderId: provider.id } })
+    await db.agentSettings.update({ where: { agentType: "architecture_context" }, data: {
+      aiModelId: model.id, aiCredentialId: credential.id,
+    } })
+    const response = await open(commit, token)
+    assert.equal(response.statusCode, 422)
+    assert.equal(await db.agentExecution.count(), 0)
+    assert.equal(await db.projectVersion.count(), 0)
   })
 
   it("rejects stale/missing artifacts without closing the execution, preserves retries and separates commits", async () => {

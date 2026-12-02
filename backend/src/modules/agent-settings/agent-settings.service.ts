@@ -117,6 +117,11 @@ export class AgentSettingsService {
     return prepared
   }
 
+  /** Resolve the current saved configuration without repeating provider access verification. */
+  async prepareConfiguration(agentType: string): Promise<PreparedAgentConfiguration> {
+    return this.settings.prepare(agentType)
+  }
+
   async save(agentType: string, modelId: number, credentialId: number, options: AgentExecutionOptions = {}): Promise<AgentSettingsView> {
     const agent = (await this.settings.listDeclared()).find((row) => row.agentType === agentType)
     if (!agent) throw new UnknownAgentTypeError(`Agent type ${agentType} is not declared by the agent-server`)

@@ -48,7 +48,7 @@ describe("OpenAPI portal", () => {
       const operations = Object.values(specification.paths).flatMap((item: unknown) =>
         Object.entries(item as Record<string, unknown>).filter(([method]) => ["get", "post", "patch", "delete", "put"].includes(method)).map(([, operation]) => operation as { tags?: string[]; summary?: string; description?: string; responses?: Record<string, unknown> }),
       )
-      assert.equal(operations.length, 62)
+      assert.equal(operations.length, 63)
       const expectedOperations = [
         "DELETE /api/ai-providers/{id}/credentials/{nestedId}",
         "DELETE /api/ai-providers/{id}/models/{nestedId}",
@@ -84,6 +84,7 @@ describe("OpenAPI portal", () => {
         "PATCH /api/ai-providers/{id}/models/{nestedId}",
         "POST /api/agent-executions",
         "POST /api/agent-executions/direct",
+        "POST /api/agent-executions/architecture-context/preflight",
         "POST /api/agent-executions/{id}/completion",
         "POST /api/agent-executions/{id}/events",
         "POST /api/agent-executions/{id}/invocations",

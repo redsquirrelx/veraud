@@ -1,7 +1,8 @@
 import { logger } from "../../config/logger.js"
+import { randomBytes } from "node:crypto"
 import { auditRunConfiguration } from "../quality-audit/audit-run-configuration.js"
 import type { AgentExecutionEvent } from "../../infrastructure/realtime-gateway/realtime.gateway.js"
-import { configureTraceRoot, createTraceEnvelope, writeTraceEvent, traceFailureDetails, type TraceEnvelope } from "../../infrastructure/trace-writer.js"
+import { createTraceEnvelope, writeTraceEvent, traceFailureDetails, type TraceEnvelope } from "../../infrastructure/trace-writer.js"
 import type { AgentInput, AgentInvoker, AuditOperatingOptions } from "../../infrastructure/agent-server-client/agent-server.client.js"
 import { AgentTransportError, AuditArtifactsUnavailableError, AuditRunUnavailableError, QUALITY_AUDIT_INVOKE_TIMEOUT_MS } from "../../infrastructure/agent-server-client/agent-server.client.js"
 import { parseArtifactManifest } from "../quality-audit/audit-artifacts.js"
@@ -9,7 +10,7 @@ import { setTimeout as delay } from "node:timers/promises"
 import type { AgentTargetResolver } from "../../infrastructure/agent-target/agent-target.resolver.js"
 import { assertDirectCheckout, sanitizeDirectInput, InvalidDirectInputError } from "../../infrastructure/agent-target/direct-input.guard.js"
 import type { AgentSettingsService } from "../agent-settings/agent-settings.service.js"
-import type { AgentRunConfig } from "../agent-settings/agent-configuration.js"
+import { AgentConfigurationError, type AgentRunConfig, type PreparedAgentConfiguration } from "../agent-settings/agent-configuration.js"
 import type { ProjectArchitectureAnalysisRequest } from "../project/project.service.js"
 import { MAINTAINABILITY_AGENT_TYPE, SECURITY_AGENT_TYPE, FUNCTIONAL_ADEQUACY_AGENT_TYPE, FINDING_RESOLUTION_AGENT_TYPE, PROJECT_ARCHITECTURE_PIPELINE_NAME, PROJECT_ARCHITECTURE_PIPELINE_STAGES } from "../agent-settings/agent-types.js"
 import { invocationEvents } from "./invocationReceipt.js"
@@ -38,6 +39,17 @@ export interface DirectProjectTarget {
   branch: string
   commitHash: string
 }
+
+interface ArchitectureContextPreflight {
+  projectId: number
+  branch: string
+  commitHash: string
+  prepared: PreparedAgentConfiguration
+  expiresAt: number
+}
+
+const ARCHITECTURE_CONTEXT_PREFLIGHT_TTL_MS = 10 * 60 * 1000
+const ARCHITECTURE_CONTEXT_PREFLIGHT_LIMIT = 256
 
 /** The rows one project-architecture pipeline drives, keyed by stage name. */
 export interface ProjectArchitectureExecutions {
@@ -82,6 +94,7 @@ export class AgentExecutionService {
    *  immutable, so without this every monitor poll re-parses multi-megabyte
    *  report JSON on the event loop. */
   private monitorProjections = new Map<number, { fingerprint: string, value: StoredAgentExecution }>()
+  private architectureContextPreflights = new Map<string, ArchitectureContextPreflight>()
   /** Wall-clock deadline and attempt budget for each in-flight cancellation. */
   private cancellationStartedAt = new Map<number, number>()
   private cancellationAttempts = new Map<number, number>()
@@ -124,6 +137,47 @@ export class AgentExecutionService {
     const trace = createTraceEnvelope(execution, options)
     this.traceEnvelopes.set(execution.id, trace)
     return trace
+  }
+
+  async preflightArchitectureContext(project: DirectProjectTarget): Promise<string> {
+    const [prepared] = await this.settings.prepareExecution(["architecture_context"])
+    const now = Date.now()
+    for (const [token, value] of this.architectureContextPreflights) {
+      if (value.expiresAt <= now) this.architectureContextPreflights.delete(token)
+    }
+    while (this.architectureContextPreflights.size >= ARCHITECTURE_CONTEXT_PREFLIGHT_LIMIT) {
+      const oldest = this.architectureContextPreflights.keys().next().value
+      if (oldest === undefined) break
+      this.architectureContextPreflights.delete(oldest)
+    }
+    const token = randomBytes(32).toString("base64url")
+    this.architectureContextPreflights.set(token, {
+      projectId: project.projectId,
+      branch: project.branch,
+      commitHash: project.commitHash.toLowerCase(),
+      prepared: prepared!,
+      expiresAt: now + ARCHITECTURE_CONTEXT_PREFLIGHT_TTL_MS,
+    })
+    return token
+  }
+
+  private async takeArchitectureContextPreflight(
+    token: string,
+    project: DirectProjectTarget,
+  ): Promise<PreparedAgentConfiguration> {
+    const grant = this.architectureContextPreflights.get(token)
+    this.architectureContextPreflights.delete(token)
+    const matches = grant !== undefined && grant.expiresAt > Date.now()
+      && grant.projectId === project.projectId && grant.branch === project.branch
+      && grant.commitHash === project.commitHash.toLowerCase()
+    if (!matches) {
+      throw new AgentConfigurationError([{ agentType: "architecture_context", reason: "Analysis preflight expired or does not match this project version; retry Analyze" }])
+    }
+    const current = await this.settings.prepareConfiguration("architecture_context")
+    if (current.fingerprint !== grant.prepared.fingerprint) {
+      throw new AgentConfigurationError([{ agentType: "architecture_context", reason: "Model or credential changed during analysis; retry Analyze" }])
+    }
+    return grant.prepared
   }
 
   private isTerminal(execution: StoredAgentExecution): boolean {
@@ -345,12 +399,17 @@ export class AgentExecutionService {
    * workspace guard on `root_path`). Traversal outside the workspace throws
    * synchronously; a missing checkout fails the row in the background.
    */
-  async openDirect(agentType: string, input: AgentInput, project?: DirectProjectTarget): Promise<StoredAgentExecution> {
+  async openDirect(agentType: string, input: AgentInput, project?: DirectProjectTarget, preflightToken?: string): Promise<StoredAgentExecution> {
+    if (preflightToken && (!project || agentType !== "architecture_context")) {
+      throw new InvalidDirectInputError("Analysis preflight is valid only for project-targeted architecture_context execution")
+    }
     if (project) {
       if (agentType !== "architecture_context" || Object.keys(input).length !== 0) {
         throw new InvalidDirectInputError("Project-targeted direct execution requires architecture_context and no explicit input")
       }
-      const [configuration] = await this.settings.prepareExecution([agentType])
+      const [configuration] = preflightToken
+        ? [await this.takeArchitectureContextPreflight(preflightToken, project)]
+        : await this.settings.prepareExecution([agentType])
       const created = await this.executions.createExecutionsForProject(
         project.projectId, project.branch, project.commitHash, [configuration!], "ArchitectureContext",
       )
