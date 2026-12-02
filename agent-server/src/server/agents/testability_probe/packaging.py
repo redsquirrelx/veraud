@@ -1,25 +1,14 @@
-"""Build the portable Verification Suite ZIP (.tallercito/ layout).
+"""Export probe tests and metadata to a result directory.
 
-Deterministic and offline: no LLM at packaging time. The ZIP roots exactly
-one folder, ``.tallercito/``, designed to be extracted at the repository
-root. The packaged manifest is runner-compatible (audit_id/source_commit/
-verifications[].test_path etc.) and extends it with probe metadata:
+The verification-suite composition owns portable layout and ZIP creation.
+The exported manifest retains probe metadata:
 condition, language, framework, evidence_refs and the per-verification
 generation/validation states kept on separate axes.
 """
 
-import shutil
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
-
-from server.runtimes.verification.zip_pack import (
-    SUITE_ROOT_NAME,
-    copy_templates,
-    stage_suite_root,
-    try_uv_lock,
-    write_suite_zip,
-)
 
 from .schemas import (
     GENERATOR_ID,
@@ -31,7 +20,7 @@ from .schemas import (
     VerificationResult,
 )
 
-__all__ = ["SUITE_ROOT_NAME", "build_suite", "resolve_suite_id"]
+__all__ = ["build_suite", "resolve_suite_id"]
 
 
 def resolve_suite_id(repository_id: str) -> str:
@@ -177,76 +166,64 @@ def _report_markdown(document, plans: list[PlannedVerification],
 
 def build_suite(document, plans: list[PlannedVerification], candidates: list[dict],
                 validation_records: list[ValidationRecord], limitations: list[str],
-                output_zip: Path, *, suite_id: str | None = None, audit_id: str | None = None,
+                output_dir: Path, *, suite_id: str | None = None, audit_id: str | None = None,
                 results: list[VerificationResult] | None = None) -> tuple[ProbeManifest, Path]:
-    output_zip = Path(output_zip)
-    output_zip.parent.mkdir(parents=True, exist_ok=True)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=False)
+    (output_dir / "tests").mkdir()
+    (output_dir / "docs").mkdir()
     repository_id = (document.repository_id or "unknown") if document is not None else "unknown"
     audit_id = audit_id or repository_id
     suite_id = suite_id or resolve_suite_id(audit_id)
 
-    stage, root = stage_suite_root()
-    try:
-        copy_templates(root, readme_replacements={
-            "__AUDIT_ID__": str(audit_id),
-            "__SOURCE_COMMIT__": document.commit if document else "",
-        })
+    for candidate in candidates:
+        content = candidate.get("content")
+        if content:
+            path = output_dir / candidate["test_path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
 
-        lock_limitation = try_uv_lock(root)
-        if lock_limitation:
-            limitations = [*limitations, lock_limitation]
+    node_plans = [plan for plan in plans if plan.framework != "pytest"]
+    if node_plans:
+        manifest_language = "mixed" if len(node_plans) != len(plans) else node_plans[0].language
+    else:
+        manifest_language = "python"
 
-        for candidate in candidates:
-            content = candidate.get("content")
-            if content:
-                path = root / candidate["test_path"]
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content, encoding="utf-8")
-
-        node_plans = [plan for plan in plans if plan.framework != "pytest"]
-        if node_plans:
-            manifest_language = "mixed" if len(node_plans) != len(plans) else node_plans[0].language
-        else:
-            manifest_language = "python"
-
-        records_by_id = {record.verification_id: record for record in validation_records}
-        verifications = []
-        for plan in plans:
-            candidate = next((item for item in candidates if item["verification_id"] == plan.verification_id), None)
-            record = records_by_id.get(plan.verification_id)
-            verifications.append(ProbeManifestVerification(
-                verification_id=plan.verification_id,
-                finding_id=plan.finding_id,
-                test_path=plan.test_path,
-                test_name=plan.test_name,
-                strategy=plan.strategy,
-                covered_property=plan.property,
-                target_components=plan.target_components,
-                generated_by=(candidate or {}).get("generated_by"),
-                generation_status=record.status if record else "not_generated",
-                coverage_limitations=plan.limits,
-                condition=plan.condition,
-                evidence_refs=list(plan.evidence_refs),
-                source_commit=document.commit if document else "",
-                language=plan.language,
-                framework=plan.framework,
-            ))
-
-        manifest = ProbeManifest(
-            generator=GENERATOR_ID,
-            generator_version=GENERATOR_VERSION,
-            audit_id=str(audit_id),
+    records_by_id = {record.verification_id: record for record in validation_records}
+    verifications = []
+    for plan in plans:
+        candidate = next((item for item in candidates if item["verification_id"] == plan.verification_id), None)
+        record = records_by_id.get(plan.verification_id)
+        verifications.append(ProbeManifestVerification(
+            verification_id=plan.verification_id,
+            finding_id=plan.finding_id,
+            test_path=plan.test_path,
+            test_name=plan.test_name,
+            strategy=plan.strategy,
+            covered_property=plan.property,
+            target_components=plan.target_components,
+            generated_by=(candidate or {}).get("generated_by"),
+            generation_status=record.status if record else "not_generated",
+            coverage_limitations=plan.limits,
+            condition=plan.condition,
+            evidence_refs=list(plan.evidence_refs),
             source_commit=document.commit if document else "",
-            suite_id=suite_id,
-            verifications=verifications,
-            language=manifest_language,
-            framework="mixed" if node_plans else "pytest",
-            limitations=list(dict.fromkeys(limitations)),
-        )
-        (root / "manifest.json").write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
-        report = _report_markdown(document, plans, results or [], validation_records, manifest)
-        (root / "docs" / "verification-report.md").write_text(report, encoding="utf-8")
-        write_suite_zip(stage, root, output_zip)
-        return manifest, output_zip
-    finally:
-        shutil.rmtree(stage, ignore_errors=True)
+            language=plan.language,
+            framework=plan.framework,
+        ))
+
+    manifest = ProbeManifest(
+        generator=GENERATOR_ID,
+        generator_version=GENERATOR_VERSION,
+        audit_id=str(audit_id),
+        source_commit=document.commit if document else "",
+        suite_id=suite_id,
+        verifications=verifications,
+        language=manifest_language,
+        framework="mixed" if node_plans else "pytest",
+        limitations=list(dict.fromkeys(limitations)),
+    )
+    (output_dir / "manifest.json").write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    report = _report_markdown(document, plans, results or [], validation_records, manifest)
+    (output_dir / "docs" / "verification-report.md").write_text(report, encoding="utf-8")
+    return manifest, output_dir

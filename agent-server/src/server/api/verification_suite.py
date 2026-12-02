@@ -156,13 +156,14 @@ def _adapt_input(report: dict) -> dict:
     }
 
 
+from server.runtimes.verification.classification import classify_files
 from server.runtimes.verification.merge import (
     AgentArtifact,
     build_empty_suite,
-    load_agent_zip,
-    merge_suite_zips,
+    compose_suite_zip,
+    load_agent_directory,
 )
-from server.runtimes.verification.split import group_of, split_findings
+from server.runtimes.verification.split import criterion_id_of, group_of, split_findings
 
 _PROBE_STATUS_MAP = {
     "violation_present": "VIOLATION_PRESENT",
@@ -326,6 +327,7 @@ async def build_verification_suite(run_id: str, body: VerificationSuiteRequest) 
     probe_findings = buckets["probe"]
     unsupported = buckets["unsupported"]
     verification_groups = {str(f.get("id")): group_of(f) for f in adapted["findings"]}
+    verification_criteria = {str(f.get("id")): criterion_id_of(f) for f in adapted["findings"]}
     limitations_extra: list[str] = []
     if unsupported:
         limitations_extra.append(
@@ -425,28 +427,28 @@ async def build_verification_suite(run_id: str, body: VerificationSuiteRequest) 
     artifacts: list[AgentArtifact] = []
     ftg_results_by_id: dict[str, object] = {}
     if ftg_result is not None:
-        ftg_zip = Path(ftg_result.output_zip) if getattr(ftg_result, "output_zip", None) else None
-        if ftg_zip and ftg_zip.is_file():
-            artifacts.append(load_agent_zip(
-                ftg_zip, "finding_test_generation",
+        ftg_dir = Path(ftg_result.output_dir) if getattr(ftg_result, "output_dir", None) else None
+        if ftg_dir and (ftg_dir / "manifest.json").is_file():
+            artifacts.append(load_agent_directory(
+                ftg_dir, "finding_test_generation",
                 termination_reason=ftg_result.termination_reason,
                 validation_status=ftg_result.validation_status,
                 limitations=ftg_result.limitations,
             ))
         else:
-            errors.append("finding_test_generation: no output ZIP produced")
+            errors.append("finding_test_generation: no artifact folder produced")
         ftg_results_by_id = {item.verification_id: item for item in getattr(ftg_result, "verification_results", [])}
     if probe_result is not None:
-        probe_zip = Path(probe_result.output_zip) if getattr(probe_result, "output_zip", None) else None
-        if probe_zip and probe_zip.is_file():
-            artifacts.append(load_agent_zip(
-                probe_zip, "testability_probe",
+        probe_dir = Path(probe_result.output_dir) if getattr(probe_result, "output_dir", None) else None
+        if probe_dir and (probe_dir / "manifest.json").is_file():
+            artifacts.append(load_agent_directory(
+                probe_dir, "testability_probe",
                 termination_reason=probe_result.termination_reason,
                 validation_status=probe_result.validation_status,
                 limitations=probe_result.limitations,
             ))
         else:
-            errors.append("testability_probe: no output ZIP produced")
+            errors.append("testability_probe: no artifact folder produced")
 
     if not artifacts:
         if errors:
@@ -457,12 +459,25 @@ async def build_verification_suite(run_id: str, body: VerificationSuiteRequest) 
         termination_reason = "no_findings"
         generators: list[str] = []
     else:
-        merged_manifest, merged_limitations = merge_suite_zips(
+        classifications = {}
+        classification_limitations: list[str] = []
+        if body.llm == "provider":
+            from server.infrastructure.llm.chat_factory import build_chat_model
+
+            classification_config = FindingTestConfig()
+            settings, credentials = body.config.resolve(classification_config)
+            classification_model = build_chat_model(settings, credentials)
+            classifications, classification_limitations = await classify_files(classification_model, artifacts)
+        else:
+            classifications, classification_limitations = await classify_files(None, artifacts)
+        merged_manifest, merged_limitations = compose_suite_zip(
             destination, artifacts,
             audit_id=str(adapted.get("auditId") or ""),
             source_commit=str(adapted.get("commitHash") or ""),
             verification_groups=verification_groups,
-            extra_limitations=limitations_extra)
+            classifications=classifications,
+            verification_criteria=verification_criteria,
+            extra_limitations=[*limitations_extra, *classification_limitations])
         termination_reason = "suite_packaged"
         generators = [artifact.generator for artifact in artifacts]
 
@@ -503,6 +518,10 @@ async def build_verification_suite(run_id: str, body: VerificationSuiteRequest) 
             "generated_by": verification.get("generated_by"),
             "group": verification.get("group"),
             "generator": generator,
+            "category": verification.get("category", "unclassified"),
+            "design_technique": verification.get("design_technique", "unspecified"),
+            "classification_status": verification.get("classification_status", "unclassified"),
+            "classification_reason": verification.get("classification_reason", ""),
         })
 
     groups_counts: dict[str, int] = {}

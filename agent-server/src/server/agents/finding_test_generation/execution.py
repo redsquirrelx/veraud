@@ -10,6 +10,8 @@ candidates degrade to EXECUTION_ERROR honestly.
 """
 
 import tempfile
+import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 
 from langgraph.graph import END, START, StateGraph
@@ -66,7 +68,10 @@ class FindingTestGenerationExecution:
     # ------------------------------------------------------------- utilities
     def _resolve_output(self, request: FindingTestGenerationRequest, audit_id: int) -> Path:
         output = Path(request.output_path)
-        return output if output.suffix == ".zip" else output / f"audit-{audit_id}-verification-suite.zip"
+        if output.suffix.lower() == ".zip":
+            raise ValueError("--output must be a directory; agents export folders, not ZIP files")
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+        return output / f"finding-test-{stamp}-{uuid.uuid4().hex[:8]}"
 
     def _open_log(self, state: FindingTestGenerationState) -> AuditLog | None:
         if self._audit_log is not None:
@@ -83,9 +88,9 @@ class FindingTestGenerationExecution:
         audit_id = state["document"].audit_id if state.get("document") else 0
         if request is None:
             return None
-        zip_path = self._resolve_output(request, audit_id)
-        zip_path.parent.mkdir(parents=True, exist_ok=True)
-        log_path = zip_path.parent / f"audit-{audit_id}-{int(time.time())}-generation-log.jsonl"
+        output_dir = Path(request.output_path)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        log_path = output_dir / f"audit-{audit_id}-{int(time.time())}-generation-log.jsonl"
         self._audit_log = AuditLog(log_path, truncate=True)
         state["log_path"] = str(log_path)
         return self._audit_log
@@ -525,26 +530,26 @@ class FindingTestGenerationExecution:
         document = state["document"]
         source_limitations = state.get("limitations", [])
         limitations = list(dict.fromkeys([*dropped_limitations, *source_limitations]))
-        zip_path = self._resolve_output(state["request"], document.audit_id)
+        output_dir = self._resolve_output(state["request"], document.audit_id)
         test_contents = {c["verification_id"]: c["content"] for c in candidates if c.get("content")}
         generation_sources = {c["verification_id"]: c.get("generated_by") for c in candidates if c.get("generated_by") is not None}
         try:
-            manifest, zip_path = build_suite(document, specs, state.get("validation_records", []),
-                                             limitations, zip_path, test_contents=test_contents,
+            manifest, output_dir = build_suite(document, specs, state.get("validation_records", []),
+                                             limitations, output_dir, test_contents=test_contents,
                                              generation_sources=generation_sources)
         except OSError as error:
-            return {"result": self._early_result({**state, "errors": [*state.get("errors", []), f"Could not build the suite ZIP: {error}"]}, "packaging_failed")}
+            return {"result": self._early_result({**state, "errors": [*state.get("errors", []), f"Could not export verification files: {error}"]}, "export_failed")}
         valid_records = [item for item in state.get("validation_records", [])
                          if item.verification_id in {c["verification_id"] for c in candidates}]
         valid_results = [item for item in state.get("verification_results", [])
                          if item.verification_id in {c["verification_id"] for c in candidates}]
         result = FindingTestGenerationResult(
             ok=True,
-            termination_reason="suite_packaged",
+            termination_reason="artifacts_exported",
             suite_id=manifest.suite_id,
             audit_id=document.audit_id,
             source_commit=document.commit_hash,
-            output_zip=str(zip_path),
+            output_dir=str(output_dir),
             specs=specs,
             validation_records=valid_records,
             verification_results=valid_results,
@@ -555,7 +560,7 @@ class FindingTestGenerationExecution:
             baseline_available=state.get("baseline_available", False),
             llm_tokens=state.get("llm_tokens"),
         )
-        self._log(state, "package_suite", zip=str(zip_path))
+        self._log(state, "package_suite", output_dir=str(output_dir))
         return {"result": result}
 
     # ---------------------------------------------------------------- graph

@@ -179,7 +179,7 @@ class ProbeRequest(BaseModel):
 class ProbeResult(BaseModel):
     ok: bool
     termination_reason: str
-    output_zip: str | None = None
+    output_dir: str | None = None
     suite_id: str | None = None
     source_commit: str | None = None
     repository_id: str = ""

@@ -63,8 +63,8 @@ async def _generate(args: argparse.Namespace) -> int:
         print(result.model_dump_json(indent=2))
     else:
         print(f"[finding-test-generation] status={'ok' if result.ok else 'failed'} reason={result.termination_reason} validation={result.validation_status}")
-        if result.output_zip:
-            print(f"  suite: {result.output_zip}")
+        if result.output_dir:
+            print(f"  artifacts: {result.output_dir}")
             print(f"  suite_id: {result.suite_id}")
         print(f"  baseline available: {result.baseline_available}")
         if result.llm_tokens is not None:
@@ -90,10 +90,10 @@ def main(argv: list[str] | None = None) -> int:
     _enable_tracing()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     subcommands = parser.add_subparsers(dest="command", required=True)
-    generate = subcommands.add_parser("generate", help="Generate the verification suite ZIP from an audit export.")
+    generate = subcommands.add_parser("generate", help="Generate verification test files from an audit export.")
     generate.add_argument("--findings", required=True, help="Path to the audit export JSON (e.g. fixtures/audit_140/findings.json).")
     generate.add_argument("--repo", default=None, help="Optional checkout of the audited repository (enables baseline metadata).")
-    generate.add_argument("--output", required=True, help="Output directory, or a .zip file path.")
+    generate.add_argument("--output", required=True, help="Parent directory for a timestamped artifact folder (not a ZIP path).")
     generate.add_argument("--execution-id", type=int, default=None, help="Backend execution id; enables execution event capture.")
     generate.add_argument("--json", action="store_true", help="Print the full result as JSON instead of a human summary.")
     generate.add_argument("--llm", choices=("none", "provider"), default="none",

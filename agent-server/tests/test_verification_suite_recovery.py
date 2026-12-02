@@ -25,7 +25,7 @@ def test_create_publishes_attempt_identity_without_running_repository(tmp_path, 
             assert llm_client is None
 
         async def run(self, request):
-            return SimpleNamespace(output_zip=None, specs=[], verification_results=[],
+            return SimpleNamespace(output_dir=None, specs=[], verification_results=[],
                                    validation_status="generated", limitations=[], ok=True,
                                    termination_reason="suite_packaged")
 

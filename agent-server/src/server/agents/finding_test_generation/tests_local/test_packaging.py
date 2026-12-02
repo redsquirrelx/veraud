@@ -11,10 +11,13 @@ import sys
 import zipfile
 from pathlib import Path
 
+from _artifact_test_helper import build_test_zip
 from _synthetic_repo import FIXED, VIOLATING
 
 from server.agents.finding_test_generation.input_adapter import load_audit_document
-from server.agents.finding_test_generation.packaging import build_suite
+from server.agents.finding_test_generation.packaging import (
+    build_suite as export_artifacts,
+)
 from server.agents.finding_test_generation.planning import plan_verifications
 from server.agents.finding_test_generation.schemas import ValidationRecord
 
@@ -26,7 +29,7 @@ def _build_suite(tmp_path: Path):
     specs, _ = plan_verifications(document)
     records = [ValidationRecord(verification_id=spec.verification_id, status="generated") for spec in specs]
     output = tmp_path / "suite.zip"
-    build_suite(document, specs, records, [], output)
+    build_test_zip(export_artifacts, document, specs, records, [], output)
     return output
 
 

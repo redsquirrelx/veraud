@@ -213,7 +213,7 @@ class FindingTestGenerationResult(BaseModel):
     suite_id: str = ""
     audit_id: int | None = None
     source_commit: str = ""
-    output_zip: str | None = None
+    output_dir: str | None = None
     specs: list[VerificationSpec] = Field(default_factory=list)
     validation_records: list[ValidationRecord] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)

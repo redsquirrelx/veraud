@@ -18,6 +18,7 @@ import json
 import re
 import tempfile
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from langgraph.graph import END, START, StateGraph
@@ -148,10 +149,11 @@ class TestabilityProbeExecution:
     # ------------------------------------------------------------- utilities
     def _resolve_output(self, request: ProbeRequest, repository_id: str, suite_id: str) -> Path:
         output = Path(request.output_path)
-        if output.suffix == ".zip":
-            return output
+        if output.suffix.lower() == ".zip":
+            raise ValueError("--output must be a directory; agents export folders, not ZIP files")
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
         slug = _slug(repository_id or "repo", fallback="repo")
-        return output / f"{slug}-{suite_id}.zip"
+        return output / f"testability-probe-{slug}-{stamp}-{suite_id.rsplit('-', 1)[-1]}"
 
     def _open_log(self, state: TestabilityProbeState) -> AuditLog | None:
         try:
@@ -165,8 +167,6 @@ class TestabilityProbeExecution:
             return None
         repository_id = state["document"].repository_id if state.get("document") else "unknown"
         output = Path(request.output_path)
-        if output.suffix == ".zip":
-            output = output.parent
         output.mkdir(parents=True, exist_ok=True)
         log_path = output / f"probe-{_slug(repository_id)}-{int(time.time())}-execution-log.jsonl"
         self._audit_log = AuditLog(log_path, truncate=True)
@@ -979,7 +979,7 @@ class TestabilityProbeExecution:
             else:
                 audit_id = repository_id
         suite_id = resolve_suite_id(audit_id)
-        zip_path = self._resolve_output(request, audit_id, suite_id)
+        output_dir = self._resolve_output(request, audit_id, suite_id)
         validation_status = state.get("validation_status") or ("not_applicable" if not plans else "partial")
         if not self.config.allow_local_unsafe_execution and plans:
             validation_status = "environment_blocked"
@@ -997,7 +997,7 @@ class TestabilityProbeExecution:
             plans = [plan for plan in plans if plan.verification_id not in non_shipping]
             candidates = [candidate for candidate in candidates if candidate["verification_id"] not in non_shipping]
         findings_count = len(document.findings) if document else 0
-        termination = "no_findings" if findings_count == 0 else "suite_packaged"
+        termination = "no_findings" if findings_count == 0 else "artifacts_exported"
         repaired = sum(1 for candidate in candidates if candidate.get("attempts", 1) > 1)
         metrics = {
             "findings": findings_count,
@@ -1017,14 +1017,14 @@ class TestabilityProbeExecution:
             "green_validated": sum(1 for record in records if record.status == "validated_red_green"),
         }
         self._persist(state, "candidates.json", state.get("candidates", []))
-        _, zip_path = build_suite(document, plans, candidates, records, limitations,
-                                  zip_path, suite_id=suite_id, audit_id=audit_id, results=results)
-        self._log(state, "finalize", termination_reason=termination, zip=str(zip_path),
+        _, output_dir = build_suite(document, plans, candidates, records, limitations,
+                                  output_dir, suite_id=suite_id, audit_id=audit_id, results=results)
+        self._log(state, "finalize", termination_reason=termination, output_dir=str(output_dir),
                   validation_status=validation_status)
         result = ProbeResult(
             ok=True,
             termination_reason=termination,
-            output_zip=str(zip_path),
+            output_dir=str(output_dir),
             suite_id=suite_id,
             source_commit=source_commit or None,
             repository_id=audit_id,

@@ -206,14 +206,29 @@ def run_exported(repo, suite, verifications, install=True):
         shutil.copytree(repo, root, ignore=ignore)
         tests = root / ".tallercito" / "tests"
         tests.mkdir(parents=True)
+        referenced = set()
         for entry in verifications:
             relative = Path(entry["test_path"])
             source = (suite / relative).resolve()
             if not source.is_relative_to(suite / "tests"):
                 raise ValueError("Test path escapes suite")
+            referenced.add(relative.as_posix())
             target = root / ".tallercito" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
+        # Preserve shared helpers/configuration without copying unselected test modules.
+        for source in (suite / "tests").rglob("*"):
+            if not source.is_file():
+                continue
+            relative = source.relative_to(suite).as_posix()
+            if relative in referenced:
+                continue
+            resolved = source.resolve()
+            if not resolved.is_relative_to(suite / "tests"):
+                raise ValueError("Support file path escapes suite")
+            target = root / ".tallercito" / Path(relative)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(resolved, target)
         receipt = prepare(root, enabled=install)
         for entry in verifications:
             observed[entry["verification_id"]] = run(root, ".tallercito/" + entry["test_path"],

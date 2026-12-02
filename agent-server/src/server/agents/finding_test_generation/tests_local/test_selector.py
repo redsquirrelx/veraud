@@ -4,9 +4,13 @@ import asyncio
 import json
 from pathlib import Path
 
+from _artifact_test_helper import build_test_zip
+
 from server.agents.finding_test_generation.input_adapter import load_audit_document
 from server.agents.finding_test_generation.llm_client import ScriptedLLMClient
-from server.agents.finding_test_generation.packaging import build_suite
+from server.agents.finding_test_generation.packaging import (
+    build_suite as export_artifacts,
+)
 from server.agents.finding_test_generation.planning import plan_verifications
 from server.agents.finding_test_generation.rules import applicable_rules
 from server.agents.finding_test_generation.schemas import ValidationRecord
@@ -155,7 +159,7 @@ def test_manifest_carries_rule_provenance(tmp_path):
                                        "rule_params": {"allowed_roots": ["urbanmesh.presentation"]}})
     output = tmp_path / "suite.zip"
     records = [ValidationRecord(verification_id=item.verification_id, status="generated") for item in specs]
-    build_suite(document, specs, records, [], output)
+    build_test_zip(export_artifacts, document, specs, records, [], output)
 
     import zipfile
 

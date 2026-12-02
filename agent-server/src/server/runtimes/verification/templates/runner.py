@@ -69,18 +69,27 @@ def _preflight(verifications: list[dict]) -> dict[str, list[str]]:
     return missing
 
 
-def _testcase_map(junit_path: Path) -> dict[str, ET.Element]:
-    cases: dict[str, ET.Element] = {}
+def _testcase_map(junit_path: Path) -> list[ET.Element]:
+    cases: list[ET.Element] = []
     if not junit_path.is_file():
         return cases
     try:
         root = ET.parse(junit_path).getroot()
     except ET.ParseError:
         return cases
-    for case in root.iter("testcase"):
-        classname = (case.get("classname") or "").split(".")[-1]
-        cases[classname] = case
-    return cases
+    return list(root.iter("testcase"))
+
+
+def _find_testcase(cases: list[ET.Element], verification: dict) -> ET.Element | None:
+    expected_name = verification.get("test_name")
+    if expected_name:
+        named = [case for case in cases if case.get("name") == expected_name]
+        if len(named) == 1:
+            return named[0]
+    stem = Path(verification["test_path"]).stem
+    matching = [case for case in cases
+                if (case.get("classname") or "").replace("::", ".").split(".")[-1] == stem]
+    return matching[0] if len(matching) == 1 else None
 
 
 def _classify_case(case: ET.Element | None) -> tuple[str, str]:
@@ -318,8 +327,7 @@ def main() -> int:
         elif runnable and not pytest_ran:
             status, message = VERIFICATION_ERROR, "pytest could not run; see results/junit.xml and limitations"
         else:
-            classname = Path(verification["test_path"]).stem
-            status, message = _classify_case(cases.get(classname))
+            status, message = _classify_case(_find_testcase(cases, verification))
         execution_passed = status == VERIFICATION_INCONCLUSIVE
         generation_status = verification.get("generation_status", "generated")
         if generation_status == "invalid":
