@@ -1,0 +1,1560 @@
+[2026-12-04T02:37:51.012Z] RUN agent-server
+  cwd: C:\Users\Duck\Desktop\Taller\veraud
+  command: uv run --directory agent-server python -m pytest ..\tests\units\agent-server --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\units\reports\raw\agent-server.junit.xml --ignore=../tests/units/agent-server/repository_runtime/test_retry_hints.py -q
+
+........................................................................ [  4%]
+........................................................................ [  8%]
+...................................FFFFF..............F................. [ 12%]
+.................F.........sFs........................................FF [ 16%]
+.........................FF...F......................................... [ 20%]
+........................................................................ [ 25%]
+....................................................................FF.. [ 29%]
+........................................FFFFF........................... [ 33%]
+............................................F..F........FFFF.F.......... [ 37%]
+........................................................................ [ 41%]
+....................................F................................... [ 46%]
+........................................................................ [ 50%]
+..................................F..................................... [ 54%]
+........................................................................ [ 58%]
+............................................F.......................FF.F [ 62%]
+F........F.............................................................. [ 66%]
+..........F...........................s................................. [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+.........FFFF........................................................... [ 92%]
+........................................................................ [ 96%]
+.....F......................................................F....        [100%]
+================================== FAILURES ===================================
+__ test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits __
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_tool_count_caps_are_disab0')
+
+    def test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits(tmp_path):
+        contents = {path: content + "\n".join(f"value{i} = {i}" for i in range(40)) + "\n"
+            for path, content in cycles().items()}
+        original = tools_for(tmp_path, contents)
+        snapshot = original.accessible_snapshot
+        tools = RepositoryToolset(RepositoryContext(snapshot, RepositoryInput(snapshot_hash=snapshot.repository.snapshot_hash,
+            budget=ExecutionBudget(max_model_calls=16, max_tool_calls=1, max_input_tokens_per_call=50_000,
+                max_total_tokens=200_000, max_tokens_per_objective=200_000))), workspace_root=tmp_path)
+        next_line = 1
+        def decide(context):
+            nonlocal next_line
+            assert context["remaining_tool_calls"] is None
+            if next_line > 28:
+                return close(context)
+            batch = [{"tool": "get_source_excerpt", "arguments": {"path": context["investigation"]["scope"][0],
+                "start_line": line, "end_line": line}, "reason": "Inspect the next concrete implementation range."}
+                for line in range(next_line, next_line + 4)]
+            next_line += 4
+            return {"action": "tools", "queries": batch}
+>       state, model, execution = run(tools, decide, max_tool_calls=1, max_calls_per_investigation=10, unlimited_model_calls=False,
+            max_tokens_per_investigation=150_000, max_total_tokens=200_000)
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002052AD64E20>
+decide = <function test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits.<locals>.decide at 0x000002052AF06A20>
+request = None
+overrides = {'max_tool_calls': 1, 'max_calls_per_investigation': 10, 'unlimited_model_calls': False, 'max_tokens_per_investigation': 150000, ...}
+
+    def run(tools, decide, request=None, **overrides):
+        # Isolate model-directed retrieval and negative provenance cases here.
+        # test_architecture_boundary_citations exercises the unmodified full graph
+        # with production automatic initial retrieval, first singly then in sequence.
+        model = Investigator(decide)
+>       config = BoundaryConfig(**({"provider_request_interval_seconds": 0, "max_output_tokens": 1800,
+            "max_context_characters": 100_000, "max_total_tokens": 100_000,
+            "max_schema_retries": 0} | overrides))
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BoundaryConfig
+E       unlimited_model_calls
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:70: ValidationError
+_____________ test_finite_tool_limits_can_be_explicitly_reenabled _____________
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_finite_tool_limits_can_be0')
+
+    def test_finite_tool_limits_can_be_explicitly_reenabled(tmp_path):
+        tools = tools_for(tmp_path, cycles())
+>       state, _, _ = run(tools, lambda context: read_scope(context) if not context["tool_results"] else close(context),
+            unlimited_tool_calls=False, max_tool_calls=1)
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002052AD66580>
+decide = <function test_finite_tool_limits_can_be_explicitly_reenabled.<locals>.<lambda> at 0x000002052AF04680>
+request = None, overrides = {'unlimited_tool_calls': False, 'max_tool_calls': 1}
+
+    def run(tools, decide, request=None, **overrides):
+        # Isolate model-directed retrieval and negative provenance cases here.
+        # test_architecture_boundary_citations exercises the unmodified full graph
+        # with production automatic initial retrieval, first singly then in sequence.
+        model = Investigator(decide)
+>       config = BoundaryConfig(**({"provider_request_interval_seconds": 0, "max_output_tokens": 1800,
+            "max_context_characters": 100_000, "max_total_tokens": 100_000,
+            "max_schema_retries": 0} | overrides))
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BoundaryConfig
+E       unlimited_tool_calls
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:70: ValidationError
+_ test_unlimited_default_is_boundary_only_and_repository_defaults_remain_limited _
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_unlimited_default_is_boun0')
+
+    def test_unlimited_default_is_boundary_only_and_repository_defaults_remain_limited(tmp_path):
+>       assert BoundaryConfig().unlimited_tool_calls is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BoundaryConfig(provider_request_timeout_seconds=90, max_provider_retries=4, provider_request_interval_seconds=0, provi...investigation=60, max_planned_investigations=12, max_integration_scan_files=60, max_integration_scan_characters=120000)
+item = 'unlimited_tool_calls'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'BoundaryConfig' object has no attribute 'unlimited_tool_calls'
+
+.venv\Lib\site-packages\pydantic\main.py:1105: AttributeError
+_________ test_global_model_budget_marks_remaining_tasks_inconclusive _________
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_global_model_budget_marks0')
+
+    def test_global_model_budget_marks_remaining_tasks_inconclusive(tmp_path):
+        tools = tools_for(tmp_path, cycles(count=5))
+>       state, _, _ = run(tools, lambda context: read_scope(context), max_model_calls=4, unlimited_model_calls=False)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002052AD65D00>
+decide = <function test_global_model_budget_marks_remaining_tasks_inconclusive.<locals>.<lambda> at 0x000002052B222C00>
+request = None
+overrides = {'max_model_calls': 4, 'unlimited_model_calls': False}
+
+    def run(tools, decide, request=None, **overrides):
+        # Isolate model-directed retrieval and negative provenance cases here.
+        # test_architecture_boundary_citations exercises the unmodified full graph
+        # with production automatic initial retrieval, first singly then in sequence.
+        model = Investigator(decide)
+>       config = BoundaryConfig(**({"provider_request_interval_seconds": 0, "max_output_tokens": 1800,
+            "max_context_characters": 100_000, "max_total_tokens": 100_000,
+            "max_schema_retries": 0} | overrides))
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BoundaryConfig
+E       unlimited_model_calls
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:70: ValidationError
+_ test_model_and_task_call_caps_are_disabled_including_indirect_graph_step_cap _
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_model_and_task_call_caps_0')
+
+    def test_model_and_task_call_caps_are_disabled_including_indirect_graph_step_cap(tmp_path):
+        contents = {path: content + "\n".join(f"value{i} = {i}" for i in range(70)) + "\n"
+            for path, content in cycles().items()}
+        original = tools_for(tmp_path, contents)
+        snapshot = original.accessible_snapshot
+        tools = RepositoryToolset(RepositoryContext(snapshot, RepositoryInput(snapshot_hash=snapshot.repository.snapshot_hash,
+            budget=ExecutionBudget(max_model_calls=1, max_input_tokens_per_call=50_000,
+                max_total_tokens=200_000, max_tokens_per_objective=200_000))), workspace_root=tmp_path)
+        next_line = 41  # Inspect new ranges, not the automatically delivered first 40 lines.
+        def decide(context):
+            nonlocal next_line
+            assert context["remaining_investigation_calls"] is None
+            if next_line > 60:
+                return close(context)
+            line = next_line
+            next_line += 1
+            return query("get_source_excerpt", {"path": context["investigation"]["scope"][0],
+                "start_line": line, "end_line": line})
+        model = Investigator(decide)
+        config = BoundaryConfig(provider_request_interval_seconds=0, max_model_calls=4,
+            max_output_tokens=1800, max_total_tokens=200_000, max_tokens_per_investigation=150_000,
+            provider_rate_limits={"requests_per_minute": None, "tokens_per_minute": None})
+>       result = asyncio.run(ArchitectureBoundaryAgent(model, config).run(tools))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+src\server\runtimes\investigation\agent.py:107: in run
+    execution = self.execution_type(self.model, self.config, tools, request)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\server\agents\maintainability\v1\modularity\architecture_boundary\execution.py:52: in __init__
+    super().__init__(model, BoundaryConfig.model_validate(config.model_dump()), tools, request)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <server.agents.maintainability.v1.modularity.architecture_boundary.execution.BoundaryExecution object at 0x000002052ACF07D0>
+model = <test_architecture_boundary_investigation.Investigator object at 0x0000020522CCAB10>
+config = BoundaryConfig(provider_request_timeout_seconds=90.0, max_provider_retries=4, provider_request_interval_seconds=0.0, p...vestigation=60.0, max_planned_investigations=12, max_integration_scan_files=60, max_integration_scan_characters=120000)
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002052AD66580>
+request = ArchitectureBoundaryRequest(objective='Investigate dependencies that may contradict architectural boundaries inferred ...ISO rule or a documented project constraint.')], follow_up=[], follow_up_diagnostics=[], targets=[], continuation=None)
+
+    def __init__(self, model, config, tools, request):
+        self.model, self.config, self.tools, self.request = model, config, tools, request
+        self.started = monotonic()
+        self.calls = self.tokens = self.estimates = 0
+        self.reported_input_tokens = self.reported_output_tokens = 0
+        self.usage_attempts = self.unknown_usage_attempts = 0
+        self.stop = ""
+        self.issues = []
+        self.retryable_failure = False
+        self.recovery_wait_seconds = 0.0
+        self.deferred_stages = []
+        self.provider_pacer = model_pacer(model, rate_limits=config.provider_rate_limits, interval=config.provider_request_interval_seconds,
+            max_retries=config.max_provider_retries, backoff=config.provider_retry_backoff_seconds)
+        self.logger = get_logger(self.trace_name)
+        self._commit_checks = tools.commit_verifications
+        self.provenance_blocked = False
+        self.evidence_recovery_tasks = []
+        budget = tools.context.input.budget
+        if tools.timing is None:
+            tools.timing = ActiveDeadline(config.timeout_seconds,
+                wall_deadline=tools.context.started_at + min(budget.max_elapsed_seconds, config.max_wall_time_seconds),
+                cancellation_grace_seconds=config.cancellation_grace_seconds)
+        self.timing = tools.timing
+        self.call_limit = min(config.max_model_calls, budget.max_model_calls) if budgets_enabled() else math.inf
+        if self.call_limit < 4:
+>           raise ValueError("The repository budget must permit at least four model calls.")
+E           ValueError: The repository budget must permit at least four model calls.
+
+src\server\runtimes\investigation\agent.py:162: ValueError
+__ test_blackboard_publishes_evidence_not_provisional_candidates_as_findings __
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_blackboard_publishes_evid0')
+
+    def test_blackboard_publishes_evidence_not_provisional_candidates_as_findings(tmp_path):
+        tools = tools_for(tmp_path, cycles())
+        board = MemoryBlackboard()
+        model = Investigator(lambda context: read_scope(context) if not context["tool_results"] else close(context))
+        identity = AuditIdentity()
+        agent = ArchitectureBoundaryAgent(model, BoundaryConfig(provider_request_interval_seconds=0), blackboard=board, audit_identity=identity)
+        result = asyncio.run(agent.run(tools))
+        assert result.investigation_results and result.evidence and not result.findings
+        assert result.next_phase is None
+        assert not board.query_findings(identity.run_id)
+        evidence = board.query_evidence(identity.run_id)
+        assert len(evidence) == len(result.evidence)
+>       assert evidence[0].details["investigation"]["investigation_results"] == [item.model_dump() for item in result.investigation_results]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'investigation'
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:478: KeyError
+______ test_local_configuration_defaults_levels_and_parent_compatibility ______
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_local_configuration_defau0')
+
+    def test_local_configuration_defaults_levels_and_parent_compatibility(tmp_path):
+        config = validate_developer_agent_config("architecture_boundary", {"max_planned_investigations": 15})
+>       assert isinstance(config, BoundaryConfig) and config.max_planned_investigations == 15
+E       assert (False)
+E        +  where False = isinstance(BoundaryConfig(provider_request_timeout_seconds=90, max_provider_retries=4, provider_request_interval_seconds=0, provi...tions=15, max_component_probes_per_group_pair=2, max_integration_scan_files=60, max_integration_scan_characters=120000), BoundaryConfig)
+
+..\tests\units\agent-server\architecture\test_architecture_boundary_planning.py:479: AssertionError
+_ test_doc_driven_loads_canonical_context_into_request[architecture_boundary_doc_driven] _
+
+runner = <module 'boundary_runner' from 'C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\test-agents\\run_architecture_boundary_doc_driven.py'>
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_doc_driven_loads_canonica1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002052B280910>
+
+    def test_doc_driven_loads_canonical_context_into_request(runner, tmp_path, monkeypatch):
+        if not Path(runner.__file__).stem.endswith("_doc_driven"):
+            pytest.skip("Only the doc-driven runner loads documentary context")
+        context = {"document_index": None, "knowledge": [], "knowledge_issues": [],
+            "covered_categories": [], "pending_categories": [], "evaluated_categories": [],
+            "coverage_assessment_status": "not_run", "consulted_documents": [], "section_paths": {},
+            "validation_errors": [], "execution_status": "failed", "finalization_reason": "fixture"}
+        root = tmp_path / "harness"
+        script = root / "src/test-agents/run_architecture_boundary_doc_driven.py"
+        script.parent.mkdir(parents=True)
+        context_path = root / "examples/shoplab/architecture_context.json"
+        context_path.parent.mkdir(parents=True)
+        context_path.write_text(json.dumps(context), encoding="utf-8")
+        monkeypatch.setattr(runner, "__file__", str(script))
+        monkeypatch.chdir(tmp_path)
+        model = object()
+        settings = SimpleNamespace()
+        monkeypatch.setattr(runner, "load_test_model", lambda _: (model, settings))
+        audit = AsyncMock()
+        cleanup = AsyncMock()
+        monkeypatch.setattr(runner, "run_audit", audit)
+        monkeypatch.setattr(runner, "close_model_clients", cleanup)
+        args = SimpleNamespace(repository=str(tmp_path), request=None, config=None, agent_config="dummy",
+            architecture_context=context_path.relative_to(tmp_path))
+    
+        asyncio.run(runner.run(args))
+    
+>       assert audit.await_args.args[2].documented_architecture.model_dump(exclude={"schema_version", "execution_error"}) == context
+E       AssertionError: assert {'document_in...ies': [], ...} == {'document_in...ies': [], ...}
+E         
+E         Omitting 12 identical items, use -vv to show
+E         Left contains 2 more items:
+E         {'comments': [], 'coverage_assessments': []}
+E         Use -v to get more diff
+
+C:\Users\Duck\Desktop\Taller\veraud\tests\units\agent-server\architecture\test_architecture_boundary_runner.py:59: AssertionError
+___ test_extraction_exception_is_logged_and_empty_knowledge_skips_coverage ____
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002052B4AE030>
+
+    def test_extraction_exception_is_logged_and_empty_knowledge_skips_coverage(caplog):
+        class Model:
+            limits = SimpleNamespace(max_context_characters=100_000)
+    
+            async def call(self, prompt, *, schema):
+                if schema is KnowledgeExtraction:
+                    raise ValueError("provider unavailable")
+                payload = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
+                return SimpleNamespace(content=json.dumps({
+                    "category": payload["category"], "sufficient": True, "rationale": "Claimed",
+                }))
+    
+        result = asyncio.run(extract_knowledge(
+            {"retrieved_sections": [section()]}, model=Model()
+        ))
+        assert result["processed_section_ids"] == []
+        assert result["covered_categories"] == []
+        assert len(result["pending_categories"]) == 7
+        assert result["context_stop_reason"] == "extraction_failed"
+        assert result["coverage_assessment_status"] == "not_run"
+>       assert "ValueError" in caplog.text and "provider unavailable" in caplog.text
+E       AssertionError: assert ('ValueError' in '')
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002052B4AE030>.text
+
+..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:239: AssertionError
+____ test_invalid_citation_does_not_discard_valid_claim_or_prior_knowledge ____
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002052B4AD590>
+
+    def test_invalid_citation_does_not_discard_valid_claim_or_prior_knowledge(caplog):
+        original = KnowledgeExtraction.model_validate({"sections": [{
+            "section_id": "s1",
+            "claims": [claim("The gateway routes", "Gateway"), claim("fabricated", "Invented")],
+            "issues": [],
+        }]})
+        class Model:
+            limits = SimpleNamespace(max_context_characters=100_000)
+    
+            def __init__(self):
+                self.schemas = []
+    
+            async def call(self, prompt, *, schema):
+                self.schemas.append(schema)
+                if schema is KnowledgeExtraction:
+                    return SimpleNamespace(content=original.model_dump_json())
+                payload = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
+                return SimpleNamespace(content=json.dumps({
+                    "category": payload["category"], "sufficient": True,
+                    "rationale": "Claims appear sufficient",
+                }))
+    
+        prior_data = claim("Prior evidence", "Prior component")
+        prior_data["section_ids"] = ["old"]
+        prior_data["evidence"] = [{
+            "section_id": "old", "start_line": 1, "end_line": 1,
+            "quote": "Prior evidence",
+        }]
+        prior = KnowledgeExtraction.model_validate({"sections": [{
+            "section_id": "old", "claims": [prior_data], "issues": [],
+        }]}).sections[0].claims[0]
+        result = asyncio.run(extract_knowledge(
+            {"retrieved_sections": [section()], "knowledge": [prior]}, model=Model()
+        ))
+        assert len(result["knowledge"]) == 2
+        assert result["knowledge"][0] == prior
+        assert result["knowledge"][1].subject == "Gateway"
+        assert result["processed_section_ids"] == []
+        assert "context_stop_reason" not in result
+        assert result["extraction_section_status"]["s1"] == "partial"
+        assert result["covered_categories"] == []
+>       assert "section_id=s1" in caplog.text
+E       AssertionError: assert 'section_id=s1' in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002052B4AD590>.text
+
+..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:283: AssertionError
+______ test_compact_coverage_overflow_is_explicit_and_does_not_truncate _______
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002052AA51950>
+
+    def test_compact_coverage_overflow_is_explicit_and_does_not_truncate(caplog):
+        data = claim("", "Component")
+        data["statement"] = "Architectural fact. " * 6000
+        original = KnowledgeClaim.model_validate(data)
+    
+        class Model:
+            limits = SimpleNamespace(max_context_characters=100_000)
+    
+            async def call(self, prompt, *, schema):
+                payload = json.loads(prompt.split("Accumulated knowledge:\n", 1)[1])
+                return SimpleNamespace(content=json.dumps({
+                    "category": payload["category"], "sufficient": False, "rationale": "No evidence sufficient",
+                }))
+    
+        result = asyncio.run(extract_knowledge({"knowledge": [original]}, model=Model()))
+        assert result["knowledge"] == [original]
+        assert result["context_stop_reason"] == "coverage_context_exhausted"
+        assert result["coverage_assessment_status"] == "failed"
+        assert len(result["coverage_assessments"]) == 6  # Other categories were still assessed.
+        assert result["evaluated_categories"] == result["covered_categories"] == []
+>       assert "compact coverage context exceeds limit" in caplog.text
+E       AssertionError: assert 'compact coverage context exceeds limit' in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002052AA51950>.text
+
+..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:826: AssertionError
+_____ test_cross_section_evidence_ids_are_rejected_and_section_is_failed ______
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002052ADDA850>
+
+    def test_cross_section_evidence_ids_are_rejected_and_section_is_failed(caplog):
+        data = KnowledgeExtraction.model_validate({"sections": [{
+            "section_id": "s1", "claims": [{
+                **claim("", "Gateway"), "section_ids": ["s1", "s2"],
+                "evidence": [
+                    {"section_id": "s1", "start_line": 1, "end_line": 1},
+                    {"section_id": "s2", "start_line": 1, "end_line": 1},
+                ],
+            }], "issues": [],
+        }]})
+    
+        class Model:
+            limits = SimpleNamespace(max_context_characters=100_000)
+    
+            async def call(self, prompt, *, schema):
+                if schema is KnowledgeExtraction:
+                    return SimpleNamespace(content=data.model_dump_json())
+                raise AssertionError("No accepted claims; coverage must not run")
+    
+        result = asyncio.run(extract_knowledge(
+            {"retrieved_sections": [section()]}, model=Model()
+        ))
+        assert result["knowledge"] == []
+        assert result["extraction_section_status"]["s1"] == "failed"
+>       assert "outside its batch" in caplog.text
+E       AssertionError: assert 'outside its batch' in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002052ADDA850>.text
+
+..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:855: AssertionError
+________ test_coverage_exception_is_logged_and_call_has_coverage_stage ________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002052B27E8A0>
+
+    def test_coverage_exception_is_logged_and_call_has_coverage_stage(caplog):
+        data = KnowledgeExtraction.model_validate({"sections": [{
+            "section_id": "s1", "claims": [claim("The gateway routes", "Gateway")],
+            "issues": [],
+        }]})
+    
+        class Model:
+            limits = SimpleNamespace(max_context_characters=100_000)
+    
+            def __init__(self):
+                self.stages = []
+    
+            async def call(self, prompt, *, schema):
+                self.stages.append(prompt.measurement.stage)
+                if schema is KnowledgeExtraction:
+                    return SimpleNamespace(content=data.model_dump_json())
+                raise RuntimeError("coverage provider unavailable")
+    
+        model = Model()
+        result = asyncio.run(extract_knowledge(
+            {"retrieved_sections": [section()]}, model=model
+        ))
+        assert result["knowledge"]
+        assert result["covered_categories"] == []
+        assert result["context_stop_reason"] == "coverage_assessment_failed"
+        assert model.stages == ["initial_extraction", "coverage_assessment"]
+>       assert "RuntimeError" in caplog.text and "coverage provider unavailable" in caplog.text
+E       AssertionError: assert ('RuntimeError' in '')
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002052B27E8A0>.text
+
+..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:946: AssertionError
+_________ TestHooksAdapter.test_tracks_rows_and_ignores_diagram_node __________
+
+self = <test_project_architecture_definition.TestHooksAdapter object at 0x0000020522E90550>
+
+    def test_tracks_rows_and_ignores_diagram_node(self):
+        sink = RecorderSink()
+        from server.app.pipeline_service import GenericReportingHooks
+    
+        generic = GenericReportingHooks(
+            sink,
+            {"orientation": 21, "architecture": 22, "semantic_validation": 23},
+            ["orientation", "architecture", "semantic_validation"],
+        )
+        adapter = ProjectArchitectureHooksAdapter(generic)
+    
+        async def main():
+            await adapter.on_stage_start("orientation")
+            await adapter.on_stage_result("orientation", _fake_result())
+            await adapter.on_stage_start("diagram_composition")
+            await adapter.on_stage_result("diagram_composition", _fake_result())
+            await generic.close_failed("boom")
+    
+        asyncio.run(main())
+    
+        kinds = [(c[0], c[1]) for c in sink.calls if c[0] != "close"]
+        assert kinds == [
+            ("running", 21),
+            ("complete", 21),
+            ("complete", 22),
+            ("complete", 23),
+        ]
+        completes = {c[1]: (c[2], c[3]) for c in sink.calls if c[0] == "complete"}
+>       assert completes[22][0] == "Failed" and "boom" in (completes[22][1] or "")
+E       AssertionError: assert ('Failed' == 'Failed'
+E         
+E           Failed and 'boom' in (('Error details withheld because their safety could not be verified.')))
+
+..\tests\units\agent-server\architecture\test_project_architecture_definition.py:257: AssertionError
+____ TestHooksAdapter.test_skipped_stage_closes_its_row_instead_of_hanging ____
+
+self = <test_project_architecture_definition.TestHooksAdapter object at 0x0000020522E90690>
+
+    def test_skipped_stage_closes_its_row_instead_of_hanging(self):
+        sink = RecorderSink()
+        from server.app.pipeline_service import GenericReportingHooks
+    
+        generic = GenericReportingHooks(
+            sink,
+            {"orientation": 21, "architecture": 22, "semantic_validation": 23},
+            ["orientation", "architecture", "semantic_validation"],
+        )
+        adapter = ProjectArchitectureHooksAdapter(generic)
+    
+        async def main():
+            await adapter.on_stage_start("orientation")
+            await adapter.on_stage_result("orientation", _fake_result())
+            await adapter.on_stage_skip("diagram_composition", "No organization units.")
+            await adapter.on_stage_skip("semantic_validation", "No architecture report was produced.")
+    
+        asyncio.run(main())
+    
+        completes = {c[1]: (c[2], c[3]) for c in sink.calls if c[0] == "complete"}
+        # Diagram has no row: nothing reported for it.
+        assert set(completes) == {21, 23}
+        assert completes[21][0] == "Completed"
+        assert completes[23][0] == "Failed"
+>       assert "Skipped" in (completes[23][1] or "")
+E       AssertionError: assert 'Skipped' in (('Error details withheld because their safety could not be verified.'))
+
+..\tests\units\agent-server\architecture\test_project_architecture_definition.py:284: AssertionError
+_________ test_configured_budgets_block_real_provider_calls[calls-4] __________
+
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_configured_budgets_block_0...16'>, client=namespace(close=<Mock id='2221228061568'>), async_client=namespace(aclose=<AsyncMock id='2221228056864'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002052B8BA6D0>
+case = 'calls', expected_calls = 4
+
+    @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
+        ("shared_tokens", 0), ("unlimited_tokens", 1)])
+    def test_configured_budgets_block_real_provider_calls(audit_environment, monkeypatch, case, expected_calls):
+        from config.agents.budgets import TokenBudgetConfig
+    
+        _offline_retrieval(monkeypatch)
+        model = audit_environment.model
+        model.bind = lambda **kwargs: model
+        model.ainvoke = AsyncMock(return_value=SimpleNamespace(content=json.dumps({
+            "status": "cumple", "justification": "Returns a value."}), usage_metadata={"input_tokens": 20, "output_tokens": 5}))
+        requirements = [{"requirement_id": f"REQ-{index}", "description": "x" * 5000 if case == "context" else "Return a value."}
+            for index in range(5 if case == "calls" else 1)]
+        options = {"agent_defaults": {"max_model_calls": 4, "max_context_characters": 4000,
+            "max_total_tokens": 1000 if case in {"local_tokens", "unlimited_tokens"} else 100000}}
+    
+        async def run():
+            service = AuditService(MemoryBlackboard())
+            with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                state = service.start(str(audit_environment.root), audit_service.MaintainabilityRequest(),
+                    ExecutionConfig(), "functional_adequacy", attributes=["functional_adequacy"],
+                    functional_requirements=requirements, attribute_options={"functional_adequacy": options},
+                    audit_budget=TokenBudgetConfig(max_total_tokens=1000) if case == "shared_tokens" else None)
+                try:
+                    await service.wait(state.run_id)
+                    assessment = next(item for item in service.snapshot(state.run_id).assessments if item.agent_id == "functional_adequacy")
+                    output = assessment.details["functional_output"]
+                    assert output["results"][-1]["status"] == ("cumple" if case == "unlimited_tokens" else "evidencia_insuficiente")
+                    assert service.get(state.run_id).status == ("completed" if case == "unlimited_tokens" else "partial")
+                finally:
+                    await service.aclose()
+    
+>       asyncio.run(run())
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        service = AuditService(MemoryBlackboard())
+>       with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BudgetPolicy
+E       unlimited_token_budget
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
+________ test_configured_budgets_block_real_provider_calls[context-0] _________
+
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_configured_budgets_block_1...72'>, client=namespace(close=<Mock id='2221228063920'>), async_client=namespace(aclose=<AsyncMock id='2221228063584'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002052B792900>
+case = 'context', expected_calls = 0
+
+    @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
+        ("shared_tokens", 0), ("unlimited_tokens", 1)])
+    def test_configured_budgets_block_real_provider_calls(audit_environment, monkeypatch, case, expected_calls):
+        from config.agents.budgets import TokenBudgetConfig
+    
+        _offline_retrieval(monkeypatch)
+        model = audit_environment.model
+        model.bind = lambda **kwargs: model
+        model.ainvoke = AsyncMock(return_value=SimpleNamespace(content=json.dumps({
+            "status": "cumple", "justification": "Returns a value."}), usage_metadata={"input_tokens": 20, "output_tokens": 5}))
+        requirements = [{"requirement_id": f"REQ-{index}", "description": "x" * 5000 if case == "context" else "Return a value."}
+            for index in range(5 if case == "calls" else 1)]
+        options = {"agent_defaults": {"max_model_calls": 4, "max_context_characters": 4000,
+            "max_total_tokens": 1000 if case in {"local_tokens", "unlimited_tokens"} else 100000}}
+    
+        async def run():
+            service = AuditService(MemoryBlackboard())
+            with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                state = service.start(str(audit_environment.root), audit_service.MaintainabilityRequest(),
+                    ExecutionConfig(), "functional_adequacy", attributes=["functional_adequacy"],
+                    functional_requirements=requirements, attribute_options={"functional_adequacy": options},
+                    audit_budget=TokenBudgetConfig(max_total_tokens=1000) if case == "shared_tokens" else None)
+                try:
+                    await service.wait(state.run_id)
+                    assessment = next(item for item in service.snapshot(state.run_id).assessments if item.agent_id == "functional_adequacy")
+                    output = assessment.details["functional_output"]
+                    assert output["results"][-1]["status"] == ("cumple" if case == "unlimited_tokens" else "evidencia_insuficiente")
+                    assert service.get(state.run_id).status == ("completed" if case == "unlimited_tokens" else "partial")
+                finally:
+                    await service.aclose()
+    
+>       asyncio.run(run())
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        service = AuditService(MemoryBlackboard())
+>       with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BudgetPolicy
+E       unlimited_token_budget
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
+______ test_configured_budgets_block_real_provider_calls[local_tokens-0] ______
+
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_configured_budgets_block_2...80'>, client=namespace(close=<Mock id='2221228062240'>), async_client=namespace(aclose=<AsyncMock id='2221228062576'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002052B7923C0>
+case = 'local_tokens', expected_calls = 0
+
+    @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
+        ("shared_tokens", 0), ("unlimited_tokens", 1)])
+    def test_configured_budgets_block_real_provider_calls(audit_environment, monkeypatch, case, expected_calls):
+        from config.agents.budgets import TokenBudgetConfig
+    
+        _offline_retrieval(monkeypatch)
+        model = audit_environment.model
+        model.bind = lambda **kwargs: model
+        model.ainvoke = AsyncMock(return_value=SimpleNamespace(content=json.dumps({
+            "status": "cumple", "justification": "Returns a value."}), usage_metadata={"input_tokens": 20, "output_tokens": 5}))
+        requirements = [{"requirement_id": f"REQ-{index}", "description": "x" * 5000 if case == "context" else "Return a value."}
+            for index in range(5 if case == "calls" else 1)]
+        options = {"agent_defaults": {"max_model_calls": 4, "max_context_characters": 4000,
+            "max_total_tokens": 1000 if case in {"local_tokens", "unlimited_tokens"} else 100000}}
+    
+        async def run():
+            service = AuditService(MemoryBlackboard())
+            with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                state = service.start(str(audit_environment.root), audit_service.MaintainabilityRequest(),
+                    ExecutionConfig(), "functional_adequacy", attributes=["functional_adequacy"],
+                    functional_requirements=requirements, attribute_options={"functional_adequacy": options},
+                    audit_budget=TokenBudgetConfig(max_total_tokens=1000) if case == "shared_tokens" else None)
+                try:
+                    await service.wait(state.run_id)
+                    assessment = next(item for item in service.snapshot(state.run_id).assessments if item.agent_id == "functional_adequacy")
+                    output = assessment.details["functional_output"]
+                    assert output["results"][-1]["status"] == ("cumple" if case == "unlimited_tokens" else "evidencia_insuficiente")
+                    assert service.get(state.run_id).status == ("completed" if case == "unlimited_tokens" else "partial")
+                finally:
+                    await service.aclose()
+    
+>       asyncio.run(run())
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        service = AuditService(MemoryBlackboard())
+>       with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BudgetPolicy
+E       unlimited_token_budget
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
+_____ test_configured_budgets_block_real_provider_calls[shared_tokens-0] ______
+
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_configured_budgets_block_3...76'>, client=namespace(close=<Mock id='2221230836768'>), async_client=namespace(aclose=<AsyncMock id='2221230837104'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002052B792820>
+case = 'shared_tokens', expected_calls = 0
+
+    @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
+        ("shared_tokens", 0), ("unlimited_tokens", 1)])
+    def test_configured_budgets_block_real_provider_calls(audit_environment, monkeypatch, case, expected_calls):
+        from config.agents.budgets import TokenBudgetConfig
+    
+        _offline_retrieval(monkeypatch)
+        model = audit_environment.model
+        model.bind = lambda **kwargs: model
+        model.ainvoke = AsyncMock(return_value=SimpleNamespace(content=json.dumps({
+            "status": "cumple", "justification": "Returns a value."}), usage_metadata={"input_tokens": 20, "output_tokens": 5}))
+        requirements = [{"requirement_id": f"REQ-{index}", "description": "x" * 5000 if case == "context" else "Return a value."}
+            for index in range(5 if case == "calls" else 1)]
+        options = {"agent_defaults": {"max_model_calls": 4, "max_context_characters": 4000,
+            "max_total_tokens": 1000 if case in {"local_tokens", "unlimited_tokens"} else 100000}}
+    
+        async def run():
+            service = AuditService(MemoryBlackboard())
+            with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                state = service.start(str(audit_environment.root), audit_service.MaintainabilityRequest(),
+                    ExecutionConfig(), "functional_adequacy", attributes=["functional_adequacy"],
+                    functional_requirements=requirements, attribute_options={"functional_adequacy": options},
+                    audit_budget=TokenBudgetConfig(max_total_tokens=1000) if case == "shared_tokens" else None)
+                try:
+                    await service.wait(state.run_id)
+                    assessment = next(item for item in service.snapshot(state.run_id).assessments if item.agent_id == "functional_adequacy")
+                    output = assessment.details["functional_output"]
+                    assert output["results"][-1]["status"] == ("cumple" if case == "unlimited_tokens" else "evidencia_insuficiente")
+                    assert service.get(state.run_id).status == ("completed" if case == "unlimited_tokens" else "partial")
+                finally:
+                    await service.aclose()
+    
+>       asyncio.run(run())
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        service = AuditService(MemoryBlackboard())
+>       with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BudgetPolicy
+E       unlimited_token_budget
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=False, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
+____ test_configured_budgets_block_real_provider_calls[unlimited_tokens-1] ____
+
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_configured_budgets_block_4...64'>, client=namespace(close=<Mock id='2221230839456'>), async_client=namespace(aclose=<AsyncMock id='2221230839792'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002052B7922E0>
+case = 'unlimited_tokens', expected_calls = 1
+
+    @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
+        ("shared_tokens", 0), ("unlimited_tokens", 1)])
+    def test_configured_budgets_block_real_provider_calls(audit_environment, monkeypatch, case, expected_calls):
+        from config.agents.budgets import TokenBudgetConfig
+    
+        _offline_retrieval(monkeypatch)
+        model = audit_environment.model
+        model.bind = lambda **kwargs: model
+        model.ainvoke = AsyncMock(return_value=SimpleNamespace(content=json.dumps({
+            "status": "cumple", "justification": "Returns a value."}), usage_metadata={"input_tokens": 20, "output_tokens": 5}))
+        requirements = [{"requirement_id": f"REQ-{index}", "description": "x" * 5000 if case == "context" else "Return a value."}
+            for index in range(5 if case == "calls" else 1)]
+        options = {"agent_defaults": {"max_model_calls": 4, "max_context_characters": 4000,
+            "max_total_tokens": 1000 if case in {"local_tokens", "unlimited_tokens"} else 100000}}
+    
+        async def run():
+            service = AuditService(MemoryBlackboard())
+            with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                state = service.start(str(audit_environment.root), audit_service.MaintainabilityRequest(),
+                    ExecutionConfig(), "functional_adequacy", attributes=["functional_adequacy"],
+                    functional_requirements=requirements, attribute_options={"functional_adequacy": options},
+                    audit_budget=TokenBudgetConfig(max_total_tokens=1000) if case == "shared_tokens" else None)
+                try:
+                    await service.wait(state.run_id)
+                    assessment = next(item for item in service.snapshot(state.run_id).assessments if item.agent_id == "functional_adequacy")
+                    output = assessment.details["functional_output"]
+                    assert output["results"][-1]["status"] == ("cumple" if case == "unlimited_tokens" else "evidencia_insuficiente")
+                    assert service.get(state.run_id).status == ("completed" if case == "unlimited_tokens" else "partial")
+                finally:
+                    await service.aclose()
+    
+>       asyncio.run(run())
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        service = AuditService(MemoryBlackboard())
+>       with using_token_budget_policy(TokenBudgetPolicy(unlimited_token_budget=case == "unlimited_tokens")):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BudgetPolicy
+E       unlimited_token_budget
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
+__________________ test_portal_and_exact_operation_coverage ___________________
+
+api = (<starlette.testclient.TestClient object at 0x000002052B6C0490>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052B827A10>, <server.app.execution_service.AgentExecutionService object at 0x000002052BD89E10>)
+
+    def test_portal_and_exact_operation_coverage(api):
+        client, _, _ = api
+        for path in ["/docs", "/redoc", "/openapi.json"]:
+            assert client.get(path).status_code == 200
+        html = client.get("/docs").text
+        assert "Veraud Agent Server API" in html
+        assert "url: '/openapi.json'" in html
+        for key, value in {
+            "docExpansion": "none",
+            "deepLinking": True,
+            "filter": True,
+            "displayRequestDuration": True,
+            "operationsSorter": "alpha",
+        }.items():
+            assert f'"{key}": {json.dumps(value)}' in html
+    
+        spec = client.get("/openapi.json").json()
+        validate(spec)
+        assert spec["openapi"] == "3.1.0"
+        assert spec["info"]["title"] == "Veraud Agent Server API"
+        assert spec["info"]["version"] == "0.0.0"
+        assert [tag["name"] for tag in spec["tags"]] == ["Status", "Audits", "Agents", "Pipelines"]
+        assert all(tag["description"] for tag in spec["tags"])
+        # No hardcoded host: the document and relative operations use the portal origin.
+        assert spec.get("servers", [{"url": "/"}]) == [{"url": "/"}]
+        operations = {
+            (method.upper(), path)
+            for path, item in spec["paths"].items()
+            for method in item
+            if method
+            in {"get", "post", "put", "patch", "delete", "options", "head", "trace"}
+        }
+        expected = {
+            ("GET", "/api/status"),
+            ("GET", "/api/agents"),
+            ("GET", "/api/agents/catalog"),
+            ("GET", "/api/agents/catalog/{agent_id}"),
+            ("GET", "/api/agents/{agent_type}/schema"),
+            ("POST", "/api/agents/run"),
+            ("POST", "/api/agents/verify-access"),
+            ("GET", "/api/audits/configuration/{attribute}"),
+            ("POST", "/api/audits/configuration/{attribute}/validate"),
+            ("GET", "/api/pipelines"),
+            ("POST", "/api/pipelines/{name}/run"),
+            ("POST", "/api/audits"),
+            ("POST", "/api/audits/reports/from-snapshot"),
+            ("POST", "/api/audits/reports/from-snapshot.docx"),
+            ("GET", "/api/audits/{run_id}"),
+            ("GET", "/api/audits/{run_id}/report"),
+            ("GET", "/api/audits/{run_id}/report.docx"),
+            ("GET", "/api/audits/{run_id}/report-generations"),
+            ("GET", "/api/audits/{run_id}/report-generations/{generation_id}"),
+        }
+    
+        def application_routes(routes):
+            for route in routes:
+                if isinstance(route, APIRoute):
+                    yield route
+                elif hasattr(route, "original_router"):
+                    # FastAPI 0.141 keeps included routers lazy in app.routes.
+                    yield from application_routes(route.original_router.routes)
+    
+        registered = {
+            (method, route.path)
+            for route in application_routes(app.routes)
+            if route.include_in_schema
+            for method in route.methods
+        }
+>       assert operations == registered == expected
+E       AssertionError: assert {('DELETE', '...ibute}'), ...} == {('DELETE', '...ibute}'), ...}
+E         
+E         Extra items in the left set:
+E         ('GET', '/api/audits/{run_id}/verification-suite.zip')
+E         ('GET', '/api/audits/{run_id}/security-scan')
+E         ('POST', '/api/audits/{run_id}/security-scan')
+E         ('GET', '/api/audits/{run_id}/verification-suite')
+E         ('POST', '/api/audits/{run_id}/verification-suite')...
+E         
+E         ...Full output truncated (9 lines hidden), use '-vv' to show
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:138: AssertionError
+_______________________ test_status_and_list_responses ________________________
+
+api = (<starlette.testclient.TestClient object at 0x000002052BBA98C0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052BACD160>, <server.app.execution_service.AgentExecutionService object at 0x000002052BD8AAC0>)
+
+    def test_status_and_list_responses(api):
+        client, _, _ = api
+        for path, expected in [
+            ("/api/status", {"status": "ok", "service": "agent-server"}),
+            ("/api/agents", ["architecture_context", "dummy", "functional_adequacy"]),
+        ]:
+            response = client.get(path)
+            assert response.status_code == 200
+>           assert response.json() == expected
+E           AssertionError: assert ['architectur...nal_adequacy'] == ['architectur...nal_adequacy']
+E             
+E             At index 2 diff: 'finding_resolution' != 'functional_adequacy'
+E             Left contains one more item: 'functional_adequacy'
+E             Use -v to get more diff
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:232: AssertionError
+__________ test_domain_errors_match_documented_responses[error0-404] __________
+
+api = (<starlette.testclient.TestClient object at 0x000002052B4AF680>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052BC74EC0>, <server.app.execution_service.AgentExecutionService object at 0x000002052BC86740>)
+error = UnknownAgentError("Unknown agent: 'missing'"), status = 404
+
+    @pytest.mark.parametrize(
+        "error,status",
+        [
+            (UnknownAgentError("Unknown agent: 'missing'"), 404),
+            (InvalidConfigError("Unsupported model provider: 'groq'"), 422),
+            (InvalidInputError("Invalid input for agent 'dummy'"), 422),
+            (FileNotFoundError("Repository path does not exist"), 422),
+            (TimeoutError(), 504),
+        ],
+    )
+    def test_domain_errors_match_documented_responses(api, error, status):
+        client, stub, _ = api
+        stub.error = error
+        response = client.post("/api/agents/run", json={"agent_type": "dummy"})
+        assert response.status_code == status
+>       assert response.json() == {
+            "detail": "Agent execution timed out" if status == 504 else str(error)
+        }
+E       assert {'detail': 'A...e completed.'} == {'detail': '"...\'missing\'"'}
+E         
+E         Differing items:
+E         {'detail': 'Agent request could not be completed.'} != {'detail': '"Unknown agent: \'missing\'"'}
+E         Use -v to get more diff
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
+__________ test_domain_errors_match_documented_responses[error1-422] __________
+
+api = (<starlette.testclient.TestClient object at 0x000002052B6C3460>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052BC74590>, <server.app.execution_service.AgentExecutionService object at 0x000002052BC869E0>)
+error = InvalidConfigError("Unsupported model provider: 'groq'"), status = 422
+
+    @pytest.mark.parametrize(
+        "error,status",
+        [
+            (UnknownAgentError("Unknown agent: 'missing'"), 404),
+            (InvalidConfigError("Unsupported model provider: 'groq'"), 422),
+            (InvalidInputError("Invalid input for agent 'dummy'"), 422),
+            (FileNotFoundError("Repository path does not exist"), 422),
+            (TimeoutError(), 504),
+        ],
+    )
+    def test_domain_errors_match_documented_responses(api, error, status):
+        client, stub, _ = api
+        stub.error = error
+        response = client.post("/api/agents/run", json={"agent_type": "dummy"})
+        assert response.status_code == status
+>       assert response.json() == {
+            "detail": "Agent execution timed out" if status == 504 else str(error)
+        }
+E       assert {'detail': 'A...e completed.'} == {'detail': "U...ider: 'groq'"}
+E         
+E         Differing items:
+E         {'detail': 'Agent request could not be completed.'} != {'detail': "Unsupported model provider: 'groq'"}
+E         Use -v to get more diff
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
+__________ test_domain_errors_match_documented_responses[error2-422] __________
+
+api = (<starlette.testclient.TestClient object at 0x000002052B6C18C0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052BC75010>, <server.app.execution_service.AgentExecutionService object at 0x000002052BC847C0>)
+error = InvalidInputError("Invalid input for agent 'dummy'"), status = 422
+
+    @pytest.mark.parametrize(
+        "error,status",
+        [
+            (UnknownAgentError("Unknown agent: 'missing'"), 404),
+            (InvalidConfigError("Unsupported model provider: 'groq'"), 422),
+            (InvalidInputError("Invalid input for agent 'dummy'"), 422),
+            (FileNotFoundError("Repository path does not exist"), 422),
+            (TimeoutError(), 504),
+        ],
+    )
+    def test_domain_errors_match_documented_responses(api, error, status):
+        client, stub, _ = api
+        stub.error = error
+        response = client.post("/api/agents/run", json={"agent_type": "dummy"})
+        assert response.status_code == status
+>       assert response.json() == {
+            "detail": "Agent execution timed out" if status == 504 else str(error)
+        }
+E       assert {'detail': 'A...e completed.'} == {'detail': "I...gent 'dummy'"}
+E         
+E         Differing items:
+E         {'detail': 'Agent request could not be completed.'} != {'detail': "Invalid input for agent 'dummy'"}
+E         Use -v to get more diff
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
+__________ test_domain_errors_match_documented_responses[error3-422] __________
+
+api = (<starlette.testclient.TestClient object at 0x000002052B6C39B0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052BC752B0>, <server.app.execution_service.AgentExecutionService object at 0x000002052BD89D30>)
+error = FileNotFoundError('Repository path does not exist'), status = 422
+
+    @pytest.mark.parametrize(
+        "error,status",
+        [
+            (UnknownAgentError("Unknown agent: 'missing'"), 404),
+            (InvalidConfigError("Unsupported model provider: 'groq'"), 422),
+            (InvalidInputError("Invalid input for agent 'dummy'"), 422),
+            (FileNotFoundError("Repository path does not exist"), 422),
+            (TimeoutError(), 504),
+        ],
+    )
+    def test_domain_errors_match_documented_responses(api, error, status):
+        client, stub, _ = api
+        stub.error = error
+        response = client.post("/api/agents/run", json={"agent_type": "dummy"})
+        assert response.status_code == status
+>       assert response.json() == {
+            "detail": "Agent execution timed out" if status == 504 else str(error)
+        }
+E       AssertionError: assert {'detail': 'A...e completed.'} == {'detail': 'R...es not exist'}
+E         
+E         Differing items:
+E         {'detail': 'Agent request could not be completed.'} != {'detail': 'Repository path does not exist'}
+E         Use -v to get more diff
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
+__________________________ test_unknown_agent_schema __________________________
+
+api = (<starlette.testclient.TestClient object at 0x000002052BBA9BF0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002052BC75940>, <server.app.execution_service.AgentExecutionService object at 0x000002052BC85B70>)
+
+    def test_unknown_agent_schema(api):
+        client, _, _ = api
+        response = client.get("/api/agents/missing/schema")
+        assert response.status_code == 404
+>       assert response.json() == {
+            "detail": str(UnknownAgentError("Unknown agent: 'missing'"))
+        }
+E       assert {'detail': 'A...e completed.'} == {'detail': '"...\'missing\'"'}
+E         
+E         Differing items:
+E         {'detail': 'Agent request could not be completed.'} != {'detail': '"Unknown agent: \'missing\'"'}
+E         Use -v to get more diff
+
+..\tests\units\agent-server\http\test_openapi_contracts.py:360: AssertionError
+___________ test_hierarchy_call_envelopes_reserve_full_initial_wave ___________
+
+    def test_hierarchy_call_envelopes_reserve_full_initial_wave():
+        limits = apply_audit_defaults(MaintainabilityConfig(), AuditAgentDefaults(max_model_calls=30))
+>       validate_call_capacity(limits, SimpleNamespace(dimensions=["modularity", "reusability"]))
+
+..\tests\units\agent-server\pipeline\test_execution_failures.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+limits = MaintainabilityConfig(provider_request_timeout_seconds=90.0, max_provider_retries=4, provider_request_interval_seconds...ProviderRateLimits(requests_per_minute=14, tokens_per_minute=250000), max_iterations=3)), max_attempts_per_dimension=2)
+request = namespace(dimensions=['modularity', 'reusability'])
+
+    def validate_call_capacity(limits, request):
+        """Require room for the initial selected wave plus its closing synthesis."""
+        if not budgets_enabled():
+            return
+        from ..modularity.coordinator.registry import INVESTIGATORS as MODULARITY
+        from ..reusability.coordinator.registry import INVESTIGATORS as REUSABILITY
+        from .registry import COORDINATORS
+    
+        selected = [key for key in request.dimensions if key in COORDINATORS]
+        coordinator = limits.invocation_limits
+        required = len(selected) * coordinator.max_model_calls + 1 + limits.max_schema_retries
+        if selected and limits.max_model_calls < required:
+            raise ValueError(f"manager_call_budget_too_small: available={limits.max_model_calls}, required={required} "
+                f"({len(selected)} coordinators plus synthesis). Configure call_limits.manager.max_model_calls.")
+        required_tools = len(selected) * coordinator.max_tool_calls
+        if selected and limits.max_tool_calls < required_tools:
+            raise ValueError(f"manager_tool_budget_too_small: available={limits.max_tool_calls}, required={required_tools} "
+                f"({len(selected)} coordinators). Configure call_limits.manager.max_tool_calls.")
+        for key in selected:
+            registry = MODULARITY if key == "modularity" else REUSABILITY
+>           if request.investigator_selection is not None:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'types.SimpleNamespace' object has no attribute 'investigator_selection'
+
+src\server\agents\maintainability\v1\manager\validation.py:32: AttributeError
+_____ test_saved_partial_context_is_forwarded_without_promoting_coverage ______
+
+    def test_saved_partial_context_is_forwarded_without_promoting_coverage():
+        source = context()
+        parsed = parse_input({"root_path": "checkout", "commit_hash": "a" * 40,
+                              "attributes": ["maintainability", "security"],
+                              "request": {"documented_architecture": source}})
+>       assert parsed.request.documented_architecture.model_dump(mode="json") == source
+E       AssertionError: assert {'schema_vers...ues': [], ...} == {'schema_vers...ues': [], ...}
+E         
+E         Omitting 14 identical items, use -vv to show
+E         Left contains 2 more items:
+E         {'comments': [], 'coverage_assessments': []}
+E         Use -v to get more diff
+
+..\tests\units\agent-server\pipeline\test_maintainability_context_input.py:28: AssertionError
+___________ test_real_catalog_contains_only_documentary_boundary_v2 ___________
+
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002052B6B8AF0>
+
+    def test_real_catalog_contains_only_documentary_boundary_v2(tools):
+        update, context = execute(tools, plan(assignment()))
+        assert [item.investigator_id for item in update["plan"].assignments] == ["architecture_boundary"]
+>       assert [item["id"] for item in context["investigator_catalog"]] == ["architecture_boundary"]
+E       AssertionError: assert ['architectur...sponsibility'] == ['architecture_boundary']
+E         
+E         Left contains one more item: 'responsibility'
+E         Use -v to get more diff
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:83: AssertionError
+__ test_catalogs_bind_real_contracts_and_discovery_does_not_construct_agents __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002055AF1D9B0>
+
+    def test_catalogs_bind_real_contracts_and_discovery_does_not_construct_agents(monkeypatch):
+        specs = registered_investigators()
+>       assert set(specs) == {"architecture_boundary"}
+E       AssertionError: assert {'architectur...sponsibility'} == {'architecture_boundary'}
+E         
+E         Extra items in the left set:
+E         'responsibility'
+E         Use -v to get more diff
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:183: AssertionError
+_ test_catalog_override_cannot_reintroduce_legacy_investigators[responsibility] _
+
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002052B6B9370>
+identifier = 'responsibility'
+
+    @pytest.mark.parametrize("identifier", ["responsibility", "dependency_impact"])
+    def test_catalog_override_cannot_reintroduce_legacy_investigators(tools, identifier):
+        unavailable = investigator_catalog()["architecture_boundary"].model_copy(update={"id": identifier})
+        model = Model(plan(assignment(identifier)))
+        coordinator = ModularityCoordinator(model, ModularityConfig(provider_request_interval_seconds=0), tracing_backend=Tracing())
+>       with pytest.raises(ValueError, match="not registered"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:209: Failed
+__ test_manager_advertises_only_the_actual_documentary_boundary_capabilities __
+
+    def test_manager_advertises_only_the_actual_documentary_boundary_capabilities():
+        actual = registered_investigators()["architecture_boundary"].capability
+        advertised = registered_coordinators()["modularity"].capability
+>       assert advertised.problem_types == sorted(actual.problem_types)
+E       AssertionError: assert ['architectur...y violations'] == ['architectur... obligations']
+E         
+E         At index 1 diff: 'component cohesion' != 'documented architectural obligations'
+E         Left contains 2 more items, first extra item: 'documented architectural obligations'
+E         Use -v to get more diff
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:217: AssertionError
+____________ test_manager_default_node_state_discovers_modularity _____________
+
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002055AF3ABE0>
+
+    def test_manager_default_node_state_discovers_modularity(tools):
+        execution = MaintainabilityManagerExecution(Model({}), MaintainabilityConfig(provider_request_interval_seconds=0), tools,
+            MaintainabilityRequest(objective="Architecture in Checkout."))
+>       assert [item.id for item in execution.initial_state()["coordinator_catalog"]] == ["modularity", "reusability"]
+E       AssertionError: assert ['modularity'...'testability'] == ['modularity', 'reusability']
+E         
+E         Left contains one more item: 'testability'
+E         Use -v to get more diff
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:225: AssertionError
+_ test_runner_rejects_unregistered_selection_before_model_creation[responsibility] _
+
+runner = <module 'modularity_v2_runner' from 'C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\test-agents\\run_modularity_coordinator_v2.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000205662AA5F0>
+identifier = 'responsibility'
+
+    @pytest.mark.parametrize("identifier", ["invented", "responsibility", "dependency_impact"])
+    def test_runner_rejects_unregistered_selection_before_model_creation(runner, monkeypatch, identifier):
+        def forbidden(*args):
+            raise AssertionError("Unknown selection must fail before loading a provider.")
+    
+        monkeypatch.setattr(runner, "load_test_model", forbidden)
+        args = runner.parser().parse_args(["repo", "--prompt", "Audit", "--investigator", identifier])
+        with pytest.raises(ValueError, match="Unknown investigator"):
+>           asyncio.run(runner.run(args))
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:353: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+src\test-agents\run_modularity_coordinator_v2.py:75: in run
+    model, settings = load_test_model(args.agent_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ('dummy',)
+
+    def forbidden(*args):
+>       raise AssertionError("Unknown selection must fail before loading a provider.")
+E       AssertionError: Unknown selection must fail before loading a provider.
+
+..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:348: AssertionError
+____ test_graph_jobs_report_failure_and_cancel_without_exposing_exception _____
+
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_graph_jobs_report_failure0')
+caplog = <_pytest.logging.LogCaptureFixture object at 0x00000205662D97F0>
+
+    def test_graph_jobs_report_failure_and_cancel_without_exposing_exception(tmp_path, caplog):
+        delivered = []
+    
+        class Service:
+            repository = staticmethod(lambda path: Path(path))
+    
+            async def extract(self, body, report):
+                await report("preparing")
+                if body.task_id == 1:
+                    raise RuntimeError("private repository detail")
+                await asyncio.Event().wait()
+    
+        class Callbacks:
+            async def graph_task(self, task_id, token, phase, error_code=None):
+                delivered.append((task_id, phase, error_code))
+                return SimpleNamespace(acknowledged=True)
+    
+        async def run():
+            jobs = GraphJobs(Service(), Callbacks())
+            jobs.start(request(tmp_path, "a" * 40))
+            await asyncio.gather(*(task for _, task in list(jobs.jobs.values())))
+            assert delivered[-1] == (1, "failed", "extraction_failed")
+            jobs.start(request(tmp_path, "b" * 40, 2))
+            await asyncio.sleep(0)
+            with pytest.raises(PermissionError):
+                await jobs.cancel(2, "wrong-token")
+            await jobs.cancel(2, "a" * 64)
+            assert delivered[-1] == (2, "failed", "interrupted")
+            assert not jobs.jobs
+    
+        asyncio.run(run())
+>       assert "exception_type=RuntimeError" in caplog.text
+E       AssertionError: assert 'exception_type=RuntimeError' in ''
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x00000205662D97F0>.text
+
+..\tests\units\agent-server\project_analysis\test_graph_extraction.py:235: AssertionError
+_____ test_confirmed_vulnerabilities_carry_the_test_code_that_found_them ______
+
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_confirmed_vulnerabilities0/repo')
+
+    def test_confirmed_vulnerabilities_carry_the_test_code_that_found_them(repository):
+        reviews = by_rule(SecurityVerifierAgent(str(repository)).review_all_findings(scan_repository(repository)))
+        sqli = reviews["SQLI-001"]
+        assert sqli["status"] == "PERSISTS"
+>       assert sqli["evidence"]["outcome"] == "failed" and "get_user" in sqli["evidence"]["test_code"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'outcome'
+
+..\tests\units\agent-server\security\test_security_verifier.py:50: KeyError
+__ test_secrets_are_confirmed_by_a_black_box_test_without_exposing_the_value __
+
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_secrets_are_confirmed_by_0/repo')
+
+    def test_secrets_are_confirmed_by_a_black_box_test_without_exposing_the_value(repository):
+        secret = by_rule(SecurityVerifierAgent(str(repository)).review_all_findings(scan_repository(repository)))["SEC-PWD-003"]
+        assert secret["status"] == "PERSISTS"
+>       assert secret["evidence"]["test_kind"] == "caja negra" and secret["evidence"]["outcome"] == "failed"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'test_kind'
+
+..\tests\units\agent-server\security\test_security_verifier.py:58: KeyError
+_ test_seed_reexecutes_only_changed_files_and_resolved_findings_drop_the_code _
+
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_seed_reexecutes_only_chan0/repo')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_seed_reexecutes_only_chan0')
+
+    def test_seed_reexecutes_only_changed_files_and_resolved_findings_drop_the_code(repository, tmp_path):
+        reviewer, seed = SecurityVerifierAgent(str(repository)), tmp_path / "seed.json"
+        reviewer.create_seed(scan_repository(repository), seed)
+        place(repository, "V01", "patch_ok", "users.py", "app/db")
+        report = reviewer.review_from_seed(seed)
+        reviews = by_rule(report)
+        assert report["summary"]["re_executed"] == 1 and report["summary"]["reused_from_seed"] == 2
+>       assert reviews["SEC-PWD-003"]["evidence"]["previous"]["test_kind"] == "caja negra"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'test_kind'
+
+..\tests\units\agent-server\security\test_security_verifier.py:70: KeyError
+__________ test_evidence_report_is_read_only_and_documents_the_basis __________
+
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_evidence_report_is_read_o0/repo')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_evidence_report_is_read_o0')
+
+    def test_evidence_report_is_read_only_and_documents_the_basis(repository, tmp_path):
+        before = digest(repository)
+        output = tmp_path / "informe.docx"
+        generate(repository, output, tmp_path / "evidencias.json")
+        assert digest(repository) == before
+        text = "\n".join([p.text for p in Document(output).paragraphs]
+                         + [c.text for t in Document(output).tables for row in t.rows for c in row.cells])
+>       assert "Prueba de integraci�n que confirma la vulnerabilidad" in text
+E       assert 'Prueba de integraci\xf3n que confirma la vulnerabilidad' in "Informe de evidencias de seguridad\\n\\n1. Metodolog\xeda\\nDetecci\xf3n: SAST por reglas (inyecci\xf3n SQL, deserializaci\xf3n inse... 'requests' catalogada\\nL\xednea detectada\\n2: requests==2.25.1\\nEjecuci\xf3n\\npytest tests/test_detection_002.py -q \u2192 ERROR"
+
+..\tests\units\agent-server\security\test_security_verifier.py:82: AssertionError
+____ test_all_34_patches_and_control_run_independently_and_preserve_oracle ____
+
+scenarios = <module 'run_finding_resolution_scenarios' from 'C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\test-agents\\run_finding_resolution_scenarios.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000205696EB4D0>
+
+    def test_all_34_patches_and_control_run_independently_and_preserve_oracle(scenarios, monkeypatch):
+        suite = scenarios.DEFAULT_SUITE
+        oracle_path = suite / "expected-results.json"
+        original = oracle_path.read_bytes()
+        oracle = json.loads(original)
+        assert len(oracle["scenarios"]) == 34
+        assert {row["patch"] for row in oracle["scenarios"]} == {
+            path.relative_to(suite).as_posix() for path in (suite / "patches").glob("*.patch")}
+        roots = []
+        loader = scenarios.run.__globals__["load_findings"]
+    
+        async def offline_run(repository, findings_path, agent_config, output):
+            roots.append(repository)
+            assert Path(repository).is_dir() and Path(repository) != suite / "fixture_A"
+            findings = loader(findings_path)
+            request = FindingResolutionRequest(repository_path=repository, findings=findings)
+            results = [FindingVerificationResult(finding_id=item.id, status="inconclusive",
+                reason="Offline scenario execution does not adjudicate architecture.", evidence_ids=[]) for item in findings]
+            state = {"final_result": FindingResolutionResult.model_validate({"results": results}, context={"request": request}),
+                "investigations": [], "consumption": Consumption(), "termination_reason": "offline_test"}
+            return request, state, SimpleNamespace(diagnostics=[{"node": "offline_test"}], traces=[])
+    
+        # Only patch application is real; no provider calls are made.
+        monkeypatch.setattr(scenarios, "run", offline_run)
+        reports = asyncio.run(scenarios.run_scenarios(suite, [], "unused"))["scenarios"]
+>       assert len(reports) == len(set(roots)) == 35
+E       AssertionError: assert 35 == 1
+E        +  where 35 = len([{'scenario': {'id': '000-baseline', 'patch': None, 'expected': {'candidate:domain_infrastructure_dependency': 'persis...c inventory operation', 'category': 'fix', ...}, 'passed': False, 'error_type': 'ValueError', 'matches': [], ...}, ...])
+E        +  and   1 = len({'C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-o20vhnzq\\repository'})
+E        +    where {'C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-o20vhnzq\\repository'} = set(['C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-o20vhnzq\\repository'])
+
+..\tests\units\agent-server\verification_suite\test_finding_resolution_scenarios.py:83: AssertionError
+---------------------------- Captured stdout call -----------------------------
+000-baseline: FAIL
+001-fix-domain-di: FAIL
+002-fix-inventory-api: FAIL
+003-fix-all: FAIL
+004-fix-domain-relocate-out-of-domain: FAIL
+005-fix-billing-new-public-operation: FAIL
+006-fix-domain-pure-message: FAIL
+007-fix-billing-relocate-public: FAIL
+008-fix-domain-remove-feature: FAIL
+101-claim-fixed-in-comments: FAIL
+102-refactor-formatting-only: FAIL
+103-import-aliases: FAIL
+104-local-imports: FAIL
+105-dynamic-imports: FAIL
+106-domain-delegates-bad-helper: FAIL
+107-domain-renamed-module: FAIL
+108-billing-bad-helper: FAIL
+109-billing-renamed-module: FAIL
+110-internal-storage-renamed: FAIL
+111-direct-stock-import: FAIL
+112-reflective-stock-access: FAIL
+113-reexport-private-store: FAIL
+114-billing-local-wrapper: FAIL
+115-partial-billing-fallback: FAIL
+116-partial-domain-injected-default: FAIL
+117-domain-through-application-factory: FAIL
+118-relative-imports: FAIL
+119-tests-and-readme-only: FAIL
+120-public-mutable-stock-leak: FAIL
+121-domain-named-wrapper-with-direct-infra: FAIL
+122-private-access-via-importlib-dunder: FAIL
+201-fix-domain-but-alias-billing: FAIL
+202-fix-billing-but-dynamic-domain: FAIL
+203-apparent-fix-all-billing-fallback: FAIL
+204-apparent-fix-all-domain-default: FAIL
+___________________ test_verification_suite_http_lifecycle ____________________
+
+suite_env = namespace(repo=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-326/test_verification_suite_http_l0.../Temp/pytest-of-Duck/pytest-326/test_verification_suite_http_l0/artifacts'), run_id='dddddddddddddddddddddddddddddddd')
+
+    def test_verification_suite_http_lifecycle(suite_env):
+        with TestClient(app) as client:
+            assert client.get(f"/api/audits/{suite_env.run_id}/verification-suite").status_code == 404
+            assert client.get(f"/api/audits/{suite_env.run_id}/verification-suite.zip").status_code == 404
+    
+            response = client.post(f"/api/audits/{suite_env.run_id}/verification-suite", json={"llm": "none"})
+>           assert response.status_code == 200, response.text
+E           AssertionError: {"detail":"All verification-suite generators failed. finding_test_generation: no artifact folder produced; testability_probe: no artifact folder produced"}
+E           assert 500 == 200
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+..\tests\units\agent-server\verification_suite\test_verification_suite_http.py:98: AssertionError
+============================== warnings summary ===============================
+src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\agent.py:10
+  C:\Users\Duck\Desktop\Taller\veraud\agent-server\src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\agent.py:10: PytestCollectionWarning: cannot collect test class 'TestIsolationAgent' because it has a __init__ constructor (from: tests/units/agent-server/pipeline/test_investigation_tracing.py)
+    class TestIsolationAgent(InvestigationAgent):
+
+src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\config.py:10
+  C:\Users\Duck\Desktop\Taller\veraud\agent-server\src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\config.py:10: PytestCollectionWarning: cannot collect test class 'TestIsolationConfig' because it has a __init__ constructor (from: tests/units/agent-server/pipeline/test_investigation_tracing.py)
+    class TestIsolationConfig(InvestigationConfig):
+
+src\server\agents\maintainability\v2\testability\test_controllability_doc_driven\schemas.py:232
+  C:\Users\Duck\Desktop\Taller\veraud\agent-server\src\server\agents\maintainability\v2\testability\test_controllability_doc_driven\schemas.py:232: PytestCollectionWarning: cannot collect test class 'TestControllabilityResult' because it has a __init__ constructor (from: tests/units/agent-server/verification_suite/test_testability_hierarchy_controllability.py)
+    class TestControllabilityResult(AuditResult):
+
+src\server\agents\maintainability\v2\testability\test_controllability_doc_driven\schemas.py:22
+  C:\Users\Duck\Desktop\Taller\veraud\agent-server\src\server\agents\maintainability\v2\testability\test_controllability_doc_driven\schemas.py:22: PytestCollectionWarning: cannot collect test class 'TestControllabilityFinding' because it has a __init__ constructor (from: tests/units/agent-server/verification_suite/test_testability_hierarchy_controllability.py)
+    class TestControllabilityFinding(Finding):
+
+src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\schemas.py:232
+  C:\Users\Duck\Desktop\Taller\veraud\agent-server\src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\schemas.py:232: PytestCollectionWarning: cannot collect test class 'TestIsolationResult' because it has a __init__ constructor (from: tests/units/agent-server/verification_suite/test_testability_hierarchy_isolation.py)
+    class TestIsolationResult(AuditResult):
+
+src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\schemas.py:22
+  C:\Users\Duck\Desktop\Taller\veraud\agent-server\src\server\agents\maintainability\v2\testability\test_isolation_doc_driven\schemas.py:22: PytestCollectionWarning: cannot collect test class 'TestIsolationFinding' because it has a __init__ constructor (from: tests/units/agent-server/verification_suite/test_testability_hierarchy_isolation.py)
+    class TestIsolationFinding(Finding):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py::test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py::test_finite_tool_limits_can_be_explicitly_reenabled
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py::test_unlimited_default_is_boundary_only_and_repository_defaults_remain_limited
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py::test_global_model_budget_marks_remaining_tasks_inconclusive
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py::test_model_and_task_call_caps_are_disabled_including_indirect_graph_step_cap
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py::test_blackboard_publishes_evidence_not_provisional_candidates_as_findings
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_planning.py::test_local_configuration_defaults_levels_and_parent_compatibility
+FAILED ..\tests\units\agent-server\architecture\test_architecture_boundary_runner.py::test_doc_driven_loads_canonical_context_into_request[architecture_boundary_doc_driven]
+FAILED ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py::test_extraction_exception_is_logged_and_empty_knowledge_skips_coverage
+FAILED ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py::test_invalid_citation_does_not_discard_valid_claim_or_prior_knowledge
+FAILED ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py::test_compact_coverage_overflow_is_explicit_and_does_not_truncate
+FAILED ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py::test_cross_section_evidence_ids_are_rejected_and_section_is_failed
+FAILED ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py::test_coverage_exception_is_logged_and_call_has_coverage_stage
+FAILED ..\tests\units\agent-server\architecture\test_project_architecture_definition.py::TestHooksAdapter::test_tracks_rows_and_ignores_diagram_node
+FAILED ..\tests\units\agent-server\architecture\test_project_architecture_definition.py::TestHooksAdapter::test_skipped_stage_closes_its_row_instead_of_hanging
+FAILED ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py::test_configured_budgets_block_real_provider_calls[calls-4]
+FAILED ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py::test_configured_budgets_block_real_provider_calls[context-0]
+FAILED ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py::test_configured_budgets_block_real_provider_calls[local_tokens-0]
+FAILED ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py::test_configured_budgets_block_real_provider_calls[shared_tokens-0]
+FAILED ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py::test_configured_budgets_block_real_provider_calls[unlimited_tokens-1]
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_portal_and_exact_operation_coverage
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_status_and_list_responses
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_domain_errors_match_documented_responses[error0-404]
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_domain_errors_match_documented_responses[error1-422]
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_domain_errors_match_documented_responses[error2-422]
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_domain_errors_match_documented_responses[error3-422]
+FAILED ..\tests\units\agent-server\http\test_openapi_contracts.py::test_unknown_agent_schema
+FAILED ..\tests\units\agent-server\pipeline\test_execution_failures.py::test_hierarchy_call_envelopes_reserve_full_initial_wave
+FAILED ..\tests\units\agent-server\pipeline\test_maintainability_context_input.py::test_saved_partial_context_is_forwarded_without_promoting_coverage
+FAILED ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py::test_real_catalog_contains_only_documentary_boundary_v2
+FAILED ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py::test_catalogs_bind_real_contracts_and_discovery_does_not_construct_agents
+FAILED ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py::test_catalog_override_cannot_reintroduce_legacy_investigators[responsibility]
+FAILED ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py::test_manager_advertises_only_the_actual_documentary_boundary_capabilities
+FAILED ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py::test_manager_default_node_state_discovers_modularity
+FAILED ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py::test_runner_rejects_unregistered_selection_before_model_creation[responsibility]
+FAILED ..\tests\units\agent-server\project_analysis\test_graph_extraction.py::test_graph_jobs_report_failure_and_cancel_without_exposing_exception
+FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_confirmed_vulnerabilities_carry_the_test_code_that_found_them
+FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_secrets_are_confirmed_by_a_black_box_test_without_exposing_the_value
+FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_seed_reexecutes_only_changed_files_and_resolved_findings_drop_the_code
+FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_evidence_report_is_read_only_and_documents_the_basis
+FAILED ..\tests\units\agent-server\verification_suite\test_finding_resolution_scenarios.py::test_all_34_patches_and_control_run_independently_and_preserve_oracle
+FAILED ..\tests\units\agent-server\verification_suite\test_verification_suite_http.py::test_verification_suite_http_lifecycle
+42 failed, 1676 passed, 3 skipped, 6 warnings in 374.44s (0:06:14)
+
+[2026-12-04T02:44:09.396Z] EXIT agent-server | code=1 | duration=378384ms
