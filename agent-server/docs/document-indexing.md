@@ -391,10 +391,10 @@ sanitized stack traces, even when later independent tasks continue successfully.
 ### Commands
 
 ```sh
-uv run pytest tests/test_document_indexing.py tests/repository_analysis/test_service.py -q
-uv run pytest tests/test_architecture_context_discovery.py -q
-uv run pytest tests/test_architecture_context_planning.py -q
-uv run pytest tests/test_architecture_context_retrieval.py -q
-uv run pytest tests/test_architecture_context_extraction.py -q
-uv run ruff check src/server/services/document_indexing src/server/runtimes/repository/document_tools.py tests/test_document_indexing.py
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+uv run ruff check src/server/services/document_indexing src/server/runtimes/repository/document_tools.py ../tests/units/agent-server/project_analysis/test_document_indexing.py
 ```

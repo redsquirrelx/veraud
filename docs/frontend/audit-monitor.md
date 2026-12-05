@@ -70,7 +70,7 @@ The drawer/views remain reusable with fixture models in the component showcase.
 ## Checks
 
 ```bash
-pnpm exec vitest run src/shared/audit-monitor src/shared/agent-monitor/agentMonitor.test.tsx src/features/project-management/useAnalysis.test.tsx
+pnpm exec vitest run src/shared/audit-monitor ../tests/units/frontend/agent-monitor/agentMonitor.test.tsx ../tests/units/frontend/features/useAnalysis.test.tsx
 pnpm exec tsc -b
 ```
 

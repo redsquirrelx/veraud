@@ -146,5 +146,5 @@ transport result. Do not move large report artifacts into each invocation receip
 5. If an API field, stage ID, alias, callback body or catalog descriptor changes, treat that
    as a coordinated contract change; this refactor does not require Fastify changes.
 
-Focused contract checks: `tests/test_openapi_contracts.py`, `tests/test_agent_catalog.py`,
-`tests/test_pipeline_ports.py`, `tests/test_usage_callbacks.py` and `tests/test_audits.py`.
+Focused contract checks: `../tests/units/agent-server/http/test_openapi_contracts.py`, `../tests/units/agent-server/configuration/test_agent_catalog.py`,
+`../tests/units/agent-server/pipeline/test_pipeline_ports.py`, `../tests/units/agent-server/configuration/test_usage_callbacks.py` and `../tests/units/agent-server/reporting/test_audits.py`.

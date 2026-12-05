@@ -81,7 +81,7 @@ Provider usage stays unknown when an attempt omits token counts.
 ## Checks
 
 ```powershell
-uv run pytest tests/repository_runtime tests/project_orientation tests/project_architecture -q
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 uv run ruff check src/server/runtimes/repository src/server/agents/project_analysis/project_orientation src/server/agents/project_analysis/project_architecture src/server/repository_runner.py src/server/repository_progress.py
 ```
 

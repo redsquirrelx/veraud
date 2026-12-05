@@ -90,7 +90,7 @@ agent-local prompts. Local YAML presets are retained in the checkout only.
 
 ```powershell
 uv run project-architecture --help
-uv run pytest src/test-agents tests --ignore=tests/test_functional_adequacy.py -q
+uv run pytest src/test-agents tests --ignore=../tests/units/agent-server/pipeline/test_functional_adequacy.py -q
 ```
 ## Unlimited cumulative token budgets
 

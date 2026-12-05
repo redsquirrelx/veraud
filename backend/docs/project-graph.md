@@ -104,8 +104,8 @@ pnpm exec prisma generate
 pnpm exec tsx --test src/tests/project-graph.integration.test.ts
 
 # agent-server
-uv run --locked pytest tests/test_graph_extraction.py tests/test_graphify.py tests/test_repository_structure.py
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 
 # frontend
-pnpm exec vitest run src/features/project-management/useProjectGraph.test.ts src/pages/project/ProjectDetailPage.test.tsx src/pages/project/ProjectDetailPage.i18n.test.tsx
+pnpm exec vitest run ../tests/units/frontend/features/useProjectGraph.test.ts ../tests/units/frontend/pages/ProjectDetailPage.test.tsx ../tests/units/frontend/pages/ProjectDetailPage.i18n.test.tsx
 ```

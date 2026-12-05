@@ -85,6 +85,6 @@ sync status and timestamp. Service tasks do not claim the project was synced.
 Focused tests:
 
 ```powershell
-pnpm exec tsx --test src/infrastructure/task-runner/*.test.ts src/modules/task/*.test.ts src/modules/project/project.service.test.ts src/projects.integration.test.ts
+pnpm exec tsx --test src/infrastructure/task-runner/*.test.ts src/modules/task/*.test.ts ../tests/units/backend/project/project.service.test.ts src/projects.integration.test.ts
 pnpm exec tsc --noEmit
 ```

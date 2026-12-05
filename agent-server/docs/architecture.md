@@ -41,7 +41,7 @@ flowchart TD
 | Agent configuration panel/defaults | `config/agents/` | `src/server/agents/<participant>/config.py` only for real specialization |
 | Agent budget switch, execution deadlines, resource metrics and ledgers | `src/server/agent_services/budgeting/` | `config/agents/`, agent service README |
 | Provider/model construction, diagnostics, client cleanup, pacing, global RPM/TPM quotas | `src/server/infrastructure/llm/` | `src/server/runtimes/investigation/provider.py`, `src/server/runtimes/repository/model_runtime.py` |
-| Agent lifecycle, events/history and callback payloads | `src/server/agent_services/execution_tracking/` | [`../src/server/agent_services/README.md`](../src/server/agent_services/README.md), [`contracts.md`](contracts.md), `tests/test_usage_callbacks.py` |
+| Agent lifecycle, events/history and callback payloads | `src/server/agent_services/execution_tracking/` | [`../src/server/agent_services/README.md`](../src/server/agent_services/README.md), [`contracts.md`](contracts.md), `../tests/units/agent-server/configuration/test_usage_callbacks.py` |
 
 `agents/` has exactly three implementation folders. Project analysis, report generation,
 the dummy example, neutral contracts and execution infrastructure are deliberately outside it.
@@ -95,12 +95,12 @@ specialist schemas.
 
 | Change | Focused checks |
 | --- | --- |
-| HTTP/discovery | `tests/test_openapi_contracts.py`, `tests/test_agent_catalog.py`, `tests/test_model_access.py` |
-| Pipeline/callback | `tests/test_generic_pipeline_service.py`, `tests/test_pipeline_ports.py`, `tests/test_quality_audit_pipeline.py`, `tests/test_usage_callbacks.py` |
-| Audit/Blackboard | `tests/test_audits.py`, `tests/test_app_lifespan.py`, `tests/test_blackboard_publication.py`, `tests/test_audit_configuration.py` |
+| HTTP/discovery | `../tests/units/agent-server/http/test_openapi_contracts.py`, `../tests/units/agent-server/configuration/test_agent_catalog.py`, `../tests/units/agent-server/configuration/test_model_access.py` |
+| Pipeline/callback | `../tests/units/agent-server/pipeline/test_generic_pipeline_service.py`, `../tests/units/agent-server/pipeline/test_pipeline_ports.py`, `../tests/units/agent-server/pipeline/test_quality_audit_pipeline.py`, `../tests/units/agent-server/configuration/test_usage_callbacks.py` |
+| Audit/Blackboard | `../tests/units/agent-server/reporting/test_audits.py`, `../tests/units/agent-server/http/test_app_lifespan.py`, `../tests/units/agent-server/reporting/test_blackboard_publication.py`, `../tests/units/agent-server/configuration/test_audit_configuration.py` |
 | Maintainability runtime/contracts | `src/test-agents/test_agent_schemes.py`, `test_shared_coordinator_runtime.py`, affected investigator/coordinator tests |
-| Repository tools/providers | affected `tests/repository_runtime/` tests and `tests/test_global_provider_quotas.py` |
-| Functional, security or reports | `tests/test_functional_adequacy_integration.py`, `tests/test_security_audit.py`, report/DOCX tests |
+| Repository tools/providers | affected `tests/repository_runtime/` tests and `../tests/units/agent-server/configuration/test_global_provider_quotas.py` |
+| Functional, security or reports | `../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py`, `../tests/units/agent-server/security/test_security_audit.py`, report/DOCX tests |
 | Packaging/layout | `uv build`, then import and read prompts from a location outside the checkout |
 
 Run Ruff on changed Python packages. `uv run --no-sync pytest ...` requires pytest to be
