@@ -240,7 +240,7 @@ provider mismatch, decimal/null values and credential exclusion.
 
 Frontend coverage lives in `AgentsSettings.test.tsx`, `AgentSettingsCard.test.tsx`
 `AgentAccessVerification.test.tsx` and `SettingsPage.test.tsx`. Agent-server
-`tests/test_model_access.py` checks access probes, sanitized failures, actual
+`../tests/units/agent-server/configuration/test_model_access.py` checks access probes, sanitized failures, actual
 provider routing and generation parameter application without external requests.
 
 ## Manual evidence

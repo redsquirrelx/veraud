@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+/**
+ * Ejecuta las suites unitarias, regenera el informe y expone el resultado final.
+ *   node tests/units/scripts/run-and-report.mjs
+ *   node tests/units/scripts/run-and-report.mjs --only=backend --verify
+ *   node tests/units/scripts/run-and-report.mjs --with-captures   # incluye capturas WT reales
+ */
+import { spawnSync } from "node:child_process"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(HERE, "..", "..", "..")
+const REPORTS = path.join(ROOT, "tests", "units")
+const args = process.argv.slice(2)
+
+function run(command, commandArgs) {
+  const result = spawnSync(command, commandArgs, { cwd: ROOT, stdio: "inherit" })
+  if (result.status !== 0) throw new Error(`${command} terminó con código ${result.status}`)
+}
+
+function verify() {
+  const problems = []
+  const check = (label, target) => {
+    if (/^(https?:|data:|#|mailto:)/.test(target)) return
+    const clean = target.replace(/^\.\//, "").split("#")[0]
+    if (clean && !existsSync(path.resolve(REPORTS, clean))) problems.push(`${label}: ${target}`)
+  }
+  const markdown = readFileSync(path.join(REPORTS, "unit-tests-report.md"), "utf8")
+  for (const match of markdown.matchAll(/\]\(([^)]+)\)/g)) check("md", match[1])
+  for (const app of ["backend", "frontend", "agent-server"]) {
+    const report = JSON.parse(readFileSync(path.join(REPORTS, `${app}.json`), "utf8"))
+    for (const key of ["log", "raw"]) {
+      if (!existsSync(path.resolve(ROOT, report[key]))) problems.push(`${app}.${key}: ${report[key]}`)
+    }
+    if (report.summary.total !== report.tests.length) problems.push(`${app}: total != tests.length`)
+    const raw = readFileSync(path.resolve(ROOT, report.raw), "utf8")
+    const rawCount = app === "frontend"
+      ? JSON.parse(raw).numTotalTests
+      : (raw.match(/<testcase\b/g) ?? []).length
+    if (rawCount !== report.summary.total) problems.push(`${app}: crudo ${rawCount} != ${report.summary.total}`)
+  }
+  if (existsSync(path.join(REPORTS, "reports"))) problems.push("artefacto obsoleto: reports/")
+  for (const file of readdirSync(REPORTS)) {
+    if (file.endsWith(".html")) problems.push(`HTML no deseado: ${file}`)
+  }
+  if (problems.length) {
+    console.error("Verificación fallida:\n" + problems.join("\n"))
+    process.exitCode = 1
+  } else {
+    console.log("Verificación OK: enlaces, conteos y limpieza de artefactos.")
+  }
+}
+
+run("node", ["tests/units/scripts/run-unit-tests.mjs", ...args.filter((a) => !a.startsWith("--with") && a !== "--verify")])
+run("node", ["tests/units/scripts/build-report.mjs"])
+if (args.includes("--with-captures")) {
+  run("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tests\\units\\scripts\\capture-wt-runs.ps1"])
+}
+if (args.includes("--verify")) verify()
+console.log(`Informe final: ${path.relative(ROOT, path.join(REPORTS, "unit-tests-report.md")).replace(/\\/g, "/")}`)

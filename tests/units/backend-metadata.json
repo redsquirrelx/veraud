@@ -1,0 +1,16 @@
+﻿{
+    "app":  "backend",
+    "tag":  "VERAUD-CAPTURE-backend-20261204-205803",
+    "command":  "node --import tsx --test --test-reporter=spec \"../tests/units/backend/**/*.test.ts\"",
+    "cwd":  "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\backend",
+    "startedAt":  "2026-12-04T20:58:03.7576589-05:00",
+    "capturedAt":  "2026-12-04T20:58:32.2945559-05:00",
+    "exitCode":  "0",
+    "captureMethod":  "Windows Terminal window -\u003e PrintWindow(PW_RENDERFULLCONTENT), sin enfocar",
+    "images":  {
+                   "file":  "backend-screenshot.png",
+                   "width":  1103,
+                   "height":  664,
+                   "scale":  1
+               }
+}

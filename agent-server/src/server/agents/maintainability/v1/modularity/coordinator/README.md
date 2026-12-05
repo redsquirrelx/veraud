@@ -161,7 +161,7 @@ Desde `agent-server`:
 uv run python src/test-agents/run_modularity.py C:\repos\proyecto
 uv run pytest src/test-agents/test_modularity.py -q
 uv run pytest src/test-agents/test_modularity_e2e.py -v -s
-uv run pytest src/test-agents tests/test_pipeline_ports.py -q
+uv run pytest src/test-agents ../tests/units/agent-server/pipeline/test_pipeline_ports.py -q
 ```
 
 El runner reutiliza el harness existente: `LLM_API_KEY` de `.env`, proveedor/modelo

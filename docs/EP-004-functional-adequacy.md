@@ -416,11 +416,11 @@ The five Functional Adequacy suites were executed with:
 
 ```bash
 cd agent-server
-uv run pytest tests/test_functional_adequacy.py \
-  tests/test_functional_adequacy_exploratory.py \
-  tests/test_functional_adequacy_integration.py \
-  tests/test_functional_adequacy_pipeline.py \
-  tests/test_functional_adequacy_repository_adapter.py -q
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_exploratory.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py -q
 ```
 
 Verified result: **83 passed**.
@@ -574,7 +574,7 @@ Focused frontend validation of the Functional Adequacy result view:
 
 ```bash
 cd frontend
-pnpm exec vitest run src/features/project-management/PipelineResult.test.tsx
+pnpm exec vitest run ../tests/units/frontend/features/PipelineResult.test.tsx
 ```
 
 Verified result:
@@ -595,7 +595,7 @@ Five tests specifically validate the repository adapter:
 - Maximum fragment limit.
 - Requirement preservation when using the shared repository analysis service.
 
-Test file: `agent-server/tests/test_functional_adequacy_repository_adapter.py`.
+Test file: `tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py`.
 
 ## Evidence Files
 

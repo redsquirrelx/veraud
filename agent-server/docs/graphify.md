@@ -113,7 +113,7 @@ use a different directory for each run. No backend, API key or LLM is required.
 Run the focused checks with:
 
 ```powershell
-uv run --locked pytest tests/test_graphify.py tests/test_repository_structure.py tests/test_graphify_integration.py -v
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 ```
 
 The integration test runs the real service and adapter on a temporary mixed
@@ -135,7 +135,7 @@ From `agent-server/` in PowerShell:
 
 ```powershell
 $env:RUN_GRAPHIFY_VERAUD_INTEGRATION = "1"
-uv run --locked pytest tests/test_graphify_integration.py::test_extract_real_veraud_repository -v
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 Remove-Item Env:RUN_GRAPHIFY_VERAUD_INTEGRATION
 ```
 

@@ -12,7 +12,7 @@ similarity score does not itself establish functional compliance.
 
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
-Focused tests: `tests/test_functional_adequacy.py`,
-`tests/test_functional_adequacy_repository_adapter.py` and
-`tests/test_functional_adequacy_integration.py`. The direct SBERT test may require cached
+Focused tests: `../tests/units/agent-server/pipeline/test_functional_adequacy.py`,
+`../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py` and
+`../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py`. The direct SBERT test may require cached
 weights; do not trigger a download implicitly.

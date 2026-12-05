@@ -305,7 +305,7 @@ solo conserva auditorías durante la vida del proceso.
 ## Verificación
 
 ```powershell
-uv run pytest tests/test_audit_report.py tests/test_audits.py tests/test_blackboard_publication.py -q
-uv run pytest tests/test_audit_report_interpretation.py tests/test_audit_snapshot_reports.py -q
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 uv run ruff check src/server/reporting
 ```

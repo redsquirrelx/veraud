@@ -1,0 +1,1657 @@
+{
+  "app": "backend",
+  "generatedAt": "2026-12-05T02:37:40.309Z",
+  "command": "node --import tsx --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend.junit.xml C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.monitor.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.repository.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-monitor-cache.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\invocationReceipt.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\cors-origins.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\workspace.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerApiSchemas.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerAsyncApi.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\responseSerializationAudit.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\status.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-historical-file.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-listing.unit.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.controller.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-issues.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-run-configuration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-artifacts.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-file.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-finding-resolution.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-commits.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\credential-encryption.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\security-scan.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\task\\task.controller.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\task\\task.service.test.ts",
+  "exitCode": 0,
+  "durationMs": 21864,
+  "log": "tests/units/backend.log",
+  "raw": "tests/units/backend.junit.xml",
+  "summary": {
+    "total": 205,
+    "passed": 205,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "maskApiKey::hides everything but the last four characters",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService providers::lists seeded providers with masked credentials",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService providers::marks models and credentials assigned to an agent",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService providers::rejects unknown providers",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService models::renames in-use models but rejects duplicates and foreign ids",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService models::creates a model trimming its name",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService models::rejects duplicate and invalid model names",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService models::deletes a model of the same provider",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService models::rejects deleting missing, foreign or in-use models",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService credentials::renames credentials without changing the key unless a replacement is supplied",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService credentials::creates a credential returning only its preview",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService credentials::rejects duplicate and invalid credentials",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService credentials::deletes a credential of the same provider",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "AiProviderService credentials::rejects deleting missing, foreign or in-use credentials",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\ai-provider.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "CORS origin normalization::adds https to a bare Cloudflare Quick Tunnel hostname",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\cors-origins.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "CORS origin normalization::removes trailing slashes and paths",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\cors-origins.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "CORS origin normalization::uses http for local development hosts",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\cors-origins.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "CORS origin normalization::accepts comma-separated values, trims, and deduplicates",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\cors-origins.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "CORS origin normalization::ignores blanks and invalid entries",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\cors-origins.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "workspace resolution::finds the repo root by git marker from any nested package",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\workspace.test.ts",
+      "status": "passed",
+      "durationMs": 8,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "workspace resolution::falls back to the historical layout without a git marker",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\workspace.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "workspace resolution::prefers the explicit override",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\config\\workspace.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "direct input guard::passes inputs without root_path through untouched",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "direct input guard::resolves a relative root_path inside the workspace",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "direct input guard::rejects traversal outside the workspace",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "direct input guard::rejects a sibling sharing a string prefix with the workspace",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "direct input guard::fails the checkout check when the folder is missing or empty",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "direct input guard::accepts a checkout with content",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\direct-input.guard.test.ts",
+      "status": "passed",
+      "durationMs": 13,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::accepts new SSH hosts non-interactively and retains the external SSH environment",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::reports captured SSH authentication errors instead of waiting for terminal input",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 205,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::times out remote commands and terminates their child process tree",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 2361,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::formats arguments with spaces, quotes and empty values unambiguously",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::uses depth 1 only for shallow clones over HTTPS and SSH",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::builds argv without shell interpolation",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::marks only clone and pull as mutating",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "git executor::describes the execution resolving the workspace folder",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\git.executor.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "parseGithubUrl::parses a plain repo url",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 7,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "parseGithubUrl::trims .git suffix, slashes and extra path noise",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "parseGithubUrl::rejects non-github hosts",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "parseGithubUrl::accepts GitHub SSH URLs without consulting the public API",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "parseGithubUrl::rejects malformed and unexpected Git/SSH addresses",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "parseGithubUrl::rejects urls without owner and repo",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "GithubClient.checkAccess::returns metadata when the repo exists",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 78,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "GithubClient.checkAccess::throws when the repo is missing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\github.client.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "shared API schemas::resolves every schema and converts nullable fields and references to OpenAPI 3.0",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerApiSchemas.test.ts",
+      "status": "passed",
+      "durationMs": 2443,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "shared API schemas::serializes nested public provider responses without exposing stored API keys",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerApiSchemas.test.ts",
+      "status": "passed",
+      "durationMs": 32,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "shared API schemas::preserves Date serialization, nullable task fields and the existing success spelling",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerApiSchemas.test.ts",
+      "status": "passed",
+      "durationMs": 30,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "AsyncAPI portal::serves the generated specification and local assets alongside Swagger",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerAsyncApi.test.ts",
+      "status": "passed",
+      "durationMs": 2957,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "AsyncAPI portal::loads the same-origin spec, shows ws/wss addresses and handles HTTP errors",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\registerAsyncApi.test.ts",
+      "status": "passed",
+      "durationMs": 29,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "response serialization audit::detects fields silently removed by a response schema",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\responseSerializationAudit.test.ts",
+      "status": "passed",
+      "durationMs": 502,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "response serialization audit::accepts normal Date conversion, nulls and empty 204 responses",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\responseSerializationAudit.test.ts",
+      "status": "passed",
+      "durationMs": 27,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::runs registered procedures with context, persisted states and events, without CLI or project sync",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 25,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::supports async service calls and handlers with no return value",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::can call an HTTP service without launching a command",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 159,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::fails unknown handlers without leaving queued rows or executing arbitrary work",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::persists service failure safely, releases its locks and continues the queue",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 8,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::does not execute work if its Running state cannot be persisted and releases the queue",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::lets independent services run during clone, but checkout readers wait",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::fails checkout-dependent services if clone fails, without invoking them",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 9,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::shares checkout locks with Git and does not let a later reader overtake a writer",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "service tasks::serializes a service group across projects without blocking unrelated work",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\service.task-executor.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "status endpoint::reports the agent server online",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\status.test.ts",
+      "status": "passed",
+      "durationMs": 9859,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "status endpoint::reports the agent server offline",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\status.test.ts",
+      "status": "passed",
+      "durationMs": 5065,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "status endpoint::reports unknown without a configured url",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\status.test.ts",
+      "status": "passed",
+      "durationMs": 3149,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::lists local branches without touching project status",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 2387,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::resolves a branch hash without touching project status",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 1577,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::lists commits with pagination",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 2164,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::checks out a commit detached with force",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 2182,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::re-attaches a detached HEAD by checking out a branch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 2290,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::lists the files tracked at HEAD without touching the project status",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 1213,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::returns the whole listing even when it does not fit in the log trail",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 2425,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner git commands::fails cleanly for unknown branches",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task-git.test.ts",
+      "status": "passed",
+      "durationMs": 1223,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner.enqueue::clones only the latest commit in shallow mode and all history in full mode",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts",
+      "status": "passed",
+      "durationMs": 2971,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner.enqueue::announces the queued task before running it",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts",
+      "status": "passed",
+      "durationMs": 115,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner.enqueue::marks an SSH clone as failed and preserves the public-key diagnostic",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner.enqueue::marks the project READY on success",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts",
+      "status": "passed",
+      "durationMs": 630,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner.enqueue::pulls an existing checkout keeping its branch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts",
+      "status": "passed",
+      "durationMs": 1979,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner.enqueue::fetches without moving a detached HEAD while marking sync",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.runner.test.ts",
+      "status": "passed",
+      "durationMs": 1707,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::keeps clones FIFO while unrelated queries run in parallel",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 27,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::blocks commands for both queued and active clones of their project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::allows concurrent reads but does not let reads overtake a waiting writer",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::makes pull exclusive only within its project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::makes fetch exclusive only within its project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::makes checkout-branch exclusive only within its project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::makes checkout-detach exclusive only within its project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 6,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::fails clone dependents without executing them and continues the clone queue",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "TaskRunner scheduling::waits for active reads before cloning and lets a pending clone precede waiting reads",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\task.scheduler.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "ProjectService git commands::lists branches parsing local and remote names once",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 18,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::reports a detached HEAD with its hash",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::resolves a branch hash trimming newlines",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 9,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::lists commits paginated parsing hash and subject",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 8,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::checks out a hash lowering case",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 6,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::lists the tracked files at HEAD",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 6,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::maps a failed tree listing to a git error",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 8,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::reads a file from the workspace checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 12,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::reads a nested file normalizing the path",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 9,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::rejects traversal, absolute and git paths without touching the runner",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 8,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::rejects missing files, directories and binary content",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 16,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::rejects unknown projects when reading files",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::checks out a branch attaching HEAD",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::rejects invalid branches without creating tasks",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::keeps tasks on git failure and maps to 422 errors",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 9,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::rejects missing workspaces without enqueueing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService git commands::rejects unknown projects",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-git.service.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project listing unit::returns every project with its selected version",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-listing.unit.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project listing unit::returns an empty list when nothing is registered",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-listing.unit.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "POST /api/projects clone preference::accepts both modes, defaults omitted values to full, and rejects invalid values",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.controller.test.ts",
+      "status": "passed",
+      "durationMs": 818,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::persists and requests a shallow clone for https://github.com/octocat/Hello-World",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 6,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::persists and requests a shallow clone for git@github.com:octocat/Hello-World.git",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::clones private SSH repositories without requesting public GitHub metadata",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::rolls back a failed SSH clone",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::creates a QUEUED project once its clone succeeds",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::rolls back when the clone fails",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::rejects malformed urls",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::rejects already registered repositories",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.registerProject::wraps unexpected github failures as access errors without persisting",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::pulls when the workspace already has files",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 6,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::fetches without moving HEAD when detached",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::clones when the workspace is empty",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::reclones over SSH when an SSH project's workspace is empty",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::rejects unknown projects",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::preserves shallow mode when recloning over https",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::preserves shallow mode when recloning over ssh",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "ProjectService.syncProject::restores the previous status when sync fails",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "quality audit filesystem artifacts::serves compact execution issues and enforces project ownership",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-artifacts.test.ts",
+      "status": "passed",
+      "durationMs": 1488,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "quality audit filesystem artifacts::validates compact artifacts and serves only the selected section",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-artifacts.test.ts",
+      "status": "passed",
+      "durationMs": 32,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "quality audit filesystem artifacts::streams report JSON and DOCX without materializing the artifacts in Node memory",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-artifacts.test.ts",
+      "status": "passed",
+      "durationMs": 522,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "quality audit filesystem artifacts::revalidates findings from the quality section instead of an embedded DOCX",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-artifacts.test.ts",
+      "status": "passed",
+      "durationMs": 11,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "project verification commits::lists strict descendants of the baseline and never the baseline itself",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-commits.test.ts",
+      "status": "passed",
+      "durationMs": 2763,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "project verification commits::fails explicitly when the baseline does not exist locally",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-commits.test.ts",
+      "status": "passed",
+      "durationMs": 253,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::forwards saved suite access only for generation, without exposing the credential",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 1330,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::rejects unconfigured generation before dispatch but allows model-free re-execution",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 564,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::forwards an explicit commit only for execution and rejects invalid hashes before dispatch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 387,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::POST returns 202 building and GET reaches ready with the agent summary",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 301,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::failure of the agent call surfaces status=failed with the error message",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 280,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::not built yet and unknown audit behave predictably",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 265,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::a summary on disk wins over the agent-server: status read works while the agent is busy",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 313,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::gates create and execute statuses against each other across actions",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 258,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::falls back to the agent-server when the disk summary is absent",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 256,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::an unreachable agent-server does not turn status reads into terminal failures",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 254,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::recovers the current artifact after a transport failure, rejecting stale results and duplicate dispatch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 262,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "verification-suite fire-and-poll flow::threads a group filter through execute and rejects it for create",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\verification-suite.test.ts",
+      "status": "passed",
+      "durationMs": 273,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "security-scan routes::forwards only the run id to agent-server and returns the deterministic summary",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\security-scan.test.ts",
+      "status": "passed",
+      "durationMs": 984,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "security-scan routes::rejects an audit from another project and downloads the stored JSON",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\security-scan.test.ts",
+      "status": "passed",
+      "durationMs": 161,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "GET /api/tasks/active::returns saved commands and null for tasks without a recorded command",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\task\\task.controller.test.ts",
+      "status": "passed",
+      "durationMs": 661,
+      "error": null,
+      "category": "task"
+    },
+    {
+      "name": "TaskService.listActive::returns whatever the repository reports",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\task\\task.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "task"
+    },
+    {
+      "name": "TaskService.launch::creates a queued task and awaits its queueing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\task\\task.service.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "task"
+    },
+    {
+      "name": "TaskService.launch::removes tasks by id",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\task\\task.service.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "task"
+    },
+    {
+      "name": "context monitor keeps native status but excludes documentary evidence",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.monitor.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "compact monitor preserves actual invocation parents without exposing retained reports",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.monitor.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "recordInvocation uses a serializable transaction and retries serialization failures",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.repository.test.ts",
+      "status": "passed",
+      "durationMs": 12,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "recordInvocation gives up after repeated serialization failures",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.repository.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "recordInvocation does not retry non-serialization errors",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.repository.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "partial invocation usage keeps increasing and stale receipts cannot erase uncertainty",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-execution.repository.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "monitor polls reuse the cached compact projection until something mutates the row",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-monitor-cache.test.ts",
+      "status": "passed",
+      "durationMs": 378,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "an unknown execution is reported as not found",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\agent-monitor-cache.test.ts",
+      "status": "passed",
+      "durationMs": 10,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "a persisted request/remote acknowledgement is not terminal; repeated requests forward only once",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts",
+      "status": "passed",
+      "durationMs": 390,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "a cancellation requested before dispatch prevents the pipeline POST",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts",
+      "status": "passed",
+      "durationMs": 18,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "a request without run_id is resumed by the running callback and survives service recovery",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts",
+      "status": "passed",
+      "durationMs": 22,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "an unavailable agent-server leaves the request pending, including failed execution callbacks",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts",
+      "status": "passed",
+      "durationMs": 11,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "an interrupted pipeline POST after a cancellation request preserves the pending run",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts",
+      "status": "passed",
+      "durationMs": 12,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "normal completion wins a concurrent cancellation response; late callbacks cannot overwrite it",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-cancellation.test.ts",
+      "status": "passed",
+      "durationMs": 20,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "an active run remains Running across status polls and closes only when its report is recovered",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 416,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "transient reconciliation errors preserve Running; recovery has a finite deadline",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 15,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "audit delivery and reconciliation retain the child's structured incident independently of Completed status",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 27,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "a missing retained run terminates recovery explicitly instead of waiting forever",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 10,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "dispatch preserves the run identity when recovery is unavailable, instead of recording a generic agent failure",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 15,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "a connection refused before dispatch fails promptly without polling a nonexistent audit",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 13,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "dispatch logs never include exception payloads or connection credentials",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\audit-reconciliation.test.ts",
+      "status": "passed",
+      "durationMs": 141,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "invocation HTTP validation and serialization retain partial-usage metadata",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\agent-execution\\invocationReceipt.test.ts",
+      "status": "passed",
+      "durationMs": 737,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "suite dispatch uses execution transport, forwards attempt identity and preserves uncertainty on socket loss",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 592,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "snapshot reads only the existing live GET endpoint and validates audit identity",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 80,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "access verification distinguishes provider failures without exposing response bodies",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 91,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "HTTP dispatch sends captured config and access checks do not expose provider errors",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 58,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "generic pipeline dispatch posts stage maps to the named pipeline",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 31,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "catalog discovery bounds stalled requests and rejects non-JSON responses with a controlled error",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 46,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "agent output default reads catalog detail without requesting developer controls",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 12,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "execution transport waits for delayed headers independently of fetch and bounds a stalled response body",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 169,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "a socket loss after dispatch is an uncertain outcome, not proof that the agent failed",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 16,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "audit cancellation posts to the existing run and treats cancelling as active during reconciliation",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 22,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "reconciliation prefers compact summary and artifact manifests",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 25,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "reconciliation reads only the existing run and downloads artifacts only after termination",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\infrastructure\\agent-server.client.test.ts",
+      "status": "passed",
+      "durationMs": 28,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "reads the audited Git blob rather than later or dirty checkout content, without changing HEAD or status",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-historical-file.test.ts",
+      "status": "passed",
+      "durationMs": 2703,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "rejects missing history, absent paths, directories, symlinks, binary and oversized blobs without falling back",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\project\\project-historical-file.test.ts",
+      "status": "passed",
+      "durationMs": 3359,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "extracts incidents after a large nested inventory without retaining it",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-issues.test.ts",
+      "status": "passed",
+      "durationMs": 81,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "handles escaped top-level keys, primitive siblings and missing incidents",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-issues.test.ts",
+      "status": "passed",
+      "durationMs": 27,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "stops reading once incidents are available and rejects oversized incident payloads",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-issues.test.ts",
+      "status": "passed",
+      "durationMs": 230,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "projects only incident metadata, never evidence or arbitrary producer fields",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-issues.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "snapshots the selected hierarchy and available techniques without mutable catalog references or secrets",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\audit-run-configuration.test.ts",
+      "status": "passed",
+      "durationMs": 5,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "reads published evidence while running with provenance and no private Blackboard details",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 6,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "checks project scope before querying agent-server",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "can resolve the live run from recorded invocation receipts before a result is stored",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "uses the original persisted report after completion even if agent-server is unavailable",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "distinguishes an empty published inventory from an unavailable live run",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 4,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "fails safely on upstream errors and mismatched snapshot identity",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "exposes a scoped no-store endpoint with partial data and explicit upstream failure",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-evidence.test.ts",
+      "status": "passed",
+      "durationMs": 1079,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "scopes historical reads to the audit and immutable configuration, and rejects client-supplied revisions",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-file.test.ts",
+      "status": "passed",
+      "durationMs": 1066,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "maps persisted report findings and starts the standalone execution",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-finding-resolution.test.ts",
+      "status": "passed",
+      "durationMs": 7,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "refuses a commit other than the audited revision",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-finding-resolution.test.ts",
+      "status": "passed",
+      "durationMs": 2,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "refuses unknown finding selections",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-finding-resolution.test.ts",
+      "status": "passed",
+      "durationMs": 1,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "maps the persisted report without forwarding historical evidence bodies",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\quality-audit\\quality-audit-finding-resolution.test.ts",
+      "status": "passed",
+      "durationMs": 3,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "AES-GCM authenticates identity, ciphertext, preview and master key without disclosing secrets",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\credential-encryption.test.ts",
+      "status": "passed",
+      "durationMs": 17,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "DPAPI survives restart and refuses to replace a missing/corrupt local master",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\credential-encryption.test.ts",
+      "status": "passed",
+      "durationMs": 2118,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "legacy credential migration is atomic, idempotent, restores access and preserves revisions",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\credential-encryption.test.ts",
+      "status": "passed",
+      "durationMs": 331,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "application migrates on startup, keeps API previews and unlocks replaced keys after restart",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\units\\backend\\security\\credential-encryption.test.ts",
+      "status": "passed",
+      "durationMs": 6090,
+      "error": null,
+      "category": "security"
+    }
+  ]
+}

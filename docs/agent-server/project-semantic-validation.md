@@ -180,7 +180,7 @@ Targeted Ruff and `git diff --check` passed. Tests include independent citation
 provenance, exact statement identity, cited-range admission, original-report
 preservation, partial recovery, budgets, cancellation, and single-return history.
 
-Run `uv run pytest tests/project_semantic_validation -q` for independent provenance,
+Run `node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 all verdicts, partial coverage, selection, salvage, snapshot/ledger mismatch, strict
 admission, external cancellation, provider failure, unsafe evidence requests, the
 single-return coordinator, and both runner paths.

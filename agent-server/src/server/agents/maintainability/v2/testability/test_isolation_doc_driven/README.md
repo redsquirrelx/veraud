@@ -232,6 +232,6 @@ Límites honestos que no desaparecen con las pruebas actuales:
 - Entrada en catálogo/config (`AGENT_CONFIGS`) y `testability` como
   subcategoría pública.
 - Tests de integración offline con LLM guionizado (ver
-  `tests/test_maintainability_v2_integration.py` y los `tests_local/` de los
+  `../tests/units/agent-server/pipeline/test_maintainability_v2_integration.py` y los `tests_local/` de los
   hermanos).
 - Documentar el agente en `docs/` si se registra.

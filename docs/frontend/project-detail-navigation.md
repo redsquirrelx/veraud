@@ -39,14 +39,14 @@ Verificaci├│n del 12 de octubre de 2026, sin automatizaci├│n de navegado
 
 | Flujo | Evidencia |
 | --- | --- |
-| Home ΓåÆ detalle ΓåÆ Settings ΓåÆ volver | `frontend/src/app/project-navigation.test.tsx`, rutas y p├íginas reales con HTTP simulado |
+| Home ΓåÆ detalle ΓåÆ Settings ΓåÆ volver | `tests/units/frontend/pages/project-navigation.test.tsx`, rutas y p├íginas reales con HTTP simulado |
 | URL directa y persistencia tras nuevo montaje | `project-navigation.test.tsx`, router en memoria creado de nuevo |
-| API docs y lateral contra├¡do | `project-navigation.test.tsx` y `frontend/src/pages/project/ProjectSidebar.test.tsx` |
-| Versiones Git/analizadas y checkout | `frontend/src/features/project-management/VersionSelector.test.tsx` y `frontend/src/pages/project/ProjectDetailPage.test.tsx` |
+| API docs y lateral contra├¡do | `project-navigation.test.tsx` y `tests/units/frontend/pages/ProjectSidebar.test.tsx` |
+| Versiones Git/analizadas y checkout | `tests/units/frontend/features/VersionSelector.test.tsx` y `tests/units/frontend/pages/ProjectDetailPage.test.tsx` |
 | Analyze/Sync, errores y carga | `ProjectDetailPage.test.tsx` y `project-navigation.test.tsx` |
 | Overview/Audits/Files, vista previa y configuraci├│n | `ProjectDetailPage.test.tsx` |
-| Teclado y foco de pesta├▒as/selectores/documentaci├│n | `frontend/src/shared/ui-kit/FilterTabs.test.tsx`, `ItemSelector.test.tsx` y `DropdownLinks.test.tsx` |
-| Toasts, Dock y consulta com├║n | `frontend/src/app/layout.test.tsx` y suite de Dock/estado |
+| Teclado y foco de pesta├▒as/selectores/documentaci├│n | `tests/units/frontend/ui-kit/FilterTabs.test.tsx`, `ItemSelector.test.tsx` y `DropdownLinks.test.tsx` |
+| Toasts, Dock y consulta com├║n | `tests/units/frontend/pages/layout.test.tsx` y suite de Dock/estado |
 
 Comandos ejecutados desde `frontend/`:
 

@@ -211,5 +211,5 @@ proposal, not proof of a fix; the legacy filter is not technical verification.
 
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md). Focused verification:
-`tests/test_security_audit.py`, plus the relevant repository tool/budget tests when changing
+`../tests/units/agent-server/security/test_security_audit.py`, plus the relevant repository tool/budget tests when changing
 source staging or tool limits.

@@ -59,4 +59,4 @@ reverifica partiendo de ella.
 - `seed.py`: lectura y escritura de la semilla.
 - `evidence_report.py`: informe Word de evidencias.
 
-Pruebas: `tests/test_security_verifier.py`.
+Pruebas: `../tests/units/agent-server/security/test_security_verifier.py`.
