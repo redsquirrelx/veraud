@@ -1,0 +1,1726 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Duck\\AppData\\Local\\fnm_multishells\\20304_1796398433844\\node.exe",
+      "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.config.ts",
+      "--retries=0"
+    ],
+    "configFile": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\playwright.config.ts",
+    "rootDir": "C:/Users/Duck/Desktop/Taller/veraud/tests/black-box/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\runner\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Duck/Desktop/Taller/veraud/tests/black-box/.runtime/current/playwright-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Duck/Desktop/Taller/veraud/tests/black-box/tests",
+        "testIgnore": [
+          "**/live/**"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\.runtime\\current\\playwright-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\tests",
+        "snapshotDir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\tests",
+        "testIgnore": [
+          "**/live/**"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:7600",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\black-box\\.runtime\\current\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "architecture-context\\architecture-context.spec.ts",
+      "file": "architecture-context/architecture-context.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Architecture context alternatives",
+          "file": "architecture-context/architecture-context.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders partial coverage distinctly from completed coverage assessment",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4854,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:31.234Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/architecture-context-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e1a1df949000c0310e5c-0d2401fddd19220353e8",
+              "file": "architecture-context/architecture-context.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "audit-cancellation\\audit-cancellation.spec.ts",
+      "file": "audit-cancellation/audit-cancellation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Cancel audit from the explorer",
+          "file": "audit-cancellation/audit-cancellation.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keeping a running audit dismisses confirmation without requesting cancellation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:36.227Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "cancellation-confirmation",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-01-cancellation-confirmation.png"
+                        },
+                        {
+                          "name": "running-audit-cancellation-dismissed",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-01-running-audit-cancellation-dismissed.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2808dcc337a038394971-b76daf7bde37cedee39f",
+              "file": "audit-cancellation/audit-cancellation.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "a running audit shows the cancel action and asks for confirmation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4519,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:40.135Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "cancellation-confirmation",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-02-cancellation-confirmation.png"
+                        },
+                        {
+                          "name": "confirmed-cancellation-action-removed",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-02-confirmed-cancellation-action-removed.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2808dcc337a038394971-95d6833851b278decb18",
+              "file": "audit-cancellation/audit-cancellation.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "agents cannot be cancelled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3420,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:44.671Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2808dcc337a038394971-245c23a259ab96d9a3d8",
+              "file": "audit-cancellation/audit-cancellation.spec.ts",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "completed audits are not cancellable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3476,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:48.105Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-cancellation-04-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2808dcc337a038394971-85eb192e77547156abe4",
+              "file": "audit-cancellation/audit-cancellation.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "audit-history\\audit-history.spec.ts",
+      "file": "audit-history/audit-history.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Audit history",
+          "file": "audit-history/audit-history.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lists the seeded audit rows with their badges",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3596,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:51.615Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1b41dba1c2cff8d8800-1e74f35221d2884f785b",
+              "file": "audit-history/audit-history.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "filters by status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4349,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:55.231Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "failed-audits-filter",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-02-failed-audits-filter.png"
+                        },
+                        {
+                          "name": "completed-audits-filter",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-02-completed-audits-filter.png"
+                        },
+                        {
+                          "name": "restored-all-audits",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-02-restored-all-audits.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1b41dba1c2cff8d8800-64b116f25618ee0a7a4d",
+              "file": "audit-history/audit-history.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "audit detail route renders for a completed audit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3180,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:30:59.606Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1b41dba1c2cff8d8800-522c829ff3f6f6d92a57",
+              "file": "audit-history/audit-history.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "hidden revalidation deep link falls back to the general results tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3723,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:02.805Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/audit-history-04-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1b41dba1c2cff8d8800-94496f9c4b996c665556",
+              "file": "audit-history/audit-history.spec.ts",
+              "line": 49,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "execution-explorer\\execution-explorer.spec.ts",
+      "file": "execution-explorer/execution-explorer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Execution Explorer",
+          "file": "execution-explorer/execution-explorer.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "opens with its tabs and the seeded executions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3351,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:06.586Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-69c2b8092d89e15fa191",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "shows every seeded execution row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3229,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:09.951Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-266085b66743ba1fe7b2",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "standalone agents tab excludes audits",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3288,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:13.195Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-972c994b154dd43428c3",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "failed audit shows its error receipts when selected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3548,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:16.498Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "failed-audit-alert",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-04-failed-audit-alert.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-04-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-c6dce2926e780c5a1953",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "an agent without nested receipts renders detail without a hierarchy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3344,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:20.060Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-05-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-f7465f7b814b6fdd20a0",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "verification suite renders its generator receipts",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3495,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:23.423Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "verification-suite-agent-tree",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-06-verification-suite-agent-tree.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-06-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-23a18a81fd95951a66f6",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "tree pane widens and persists across reloads",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6569,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:26.932Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "resized-agent-tree-pane",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-07-resized-agent-tree-pane.png"
+                        },
+                        {
+                          "name": "agent-tree-pane-after-reload",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-07-agent-tree-pane-after-reload.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-07-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-91d578da01b5ebab9249",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 80,
+              "column": 3
+            },
+            {
+              "title": "spanish locale renders the explorer in Spanish",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3854,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:33.517Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/execution-explorer-08-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ffbfc10f8f0104e0c80-8c5ff177ef165b6d0e16",
+              "file": "execution-explorer/execution-explorer.spec.ts",
+              "line": 108,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "home\\home.spec.ts",
+      "file": "home/home.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Home",
+          "file": "home/home.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lists the seeded project with READY badge",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2017,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:37.415Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a9efd0c7e3d35a97a8d-da2f5ab3cdfcfa76b960",
+              "file": "home/home.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "register button is disabled while the URL is empty",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3238,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:39.445Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a9efd0c7e3d35a97a8d-19b109dfce33790a566f",
+              "file": "home/home.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "registering an invalid URL reports a backend error as a toast",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3287,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:42.697Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "invalid-url-toast",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-03-invalid-url-toast.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a9efd0c7e3d35a97a8d-41fc9617e25237734f73",
+              "file": "home/home.spec.ts",
+              "line": 19,
+              "column": 3
+            },
+            {
+              "title": "pinning persists across a reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4678,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:45.996Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "pinned-project-after-reload",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-04-pinned-project-after-reload.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-04-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a9efd0c7e3d35a97a8d-af5cf71f417a02a8a01c",
+              "file": "home/home.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "inspect opens the project detail page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3145,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:50.694Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/home-05-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a9efd0c7e3d35a97a8d-5bf9e7d683fe1271aaf8",
+              "file": "home/home.spec.ts",
+              "line": 42,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "project-navigation\\project-navigation.spec.ts",
+      "file": "project-navigation/project-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Project detail navigation",
+          "file": "project-navigation/project-navigation.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sidebar switches between sections",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3719,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:53.889Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-navigation-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72d1aee0805ff66dfdcc-4c038ae8a10deb2c6569",
+              "file": "project-navigation/project-navigation.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "an unknown section falls back to the overview",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3299,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:31:57.623Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-navigation-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72d1aee0805ff66dfdcc-6b80d01f8472e3af09fd",
+              "file": "project-navigation/project-navigation.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "opening a file shows its content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3485,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:00.935Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-navigation-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72d1aee0805ff66dfdcc-953b23a98fc234cc96c5",
+              "file": "project-navigation/project-navigation.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "the files section shows src/index.ts content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3463,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:04.439Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-navigation-04-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72d1aee0805ff66dfdcc-d8b1f620343d8a8df376",
+              "file": "project-navigation/project-navigation.spec.ts",
+              "line": 36,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "project-overview\\project-overview.spec.ts",
+      "file": "project-overview/project-overview.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Project overview",
+          "file": "project-overview/project-overview.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "shows repository identity, sync and analysis controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:07.935Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-overview-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b3aab7494a6a869736a-07c0253caf01fb677b45",
+              "file": "project-overview/project-overview.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "applied version line identifies main at its short hash",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3797,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:11.455Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-overview-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b3aab7494a6a869736a-2c547af83d9d3658a7c4",
+              "file": "project-overview/project-overview.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "audit summary routes to the audits section",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3226,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:15.270Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/project-overview-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b3aab7494a6a869736a-03e15e50a41830273859",
+              "file": "project-overview/project-overview.spec.ts",
+              "line": 20,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "settings\\settings.spec.ts",
+      "file": "settings/settings.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Settings",
+          "file": "settings/settings.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "opens with the settings tablist and all four tabs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:18.529Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/settings-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dc1399178ccec251116-b0764fb8d9d6c918c349",
+              "file": "settings/settings.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "models editor lists the seeded providers through the API",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3343,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:21.842Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "model-editor-providers",
+                          "contentType": "image/png",
+                          "path": "screenshots/settings-02-model-editor-providers.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/settings-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dc1399178ccec251116-9cd270242cbaec807c73",
+              "file": "settings/settings.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "agents pane shows the seeded maintainability agent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3469,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:25.203Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/settings-03-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dc1399178ccec251116-aac2ed77b527524a7679",
+              "file": "settings/settings.spec.ts",
+              "line": 34,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "user-manual\\user-manual.spec.ts",
+      "file": "user-manual/user-manual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "User manual",
+          "file": "user-manual/user-manual.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "empty search shows a recoverable no-results state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3680,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:28.709Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "search-no-results",
+                          "contentType": "image/png",
+                          "path": "screenshots/user-manual-01-search-no-results.png"
+                        },
+                        {
+                          "name": "search-cleared-recovery",
+                          "contentType": "image/png",
+                          "path": "screenshots/user-manual-01-search-cleared-recovery.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/user-manual-01-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "834b393b66c3e1c2e492-316bf7c3a9ee03228c35",
+              "file": "user-manual/user-manual.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "searches the user guide by section and opens the full page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T19:32:32.401Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "filtered-manual-section",
+                          "contentType": "image/png",
+                          "path": "screenshots/user-manual-02-filtered-manual-section.png"
+                        },
+                        {
+                          "name": "full-manual-page",
+                          "contentType": "image/png",
+                          "path": "screenshots/user-manual-02-full-manual-page.png"
+                        },
+                        {
+                          "name": "final-state",
+                          "contentType": "image/png",
+                          "path": "screenshots/user-manual-02-final-state.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "834b393b66c3e1c2e492-b3f15fe978db011d0f0d",
+              "file": "user-manual/user-manual.spec.ts",
+              "line": 21,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T19:30:19.771Z",
+    "duration": 138059.819,
+    "expected": 34,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
