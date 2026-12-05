@@ -6,6 +6,7 @@ Funciones:
 """
 
 import copy
+from pathlib import Path
 
 import pytest
 
@@ -135,7 +136,7 @@ class TestParseProbePayload:
 
     def test_c8_duplicados_y_ruta_absoluta(self):
         """C8: id duplicado → error; componente con ruta absoluta → aviso."""
-        finding = {**PROBE["findings"][0], "components": ["/etc/app.py"]}
+        finding = {**PROBE["findings"][0], "components": [str(Path.cwd() / "etc" / "app.py")]}
         _, diagnostics = parse_probe_payload(probe(findings=[finding, finding]))
         assert any("Duplicate finding id" in e for e in diagnostics.errors)
         assert any("absolute component path" in w for w in diagnostics.warnings)

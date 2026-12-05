@@ -14,7 +14,7 @@
     "cobertura": "coverage.py 7.18.0 (modo ramas)",
     "complejidad": "Ruff C901 (McCabe)"
   },
-  "comando": "cd agent-server && uv run --with pytest-cov python ../test/white-box/agent-server/generate_report.py",
+  "comando": "cd agent-server && uv run --with pytest-cov python ../tests/white-box/agent-server/generate_report.py",
   "resumen": {
     "pruebas": 181,
     "pasan": 181,
@@ -47,7 +47,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestSASTScanPath",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_security.py::TestSASTScanPath",
       "detalle": [
         {
           "prueba": "test_c1_directorio_vacio",
@@ -108,7 +108,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestSecretScanPath",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_security.py::TestSecretScanPath",
       "detalle": [
         {
           "prueba": "test_c1_extension_excluida",
@@ -174,7 +174,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestSCAScanDependencies",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_security.py::TestSCAScanDependencies",
       "detalle": [
         {
           "prueba": "test_c1_sin_manifiestos",
@@ -225,7 +225,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestGenerateTest",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_security.py::TestGenerateTest",
       "detalle": [
         {
           "prueba": "test_c1_c2_sca_manifiesto[c1_pypi]",
@@ -326,7 +326,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_input_adapters.py::TestParseAuditPayload",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_input_adapters.py::TestParseAuditPayload",
       "detalle": [
         {
           "prueba": "test_c1_no_es_objeto",
@@ -412,7 +412,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_input_adapters.py::TestParseProbePayload",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_input_adapters.py::TestParseProbePayload",
       "detalle": [
         {
           "prueba": "test_c1_no_es_objeto",
@@ -483,7 +483,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestLooksLikeStub",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_agents_core.py::TestLooksLikeStub",
       "detalle": [
         {
           "prueba": "test_es_stub[c1_vacio]",
@@ -614,7 +614,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestErrorDetails",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_agents_core.py::TestErrorDetails",
       "detalle": [
         {
           "prueba": "test_c1_validacion_con_campo_conocido_y_restriccion",
@@ -700,7 +700,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestRouteAfterExtraction",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_agents_core.py::TestRouteAfterExtraction",
       "detalle": [
         {
           "prueba": "test_c1_motivo_previo",
@@ -781,7 +781,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestDomainMatch",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_agents_core.py::TestDomainMatch",
       "detalle": [
         {
           "prueba": "test_c1_sin_tokens",
@@ -842,7 +842,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestPublicErrorFields",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestPublicErrorFields",
       "detalle": [
         {
           "prueba": "test_c1_lista_y_escalar",
@@ -933,7 +933,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestRetryHints",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestRetryHints",
       "detalle": [
         {
           "prueba": "test_c1_sin_informacion",
@@ -1034,7 +1034,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestNormalizeRecordArrays",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestNormalizeRecordArrays",
       "detalle": [
         {
           "prueba": "test_c1_objeto_unico_envuelto_en_lista",
@@ -1125,7 +1125,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestParseJsonValue",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestParseJsonValue",
       "detalle": [
         {
           "prueba": "test_c1_c4_rechazos[c1_no_texto]",
@@ -1185,7 +1185,7 @@
         57
       ],
       "caminos_no_factibles": "Líneas 33, 37 y 57: comprobaciones defensivas que solo se activan si la librería MarkdownHeaderTextSplitter cambia su forma de dividir el texto (fail-closed).",
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestSplitSections",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestSplitSections",
       "detalle": [
         {
           "prueba": "test_c1_texto_vacio",
@@ -1266,7 +1266,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestSourceInToolMessage",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestSourceInToolMessage",
       "detalle": [
         {
           "prueba": "test_c1_c3_cero[c1_invalido]",
@@ -1322,7 +1322,7 @@
       ],
       "lineas_sin_cubrir": [],
       "caminos_no_factibles": null,
-      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestResolveModelSettings",
+      "archivo_pruebas": "tests/white-box/agent-server/test_wb_platform.py::TestResolveModelSettings",
       "detalle": [
         {
           "prueba": "test_c1_hereda_la_base",
