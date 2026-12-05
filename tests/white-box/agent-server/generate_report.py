@@ -3,7 +3,7 @@
 Ejecuta las pruebas con cobertura de sentencias y ramas, mide la complejidad ciclomática V(G)
 con Ruff (McCabe) y cruza los tres datos por función. Uso, desde agent-server/:
 
-    uv run --with pytest-cov python ../test/white-box/agent-server/generate_report.py
+    uv run --with pytest-cov python ../tests/white-box/agent-server/generate_report.py
 """
 
 import json
@@ -138,7 +138,7 @@ def build():
             "cobertura_sentencias_pct": pct(measured["sentencias"]), "cobertura_ramas_pct": pct(measured["ramas"]),
             "sentencias": measured["sentencias"], "ramas": measured["ramas"],
             "lineas_sin_cubrir": measured["lineas_sin_cubrir"], "caminos_no_factibles": INFEASIBLE.get(function),
-            "archivo_pruebas": f"test/white-box/agent-server/{test_file}::{test_class}", "detalle": tests,
+            "archivo_pruebas": f"tests/white-box/agent-server/{test_file}::{test_class}", "detalle": tests,
         })
     totals = {key: sum(f[key] for f in functions) for key in ("pruebas", "pasan", "fallan", "omitidas")}
     statements = [sum(f["sentencias"][i] for f in functions) for i in (0, 1)]
@@ -150,7 +150,7 @@ def build():
                      "Cobertura de ramas", "Valores límite"],
         "herramientas": {"pruebas": "pytest", "cobertura": f"coverage.py {coverage['meta']['version']} (modo ramas)",
                          "complejidad": "Ruff C901 (McCabe)"},
-        "comando": "cd agent-server && uv run --with pytest-cov python ../test/white-box/agent-server/generate_report.py",
+        "comando": "cd agent-server && uv run --with pytest-cov python ../tests/white-box/agent-server/generate_report.py",
         "resumen": {**totals, "funciones": len(functions),
                     "cobertura_sentencias_pct": pct(statements), "cobertura_ramas_pct": pct(branches)},
         "funciones": functions,
@@ -209,8 +209,8 @@ def markdown(report):
         "", "## Cómo ejecutar", "",
         "```bash",
         "cd agent-server",
-        "uv run pytest ../test/white-box/agent-server -q                       # solo las pruebas",
-        "uv run --with pytest-cov python ../test/white-box/agent-server/generate_report.py   # pruebas + reporte",
+        "uv run pytest ../tests/white-box/agent-server -q                       # solo las pruebas",
+        "uv run --with pytest-cov python ../tests/white-box/agent-server/generate_report.py   # pruebas + reporte",
         "```",
         "",
         "El detalle de cada prueba (nombre, estado y tiempo) está en `reporte.json`.",

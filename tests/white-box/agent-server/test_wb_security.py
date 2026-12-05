@@ -63,7 +63,10 @@ class TestSASTScanPath:
         target = write(tmp_path / "ORDERS.JS", "db.query('SELECT * FROM o WHERE id=' + req.params.id)\n")
         assert [f.rule_id for f in SASTScannerAgent().scan_path(str(target))] == ["SQLI-001"]
 
-    @pytest.mark.skipif(os.geteuid() == 0, reason="root ignora los permisos de lectura")
+    @pytest.mark.skipif(
+        not hasattr(os, "geteuid") or os.geteuid() == 0,
+        reason="la plataforma no permite verificar permisos de lectura como usuario no root",
+    )
     def test_c7_error_de_lectura(self, tmp_path):
         """C7: OSError al abrir → se ignora el archivo y continúa."""
         target = write(tmp_path / "locked.py", "pickle.loads(x)\n")
@@ -100,7 +103,10 @@ class TestSecretScanPath:
         write(tmp_path / "s.py", f"secret = '{value}'\n")
         assert bool(SecretScannerAgent().scan_path(str(tmp_path))) is detected
 
-    @pytest.mark.skipif(os.geteuid() == 0, reason="root ignora los permisos de lectura")
+    @pytest.mark.skipif(
+        not hasattr(os, "geteuid") or os.geteuid() == 0,
+        reason="la plataforma no permite verificar permisos de lectura como usuario no root",
+    )
     def test_c7_error_de_lectura(self, tmp_path):
         """C7: OSError al abrir → se ignora el archivo."""
         target = write(tmp_path / "s.py", "password = '123456'\n")
@@ -145,7 +151,10 @@ class TestSCAScanDependencies:
         write(tmp_path / "requirements.txt", "requests-oauthlib==1.3.1\n")
         assert [f.rule_id for f in SCADependencyAgent().scan_dependencies(str(tmp_path))] == ["CVE-2021-33503"]
 
-    @pytest.mark.skipif(os.geteuid() == 0, reason="root ignora los permisos de lectura")
+    @pytest.mark.skipif(
+        not hasattr(os, "geteuid") or os.geteuid() == 0,
+        reason="la plataforma no permite verificar permisos de lectura como usuario no root",
+    )
     def test_c5_error_de_lectura(self, tmp_path):
         """C5: OSError al leer el manifiesto → se omite sin fallar."""
         target = write(tmp_path / "requirements.txt", "requests\n")
