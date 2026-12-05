@@ -9,11 +9,28 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, path.resolve(process.cwd(), ".."), '')
 
   return {
-    plugins: [ react() ],
+    plugins: [
+      react(),
+      {
+        // Los tests viven en tests/units/frontend/, fuera del árbol que tiene node_modules.
+        // Resuelve sus imports desnudos como si estuvieran en frontend/.
+        name: "resolve-unit-test-deps-from-frontend",
+        enforce: "pre",
+        async resolveId(source, importer) {
+          if (!importer || !importer.replace(/\\/g, "/").includes("/tests/units/frontend/")) return null
+          if (source.startsWith(".") || source.startsWith("/") || source.startsWith("\0")) return null
+          const resolved = await this.resolve(source, path.resolve(process.cwd(), "package.json"), { skipSelf: true })
+          return resolved?.id ?? null
+        }
+      }
+    ],
     envDir: "..",
     server: {
       port: Number(env.PORT_FRONTEND ?? 5173),
-      allowedHosts: env.HOST.split(",").map(e => e.trim())
+      allowedHosts: env.HOST.split(",").map(e => e.trim()),
+      fs: {
+        allow: [path.resolve(process.cwd(), "..")]
+      }
     },
     test: {
       environment: "jsdom",

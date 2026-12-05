@@ -10,7 +10,7 @@
     "docs:ws:validate": "tsx src/infrastructure/asyncapi/validateAsyncApi.ts",
     "docs:ws:prepare": "pnpm run docs:ws:generate && pnpm run docs:ws:validate && pnpm run docs:ws:check",
     "predev": "pnpm run docs:ws:prepare",
-    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test": "node ../tests/units/scripts/run-unit-tests.mjs --only=backend",
     "dev": "tsx watch ./src/index.ts",
     "lint": "eslint . && echo Lint OK"
   },

@@ -103,12 +103,12 @@ if ($Full) {
 
   Banner "agent-server: full suite without the stale collection-breaking test"
   Set-Location $root
-  uv run --directory agent-server pytest tests/ --ignore=tests/repository_runtime/test_retry_hints.py -q
+  node tests\units\scripts\run-unit-tests.mjs --only=agent-server
   if ($LASTEXITCODE -ne 0) { Write-Host "agent-server full suite: 37 preexisting failures on main" -ForegroundColor Red }
 
   Banner "frontend: full suite (2 preexisting failures on main)"
   Set-Location $root
-  npm --prefix frontend run test -- --run
+  node tests\units\scripts\run-unit-tests.mjs --only=frontend
   if ($LASTEXITCODE -ne 0) { Write-Host "frontend full suite: 2 preexisting failures on main" -ForegroundColor Red }
 }
 

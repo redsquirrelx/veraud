@@ -23,13 +23,12 @@ Remove-Item Env:VERAUD_E2E_LIVE -ErrorAction SilentlyContinue
 Remove-Item Env:AGENT_SERVER_SMOKE_MODELS -ErrorAction SilentlyContinue
 
 $specs = @(
-    @{ Name = "Backend · pruebas"; LogName = "backend-test"; Command = @("pnpm", "test"); Dir = $backend },
+    @{ Name = "Backend · pruebas"; LogName = "backend-test"; Command = @("node", "tests\units\scripts\run-unit-tests.mjs", "--only=backend"); Dir = $root },
     @{ Name = "Backend · lint"; LogName = "backend-lint"; Command = @("pnpm", "run", "lint"); Dir = $backend },
     @{ Name = "Backend · tipos"; LogName = "backend-tsc"; Command = @("pnpm", "exec", "tsc", "--noEmit"); Dir = $backend },
-    @{ Name = "Agent-server · suite completa"; LogName = "agent-server-full"; Command = @("uv", "run", "--directory", "agent-server", "pytest", "tests/", "-q"); Dir = $root },
-    @{ Name = "Agent-server · catálogo sin test_retry_hints"; LogName = "agent-server-catalog"; Command = @("uv", "run", "--directory", "agent-server", "pytest", "tests/", "--ignore=tests/repository_runtime/test_retry_hints.py", "-q"); Dir = $root },
-    @{ Name = "Agent-server · Ruff"; LogName = "agent-server-ruff"; Command = @("uv", "run", "--directory", "agent-server", "ruff", "check", "src/server", "tests"); Dir = $root },
-    @{ Name = "Frontend · pruebas"; LogName = "frontend-test"; Command = @("npm", "run", "test", "--", "--run"); Dir = $frontend },
+    @{ Name = "Agent-server · suite completa"; LogName = "agent-server-full"; Command = @("node", "tests\units\scripts\run-unit-tests.mjs", "--only=agent-server"); Dir = $root },
+    @{ Name = "Agent-server · Ruff"; LogName = "agent-server-ruff"; Command = @("uv", "run", "--directory", "agent-server", "ruff", "check", "src/server", "..\tests\units\agent-server"); Dir = $root },
+    @{ Name = "Frontend · pruebas"; LogName = "frontend-test"; Command = @("node", "tests\units\scripts\run-unit-tests.mjs", "--only=frontend"); Dir = $root },
     @{ Name = "Frontend · build"; LogName = "frontend-build"; Command = @("npm", "run", "build"); Dir = $frontend },
     @{ Name = "Frontend · lint"; LogName = "frontend-lint"; Command = @("npm", "run", "lint"); Dir = $frontend },
     @{ Name = "E2E · Playwright"; LogName = "e2e-test"; Command = @("pnpm", "test"); Dir = $e2e }
