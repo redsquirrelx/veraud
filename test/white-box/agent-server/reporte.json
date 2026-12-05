@@ -1,0 +1,1380 @@
+{
+  "proyecto": "veraud",
+  "capa": "agent-server (Python)",
+  "tipo": "Pruebas de caja blanca",
+  "generado": "2026-12-05T05:17:08+00:00",
+  "tecnicas": [
+    "Caminos básicos (complejidad ciclomática de McCabe)",
+    "Cobertura de sentencias",
+    "Cobertura de ramas",
+    "Valores límite"
+  ],
+  "herramientas": {
+    "pruebas": "pytest",
+    "cobertura": "coverage.py 7.18.0 (modo ramas)",
+    "complejidad": "Ruff C901 (McCabe)"
+  },
+  "comando": "cd agent-server && uv run --with pytest-cov python ../test/white-box/agent-server/generate_report.py",
+  "resumen": {
+    "pruebas": 181,
+    "pasan": 181,
+    "fallan": 0,
+    "omitidas": 0,
+    "funciones": 17,
+    "cobertura_sentencias_pct": 99.3,
+    "cobertura_ramas_pct": 97.3
+  },
+  "funciones": [
+    {
+      "modulo": "Seguridad · SAST",
+      "archivo": "agent-server/src/server/agents/security/sast_scanner/agent.py",
+      "funcion": "SASTScannerAgent.scan_path",
+      "complejidad_ciclomatica": 7,
+      "pruebas": 7,
+      "cubre_caminos_basicos": true,
+      "pasan": 7,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        20,
+        20
+      ],
+      "ramas": [
+        10,
+        10
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestSASTScanPath",
+      "detalle": [
+        {
+          "prueba": "test_c1_directorio_vacio",
+          "estado": "pasa",
+          "segundos": 0.002
+        },
+        {
+          "prueba": "test_c2_extension_no_soportada_y_subdirectorio",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_archivo_sin_coincidencias",
+          "estado": "pasa",
+          "segundos": 0.002
+        },
+        {
+          "prueba": "test_c4_inyeccion_sql_con_numero_de_linea",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_deserializacion_y_contador",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_ruta_de_archivo_individual_y_extension_mayuscula",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c7_error_de_lectura",
+          "estado": "pasa",
+          "segundos": 0.001
+        }
+      ]
+    },
+    {
+      "modulo": "Seguridad · Secretos",
+      "archivo": "agent-server/src/server/agents/security/secret_scanner/agent.py",
+      "funcion": "SecretScannerAgent.scan_path",
+      "complejidad_ciclomatica": 7,
+      "pruebas": 8,
+      "cubre_caminos_basicos": true,
+      "pasan": 8,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        20,
+        20
+      ],
+      "ramas": [
+        10,
+        10
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestSecretScanPath",
+      "detalle": [
+        {
+          "prueba": "test_c1_extension_excluida",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_c4_cada_patron[c2_aws]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_c4_cada_patron[c3_github]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_c4_cada_patron[c4_password]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_valor_limite_longitud_contrasena[5_caracteres]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_valor_limite_longitud_contrasena[6_caracteres]",
+          "estado": "pasa",
+          "segundos": 0.002
+        },
+        {
+          "prueba": "test_c7_error_de_lectura",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_sin_secretos",
+          "estado": "pasa",
+          "segundos": 0.001
+        }
+      ]
+    },
+    {
+      "modulo": "Seguridad · SCA",
+      "archivo": "agent-server/src/server/agents/security/sca_dependency/agent.py",
+      "funcion": "SCADependencyAgent.scan_dependencies",
+      "complejidad_ciclomatica": 5,
+      "pruebas": 5,
+      "cubre_caminos_basicos": true,
+      "pasan": 5,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        13,
+        13
+      ],
+      "ramas": [
+        6,
+        6
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestSCAScanDependencies",
+      "detalle": [
+        {
+          "prueba": "test_c1_sin_manifiestos",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_manifiesto_sin_dependencias_catalogadas",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_dos_ecosistemas",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c4_coincidencia_por_subcadena",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_error_de_lectura",
+          "estado": "pasa",
+          "segundos": 0.001
+        }
+      ]
+    },
+    {
+      "modulo": "Seguridad · SecurityVerifier",
+      "archivo": "agent-server/src/server/agents/security/security_verifier/test_generation.py",
+      "funcion": "generate_test",
+      "complejidad_ciclomatica": 12,
+      "pruebas": 15,
+      "cubre_caminos_basicos": true,
+      "pasan": 15,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        45,
+        45
+      ],
+      "ramas": [
+        20,
+        20
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_security.py::TestGenerateTest",
+      "detalle": [
+        {
+          "prueba": "test_c1_c2_sca_manifiesto[c1_pypi]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c1_c2_sca_manifiesto[c2_npm]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_sca_sin_aviso_para_el_ecosistema",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_extension_no_python",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_sintaxis_invalida",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_sqli_fuera_de_funcion",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_sqli_en_metodo",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_sqli_receptor_identificado",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c9_sqli_conexion_por_nombre",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c10_sqli_sin_conexion",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c11_c12_deserializacion[c11_sin_parametros]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c11_c12_deserializacion[c12_con_parametro]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c13_c14_secretos[c13_literal]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c13_c14_secretos[c14_desde_entorno]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c15_regla_desconocida",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "FindingTestGeneration",
+      "archivo": "agent-server/src/server/agents/finding_test_generation/input_adapter.py",
+      "funcion": "parse_audit_payload",
+      "complejidad_ciclomatica": 11,
+      "pruebas": 12,
+      "cubre_caminos_basicos": true,
+      "pasan": 12,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        29,
+        29
+      ],
+      "ramas": [
+        18,
+        18
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_input_adapters.py::TestParseAuditPayload",
+      "detalle": [
+        {
+          "prueba": "test_c1_no_es_objeto",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_esquema_invalido",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c3_commit_invalido[corto]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_commit_invalido[no_hex]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_commit_invalido[largo]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c4_documento_valido_sin_avisos",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_identificadores_duplicados",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_estado_de_verificacion_inesperado",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_referencia_documental_fijada[otro_commit]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c7_referencia_documental_fijada[mismo_commit_mayusculas]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c7_referencia_documental_fijada[sin_commit]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c8_reporte_de_hallazgo_incompleto",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "TestabilityProbe",
+      "archivo": "agent-server/src/server/agents/testability_probe/input_adapter.py",
+      "funcion": "parse_probe_payload",
+      "complejidad_ciclomatica": 9,
+      "pruebas": 9,
+      "cubre_caminos_basicos": true,
+      "pasan": 9,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        26,
+        26
+      ],
+      "ramas": [
+        14,
+        14
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_input_adapters.py::TestParseProbePayload",
+      "detalle": [
+        {
+          "prueba": "test_c1_no_es_objeto",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_sin_lista_de_hallazgos",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c3_export_de_auditoria_equivocado",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_esquema_invalido",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_c7_commit[c5_sin_commit]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_c7_commit[c6_commit_invalido]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_c7_commit[c7_commit_valido]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c9_hallazgo_sin_componentes",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_duplicados_y_ruta_absoluta",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "FunctionalAdequacy",
+      "archivo": "agent-server/src/server/agents/functional_adequacy/exploratory.py",
+      "funcion": "_looks_like_stub",
+      "complejidad_ciclomatica": 18,
+      "pruebas": 21,
+      "cubre_caminos_basicos": true,
+      "pasan": 21,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 97.1,
+      "sentencias": [
+        43,
+        43
+      ],
+      "ramas": [
+        33,
+        34
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestLooksLikeStub",
+      "detalle": [
+        {
+          "prueba": "test_es_stub[c1_vacio]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c2_solo_blancos]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c3_comentarios]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c4_pass]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c5_ellipsis]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c6_not_implemented]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c7_docstring_una_linea]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c8_docstring_multilinea]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c9_comentario_bloque_multilinea]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c10_bloque_una_linea_y_llaves]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c11_throw_js]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c12_linea_asterisco]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c13_inline_pass]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c14_inline_comentario]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_es_stub[c15_inline_vacio]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_es_stub[c15b_inline_docstring]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_no_es_stub[c16_return]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_no_es_stub[c17_docstring_y_codigo]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_no_es_stub[c18_inline_python]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_no_es_stub[c19_inline_js]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_no_es_stub[c20_metodo_con_cuerpo]",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "FindingResolution",
+      "archivo": "agent-server/src/server/agents/finding_resolution/diagnostics.py",
+      "funcion": "error_details",
+      "complejidad_ciclomatica": 9,
+      "pruebas": 12,
+      "cubre_caminos_basicos": true,
+      "pasan": 12,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        27,
+        27
+      ],
+      "ramas": [
+        16,
+        16
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestErrorDetails",
+      "detalle": [
+        {
+          "prueba": "test_c1_validacion_con_campo_conocido_y_restriccion",
+          "estado": "pasa",
+          "segundos": 0.002
+        },
+        {
+          "prueba": "test_c2_campo_desconocido_enmascarado_y_prefijo",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2b_campos_de_modelos_anidados",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_json_invalido_dentro_de_validacion",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c4_json_decode_error",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_reglas_de_parseo_conocidas[Model output must be bounded JSON text.-bounded_json_text_required]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_reglas_de_parseo_conocidas[Duplicate JSON keys are not permitted.-duplicate_json_keys]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_reglas_de_parseo_conocidas[Nonstandard JSON numeric constants are not permitted.-nonstandard_json_constant]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_causa_encadenada",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c7_output_parser_exception",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_error_generico",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c9_ciclo_de_causas",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "ArchitectureContext",
+      "archivo": "agent-server/src/server/agents/architecture_context/routing.py",
+      "funcion": "route_after_extraction",
+      "complejidad_ciclomatica": 9,
+      "pruebas": 11,
+      "cubre_caminos_basicos": true,
+      "pasan": 11,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        27,
+        27
+      ],
+      "ramas": [
+        16,
+        16
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestRouteAfterExtraction",
+      "detalle": [
+        {
+          "prueba": "test_c1_motivo_previo",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_recuperacion_incompleta[error]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_recuperacion_incompleta[limited]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_historial_antiguo_no_cuenta",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c4_cobertura_no_evaluada",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_limite_de_iteraciones[limite_alcanzado]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_limite_de_iteraciones[bajo_el_limite]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_sin_nuevas_afirmaciones",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_categorias_pendientes",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_variedad_documental",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c9_cobertura_completa",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "Maintainability",
+      "archivo": "agent-server/src/server/agents/maintainability/v2/modularity/responsibility_doc_driven/planning.py",
+      "funcion": "_domain_match",
+      "complejidad_ciclomatica": 6,
+      "pruebas": 7,
+      "cubre_caminos_basicos": true,
+      "pasan": 7,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        16,
+        16
+      ],
+      "ramas": [
+        10,
+        10
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_agents_core.py::TestDomainMatch",
+      "detalle": [
+        {
+          "prueba": "test_c1_sin_tokens",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_un_componente",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c3_varios_componentes",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_sujetos_relacionados_desambiguan",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_solo_palabras_vacias",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_coincidencia_por_simbolo_y_modulo_nulo",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_ningun_componente",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "Contratos",
+      "archivo": "agent-server/src/server/contracts/public_errors.py",
+      "funcion": "public_error_fields",
+      "complejidad_ciclomatica": 11,
+      "pruebas": 13,
+      "cubre_caminos_basicos": true,
+      "pasan": 13,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        27,
+        27
+      ],
+      "ramas": [
+        18,
+        18
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestPublicErrorFields",
+      "detalle": [
+        {
+          "prueba": "test_c1_lista_y_escalar",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_c5_error_texto[c2_mensaje_publico]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_c5_error_texto[c3_texto_interno_oculto]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_c5_error_texto[c4_cancelacion]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c2_c5_error_texto[c5_vacio]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_error_estructurado_oculto",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_result_json_recursivo",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_execution_issues",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c9_error_detail[fecha_valida]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c9_error_detail[fecha_invalida]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c9_error_detail[no_texto]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c10_failure_con_recursos",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c11_anidado",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "Infraestructura · LLM",
+      "archivo": "agent-server/src/server/infrastructure/llm/retry.py",
+      "funcion": "retry_hints",
+      "complejidad_ciclomatica": 13,
+      "pruebas": 15,
+      "cubre_caminos_basicos": true,
+      "pasan": 15,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        32,
+        32
+      ],
+      "ramas": [
+        18,
+        18
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestRetryHints",
+      "detalle": [
+        {
+          "prueba": "test_c1_sin_informacion",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_retry_after_segundos",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_retry_after_fecha_http",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c3b_fecha_http_sin_zona_y_pasada",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_retry_after_ms",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_valores_descartados[no_numerico]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_valores_descartados[negativo]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_valores_descartados[infinito]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_google_retry_info",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_cabeceras_nulas",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c9_ambas_cabeceras",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c10_details_no_utilizables[details_no_dict]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c10_details_no_utilizables[payload_no_dict]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c10_details_no_utilizables[lista_nula]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_retry_delay_sin_unidad",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "Runtimes",
+      "archivo": "agent-server/src/server/runtimes/repository/responses.py",
+      "funcion": "normalize_record_arrays",
+      "complejidad_ciclomatica": 13,
+      "pruebas": 13,
+      "cubre_caminos_basicos": true,
+      "pasan": 13,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        37,
+        37
+      ],
+      "ramas": [
+        20,
+        20
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestNormalizeRecordArrays",
+      "detalle": [
+        {
+          "prueba": "test_c1_objeto_unico_envuelto_en_lista",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_claves_desconocidas_podadas_con_ruta",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c3_mapa_libre_sin_poda",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_anyof_y_primitivos",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_array_con_valor_no_lista",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_cadena_de_referencias",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_anyof_solo_null",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_referencia_ciclica_acotada",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c9_referencia_inexistente",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c10_objetos_anidados",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c11_array_de_objetos_con_escalar",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c12_raiz_primitiva",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c13_varios_elementos_con_indices",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "Runtimes",
+      "archivo": "agent-server/src/server/runtimes/repository/responses.py",
+      "funcion": "parse_json_value",
+      "complejidad_ciclomatica": 6,
+      "pruebas": 6,
+      "cubre_caminos_basicos": true,
+      "pasan": 6,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        12,
+        12
+      ],
+      "ramas": [
+        6,
+        6
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestParseJsonValue",
+      "detalle": [
+        {
+          "prueba": "test_c1_c4_rechazos[c1_no_texto]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c1_c4_rechazos[c2_excede_limite]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c1_c4_rechazos[c3_claves_duplicadas]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c1_c4_rechazos[c4_nan]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_infinito_anidado",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_limite_exacto",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "Servicios · Indexación",
+      "archivo": "agent-server/src/server/services/document_indexing/splitting.py",
+      "funcion": "split_sections",
+      "complejidad_ciclomatica": 11,
+      "pruebas": 11,
+      "cubre_caminos_basicos": true,
+      "pasan": 11,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 89.3,
+      "cobertura_ramas_pct": 80.0,
+      "sentencias": [
+        25,
+        28
+      ],
+      "ramas": [
+        16,
+        20
+      ],
+      "lineas_sin_cubrir": [
+        33,
+        37,
+        57
+      ],
+      "caminos_no_factibles": "Líneas 33, 37 y 57: comprobaciones defensivas que solo se activan si la librería MarkdownHeaderTextSplitter cambia su forma de dividir el texto (fail-closed).",
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestSplitSections",
+      "detalle": [
+        {
+          "prueba": "test_c1_texto_vacio",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_sin_encabezados",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c3_preambulo_y_secciones",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_encabezados_repetidos",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_solo_encabezado",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_seis_niveles",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_almohadilla_sin_espacio",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c8_lineas_en_blanco_finales",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c9_parrafos_de_una_misma_seccion",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c10_encabezados_hermanos",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c11_caracteres_no_imprimibles",
+          "estado": "pasa",
+          "segundos": 0.001
+        }
+      ]
+    },
+    {
+      "modulo": "AgentServices · Presupuesto",
+      "archivo": "agent-server/src/server/agent_services/budgeting/telemetry.py",
+      "funcion": "source_in_tool_message",
+      "complejidad_ciclomatica": 6,
+      "pruebas": 6,
+      "cubre_caminos_basicos": true,
+      "pasan": 6,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 100.0,
+      "sentencias": [
+        16,
+        16
+      ],
+      "ramas": [
+        8,
+        8
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestSourceInToolMessage",
+      "detalle": [
+        {
+          "prueba": "test_c1_c3_cero[c1_invalido]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c1_c3_cero[c2_no_objeto]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c1_c3_cero[c3_estado_no_ok]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_cuenta_content_y_text",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c6_entrada_no_texto",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_content_como_valor_no_cuenta",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    },
+    {
+      "modulo": "App · Configuración",
+      "archivo": "agent-server/src/server/app/model_configuration.py",
+      "funcion": "resolve_model_settings",
+      "complejidad_ciclomatica": 9,
+      "pruebas": 10,
+      "cubre_caminos_basicos": true,
+      "pasan": 10,
+      "fallan": 0,
+      "omitidas": 0,
+      "cobertura_sentencias_pct": 100.0,
+      "cobertura_ramas_pct": 85.7,
+      "sentencias": [
+        25,
+        25
+      ],
+      "ramas": [
+        12,
+        14
+      ],
+      "lineas_sin_cubrir": [],
+      "caminos_no_factibles": null,
+      "archivo_pruebas": "test/white-box/agent-server/test_wb_platform.py::TestResolveModelSettings",
+      "detalle": [
+        {
+          "prueba": "test_c1_hereda_la_base",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c2_sin_base_valores_por_defecto",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c3_sin_nombre",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4_cambio_a_groq_sin_nombre[base_gemini]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c4_cambio_a_groq_sin_nombre[sin_base]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c5_timeout_no_positivo[cero]",
+          "estado": "pasa",
+          "segundos": 0.001
+        },
+        {
+          "prueba": "test_c5_timeout_no_positivo[negativo]",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c4b_groq_heredado_sin_nombre",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c6_clave_de_la_peticion",
+          "estado": "pasa",
+          "segundos": 0.0
+        },
+        {
+          "prueba": "test_c7_proveedor_de_clave_con_error",
+          "estado": "pasa",
+          "segundos": 0.0
+        }
+      ]
+    }
+  ]
+}
