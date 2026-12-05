@@ -1,0 +1,2260 @@
+{
+  "generatedBy": "scripts/copy-unit-tests.mjs",
+  "appCount": 3,
+  "files": [
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/project_architecture/test_architecture.py",
+      "target": "tests/units/agent-server/architecture/test_architecture.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/project_architecture/test_architecture_coverage.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_coverage.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/project_architecture/test_architecture_discovery.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_discovery.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/project_architecture/test_diagram.py",
+      "target": "tests/units/agent-server/architecture/test_diagram.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/project_architecture/test_relationship_coverage.py",
+      "target": "tests/units/agent-server/architecture/test_relationship_coverage.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/project_orientation/test_orientation.py",
+      "target": "tests/units/agent-server/project_analysis/test_orientation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/project_semantic_validation/test_project_pipeline.py",
+      "target": "tests/units/agent-server/project_analysis/test_project_pipeline.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/project_semantic_validation/test_semantic_cases.py",
+      "target": "tests/units/agent-server/project_analysis/test_semantic_cases.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/project_semantic_validation/test_semantic_runner.py",
+      "target": "tests/units/agent-server/project_analysis/test_semantic_runner.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/project_semantic_validation/test_semantic_validation.py",
+      "target": "tests/units/agent-server/project_analysis/test_semantic_validation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_analysis/test_service.py",
+      "target": "tests/units/agent-server/repository_runtime/test_service.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_budgeted_model.py",
+      "target": "tests/units/agent-server/repository_runtime/test_budgeted_model.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_cancellation.py",
+      "target": "tests/units/agent-server/repository_runtime/test_cancellation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_investigation_messages.py",
+      "target": "tests/units/agent-server/repository_runtime/test_investigation_messages.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_model_runtime.py",
+      "target": "tests/units/agent-server/repository_runtime/test_model_runtime.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_provenance.py",
+      "target": "tests/units/agent-server/repository_runtime/test_provenance.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_repository_runner.py",
+      "target": "tests/units/agent-server/repository_runtime/test_repository_runner.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_retry_hints.py",
+      "target": "tests/units/agent-server/repository_runtime/test_retry_hints.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_snapshot_cache.py",
+      "target": "tests/units/agent-server/repository_runtime/test_snapshot_cache.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_telemetry.py",
+      "target": "tests/units/agent-server/repository_runtime/test_telemetry.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_timing.py",
+      "target": "tests/units/agent-server/repository_runtime/test_timing.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_tools.py",
+      "target": "tests/units/agent-server/repository_runtime/test_tools.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "repository-runtime",
+      "original": "agent-server/tests/repository_runtime/test_working_context.py",
+      "target": "tests/units/agent-server/repository_runtime/test_working_context.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_candidate_repair.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_candidate_repair.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_doc_driven_investigation.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_doc_driven_investigation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_doc_driven_investigation_multifindings.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_doc_driven_investigation_multifindings.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_doc_driven_planning.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_doc_driven_planning.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_doc_driven_retry.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_doc_driven_retry.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_doc_driven_shell.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_doc_driven_shell.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_documentary.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_documentary.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_evidence_sufficiency.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_evidence_sufficiency.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_plan_salvage.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_plan_salvage.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_abstraction_planning_affinity.py",
+      "target": "tests/units/agent-server/pipeline/test_abstraction_planning_affinity.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_agent_catalog.py",
+      "target": "tests/units/agent-server/configuration/test_agent_catalog.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_agent_execution_observer.py",
+      "target": "tests/units/agent-server/configuration/test_agent_execution_observer.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "http",
+      "original": "agent-server/tests/test_app_lifespan.py",
+      "target": "tests/units/agent-server/http/test_app_lifespan.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_citations.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_citations.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_doc_driven_input.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_doc_driven_input.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_doc_driven_investigation.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_doc_driven_investigation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_doc_driven_planning.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_doc_driven_planning.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_doc_driven_synthesis.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_doc_driven_synthesis.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_doc_driven_tokens.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_doc_driven_tokens.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_doc_driven_verification.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_doc_driven_verification.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_investigation.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_investigation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_planning.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_planning.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_reasoning.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_reasoning.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_runner.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_runner.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_boundary_synthesis.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_boundary_synthesis.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_agent.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_agent.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_discovery.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_discovery.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_extraction.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_extraction.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_extraction_evaluation.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_extraction_evaluation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_finalization.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_finalization.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_observability.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_observability.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_planning.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_planning.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_retrieval.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_retrieval.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_architecture_context_runner.py",
+      "target": "tests/units/agent-server/architecture/test_architecture_context_runner.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "http",
+      "original": "agent-server/tests/test_audit_artifacts_http.py",
+      "target": "tests/units/agent-server/http/test_audit_artifacts_http.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_audit_configuration.py",
+      "target": "tests/units/agent-server/configuration/test_audit_configuration.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_audit_diagnostics.py",
+      "target": "tests/units/agent-server/reporting/test_audit_diagnostics.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_audit_report.py",
+      "target": "tests/units/agent-server/reporting/test_audit_report.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_audit_report_docx.py",
+      "target": "tests/units/agent-server/reporting/test_audit_report_docx.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_audit_report_interpretation.py",
+      "target": "tests/units/agent-server/reporting/test_audit_report_interpretation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_audit_snapshot_reports.py",
+      "target": "tests/units/agent-server/reporting/test_audit_snapshot_reports.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_audits.py",
+      "target": "tests/units/agent-server/reporting/test_audits.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_blackboard_injection.py",
+      "target": "tests/units/agent-server/reporting/test_blackboard_injection.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_blackboard_publication.py",
+      "target": "tests/units/agent-server/reporting/test_blackboard_publication.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_chat_model.py",
+      "target": "tests/units/agent-server/configuration/test_chat_model.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_cli.py",
+      "target": "tests/units/agent-server/configuration/test_cli.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_document_indexing.py",
+      "target": "tests/units/agent-server/project_analysis/test_document_indexing.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_document_indexing_cli.py",
+      "target": "tests/units/agent-server/project_analysis/test_document_indexing_cli.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_execution_error_details.py",
+      "target": "tests/units/agent-server/pipeline/test_execution_error_details.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_execution_events.py",
+      "target": "tests/units/agent-server/pipeline/test_execution_events.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_execution_failures.py",
+      "target": "tests/units/agent-server/pipeline/test_execution_failures.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_diagnostics.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_diagnostics.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_direct.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_direct.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_evaluation.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_evaluation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_finalize.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_finalize.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_investigation.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_investigation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_patch_suite.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_patch_suite.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_recovery.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_recovery.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_runner.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_runner.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_scenarios.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_scenarios.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_finding_resolution_source_ranges.py",
+      "target": "tests/units/agent-server/verification_suite/test_finding_resolution_source_ranges.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy_characterization.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy_characterization.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy_document_references.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy_document_references.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy_exploratory.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy_exploratory.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy_integration.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy_integration.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy_pipeline.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_adequacy_repository_adapter.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_functional_audit_configuration.py",
+      "target": "tests/units/agent-server/configuration/test_functional_audit_configuration.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_functional_quality_audit.py",
+      "target": "tests/units/agent-server/pipeline/test_functional_quality_audit.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_generic_pipeline_service.py",
+      "target": "tests/units/agent-server/pipeline/test_generic_pipeline_service.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_global_provider_quotas.py",
+      "target": "tests/units/agent-server/configuration/test_global_provider_quotas.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_graph_extraction.py",
+      "target": "tests/units/agent-server/project_analysis/test_graph_extraction.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_graphify.py",
+      "target": "tests/units/agent-server/project_analysis/test_graphify.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_graphify_integration.py",
+      "target": "tests/units/agent-server/project_analysis/test_graphify_integration.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_groq_model.py",
+      "target": "tests/units/agent-server/configuration/test_groq_model.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "http",
+      "original": "agent-server/tests/test_http_trace_middleware.py",
+      "target": "tests/units/agent-server/http/test_http_trace_middleware.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_investigation_tracing.py",
+      "target": "tests/units/agent-server/pipeline/test_investigation_tracing.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_invocation_reporting.py",
+      "target": "tests/units/agent-server/reporting/test_invocation_reporting.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_context_input.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_context_input.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_context_propagation.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_context_propagation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_selection.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_selection.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_v2_delegation.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_delegation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_v2_finalization.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_finalization.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_v2_integration.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_integration.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_v2_plan_audit.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_plan_audit.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_v2_runner.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_runner.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_v2_selection_enforcement.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_selection_enforcement.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_maintainability_versions.py",
+      "target": "tests/units/agent-server/pipeline/test_maintainability_versions.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_model_access.py",
+      "target": "tests/units/agent-server/configuration/test_model_access.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_modularity_v2_execution.py",
+      "target": "tests/units/agent-server/pipeline/test_modularity_v2_execution.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_modularity_v2_hierarchy.py",
+      "target": "tests/units/agent-server/pipeline/test_modularity_v2_hierarchy.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_modularity_v2_plan_assessment.py",
+      "target": "tests/units/agent-server/pipeline/test_modularity_v2_plan_assessment.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_node_verification.py",
+      "target": "tests/units/agent-server/configuration/test_node_verification.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "http",
+      "original": "agent-server/tests/test_openapi_contracts.py",
+      "target": "tests/units/agent-server/http/test_openapi_contracts.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_pipeline_ports.py",
+      "target": "tests/units/agent-server/pipeline/test_pipeline_ports.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_process.py",
+      "target": "tests/units/agent-server/configuration/test_process.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_project_analysis_exports.py",
+      "target": "tests/units/agent-server/project_analysis/test_project_analysis_exports.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "architecture",
+      "original": "agent-server/tests/test_project_architecture_definition.py",
+      "target": "tests/units/agent-server/architecture/test_project_architecture_definition.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "security",
+      "original": "agent-server/tests/test_public_error_security.py",
+      "target": "tests/units/agent-server/security/test_public_error_security.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_quality_audit_pipeline.py",
+      "target": "tests/units/agent-server/pipeline/test_quality_audit_pipeline.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "project-analysis",
+      "original": "agent-server/tests/test_repository_structure.py",
+      "target": "tests/units/agent-server/project_analysis/test_repository_structure.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_response_healing.py",
+      "target": "tests/units/agent-server/pipeline/test_response_healing.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "pipeline",
+      "original": "agent-server/tests/test_reusability_v2_coordinator.py",
+      "target": "tests/units/agent-server/pipeline/test_reusability_v2_coordinator.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "security",
+      "original": "agent-server/tests/test_security_audit.py",
+      "target": "tests/units/agent-server/security/test_security_audit.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "security",
+      "original": "agent-server/tests/test_security_scan.py",
+      "target": "tests/units/agent-server/security/test_security_scan.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "security",
+      "original": "agent-server/tests/test_security_verifier.py",
+      "target": "tests/units/agent-server/security/test_security_verifier.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_testability_hierarchy_controllability.py",
+      "target": "tests/units/agent-server/verification_suite/test_testability_hierarchy_controllability.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_testability_hierarchy_isolation.py",
+      "target": "tests/units/agent-server/verification_suite/test_testability_hierarchy_isolation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_token_budget_policy.py",
+      "target": "tests/units/agent-server/configuration/test_token_budget_policy.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "reporting",
+      "original": "agent-server/tests/test_trace_sink.py",
+      "target": "tests/units/agent-server/reporting/test_trace_sink.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_unified_verification_suite.py",
+      "target": "tests/units/agent-server/verification_suite/test_unified_verification_suite.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_usage_callbacks.py",
+      "target": "tests/units/agent-server/configuration/test_usage_callbacks.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_validate_test_isolation.py",
+      "target": "tests/units/agent-server/verification_suite/test_validate_test_isolation.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_verification_classification.py",
+      "target": "tests/units/agent-server/verification_suite/test_verification_classification.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_verification_model_configuration.py",
+      "target": "tests/units/agent-server/verification_suite/test_verification_model_configuration.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_verification_suite_http.py",
+      "target": "tests/units/agent-server/verification_suite/test_verification_suite_http.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_verification_suite_recovery.py",
+      "target": "tests/units/agent-server/verification_suite/test_verification_suite_recovery.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "verification-suite",
+      "original": "agent-server/tests/test_verification_suite_tracing.py",
+      "target": "tests/units/agent-server/verification_suite/test_verification_suite_tracing.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "http",
+      "original": "agent-server/tests/test_web.py",
+      "target": "tests/units/agent-server/http/test_web.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "security",
+      "original": "agent-server/tests/test_web_credentials_without_env_key.py",
+      "target": "tests/units/agent-server/security/test_web_credentials_without_env_key.py",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "configuration",
+      "original": "agent-server/tests/test_workspace_root.py",
+      "target": "tests/units/agent-server/configuration/test_workspace_root.py",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "config",
+      "original": "backend/src/config/cors-origins.test.ts",
+      "target": "tests/units/backend/config/cors-origins.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "config",
+      "original": "backend/src/config/workspace.test.ts",
+      "target": "tests/units/backend/config/workspace.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/agent-server-client/agent-server.client.test.ts",
+      "target": "tests/units/backend/infrastructure/agent-server.client.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/agent-target/direct-input.guard.test.ts",
+      "target": "tests/units/backend/infrastructure/direct-input.guard.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/asyncapi/registerAsyncApi.test.ts",
+      "target": "tests/units/backend/infrastructure/registerAsyncApi.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/github-client/github.client.test.ts",
+      "target": "tests/units/backend/infrastructure/github.client.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/openapi/registerApiSchemas.test.ts",
+      "target": "tests/units/backend/infrastructure/registerApiSchemas.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "security",
+      "original": "backend/src/infrastructure/security/credential-encryption.test.ts",
+      "target": "tests/units/backend/security/credential-encryption.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/task-runner/git.executor.test.ts",
+      "target": "tests/units/backend/infrastructure/git.executor.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/task-runner/service.task-executor.test.ts",
+      "target": "tests/units/backend/infrastructure/service.task-executor.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/task-runner/task-git.test.ts",
+      "target": "tests/units/backend/infrastructure/task-git.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/task-runner/task.runner.test.ts",
+      "target": "tests/units/backend/infrastructure/task.runner.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/infrastructure/task-runner/task.scheduler.test.ts",
+      "target": "tests/units/backend/infrastructure/task.scheduler.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/modules/agent-execution/agent-execution.monitor.test.ts",
+      "target": "tests/units/backend/agent-execution/agent-execution.monitor.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/modules/agent-execution/agent-execution.repository.test.ts",
+      "target": "tests/units/backend/agent-execution/agent-execution.repository.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/modules/agent-execution/agent-monitor-cache.test.ts",
+      "target": "tests/units/backend/agent-execution/agent-monitor-cache.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/modules/agent-execution/audit-cancellation.test.ts",
+      "target": "tests/units/backend/agent-execution/audit-cancellation.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/modules/agent-execution/audit-reconciliation.test.ts",
+      "target": "tests/units/backend/agent-execution/audit-reconciliation.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/modules/agent-execution/invocationReceipt.test.ts",
+      "target": "tests/units/backend/agent-execution/invocationReceipt.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "config",
+      "original": "backend/src/modules/ai-provider/ai-provider.service.test.ts",
+      "target": "tests/units/backend/config/ai-provider.service.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/modules/project/project-git.service.test.ts",
+      "target": "tests/units/backend/project/project-git.service.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/modules/project/project-historical-file.test.ts",
+      "target": "tests/units/backend/project/project-historical-file.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/modules/project/project.controller.test.ts",
+      "target": "tests/units/backend/project/project.controller.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/modules/project/project.service.test.ts",
+      "target": "tests/units/backend/project/project.service.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/audit-issues.test.ts",
+      "target": "tests/units/backend/quality-audit/audit-issues.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/audit-run-configuration.test.ts",
+      "target": "tests/units/backend/quality-audit/audit-run-configuration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/quality-audit-artifacts.test.ts",
+      "target": "tests/units/backend/quality-audit/quality-audit-artifacts.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/quality-audit-evidence.test.ts",
+      "target": "tests/units/backend/quality-audit/quality-audit-evidence.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/quality-audit-file.test.ts",
+      "target": "tests/units/backend/quality-audit/quality-audit-file.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/quality-audit-finding-resolution.test.ts",
+      "target": "tests/units/backend/quality-audit/quality-audit-finding-resolution.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/verification-commits.test.ts",
+      "target": "tests/units/backend/quality-audit/verification-commits.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/modules/quality-audit/verification-suite.test.ts",
+      "target": "tests/units/backend/quality-audit/verification-suite.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "security",
+      "original": "backend/src/modules/security-scan/security-scan.test.ts",
+      "target": "tests/units/backend/security/security-scan.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "task",
+      "original": "backend/src/modules/task/task.controller.test.ts",
+      "target": "tests/units/backend/task/task.controller.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "task",
+      "original": "backend/src/modules/task/task.service.test.ts",
+      "target": "tests/units/backend/task/task.service.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/tests/helpers/responseSerializationAudit.test.ts",
+      "target": "tests/units/backend/infrastructure/responseSerializationAudit.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-listing.unit.test.ts",
+      "target": "tests/units/backend/project/project-listing.unit.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/tests/status.test.ts",
+      "target": "tests/units/backend/infrastructure/status.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/dock.test.tsx",
+      "target": "tests/units/frontend/pages/dock.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/layout.test.tsx",
+      "target": "tests/units/frontend/pages/layout.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/navigation/AppNavigation.test.tsx",
+      "target": "tests/units/frontend/pages/AppNavigation.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/project-navigation.test.tsx",
+      "target": "tests/units/frontend/pages/project-navigation.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/toasts.test.tsx",
+      "target": "tests/units/frontend/pages/toasts.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/useBackendStatus.test.ts",
+      "target": "tests/units/frontend/pages/useBackendStatus.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/llm-management/useAiProviders.test.ts",
+      "target": "tests/units/frontend/features/useAiProviders.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ArchitectureContextCard.test.tsx",
+      "target": "tests/units/frontend/features/ArchitectureContextCard.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditAgentEvidence.test.tsx",
+      "target": "tests/units/frontend/features/AuditAgentEvidence.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditAttributeSummary.test.tsx",
+      "target": "tests/units/frontend/features/AuditAttributeSummary.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditChronologyTab.test.tsx",
+      "target": "tests/units/frontend/features/AuditChronologyTab.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditConfigurationDetails.test.tsx",
+      "target": "tests/units/frontend/features/AuditConfigurationDetails.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditEvidenceBrowser.test.tsx",
+      "target": "tests/units/frontend/features/AuditEvidenceBrowser.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditEvidenceCode.test.tsx",
+      "target": "tests/units/frontend/features/AuditEvidenceCode.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditEvidenceHistory.test.tsx",
+      "target": "tests/units/frontend/features/AuditEvidenceHistory.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditEvidencePreview.test.tsx",
+      "target": "tests/units/frontend/features/AuditEvidencePreview.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditEvidenceSource.test.tsx",
+      "target": "tests/units/frontend/features/AuditEvidenceSource.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditIncidentsTab.test.tsx",
+      "target": "tests/units/frontend/features/AuditIncidentsTab.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditValidationHistory.test.tsx",
+      "target": "tests/units/frontend/features/AuditValidationHistory.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ExecutionEventDescription.test.tsx",
+      "target": "tests/units/frontend/features/ExecutionEventDescription.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/MaintainabilityConfiguration.test.tsx",
+      "target": "tests/units/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/PipelineResult.test.tsx",
+      "target": "tests/units/frontend/features/PipelineResult.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ProjectCard.test.tsx",
+      "target": "tests/units/frontend/features/ProjectCard.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ProjectList.i18n.test.tsx",
+      "target": "tests/units/frontend/features/ProjectList.i18n.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ProjectList.test.tsx",
+      "target": "tests/units/frontend/features/ProjectList.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ProjectRegistrationForm.test.tsx",
+      "target": "tests/units/frontend/features/ProjectRegistrationForm.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ProjectSettingsSection.test.tsx",
+      "target": "tests/units/frontend/features/ProjectSettingsSection.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/QualityAuditEvidenceTab.test.tsx",
+      "target": "tests/units/frontend/features/QualityAuditEvidenceTab.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/QualityAuditFindings.test.tsx",
+      "target": "tests/units/frontend/features/QualityAuditFindings.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/QualityAuditResults.test.tsx",
+      "target": "tests/units/frontend/features/QualityAuditResults.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/QualityAudits.test.tsx",
+      "target": "tests/units/frontend/features/QualityAudits.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ReuseAuditConfiguration.test.tsx",
+      "target": "tests/units/frontend/features/ReuseAuditConfiguration.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/SecurityScanWorkspace.test.tsx",
+      "target": "tests/units/frontend/features/SecurityScanWorkspace.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/StructuralGraph.test.tsx",
+      "target": "tests/units/frontend/features/StructuralGraph.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/VerificationWorkspace.test.tsx",
+      "target": "tests/units/frontend/features/VerificationWorkspace.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/VersionSelector.test.tsx",
+      "target": "tests/units/frontend/features/VersionSelector.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/architectureContextApi.test.ts",
+      "target": "tests/units/frontend/features/architectureContextApi.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/auditEvidenceSymbols.test.ts",
+      "target": "tests/units/frontend/features/auditEvidenceSymbols.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/auditReadiness.test.ts",
+      "target": "tests/units/frontend/features/auditReadiness.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/executionEventsApi.test.ts",
+      "target": "tests/units/frontend/features/executionEventsApi.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/functionalAuditUi.test.ts",
+      "target": "tests/units/frontend/features/functionalAuditUi.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/github.test.ts",
+      "target": "tests/units/frontend/features/github.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/graphAdapter.test.ts",
+      "target": "tests/units/frontend/features/graphAdapter.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/projectPins.test.ts",
+      "target": "tests/units/frontend/features/projectPins.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/projectPipeline.test.ts",
+      "target": "tests/units/frontend/features/projectPipeline.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/qualityAuditApi.test.ts",
+      "target": "tests/units/frontend/features/qualityAuditApi.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/qualityAuditVerification.test.ts",
+      "target": "tests/units/frontend/features/qualityAuditVerification.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/reuseAuditSelection.test.ts",
+      "target": "tests/units/frontend/features/reuseAuditSelection.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/structuralGraphModel.test.ts",
+      "target": "tests/units/frontend/features/structuralGraphModel.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useAnalysis.test.tsx",
+      "target": "tests/units/frontend/features/useAnalysis.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useAnalyzedVersions.test.ts",
+      "target": "tests/units/frontend/features/useAnalyzedVersions.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useArchitectureContext.test.ts",
+      "target": "tests/units/frontend/features/useArchitectureContext.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useArchitectureContextAvailability.test.ts",
+      "target": "tests/units/frontend/features/useArchitectureContextAvailability.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useAuditEvidenceAgents.test.tsx",
+      "target": "tests/units/frontend/features/useAuditEvidenceAgents.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useProjectFile.test.tsx",
+      "target": "tests/units/frontend/features/useProjectFile.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useProjectGraph.test.ts",
+      "target": "tests/units/frontend/features/useProjectGraph.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useProjectPipeline.test.ts",
+      "target": "tests/units/frontend/features/useProjectPipeline.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useProjectTree.test.tsx",
+      "target": "tests/units/frontend/features/useProjectTree.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useProjects.test.ts",
+      "target": "tests/units/frontend/features/useProjects.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/usePublishedAuditEvidence.test.tsx",
+      "target": "tests/units/frontend/features/usePublishedAuditEvidence.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/useRegisterProject.test.tsx",
+      "target": "tests/units/frontend/features/useRegisterProject.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "infrastructure",
+      "original": "frontend/src/infrastructure/http-client/auditCancellation.test.ts",
+      "target": "tests/units/frontend/infrastructure/auditCancellation.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "infrastructure",
+      "original": "frontend/src/infrastructure/http-client/httpClient.test.ts",
+      "target": "tests/units/frontend/infrastructure/httpClient.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "infrastructure",
+      "original": "frontend/src/infrastructure/storage/LocalStorage.test.ts",
+      "target": "tests/units/frontend/infrastructure/LocalStorage.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/help/HelpModal.test.tsx",
+      "target": "tests/units/frontend/pages/HelpModal.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/help/HelpPage.test.tsx",
+      "target": "tests/units/frontend/pages/HelpPage.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/home/HomePage.i18n.test.tsx",
+      "target": "tests/units/frontend/pages/HomePage.i18n.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/home/HomePage.test.tsx",
+      "target": "tests/units/frontend/pages/HomePage.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/project/ProjectAuditSummary.test.tsx",
+      "target": "tests/units/frontend/pages/ProjectAuditSummary.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/project/ProjectDetailPage.i18n.test.tsx",
+      "target": "tests/units/frontend/pages/ProjectDetailPage.i18n.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/project/ProjectDetailPage.test.tsx",
+      "target": "tests/units/frontend/pages/ProjectDetailPage.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/project/ProjectSidebar.test.tsx",
+      "target": "tests/units/frontend/pages/ProjectSidebar.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentAccessVerification.test.tsx",
+      "target": "tests/units/frontend/pages/AgentAccessVerification.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentSettingsCard.test.tsx",
+      "target": "tests/units/frontend/pages/AgentSettingsCard.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentSettingsDrawer.test.tsx",
+      "target": "tests/units/frontend/pages/AgentSettingsDrawer.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentsSettings.test.tsx",
+      "target": "tests/units/frontend/pages/AgentsSettings.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AuditSettingsDrawer.test.tsx",
+      "target": "tests/units/frontend/pages/AuditSettingsDrawer.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/CredentialListItem.test.tsx",
+      "target": "tests/units/frontend/pages/CredentialListItem.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/LanguageSelector.test.tsx",
+      "target": "tests/units/frontend/pages/LanguageSelector.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/ModelListItem.test.tsx",
+      "target": "tests/units/frontend/pages/ModelListItem.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/SettingsPage.test.tsx",
+      "target": "tests/units/frontend/pages/SettingsPage.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/test-controls/DrawerExamples.test.tsx",
+      "target": "tests/units/frontend/pages/DrawerExamples.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/test/TestPages.i18n.test.tsx",
+      "target": "tests/units/frontend/pages/TestPages.i18n.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "agent-monitor",
+      "original": "frontend/src/shared/agent-monitor/AgentTokenUsage.test.tsx",
+      "target": "tests/units/frontend/agent-monitor/AgentTokenUsage.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "agent-monitor",
+      "original": "frontend/src/shared/agent-monitor/agentMonitor.test.tsx",
+      "target": "tests/units/frontend/agent-monitor/agentMonitor.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "agent-monitor",
+      "original": "frontend/src/shared/agent-monitor/mergeExecution.test.ts",
+      "target": "tests/units/frontend/agent-monitor/mergeExecution.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AgentHierarchy.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AgentHierarchy.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditActions.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AuditActions.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditEvidenceNavigation.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AuditEvidenceNavigation.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditMonitorIssues.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditStatusDisclosure.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AuditStatusDisclosure.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditStatusDrawer.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AuditStatusDrawer.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditStatusView.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/AuditStatusView.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/CompactAgentCards.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/CompactAgentCards.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/ExecutionError.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/ExecutionError.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/LiveAuditMonitor.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/LiveAuditMonitor.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/PublicErrorSecurity.test.tsx",
+      "target": "tests/units/frontend/audit-monitor/PublicErrorSecurity.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/executionAudits.test.ts",
+      "target": "tests/units/frontend/audit-monitor/executionAudits.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/useExpansion.test.ts",
+      "target": "tests/units/frontend/audit-monitor/useExpansion.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/shared/execution-explorer/ExecutionExplorerModal.test.tsx",
+      "target": "tests/units/frontend/features/ExecutionExplorerModal.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "i18n",
+      "original": "frontend/src/shared/i18n/format.test.ts",
+      "target": "tests/units/frontend/i18n/format.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "i18n",
+      "original": "frontend/src/shared/i18n/i18n.providers.test.tsx",
+      "target": "tests/units/frontend/i18n/i18n.providers.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "i18n",
+      "original": "frontend/src/shared/i18n/i18n.test.ts",
+      "target": "tests/units/frontend/i18n/i18n.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "i18n",
+      "original": "frontend/src/shared/i18n/language.test.ts",
+      "target": "tests/units/frontend/i18n/language.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/styles/contrast.test.ts",
+      "target": "tests/units/frontend/ui-kit/contrast.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "task-manager",
+      "original": "frontend/src/shared/task-manager/TaskMenu.test.tsx",
+      "target": "tests/units/frontend/task-manager/TaskMenu.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "task-manager",
+      "original": "frontend/src/shared/task-manager/taskVisibility.test.ts",
+      "target": "tests/units/frontend/task-manager/taskVisibility.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "task-manager",
+      "original": "frontend/src/shared/task-manager/useTasks.test.ts",
+      "target": "tests/units/frontend/task-manager/useTasks.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Accordion.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Accordion.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Badge.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Badge.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Button.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Button.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/CodeExplanations.test.tsx",
+      "target": "tests/units/frontend/ui-kit/CodeExplanations.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/CodeViewer.scroll.test.tsx",
+      "target": "tests/units/frontend/ui-kit/CodeViewer.scroll.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/CodeViewer.test.tsx",
+      "target": "tests/units/frontend/ui-kit/CodeViewer.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Controls.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Controls.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/DirectoryTree.test.tsx",
+      "target": "tests/units/frontend/ui-kit/DirectoryTree.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Drawer.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Drawer.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/DropdownLinks.test.tsx",
+      "target": "tests/units/frontend/ui-kit/DropdownLinks.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/DropdownMenu.test.tsx",
+      "target": "tests/units/frontend/ui-kit/DropdownMenu.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/FilterTabs.test.tsx",
+      "target": "tests/units/frontend/ui-kit/FilterTabs.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/FormControls.test.tsx",
+      "target": "tests/units/frontend/ui-kit/FormControls.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/IconButton.test.tsx",
+      "target": "tests/units/frontend/ui-kit/IconButton.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/ItemList.test.tsx",
+      "target": "tests/units/frontend/ui-kit/ItemList.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/ItemSearcher.test.tsx",
+      "target": "tests/units/frontend/ui-kit/ItemSearcher.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/ItemSelector.test.tsx",
+      "target": "tests/units/frontend/ui-kit/ItemSelector.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/MermaidDiagram.test.tsx",
+      "target": "tests/units/frontend/ui-kit/MermaidDiagram.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Modal.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Modal.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Pagination.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Pagination.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Sidebar.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Sidebar.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/SplitView.test.tsx",
+      "target": "tests/units/frontend/ui-kit/SplitView.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Surface.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Surface.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/TextInput.test.tsx",
+      "target": "tests/units/frontend/ui-kit/TextInput.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Toast.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Toast.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/Tooltip.test.tsx",
+      "target": "tests/units/frontend/ui-kit/Tooltip.test.tsx",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/codeViewer.test.ts",
+      "target": "tests/units/frontend/ui-kit/codeViewer.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/directoryTree.test.ts",
+      "target": "tests/units/frontend/ui-kit/directoryTree.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "ui-kit",
+      "original": "frontend/src/shared/ui-kit/useAsyncAction.test.ts",
+      "target": "tests/units/frontend/ui-kit/useAsyncAction.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "agent-server",
+      "category": "conftest",
+      "original": "agent-server/tests/conftest.py",
+      "target": "tests/units/agent-server/conftest.py",
+      "rewritten": true
+    }
+  ]
+}
