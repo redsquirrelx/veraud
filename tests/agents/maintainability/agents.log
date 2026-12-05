@@ -1,0 +1,74 @@
+[2026-12-05T16:17:20.419Z] RUN agents
+  cwd: C:\Users\Duck\Desktop\Taller\veraud
+  command: uv run --directory agent-server python -m pytest ../tests/agents/maintainability/cases -v --tb=short --durations=10 --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\agents\maintainability\agents.junit.xml
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Duck\Desktop\Taller\veraud\agent-server\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Duck\Desktop\Taller\veraud
+plugins: anyio-4.15.1, langsmith-0.14.8
+collecting ... collected 47 items
+
+..\tests\agents\maintainability\cases\test_abstraction.py::test_abstraction_builds_its_cognitive_graph PASSED [  2%]
+..\tests\agents\maintainability\cases\test_abstraction.py::test_abstraction_owns_its_prompt_package PASSED [  4%]
+..\tests\agents\maintainability\cases\test_abstraction.py::test_abstraction_returns_no_finding_for_empty_candidate_menu PASSED [  6%]
+..\tests\agents\maintainability\cases\test_abstraction.py::test_manager_executes_the_abstraction_branch PASSED [  8%]
+..\tests\agents\maintainability\cases\test_architecture_boundary.py::test_architecture_boundary_builds_its_cognitive_graph PASSED [ 10%]
+..\tests\agents\maintainability\cases\test_architecture_boundary.py::test_architecture_boundary_owns_its_prompt_package PASSED [ 12%]
+..\tests\agents\maintainability\cases\test_architecture_boundary.py::test_architecture_boundary_returns_no_finding_for_empty_candidate_menu PASSED [ 14%]
+..\tests\agents\maintainability\cases\test_manager.py::test_full_v2_hierarchy_is_repeatable_with_one_scripted_transcript PASSED [ 17%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_rejects_unregistered_coordinator PASSED [ 19%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_without_selection_delegates_to_registered_coordinators PASSED [ 21%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_keeps_findings_grounded_in_repository_snapshot PASSED [ 23%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_runs_keep_different_investigator_selections_isolated PASSED [ 25%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_executes_real_v2_cognitive_hierarchy_with_tools PASSED [ 27%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_executes_all_three_coordinators_and_six_investigators PASSED [ 29%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_uses_its_own_langgraph PASSED [ 31%]
+..\tests\agents\maintainability\cases\test_manager.py::test_manager_owns_its_prompt_package PASSED [ 34%]
+..\tests\agents\maintainability\cases\test_modularity.py::test_modularity_uses_its_own_langgraph PASSED [ 36%]
+..\tests\agents\maintainability\cases\test_modularity.py::test_modularity_owns_its_prompt_package PASSED [ 38%]
+..\tests\agents\maintainability\cases\test_modularity.py::test_modularity_selection_dispatches_only_architecture_boundary PASSED [ 40%]
+..\tests\agents\maintainability\cases\test_modularity.py::test_modularity_rejects_unregistered_investigator PASSED [ 42%]
+..\tests\agents\maintainability\cases\test_modularity.py::test_modularity_executes_both_registered_investigator_branches PASSED [ 44%]
+..\tests\agents\maintainability\cases\test_prompt_catalog.py::test_each_v2_participant_uses_a_distinct_prompt_directory PASSED [ 46%]
+..\tests\agents\maintainability\cases\test_responsibility.py::test_responsibility_builds_its_cognitive_graph PASSED [ 48%]
+..\tests\agents\maintainability\cases\test_responsibility.py::test_responsibility_owns_its_prompt_package PASSED [ 51%]
+..\tests\agents\maintainability\cases\test_responsibility.py::test_responsibility_returns_no_finding_for_empty_candidate_menu PASSED [ 53%]
+..\tests\agents\maintainability\cases\test_responsibility.py::test_manager_dispatches_the_responsibility_branch PASSED [ 55%]
+..\tests\agents\maintainability\cases\test_reusability.py::test_reusability_uses_its_own_langgraph PASSED [ 57%]
+..\tests\agents\maintainability\cases\test_reusability.py::test_reusability_owns_its_prompt_package PASSED [ 59%]
+..\tests\agents\maintainability\cases\test_reusability.py::test_reusability_rejects_unregistered_investigator PASSED [ 61%]
+..\tests\agents\maintainability\cases\test_reusability.py::test_reusability_executes_both_registered_investigator_branches PASSED [ 63%]
+..\tests\agents\maintainability\cases\test_reuse_parametrization.py::test_reuse_parametrization_builds_its_cognitive_graph PASSED [ 65%]
+..\tests\agents\maintainability\cases\test_reuse_parametrization.py::test_reuse_parametrization_owns_its_prompt_package PASSED [ 68%]
+..\tests\agents\maintainability\cases\test_reuse_parametrization.py::test_reuse_parametrization_returns_no_finding_for_empty_candidate_menu PASSED [ 70%]
+..\tests\agents\maintainability\cases\test_reuse_parametrization.py::test_manager_executes_the_reuse_parametrization_branch PASSED [ 72%]
+..\tests\agents\maintainability\cases\test_test_controllability.py::test_test_controllability_builds_its_cognitive_graph PASSED [ 74%]
+..\tests\agents\maintainability\cases\test_test_controllability.py::test_test_controllability_owns_its_prompt_package PASSED [ 76%]
+..\tests\agents\maintainability\cases\test_test_controllability.py::test_test_controllability_returns_no_finding_for_empty_candidate_menu PASSED [ 78%]
+..\tests\agents\maintainability\cases\test_test_controllability.py::test_manager_executes_the_test_controllability_branch PASSED [ 80%]
+..\tests\agents\maintainability\cases\test_test_isolation.py::test_test_isolation_builds_its_cognitive_graph PASSED [ 82%]
+..\tests\agents\maintainability\cases\test_test_isolation.py::test_test_isolation_owns_its_prompt_package PASSED [ 85%]
+..\tests\agents\maintainability\cases\test_test_isolation.py::test_test_isolation_returns_no_finding_for_empty_candidate_menu PASSED [ 87%]
+..\tests\agents\maintainability\cases\test_test_isolation.py::test_manager_executes_the_test_isolation_branch PASSED [ 89%]
+..\tests\agents\maintainability\cases\test_testability.py::test_testability_uses_its_own_langgraph PASSED [ 91%]
+..\tests\agents\maintainability\cases\test_testability.py::test_testability_owns_its_prompt_package PASSED [ 93%]
+..\tests\agents\maintainability\cases\test_testability.py::test_testability_selection_dispatches_only_test_isolation PASSED [ 95%]
+..\tests\agents\maintainability\cases\test_testability.py::test_testability_rejects_unregistered_investigator PASSED [ 97%]
+..\tests\agents\maintainability\cases\test_testability.py::test_testability_executes_both_registered_investigator_branches PASSED [100%]
+
+- generated xml file: C:\Users\Duck\Desktop\Taller\veraud\tests\agents\maintainability\agents.junit.xml -
+============================ slowest 10 durations =============================
+1.27s call     tests/agents/maintainability/cases/test_manager.py::test_manager_without_selection_delegates_to_registered_coordinators
+1.23s call     tests/agents/maintainability/cases/test_manager.py::test_manager_executes_all_three_coordinators_and_six_investigators
+0.92s call     tests/agents/maintainability/cases/test_abstraction.py::test_manager_executes_the_abstraction_branch
+0.84s call     tests/agents/maintainability/cases/test_manager.py::test_full_v2_hierarchy_is_repeatable_with_one_scripted_transcript
+0.64s call     tests/agents/maintainability/cases/test_manager.py::test_manager_runs_keep_different_investigator_selections_isolated
+0.63s call     tests/agents/maintainability/cases/test_reusability.py::test_reusability_executes_both_registered_investigator_branches
+0.57s call     tests/agents/maintainability/cases/test_modularity.py::test_modularity_executes_both_registered_investigator_branches
+0.57s call     tests/agents/maintainability/cases/test_manager.py::test_manager_keeps_findings_grounded_in_repository_snapshot
+0.51s call     tests/agents/maintainability/cases/test_testability.py::test_testability_executes_both_registered_investigator_branches
+0.50s call     tests/agents/maintainability/cases/test_reuse_parametrization.py::test_manager_executes_the_reuse_parametrization_branch
+============================= 47 passed in 14.43s =============================
+
+[2026-12-05T16:17:36.493Z] EXIT agents | code=0 | duration=16074ms

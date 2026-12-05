@@ -1,0 +1,393 @@
+{
+  "app": "agents",
+  "generatedAt": "2026-12-05T16:17:36.498Z",
+  "command": "uv run --directory agent-server python -m pytest ../tests/agents/maintainability/cases -v --tb=short --durations=10",
+  "exitCode": 0,
+  "durationMs": 16076,
+  "log": "tests/agents/maintainability/agents.log",
+  "raw": "tests/agents/maintainability/agents.junit.xml",
+  "summary": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "test_abstraction::test_abstraction_builds_its_cognitive_graph",
+      "file": "tests/agents/maintainability/cases/test_abstraction.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 84,
+      "category": "abstraction"
+    },
+    {
+      "name": "test_abstraction::test_abstraction_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_abstraction.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 4,
+      "category": "abstraction"
+    },
+    {
+      "name": "test_abstraction::test_abstraction_returns_no_finding_for_empty_candidate_menu",
+      "file": "tests/agents/maintainability/cases/test_abstraction.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 284,
+      "category": "abstraction"
+    },
+    {
+      "name": "test_abstraction::test_manager_executes_the_abstraction_branch",
+      "file": "tests/agents/maintainability/cases/test_abstraction.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 924,
+      "category": "abstraction"
+    },
+    {
+      "name": "test_architecture_boundary::test_architecture_boundary_builds_its_cognitive_graph",
+      "file": "tests/agents/maintainability/cases/test_architecture_boundary.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 20,
+      "category": "architecture-boundary"
+    },
+    {
+      "name": "test_architecture_boundary::test_architecture_boundary_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_architecture_boundary.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 3,
+      "category": "architecture-boundary"
+    },
+    {
+      "name": "test_architecture_boundary::test_architecture_boundary_returns_no_finding_for_empty_candidate_menu",
+      "file": "tests/agents/maintainability/cases/test_architecture_boundary.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 237,
+      "category": "architecture-boundary"
+    },
+    {
+      "name": "test_manager::test_full_v2_hierarchy_is_repeatable_with_one_scripted_transcript",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 848,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_rejects_unregistered_coordinator",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 261,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_without_selection_delegates_to_registered_coordinators",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 1277,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_keeps_findings_grounded_in_repository_snapshot",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 568,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_runs_keep_different_investigator_selections_isolated",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 642,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_executes_real_v2_cognitive_hierarchy_with_tools",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 463,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_executes_all_three_coordinators_and_six_investigators",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 1238,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_uses_its_own_langgraph",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 21,
+      "category": "manager"
+    },
+    {
+      "name": "test_manager::test_manager_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_manager.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 4,
+      "category": "manager"
+    },
+    {
+      "name": "test_modularity::test_modularity_uses_its_own_langgraph",
+      "file": "tests/agents/maintainability/cases/test_modularity.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 10,
+      "category": "modularity-coordinator"
+    },
+    {
+      "name": "test_modularity::test_modularity_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_modularity.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 5,
+      "category": "modularity-coordinator"
+    },
+    {
+      "name": "test_modularity::test_modularity_selection_dispatches_only_architecture_boundary",
+      "file": "tests/agents/maintainability/cases/test_modularity.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 484,
+      "category": "modularity-coordinator"
+    },
+    {
+      "name": "test_modularity::test_modularity_rejects_unregistered_investigator",
+      "file": "tests/agents/maintainability/cases/test_modularity.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 286,
+      "category": "modularity-coordinator"
+    },
+    {
+      "name": "test_modularity::test_modularity_executes_both_registered_investigator_branches",
+      "file": "tests/agents/maintainability/cases/test_modularity.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 573,
+      "category": "modularity-coordinator"
+    },
+    {
+      "name": "test_prompt_catalog::test_each_v2_participant_uses_a_distinct_prompt_directory",
+      "file": "tests/agents/maintainability/cases/test_prompt_catalog.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 3,
+      "category": "shared-contracts"
+    },
+    {
+      "name": "test_responsibility::test_responsibility_builds_its_cognitive_graph",
+      "file": "tests/agents/maintainability/cases/test_responsibility.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 15,
+      "category": "responsibility"
+    },
+    {
+      "name": "test_responsibility::test_responsibility_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_responsibility.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 3,
+      "category": "responsibility"
+    },
+    {
+      "name": "test_responsibility::test_responsibility_returns_no_finding_for_empty_candidate_menu",
+      "file": "tests/agents/maintainability/cases/test_responsibility.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 254,
+      "category": "responsibility"
+    },
+    {
+      "name": "test_responsibility::test_manager_dispatches_the_responsibility_branch",
+      "file": "tests/agents/maintainability/cases/test_responsibility.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 405,
+      "category": "responsibility"
+    },
+    {
+      "name": "test_reusability::test_reusability_uses_its_own_langgraph",
+      "file": "tests/agents/maintainability/cases/test_reusability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 25,
+      "category": "reusability-coordinator"
+    },
+    {
+      "name": "test_reusability::test_reusability_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_reusability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 3,
+      "category": "reusability-coordinator"
+    },
+    {
+      "name": "test_reusability::test_reusability_rejects_unregistered_investigator",
+      "file": "tests/agents/maintainability/cases/test_reusability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 291,
+      "category": "reusability-coordinator"
+    },
+    {
+      "name": "test_reusability::test_reusability_executes_both_registered_investigator_branches",
+      "file": "tests/agents/maintainability/cases/test_reusability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 633,
+      "category": "reusability-coordinator"
+    },
+    {
+      "name": "test_reuse_parametrization::test_reuse_parametrization_builds_its_cognitive_graph",
+      "file": "tests/agents/maintainability/cases/test_reuse_parametrization.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 15,
+      "category": "reuse-parametrization"
+    },
+    {
+      "name": "test_reuse_parametrization::test_reuse_parametrization_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_reuse_parametrization.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 3,
+      "category": "reuse-parametrization"
+    },
+    {
+      "name": "test_reuse_parametrization::test_reuse_parametrization_returns_no_finding_for_empty_candidate_menu",
+      "file": "tests/agents/maintainability/cases/test_reuse_parametrization.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 309,
+      "category": "reuse-parametrization"
+    },
+    {
+      "name": "test_reuse_parametrization::test_manager_executes_the_reuse_parametrization_branch",
+      "file": "tests/agents/maintainability/cases/test_reuse_parametrization.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 500,
+      "category": "reuse-parametrization"
+    },
+    {
+      "name": "test_test_controllability::test_test_controllability_builds_its_cognitive_graph",
+      "file": "tests/agents/maintainability/cases/test_test_controllability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 13,
+      "category": "test-controllability"
+    },
+    {
+      "name": "test_test_controllability::test_test_controllability_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_test_controllability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 4,
+      "category": "test-controllability"
+    },
+    {
+      "name": "test_test_controllability::test_test_controllability_returns_no_finding_for_empty_candidate_menu",
+      "file": "tests/agents/maintainability/cases/test_test_controllability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 239,
+      "category": "test-controllability"
+    },
+    {
+      "name": "test_test_controllability::test_manager_executes_the_test_controllability_branch",
+      "file": "tests/agents/maintainability/cases/test_test_controllability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 423,
+      "category": "test-controllability"
+    },
+    {
+      "name": "test_test_isolation::test_test_isolation_builds_its_cognitive_graph",
+      "file": "tests/agents/maintainability/cases/test_test_isolation.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 14,
+      "category": "test-isolation"
+    },
+    {
+      "name": "test_test_isolation::test_test_isolation_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_test_isolation.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 3,
+      "category": "test-isolation"
+    },
+    {
+      "name": "test_test_isolation::test_test_isolation_returns_no_finding_for_empty_candidate_menu",
+      "file": "tests/agents/maintainability/cases/test_test_isolation.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 248,
+      "category": "test-isolation"
+    },
+    {
+      "name": "test_test_isolation::test_manager_executes_the_test_isolation_branch",
+      "file": "tests/agents/maintainability/cases/test_test_isolation.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 399,
+      "category": "test-isolation"
+    },
+    {
+      "name": "test_testability::test_testability_uses_its_own_langgraph",
+      "file": "tests/agents/maintainability/cases/test_testability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 22,
+      "category": "testability-coordinator"
+    },
+    {
+      "name": "test_testability::test_testability_owns_its_prompt_package",
+      "file": "tests/agents/maintainability/cases/test_testability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 4,
+      "category": "testability-coordinator"
+    },
+    {
+      "name": "test_testability::test_testability_selection_dispatches_only_test_isolation",
+      "file": "tests/agents/maintainability/cases/test_testability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 402,
+      "category": "testability-coordinator"
+    },
+    {
+      "name": "test_testability::test_testability_rejects_unregistered_investigator",
+      "file": "tests/agents/maintainability/cases/test_testability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 286,
+      "category": "testability-coordinator"
+    },
+    {
+      "name": "test_testability::test_testability_executes_both_registered_investigator_branches",
+      "file": "tests/agents/maintainability/cases/test_testability.py",
+      "status": "passed",
+      "error": null,
+      "durationMs": 512,
+      "category": "testability-coordinator"
+    }
+  ]
+}

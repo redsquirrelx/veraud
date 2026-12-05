@@ -1,0 +1,15 @@
+{
+  "files": [
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_manager.py", "target": "tests/agents/maintainability/cases/test_manager.py", "category": "manager"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_modularity.py", "target": "tests/agents/maintainability/cases/test_modularity.py", "category": "modularity-coordinator"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_reusability.py", "target": "tests/agents/maintainability/cases/test_reusability.py", "category": "reusability-coordinator"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_testability.py", "target": "tests/agents/maintainability/cases/test_testability.py", "category": "testability-coordinator"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_architecture_boundary.py", "target": "tests/agents/maintainability/cases/test_architecture_boundary.py", "category": "architecture-boundary"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_responsibility.py", "target": "tests/agents/maintainability/cases/test_responsibility.py", "category": "responsibility"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_abstraction.py", "target": "tests/agents/maintainability/cases/test_abstraction.py", "category": "abstraction"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_reuse_parametrization.py", "target": "tests/agents/maintainability/cases/test_reuse_parametrization.py", "category": "reuse-parametrization"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_test_isolation.py", "target": "tests/agents/maintainability/cases/test_test_isolation.py", "category": "test-isolation"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_test_controllability.py", "target": "tests/agents/maintainability/cases/test_test_controllability.py", "category": "test-controllability"},
+    {"app": "agents", "original": "tests/agents/maintainability/cases/test_prompt_catalog.py", "target": "tests/agents/maintainability/cases/test_prompt_catalog.py", "category": "shared-contracts"}
+  ]
+}
