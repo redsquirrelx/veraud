@@ -1,6 +1,6 @@
-# Manual de despliegue de Veraud
+# Manual de despliegue e instalación reproducible de Veraud
 
-Este manual describe cómo preparar, ejecutar, verificar y operar Veraud en un equipo Windows. Distingue entre el entorno de desarrollo, la demo local con perfil de producción y una exposición mediante Caddy.
+Este manual describe cómo preparar Veraud de forma repetible, ejecutarlo, verificarlo y operarlo en un equipo Windows. Distingue entre el entorno de desarrollo, la demo local con perfil de producción y una exposición mediante Caddy.
 
 > **Alcance:** el repositorio soporta desarrollo local, demo local con build de producción y proxy inverso opcional con Caddy. No incluye Docker, systemd, servicio de Windows, TLS automático, alta disponibilidad ni un proceso de release publicado.
 
@@ -35,18 +35,37 @@ La base de datos es SQLite y las copias de trabajo de los repositorios se guarda
 - Acceso a red la primera vez que se descargan dependencias.
 - Espacio suficiente para checkouts, base de datos, artefactos y logs.
 
-Versiones fijadas por el repositorio:
+## 4. Reproducibilidad y fuentes de verdad
 
-| Archivo | Qué fija |
+### 4.1 Qué se puede reproducir
+
+| Se puede reproducir | No se puede reproducir de forma estricta |
 | --- | --- |
-| `.nvmrc` | Node `26`. |
-| `agent-server/pyproject.toml` | Python `>=3.13`. |
-| `agent-server/uv.lock` | Dependencias Python exactas. |
-| `backend/pnpm-lock.yaml` | Dependencias del backend. |
-| `frontend/pnpm-lock.yaml` | Dependencias del frontend. |
-| `e2e/pnpm-lock.yaml` | Dependencias de Playwright y del generador de manuales. |
+| Versión de Node y Python. | Salidas de modelos reales: pueden variar entre ejecuciones. |
+| Árbol de dependencias (lockfiles). | Repositorios GitHub remotos si no se fija un commit. |
+| Esquema y migraciones de la base de datos. | Cambios no confirmados en el código analizado. |
+| Puertos y variables de entorno. | Resultados de pruebas *live* que acceden a red o a modelos. |
+| Fixtures aislados de E2E (commits y fechas fijos). | — |
 
-## 4. Preparación del entorno
+Las comprobaciones documentadas aquí no ejecutan modelos reales. Las credenciales de modelo se registran desde la interfaz, en *Configuración → Modelos y credenciales*, y se envían en cada ejecución; `LLM_API_KEY` en `.env` solo es necesaria para runners standalone del agent-server. Los resultados que dependen de modelos no son deterministas.
+
+### 4.2 Fuentes de verdad
+
+| Archivo | Qué fija | Observación |
+| --- | --- | --- |
+| `.nvmrc` | Node `26` | `fnm install` lo lee desde la raíz. |
+| `agent-server/pyproject.toml` | Python `>=3.13` | Requisito del agent-server. |
+| `agent-server/uv.lock` | Versiones exactas de Python y dependencias | Usar `uv sync --locked`. |
+| `backend/pnpm-lock.yaml` | Dependencias del backend | Usar `pnpm install --frozen-lockfile`. |
+| `frontend/pnpm-lock.yaml` | Dependencias del frontend | Igual. |
+| `e2e/pnpm-lock.yaml` | Dependencias de Playwright y del generador de manuales | El script de entorno las instala con lockfile estricto. |
+| `backend/package.json`, `frontend/package.json`, `e2e/package.json` | Versión de pnpm | `packageManager: pnpm@12.6.0`, reflejado en los lockfiles. |
+| `.env.template` | Plantilla de configuración | Incluye lo necesario para la web; `LLM_API_KEY` y `VITE_*` quedan comentadas. |
+| `backend/prisma/` | Esquema y migraciones | `prisma generate` + `prisma migrate dev`. |
+
+La preparación documentada no tiene brechas pendientes conocidas. Las limitaciones del despliegue se recogen en la sección 16.
+
+## 5. Preparación del entorno
 
 Desde la raíz del repositorio:
 
@@ -72,7 +91,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_env.ps1 -Ci
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_env.ps1 -SkipE2E
 ```
 
-## 5. Configuración
+La plantilla ya incluye los valores necesarios para la aplicación web, entre ellos `HOST=http://localhost`. `LLM_API_KEY` aparece comentada: es opcional para la web, donde la credencial se registra en *Configuración → Modelos y credenciales*. Solo descoméntala para runners standalone del agent-server.
+
+> Nunca confirmes `.env` ni una clave real en el repositorio.
+
+## 6. Configuración
 
 `.env` se lee desde la raíz. La plantilla `.env.template` contiene los valores mínimos.
 
@@ -91,11 +114,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_env.ps1 -Ski
 | `AGENT_SERVER_SMOKE_MODELS` | Solo pruebas | Agent-server | Modelos offline para E2E live. Nunca en producción. |
 | `LANGSMITH_*` | No | Agent-server | Trazas opcionales. |
 
-> **Importante:** `VITE_BACKEND_URL` y `VITE_AGENT_SERVER_URL` se graban durante el build del frontend. Si cambias puertos o usas Caddy, defínelas antes de compilar.
+`VITE_BACKEND_URL` y `VITE_AGENT_SERVER_URL` se leen desde `.env` en la raíz. La plantilla las incluye comentadas con los valores por defecto `http://localhost:7501` y `http://localhost:7502`; `frontend/vite.config.ts` usa `envDir: ".."`.
+
+> **Importante:** las URLs `VITE_*` se graban durante el build del frontend. Si cambias puertos o usas Caddy, defínelas antes de compilar.
 
 > **Nunca** confirmes `.env` ni claves reales en el repositorio.
 
-## 6. Arranque en desarrollo
+## 7. Arranque en desarrollo
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-dev.ps1
@@ -116,7 +141,7 @@ cd ..\frontend
 pnpm run dev
 ```
 
-## 7. Demo local con perfil de producción
+## 8. Demo local con perfil de producción
 
 Prepara el entorno con migraciones de despliegue:
 
@@ -149,7 +174,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-prod.ps1 -Skip
 
 > **Precaución:** `run-prod.ps1` usa el mismo `.env` y la misma base de datos que desarrollo. Haz backup antes de aplicar migraciones. `vite preview` no es un servidor web de producción.
 
-## 8. Exposición con Caddy
+## 9. Exposición con Caddy
 
 El repositorio incluye un `Caddyfile` de ejemplo en el puerto `8080`:
 
@@ -197,7 +222,7 @@ pnpm build
 
 > **Nota:** este `Caddyfile` no configura un dominio ni TLS. Para exposición pública hay que añadir el bloqueo de acceso directo a `7500/7501/7502`, reglas de firewall, TLS y gestión de procesos.
 
-## 9. Base de datos, migraciones y backup
+## 10. Base de datos, migraciones y backup
 
 ### Migraciones
 
@@ -232,9 +257,42 @@ Para una copia consistente de SQLite, usa la copia online de SQLite o detén el 
 1. Detén los servicios.
 2. Restaura la base de datos, el workspace y los artefactos.
 3. Ejecuta `pnpm prisma migrate deploy`.
-4. Arranca y verifica las URLs de la sección 10.
+4. Arranca y verifica las URLs de la sección 12.
 
-## 10. Comprobación del despliegue
+## 11. Pruebas y reproducibilidad
+
+### Catálogo de integración
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\integration-tests.ps1
+```
+
+Ejecuta backend, agent-server y frontend. El propio script declara fallos preexistentes tolerados; hay que leer el resumen final en lugar de esperar una salida completamente verde. `-Full` añade las suites completas, que también tienen fallos conocidos.
+
+### E2E aislado
+
+```powershell
+cd e2e
+pnpm test
+```
+
+Cada ejecución reconstruye `e2e/.appdata/`: base SQLite sembrada desde migraciones, repositorio sintético con ramas `main` y `feature/sample`, y commits con fechas fijas. Los datos quedan confinados en `e2e/.appdata/`. Los servicios se levantan en `7600/7601/7602`.
+
+Las pruebas *live* son opt-in y no son reproducibles:
+
+```powershell
+$env:VERAUD_E2E_LIVE=1
+$env:AGENT_SERVER_SMOKE_MODELS=1   # solo smoke offline
+pnpm test
+```
+
+No habilitar `VERAUD_E2E_LIVE` en CI: accede a GitHub o a rutas de modelos reales.
+
+### Determinismo de artefactos
+
+Los informes Word se generan sin llamadas a modelos: el mismo JSON canónico y la misma versión de presentación producen bytes idénticos. Los resultados de auditoría que dependen de modelos no son deterministas; para comparar, usa los fixtures E2E o el modo smoke.
+
+## 12. Comprobación del despliegue
 
 Con los puertos por defecto:
 
@@ -258,7 +316,7 @@ Checklist mínima:
 - [ ] Existe un backup reciente.
 - [ ] `.env` no está en Git.
 
-## 11. Actualización y rollback
+## 13. Actualización y rollback
 
 Procedimiento recomendado:
 
@@ -269,7 +327,7 @@ Procedimiento recomendado:
 5. Aplica migraciones.
 6. Recompila el frontend.
 7. Arranca los servicios.
-8. Ejecuta la checklist de la sección 10.
+8. Ejecuta la checklist de la sección 12.
 
 Comandos orientativos:
 
@@ -280,7 +338,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-prod.ps1
 
 Rollback: restaura el backup, vuelve a la revisión anterior del código, instala sus dependencias con lockfile y arranca. Si una migración ya modificó la base de datos, el backup es la vía segura; no ejecutes migraciones inversas improvisadas.
 
-## 12. Seguridad operativa
+## 14. Seguridad operativa
 
 - No expongas `7501` ni `7502` directamente a Internet.
 - Usa Caddy o un proxy equivalente como única entrada.
@@ -291,21 +349,21 @@ Rollback: restaura el backup, vuelve a la revisión anterior del código, instal
 - En Windows, las credenciales de proveedor usan cifrado DPAPI; no copies el workspace o los secretos entre usuarios o máquinas sin un plan de migración.
 - Revisa el tamaño de logs, checkouts y artefactos; añade una política de retención.
 
-## 13. Solución de problemas
+## 15. Solución de problemas
 
 | Síntoma | Causa probable | Acción |
 | --- | --- | --- |
-| `fnm use` no cambia Node | Falta integración de shell | Configurar el hook de fnm o ajustar `PATH`. |
+| `fnm use` no cambia `node --version` | Falta integración de shell | Configurar el hook de fnm o ajustar `PATH`. |
 | El backend indica una variable obligatoria ausente | `.env` incompleto | Completar desde `.env.template`. |
 | Un runner standalone falla por falta de clave | `LLM_API_KEY` ausente | Añadirla solo para ese runner; la web no la necesita. |
-| `pnpm install --frozen-lockfile` falla | Lockfile desactualizado | Revisar el diff antes de regenerarlo. |
-| `uv sync --locked` falla | `uv.lock` no coincide | Revisar el cambio de dependencias. |
+| `pnpm install --frozen-lockfile` falla | Lockfile desactualizado | No regenerarlo salvo cambio intencionado; revisar el diff de `package.json`. |
+| `uv sync --locked` falla | `uv.lock` no coincide con `pyproject.toml` | Revisar el cambio de dependencias antes de actualizar el lock. |
 | Prisma no puede ejecutar motores nativos | Builds bloqueados por pnpm | Revisar `backend/pnpm-workspace.yaml` (`allowBuilds`). |
 | Un puerto está ocupado | Servicio previo activo | Detenerlo o cambiar el puerto en `.env`. |
 | El frontend apunta al backend equivocado | `VITE_*` no se definió antes del build | Recompilar con las URLs correctas. |
 | Las pruebas E2E usan datos del entorno real | Se ejecutaron con variables live | Usar `cd e2e && pnpm test` sin `VERAUD_E2E_LIVE`. |
 
-## 14. Limitaciones conocidas
+## 16. Limitaciones conocidas
 
 - No hay un servicio de Windows, unidad systemd ni manifiesto de contenedores.
 - No hay TLS ni autenticación de proxy configurados por defecto.
@@ -314,10 +372,28 @@ Rollback: restaura el backup, vuelve a la revisión anterior del código, instal
 - SQLite y el workspace local implican un único host y una única copia de datos.
 - Las salidas de modelos no son deterministas; los resultados de auditoría pueden variar.
 
-## 15. Referencias
+## 17. Matriz rápida
+
+| Elemento | Valor / comando |
+| --- | --- |
+| Node | `26` (`.nvmrc`) |
+| Python | `3.13` recomendado (`uv python install 3.13`) |
+| pnpm | `12.6.0` (`packageManager`) |
+| Dependencias Python | `uv sync --locked` |
+| Dependencias Node | `pnpm install --frozen-lockfile` |
+| Base de datos | `pnpm prisma generate` + `pnpm prisma migrate dev` |
+| Arranque | `scripts/run-dev.ps1` |
+| Demo local de producción | `scripts/run-prod.ps1` |
+| Integración | `integration-tests.ps1` |
+| E2E | `cd e2e && pnpm test` |
+| Puerto por defecto | `7500` / `7501` / `7502` |
+| Puertos E2E | `7600` / `7601` / `7602` |
+
+## 18. Referencias
 
 - `README.md`
-- `manual/fuentes/instalacion-y-reproducibilidad.md`
+- `TESTING.md`
+- `e2e/README.md`
 - `docs/backend/README.md`
 - `docs/agent-server/README.md`
 - `docs/frontend/project-detail-navigation.md`

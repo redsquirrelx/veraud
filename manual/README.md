@@ -11,7 +11,6 @@ manual/
   fuentes/
     usuario.md
     despliegue.md
-    instalacion-y-reproducibilidad.md
   estilos/
     manual.css
 ```
@@ -21,9 +20,8 @@ manual/
 | Documento | Fuente | PDF |
 | --- | --- | --- |
 | Manual de usuario | `fuentes/usuario.md` | `manual-usuario.pdf` |
-| Manual de despliegue | `fuentes/despliegue.md` | `manual-despliegue.pdf` |
+| Manual de despliegue e instalación reproducible | `fuentes/despliegue.md` | `manual-despliegue.pdf` |
 | Manual completo | ambos | `manual-veraud-completo.pdf` |
-| Instalación reproducible | `fuentes/instalacion-y-reproducibilidad.md` | Se resume en el manual de despliegue |
 | Ayuda en la aplicación | `frontend/src/shared/i18n/locales/{es,en}/help.json` | Integrada en la UI |
 
 Las figuras viven en `frontend/public/manual/` porque también las consume la ayuda embebida del frontend.
