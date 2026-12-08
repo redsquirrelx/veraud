@@ -30,27 +30,54 @@ function listFrom(raw) {
   return raw.replace(/^\[|\]$/g, "").split(",").map((item) => item.trim()).filter(Boolean)
 }
 
+function constraintFrom(raw) {
+  const name = raw.match(/map:\s*"([^"]+)"/)?.[1] ?? ""
+  const fields = listFrom(raw.replace(/,?\s*map:\s*"[^"]*"/, ""))
+  return { fields, name }
+}
+
 function clean(value) {
   return String(value ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim()
 }
 
-function yes(value) {
-  return value ? "Sí" : ""
+function flag(value) {
+  return value ? "Sí" : "No"
+}
+
+function dash(value) {
+  return value ? String(value) : "—"
+}
+
+function membership(single, groups, fieldName) {
+  const composite = groups.filter((group) => group.fields.includes(fieldName))
+  if (single && composite.length) return "Sí, compuesta"
+  if (single) return "Sí"
+  if (composite.length) return "Compuesta"
+  return "No"
+}
+
+function indexMembership(groups, fieldName) {
+  const memberships = groups.filter((group) => group.fields.includes(fieldName))
+  if (memberships.length === 0) return "No"
+  if (memberships.some((group) => group.fields.length > 1)) return "Compuesto"
+  return "Sí"
 }
 
 const source = readFileSync(schemaPath, "utf8")
+const provider = source.match(/datasource\s+\w+\s*\{[\s\S]*?provider\s*=\s*"([^"]+)"/)?.[1] ?? "desconocido"
 const models = []
 const relations = []
 
-for (const match of source.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
-  const [, modelName, body] = match
+for (const match of source.matchAll(/((?:\/\/\/?[^\n]*\r?\n)*)model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
+  const [, modelDocsRaw, modelName, body] = match
   const model = {
     name: modelName,
     table: modelName,
+    note: modelDocsRaw.split(/\r?\n/).map((line) => line.replace(/^\/\/\/?\s?/, "").trim()).filter(Boolean).join(" "),
     fields: [],
-    pkComposite: [],
-    uniqueComposite: [],
-    indexComposite: [],
+    pkGroups: [],
+    uniqueGroups: [],
+    indexGroups: [],
   }
   let docs = []
 
@@ -69,11 +96,11 @@ for (const match of source.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
       if (attribute === "map") {
         model.table = content.replace(/^"|"$/g, "")
       } else if (attribute === "id") {
-        model.pkComposite = listFrom(content)
+        model.pkGroups.push(constraintFrom(content))
       } else if (attribute === "unique") {
-        model.uniqueComposite = listFrom(content)
+        model.uniqueGroups.push(constraintFrom(content))
       } else if (attribute === "index") {
-        model.indexComposite.push(...listFrom(content))
+        model.indexGroups.push(constraintFrom(content))
       }
       docs = []
       continue
@@ -101,8 +128,7 @@ for (const match of source.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
         onDelete: relationRaw?.match(/onDelete:\s*(\w+)/)?.[1] ?? "",
         onUpdate: relationRaw?.match(/onUpdate:\s*(\w+)/)?.[1] ?? "",
       })
-    }
-    else {
+    } else {
       model.fields.push({
         model: modelName,
         name: fieldName,
@@ -110,9 +136,8 @@ for (const match of source.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
         type: `${fieldType}${arraySuffix ?? ""}`,
         nullable: Boolean(nullable),
         default: defaultRaw ?? "",
-        id: /@id\b/.test(attributes),
-        unique: /@unique\b/.test(attributes),
-        index: false,
+        pkSingle: /@id\b/.test(attributes),
+        uniqueSingle: /@unique\b/.test(attributes),
         fk: "",
         note,
       })
@@ -120,12 +145,15 @@ for (const match of source.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
     docs = []
   }
 
-  for (const field of model.fields) {
-    if (model.pkComposite.includes(field.name)) field.id = true
-    if (model.uniqueComposite.includes(field.name)) field.unique = true
-    if (model.indexComposite.includes(field.name)) field.index = true
-  }
   models.push(model)
+}
+
+for (const model of models) {
+  for (const field of model.fields) {
+    field.pk = field.pkSingle ? "Sí" : membership(false, model.pkGroups, field.name)
+    field.unique = membership(field.uniqueSingle, model.uniqueGroups, field.name)
+    field.index = indexMembership(model.indexGroups, field.name)
+  }
 }
 
 for (const relation of relations) {
@@ -142,11 +170,28 @@ for (const relation of relations) {
 models.sort((a, b) => a.table.localeCompare(b.table))
 relations.sort((a, b) => a.model.localeCompare(b.model) || a.field.localeCompare(b.field))
 
+const ownedRelations = relations.filter((relation) => relation.localFields.length > 0)
+const inverseRelations = relations.filter((relation) => relation.localFields.length === 0)
+
+const constraintRows = []
+for (const model of models) {
+  for (const field of model.fields) {
+    if (field.pkSingle) constraintRows.push([model.table, "PK", field.name, "—"])
+    if (field.uniqueSingle) constraintRows.push([model.table, "UNIQUE", field.name, "—"])
+  }
+  for (const group of model.pkGroups) constraintRows.push([model.table, "PK", group.fields.join(", "), dash(group.name)])
+  for (const group of model.uniqueGroups) constraintRows.push([model.table, "UNIQUE", group.fields.join(", "), dash(group.name)])
+  for (const group of model.indexGroups) constraintRows.push([model.table, "INDEX", group.fields.join(", "), dash(group.name)])
+}
+
 const lines = [
   "# Diccionario de datos",
   "",
   "> Generado desde `backend/prisma/schema.prisma` por `scripts/export-data-dictionary.mjs`.",
-  "> La fuente de verdad es el esquema Prisma. `database/data_dictionary.xlsx` se conserva como legado obsoleto.",
+  "> La fuente de verdad es el esquema Prisma. `database/data_dictionary.xlsx` se conserva como legado obsoleto; `database/diagram.dbml` es otra instantánea del esquema.",
+  "> PDF: `docs/data-dictionary.pdf`, generado por `scripts/build-data-dictionary.ps1`.",
+  "",
+  `Motor de base de datos: \`${provider}\` (declarado en \`datasource db\`).`,
   "",
   "Los tipos son los declarados en Prisma. No se incluyen descripciones de negocio que no estén en el esquema.",
   "",
@@ -159,26 +204,47 @@ const lines = [
 for (const model of models) {
   lines.push(`## ${model.table}`, "")
   lines.push(`Modelo Prisma: \`${model.name}\`.`, "")
+  if (model.note) lines.push(`> ${clean(model.note)}`, "")
   lines.push("| Campo | BD | Tipo | Nulo | Default | PK | FK | Único | Índice | Nota |")
   lines.push("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
   for (const field of model.fields) {
     lines.push(
-      `| \`${clean(field.name)}\` | \`${clean(field.db)}\` | ${clean(field.type)} | ${yes(field.nullable)} | ${clean(field.default)} | ${yes(field.id)} | ${field.fk ? `\`${clean(field.fk)}\`` : ""} | ${yes(field.unique)} | ${yes(field.index)} | ${clean(field.note)} |`,
+      `| \`${clean(field.name)}\` | \`${clean(field.db)}\` | ${clean(field.type)} | ${field.nullable ? "Sí" : "No"} | ${dash(clean(field.default))} | ${field.pk} | ${field.fk ? `\`${clean(field.fk)}\`` : "No"} | ${field.unique} | ${field.index} | ${clean(field.note) || "—"} |`,
     )
   }
   lines.push("")
 }
 
+lines.push("## Restricciones e índices", "")
+lines.push("| Tabla | Tipo | Campos | Nombre |")
+lines.push("| --- | --- | --- | --- |")
+for (const row of constraintRows) {
+  lines.push(`| ${row.map(clean).join(" | ")} |`)
+}
+lines.push("")
+
 lines.push("## Relaciones", "")
+lines.push("Solo se listan las relaciones propietarias, es decir, las que declaran `fields` y `references`.")
+lines.push("")
 lines.push("| Origen | Campo local | Destino | Campo destino | Nombre | onDelete | onUpdate |")
 lines.push("| --- | --- | --- | --- | --- | --- | --- |")
-for (const relation of relations) {
+for (const relation of ownedRelations) {
   lines.push(
-    `| ${clean(relation.model)} | ${clean(relation.localFields.join(", ") || "—")} | ${clean(relation.target)} | ${clean(relation.targetFields.join(", ") || "—")} | ${clean(relation.name)} | ${clean(relation.onDelete)} | ${clean(relation.onUpdate)} |`,
+    `| ${clean(relation.model)} | ${clean(relation.localFields.join(", "))} | ${clean(relation.target)} | ${clean(relation.targetFields.join(", ") || "—")} | ${dash(clean(relation.name))} | ${clean(relation.onDelete) || "sin especificar"} | ${clean(relation.onUpdate) || "sin especificar"} |`,
   )
+}
+lines.push("")
+
+lines.push("## Relaciones inversas", "")
+lines.push("Campos de relación sin `fields`/`references`; Prisma los usa para navegar desde el otro lado.")
+lines.push("")
+lines.push("| Modelo | Campo | Modelo destino | Nombre |")
+lines.push("| --- | --- | --- | --- |")
+for (const relation of inverseRelations) {
+  lines.push(`| ${clean(relation.model)} | ${clean(relation.field)} | ${clean(relation.target)} | ${dash(clean(relation.name))} |`)
 }
 lines.push("")
 
 writeFileSync(outputPath, lines.join("\n"), "utf8")
 console.log(`Diccionario generado: ${outputPath}`)
-console.log(`${models.length} tablas, ${models.reduce((total, model) => total + model.fields.length, 0)} columnas, ${relations.length} relaciones.`)
+console.log(`${models.length} tablas, ${models.reduce((total, model) => total + model.fields.length, 0)} columnas, ${ownedRelations.length} relaciones, ${inverseRelations.length} relaciones inversas.`)
