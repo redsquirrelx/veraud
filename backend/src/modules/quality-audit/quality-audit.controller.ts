@@ -10,9 +10,15 @@ import { AnalysisAlreadyRunningError, InvalidGitRequestError, ProjectFileError, 
 import { ArchitectureContextRequiredError, ArchitectureContextUnavailableError, AuditEvidenceUnavailableError, AuditNotFoundError, AuditReportUnavailableError, type QualityAuditService } from "./quality-audit.service.js"
 import { auditReportSections } from "./audit-report-sections.js"
 
-const params = {
+const projectParams = {
   type: "object", required: ["id"], properties: {
     id: { type: "string", pattern: "^[0-9]+$" },
+  },
+} as const
+
+const auditParams = {
+  type: "object", required: ["id", "auditId"], properties: {
+    ...projectParams.properties,
     auditId: { type: "string", pattern: "^[0-9]+$" },
   },
 } as const
@@ -42,7 +48,7 @@ function failure(error: unknown) {
 export function registerQualityAuditRoutes(app: FastifyInstance, service: QualityAuditService) {
   app.get("/api/projects/:id/architecture-context", { schema: {
     tags: ["Projects"], summary: "Check saved architecture context for a project revision",
-    description: "Reports whether a saved architecture context execution exists for the project revision without starting work.", params,
+    description: "Reports whether a saved architecture context execution exists for the project revision without starting work.", params: projectParams,
     querystring: { type: "object", additionalProperties: false, required: ["commitHash"], properties: {
       commitHash: { type: "string", pattern: "^[a-fA-F0-9]{40}$" },
     } },
@@ -56,7 +62,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
   app.get("/api/projects/:id/architecture-context/content", { schema: {
     tags: ["Projects"], summary: "Read saved architecture context content for a project revision",
-    description: "Returns the stored architecture context document for the project revision without running agents.", params,
+    description: "Returns the stored architecture context document for the project revision without running agents.", params: projectParams,
     querystring: { type: "object", additionalProperties: false, required: ["commitHash"], properties: {
       commitHash: { type: "string", pattern: "^[a-fA-F0-9]{40}$" },
     } },
@@ -73,7 +79,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.post("/api/projects/:id/audits/:auditId/cancel", { schema: {
     tags: ["Projects"], summary: "Request cancellation of a project audit",
     description: "Persists an idempotent cancellation request. Pending dispatch is blocked; active runs are cancelled by agent-server. A request alone does not confirm cancellation.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     response: { 202: summary, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
     const { id, auditId } = request.params as { id: string, auditId: string }
@@ -86,7 +92,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.post("/api/projects/:id/audits", { schema: {
     tags: ["Projects"], summary: "Start a quality audit for a project revision",
      description: "Run maintainability, security and functional adequacy independently or together. Maintainability requires a saved usable architecture context for the exact project/commit; the backend injects it automatically and rejects manual request input. Functional adequacy without functional_requirements is exploratory and needs no model. Optional operating patches are validated against agent-server's catalog.",
-    params,
+    params: projectParams,
     body: { type: "object", additionalProperties: false, required: ["branch", "commitHash", "attributes"], properties: {
       branch: branchInput, commitHash: { type: "string", pattern: "^[a-fA-F0-9]{40}$" },
       attributes: { type: "array", minItems: 1, maxItems: 3, uniqueItems: true, items: { type: "string", enum: ["maintainability", "security", "functional_adequacy"] } },
@@ -122,7 +128,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.post("/api/projects/:id/audits/:auditId/finding-resolution", { schema: {
     tags: ["Projects"], summary: "Revalidate the audit findings against the audited revision",
     description: "Starts the standalone finding_resolution agent over the report findings stored for a completed or failed audit. It produces a new FindingResolution execution for the same project version; it is independent of the quality-audit pipeline. Optional findingIds select a subset.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     body: { type: "object", additionalProperties: false, required: ["commitHash"], properties: {
       commitHash: { type: "string", pattern: "^[a-fA-F0-9]{40}$" },
       findingIds: { type: "array", maxItems: 500, uniqueItems: true, items: { type: "string", minLength: 1, maxLength: 256 } },
@@ -137,7 +143,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
 
   app.get("/api/projects/:id/audits", { schema: {
-    tags: ["Projects"], summary: "List persisted quality audits", params,
+    tags: ["Projects"], summary: "List persisted quality audits", params: projectParams,
     description: "Returns lightweight summaries, newest first. Supply limit and offset for a paginated response. Report, configuration and Word artifacts are not materialized in Node.",
     querystring: { type: "object", additionalProperties: false, properties: {
       limit: { type: "integer", minimum: 1, maximum: 100 }, offset: { type: "integer", minimum: 0, maximum: 2147483647 },
@@ -157,7 +163,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.get("/api/projects/:id/audits/:auditId", { schema: {
     tags: ["Projects"], summary: "Read one audit without loading report artifacts or the project history",
     description: "Returns the audit summary and lifecycle state without report artifacts or project history.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     response: { 200: summary, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
     const { id, auditId } = request.params as { id: string, auditId: string }
@@ -168,7 +174,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.get("/api/projects/:id/audits/:auditId/report/sections/:section", { schema: {
     tags: ["Projects"], summary: "Read one stored audit report section without other sections or artifacts",
     description: "Returns a single persisted report section without materializing the remaining sections or artifacts.",
-    params: { type: "object", required: ["id", "auditId", "section"], properties: { ...params.properties,
+    params: { type: "object", required: ["id", "auditId", "section"], properties: { ...auditParams.properties,
       section: { type: "string", enum: auditReportSections } } },
     response: { 200: objectResponse({ section: { type: "string", enum: auditReportSections }, data: {} }), ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -180,7 +186,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.get("/api/projects/:id/audits/:auditId/execution-issues", { schema: {
     tags: ["Projects"], summary: "Read compact audit execution incidents without loading evidence",
     description: "Returns only recorded execution incidents from the project-owned audit, without transferring the evidence inventory or full report annexes.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     response: { 200: objectResponse({ execution_issues: { type: "array", items: { type: "object", additionalProperties: true } } }),
       ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -192,7 +198,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.get("/api/projects/:id/audits/:auditId/evidence", { schema: {
     tags: ["Projects"], summary: "Read currently published audit evidence without running agents or building reports",
     description: "Returns evidence already published for the audit; it never runs agents or builds reports.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     response: { 200: objectResponse({ partial: { type: "boolean" }, available: { type: "boolean" }, data: {} }),
       ...errorResponses([400, 404, 422, 503]) },
   } }, async (request, reply) => {
@@ -205,7 +211,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.post("/api/projects/:id/audits/:auditId/file", { schema: {
     tags: ["Projects"], summary: "Read a text file at the immutable audited commit without changing the checkout",
     description: "Reads a text file at the audited commit without mutating the working checkout.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     body: { type: "object", additionalProperties: false, required: ["path"], properties: {
       path: { type: "string", minLength: 1, maxLength: 1024 },
     } },
@@ -221,7 +227,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.get("/api/projects/:id/audits/:auditId/configuration", { schema: {
     tags: ["Projects"], summary: "Read the immutable audit scope and recorded invocations",
     description: "Returns the immutable audit configuration and its recorded invocation receipts.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     response: { 200: objectResponse({
       configuration: { anyOf: [{ type: "null" }, { type: "object", additionalProperties: true }] },
       invocations: { type: "array", items: objectResponse({ id: { type: "string" }, agentId: { type: "string" }, status: { type: "string" } }) },
@@ -233,7 +239,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
 
   app.get("/api/projects/:id/audits/:auditId/report", { schema: {
-    tags: ["Projects"], summary: "Read the canonical persisted audit report", params: { ...params, required: ["id", "auditId"] },
+    tags: ["Projects"], summary: "Read the canonical persisted audit report", params: auditParams,
     description: "Returns the original SoftwareAuditReport JSON produced from this audit's Blackboard. Available after pipeline completion, including partial evaluations; does not invoke agents.",
     response: { 200: { type: "object", additionalProperties: true }, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -246,7 +252,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
 
   app.get("/api/projects/:id/audits/:auditId/report.docx", { schema: {
-    tags: ["Projects"], summary: "Download the original persisted Word audit report", params: { ...params, required: ["id", "auditId"] },
+    tags: ["Projects"], summary: "Download the original persisted Word audit report", params: auditParams,
     description: "Downloads the same DOCX produced by agent-server's audit report renderer. Stored bytes remain available after agent-server restarts or is offline. The audit ID must belong to this project.",
     response: { 200: { type: "string", format: "binary" }, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -263,7 +269,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   app.get("/api/projects/:id/audits/:auditId/verification-commits", { schema: {
     tags: ["Projects"], summary: "List strict descendants of the audited baseline on its recorded branch",
     description: "Returns the commits that descend from the audited baseline commit on the audited branch, newest first, excluding the baseline itself. Used to pick a target revision for a verification-suite execution; status codes follow the same rules as the other audit routes.",
-    params: { ...params, required: ["id", "auditId"] },
+    params: auditParams,
     querystring: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 100, default: 30 }, offset: { type: "integer", minimum: 0, default: 0 } } },
     response: { 200: { type: "object", additionalProperties: true }, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -274,7 +280,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
 
   app.post("/api/projects/:id/audits/:auditId/verification-suite", { schema: {
-    tags: ["Projects"], summary: "Start a verification-suite build or validation for an audit", params: { ...params, required: ["id", "auditId"] },
+    tags: ["Projects"], summary: "Start a verification-suite build or validation for an audit", params: auditParams,
     description: "Starts the verification pipeline in the background against the audited repository (or runs the already-built portable suite for action=execute against a checkout, optionally a green-control path or a single verification group via 'group'). Returns immediately with status=building; poll the GET route for progress.",
     response: { 202: { type: "object", additionalProperties: true }, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -314,7 +320,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
 
   app.get("/api/projects/:id/audits/:auditId/verification-suite", { schema: {
-    tags: ["Projects"], summary: "Read the verification-suite build state for an audit", params: { ...params, required: ["id", "auditId"] },
+    tags: ["Projects"], summary: "Read the verification-suite build state for an audit", params: auditParams,
     description: "Returns building while work runs, recovering when communication is interrupted and the outcome is uncertain, failed for terminal errors, ready with the matching attempt summary, or not_built when no suite exists. Status reads never regenerate a suite. Pass ?group=<name> to read the state of a grouped execute.",
     response: { 200: { type: "object", additionalProperties: true }, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
@@ -332,7 +338,7 @@ export function registerQualityAuditRoutes(app: FastifyInstance, service: Qualit
   })
 
   app.get("/api/projects/:id/audits/:auditId/verification-suite.zip", { schema: {
-    tags: ["Projects"], summary: "Download the verification-suite ZIP built for an audit", params: { ...params, required: ["id", "auditId"] },
+    tags: ["Projects"], summary: "Download the verification-suite ZIP built for an audit", params: auditParams,
     description: "Downloads the suite ZIP produced by the verification-suite build. Returns 404 when the suite has not been built yet.",
     response: { 200: { type: "string", format: "binary" }, ...errorResponses([400, 404, 422]) },
   } }, async (request, reply) => {
