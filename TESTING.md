@@ -79,7 +79,7 @@ node tests/units/scripts/build-report.mjs
 |---|---|---|
 | backend integration | `node ../tests/units/scripts/run-unit-tests.mjs --only=backend` (from `backend/`) | Fastify inject + SQLite + stubbed agent-server boundary; preexisting failure: `src/tests/project-sync.integration.test.ts` |
 | e2e | `npm --prefix e2e run test` | Playwright, real frontend/backend/agent-server, mocked and `:live` variants |
-| black-box | `npm --prefix tests/black-box test` | Playwright, documented in `tests/GUIA_DOCUMENTACION_CAJA_NEGRA.md` |
+| black-box | `npm --prefix tests/black-box test` | Playwright |
 
 ## Migrating new/remaining unit tests
 

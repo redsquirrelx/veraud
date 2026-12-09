@@ -56,5 +56,3 @@ READMEs por funcionalidad:
 El runner prepara la invocación en `.runtime/` y publica en `results/` al terminar; un fallo de arranque no reemplaza el último informe publicado. Una ejecución completa reemplaza toda la evidencia; una de una sola funcionalidad actualiza solo sus archivos y escribe un PDF parcial.
 
 Los nombres de archivo comparten la funcionalidad y el número de condición, así que la evidencia se puede emparejar sin carpetas anidadas. Las capturas exitosas se toman cuando las animaciones finitas relevantes terminan; los checkpoints preservan estados intermedios significativos. Una captura muestra el estado visible; no demuestra aserciones que la prueba no ejecutó. Revisa logs y trazas antes de compartirlos externamente.
-
-Guía de documentación: [`../GUIA_DOCUMENTACION_CAJA_NEGRA.md`](../GUIA_DOCUMENTACION_CAJA_NEGRA.md).
