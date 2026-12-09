@@ -225,7 +225,7 @@ def test_status_and_list_responses(api):
     client, _, _ = api
     for path, expected in [
         ("/api/status", {"status": "ok", "service": "agent-server"}),
-        ("/api/agents", ["architecture_context", "dummy", "functional_adequacy"]),
+        ("/api/agents", ["architecture_context", "architecture_context_v2", "dummy", "finding_resolution", "functional_adequacy"]),
     ]:
         response = client.get(path)
         assert response.status_code == 200
