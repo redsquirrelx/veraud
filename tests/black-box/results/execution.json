@@ -1,0 +1,216 @@
+{
+  "runId": "2026-12-04T19-30-17-703Z",
+  "command": "pnpm exec playwright test --config playwright.config.ts --retries=0",
+  "startedAt": "2026-12-04T19:30:17.757Z",
+  "finishedAt": "2026-12-04T19:32:37.915Z",
+  "selectedFeature": null,
+  "retries": 0,
+  "exitCode": 0,
+  "environment": {
+    "os": "Windows_NT 10.0.19044",
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v26.12.1",
+    "pnpm": "12.15.0",
+    "playwright": "1.65.1",
+    "browser": "Chromium 159.0.8154.6",
+    "browserProject": "Desktop Chrome (Playwright Chromium)",
+    "physicalDevice": "No physical device was verified; automated Chromium ran on this host."
+  },
+  "featureRuns": {
+    "architecture-context": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 1,
+      "artifacts": {
+        "screenshots": [
+          "architecture-context-01-final-state.png"
+        ],
+        "logs": [
+          "architecture-context-01.log"
+        ],
+        "traces": []
+      }
+    },
+    "audit-cancellation": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 4,
+      "artifacts": {
+        "screenshots": [
+          "audit-cancellation-01-cancellation-confirmation.png",
+          "audit-cancellation-01-running-audit-cancellation-dismissed.png",
+          "audit-cancellation-01-final-state.png",
+          "audit-cancellation-02-cancellation-confirmation.png",
+          "audit-cancellation-02-confirmed-cancellation-action-removed.png",
+          "audit-cancellation-02-final-state.png",
+          "audit-cancellation-03-final-state.png",
+          "audit-cancellation-04-final-state.png"
+        ],
+        "logs": [
+          "audit-cancellation-01.log",
+          "audit-cancellation-02.log",
+          "audit-cancellation-03.log",
+          "audit-cancellation-04.log"
+        ],
+        "traces": []
+      }
+    },
+    "audit-history": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 4,
+      "artifacts": {
+        "screenshots": [
+          "audit-history-01-final-state.png",
+          "audit-history-02-failed-audits-filter.png",
+          "audit-history-02-completed-audits-filter.png",
+          "audit-history-02-restored-all-audits.png",
+          "audit-history-02-final-state.png",
+          "audit-history-03-final-state.png",
+          "audit-history-04-final-state.png"
+        ],
+        "logs": [
+          "audit-history-01.log",
+          "audit-history-02.log",
+          "audit-history-03.log",
+          "audit-history-04.log"
+        ],
+        "traces": []
+      }
+    },
+    "execution-explorer": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 8,
+      "artifacts": {
+        "screenshots": [
+          "execution-explorer-01-final-state.png",
+          "execution-explorer-02-final-state.png",
+          "execution-explorer-03-final-state.png",
+          "execution-explorer-04-failed-audit-alert.png",
+          "execution-explorer-04-final-state.png",
+          "execution-explorer-05-final-state.png",
+          "execution-explorer-06-verification-suite-agent-tree.png",
+          "execution-explorer-06-final-state.png",
+          "execution-explorer-07-resized-agent-tree-pane.png",
+          "execution-explorer-07-agent-tree-pane-after-reload.png",
+          "execution-explorer-07-final-state.png",
+          "execution-explorer-08-final-state.png"
+        ],
+        "logs": [
+          "execution-explorer-01.log",
+          "execution-explorer-02.log",
+          "execution-explorer-03.log",
+          "execution-explorer-04.log",
+          "execution-explorer-05.log",
+          "execution-explorer-06.log",
+          "execution-explorer-07.log",
+          "execution-explorer-08.log"
+        ],
+        "traces": []
+      }
+    },
+    "home": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 5,
+      "artifacts": {
+        "screenshots": [
+          "home-01-final-state.png",
+          "home-02-final-state.png",
+          "home-03-invalid-url-toast.png",
+          "home-03-final-state.png",
+          "home-04-pinned-project-after-reload.png",
+          "home-04-final-state.png",
+          "home-05-final-state.png"
+        ],
+        "logs": [
+          "home-01.log",
+          "home-02.log",
+          "home-03.log",
+          "home-04.log",
+          "home-05.log"
+        ],
+        "traces": []
+      }
+    },
+    "project-navigation": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 4,
+      "artifacts": {
+        "screenshots": [
+          "project-navigation-01-final-state.png",
+          "project-navigation-02-final-state.png",
+          "project-navigation-03-final-state.png",
+          "project-navigation-04-final-state.png"
+        ],
+        "logs": [
+          "project-navigation-01.log",
+          "project-navigation-02.log",
+          "project-navigation-03.log",
+          "project-navigation-04.log"
+        ],
+        "traces": []
+      }
+    },
+    "project-overview": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 3,
+      "artifacts": {
+        "screenshots": [
+          "project-overview-01-final-state.png",
+          "project-overview-02-final-state.png",
+          "project-overview-03-final-state.png"
+        ],
+        "logs": [
+          "project-overview-01.log",
+          "project-overview-02.log",
+          "project-overview-03.log"
+        ],
+        "traces": []
+      }
+    },
+    "settings": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 3,
+      "artifacts": {
+        "screenshots": [
+          "settings-01-final-state.png",
+          "settings-02-model-editor-providers.png",
+          "settings-02-final-state.png",
+          "settings-03-final-state.png"
+        ],
+        "logs": [
+          "settings-01.log",
+          "settings-02.log",
+          "settings-03.log"
+        ],
+        "traces": []
+      }
+    },
+    "user-manual": {
+      "runId": "2026-12-04T19-30-17-703Z",
+      "status": "passed",
+      "conditionCount": 2,
+      "artifacts": {
+        "screenshots": [
+          "user-manual-01-search-no-results.png",
+          "user-manual-01-search-cleared-recovery.png",
+          "user-manual-01-final-state.png",
+          "user-manual-02-filtered-manual-section.png",
+          "user-manual-02-full-manual-page.png",
+          "user-manual-02-final-state.png"
+        ],
+        "logs": [
+          "user-manual-01.log",
+          "user-manual-02.log"
+        ],
+        "traces": []
+      }
+    }
+  }
+}
