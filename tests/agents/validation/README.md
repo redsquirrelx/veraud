@@ -85,12 +85,12 @@ Los TP/FP/FN del notebook son propuestas léxicas, no adjudicación semántica.
 
 | Repositorio | TP | FP | FN | P | R | F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| civicmesh | 10.33 | 0.00 | 1.67 | 1.0000 | 0.8611 | 0.9221 |
-| routewell-js | 6.33 | 3.00 | 3.67 | 0.6917 | 0.6333 | 0.6593 |
-| ledgerleaf-ts | 6.67 | 0.67 | 3.33 | 0.9028 | 0.6667 | 0.7639 |
-| Pooled/micro | 70 | 11 | 26 | 0.8642 | 0.7292 | 0.7910 |
+| civicmesh | 10.33 | 0.00 | 1.67 | 1.0000 | 0.8611 | 0.9249 |
+| routewell-js | 4.33 | 2.33 | 5.67 | 0.6270 | 0.4333 | 0.5018 |
+| ledgerleaf-ts | 7.33 | 1.33 | 2.67 | 0.8500 | 0.7333 | 0.7852 |
+| Pooled/micro | 66 | 11 | 30 | 0.8571 | 0.6875 | 0.7630 |
 
-FP(other agent) fue 0 en las 9 corridas.
+FP(other agent) fue 1 en total (routewell-js-001).
 
 ## TestIsolation doc-driven
 
