@@ -57,12 +57,12 @@ agente tal como están versionados.
 - **Contextos:** generados previamente con
   `agent-server/src/server/run_architecture_context.py --agent-config dummy`
   y 32000 tokens de salida; el notebook no vuelve a ejecutar ese script.
-- **Fixtures y oráculos:**
-  - Civicmesh: `agent-server/examples/all/civicmesh-platform/` (`repository/`,
-    `civicmesh-platform-defects.json`).
-  - RouteWell: `agent-server/examples/architectureboundary/routewell-js-01/`
+- **Fixtures y oráculos** (uno por lenguaje):
+  - Civicmesh (Python): `agent-server/examples/all/civicmesh-platform/`
+    (`repository/`, `civicmesh-platform-defects.json`).
+  - RouteWell (JavaScript): `agent-server/examples/architectureboundary/routewell-js-01/`
     (`repository/`, `routewell-js-01-defects.json`).
-  - LedgerLeaf: `agent-server/examples/architectureboundary/ledgerleaf-ts-01/`
+  - LedgerLeaf (TypeScript): `agent-server/examples/architectureboundary/ledgerleaf-ts-01/`
     (`repository/`, `ledgerleaf-ts-01-defects.json`).
   Los oráculos son `evaluator_only` y nunca llegan al agente.
 
@@ -90,8 +90,7 @@ Los TP/FP/FN del notebook son propuestas léxicas, no adjudicación semántica.
 | ledgerleaf-ts | 6.67 | 0.67 | 3.33 | 0.9028 | 0.6667 | 0.7639 |
 | Pooled/micro | 70 | 11 | 26 | 0.8642 | 0.7292 | 0.7910 |
 
-FP(other agent) fue 0 en las 9 corridas. Evidencia de la sesión en
-`agent-server/artifacts/notebook_runs/20261209T200235344959Z/`.
+FP(other agent) fue 0 en las 9 corridas.
 
 ## TestIsolation doc-driven
 
@@ -147,9 +146,13 @@ agente tal como están versionados.
 - **Contextos:** generados previamente con
   `agent-server/src/server/run_architecture_context.py --agent-config architecture_context`
   y 32000 tokens de salida; el notebook no vuelve a ejecutar ese script.
-- **Fixtures y oráculos:** `agent-server/examples/testisolation/<repo>-01/`
-  (`repository/`, `<repo>-01-defects.json`, `architecture_context.json`).
-  Los oráculos son `evaluator_only` y nunca llegan al agente.
+- **Fixtures y oráculos** (uno por lenguaje):
+  - Harborcold (Python): `agent-server/examples/testisolation/harborcold-01/`.
+  - ParcelDesk (JavaScript): `agent-server/examples/testisolation/parceldesk-01/`.
+  - ClinicQueue (TypeScript): `agent-server/examples/testisolation/clinicqueue-01/`.
+  Cada fixture trae `repository/`, `<repo>-01-defects.json` y
+  `architecture_context.json`. Los oráculos son `evaluator_only` y nunca
+  llegan al agente.
 
 Secuencia por repositorio:
 
@@ -178,8 +181,6 @@ Los TP/FP/FN del notebook son propuestas léxicas, no adjudicación semántica.
 Histórico de referencia del notebook (25 corridas de lotes anteriores,
 Harborcold/Lumenlib/Stagecraft): TP 192, FP 40, FN 8 en pooled; es un
 apéndice comparativo, no el resultado de los tres repositorios actuales.
-Evidencia de la sesión en
-`agent-server/artifacts/notebook_runs/20261209T194724294888Z/`.
 
 ## Nota común
 
