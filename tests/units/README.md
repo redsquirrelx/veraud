@@ -2,7 +2,18 @@
 
 Directorio canónico de los tests unitarios de Veraud. Antes estaban repartidos en `backend/src/`, `frontend/src/` y `agent-server/tests/`; ahora están organizados por aplicación y categoría funcional.
 
-## Estructura
+## Escenario
+
+- Tres suites unitarias: `backend/`, `frontend/` y `agent-server/`, cada una
+  organizada por categoría funcional.
+- El runner canónico ejecuta las suites con su runner nativo y publica los
+  artefactos de la corrida en esta misma carpeta.
+- Los tests copiados importan el código fuente desde `backend/src`,
+  `frontend/src` y `agent-server/src`; esos directorios **no** se mueven.
+
+## Datos técnicos
+
+### Estructura
 
 ```
 units/
@@ -30,7 +41,7 @@ units/
 
 Los nombres de categoría de `agent-server` usan `_` en el directorio porque Python no admite `-` en los nombres de paquete; el JSON de resultados conserva la etiqueta con guion.
 
-## Comandos
+### Ejecución
 
 ```sh
 node tests/units/scripts/run-unit-tests.mjs
@@ -47,4 +58,35 @@ Cada suite se ejecuta con su runner nativo (node:test/JUnit, vitest/JSON, pytest
 
 `capture-wt-runs.ps1` abre una ventana real de `wt.exe` por suite, ejecuta el comando crudo (`node --import tsx`, `node vitest.mjs`, `uv ... pytest`) y toma una captura PNG final con `PrintWindow(PW_RENDERFULLCONTENT)` **sin enfocar ni minimizar** la ventana. Guarda `<app>-screenshot.png`, `<app>-metadata.json` y un `summary-all.png` con las tres capturas apiladas, todos en esta carpeta. No genera las imágenes a partir de los logs.
 
-Los tests copiados importan el código fuente desde `backend/src`, `frontend/src` y `agent-server/src`; esos directorios **no** se mueven. `frontend/vite.config.ts` permite resolver dependencias desnudas desde este directorio y `backend` recibe `NODE_PATH` apuntando a su `node_modules`.
+`frontend/vite.config.ts` permite resolver dependencias desnudas desde este directorio y `backend` recibe `NODE_PATH` apuntando a su `node_modules`.
+
+## Salidas
+
+Última ejecución registrada en esta carpeta (2026-12-05T02:37:40Z):
+**3051 tests · 3004 passed (98,5 %) · 44 failed · 3 skipped**, según
+[unit-tests-report.md](unit-tests-report.md).
+
+| App | Total | Passed | Failed | Skipped | Duración (s) | Log | JSON |
+|---|---:|---:|---:|---:|---:|---|---|
+| backend | 205 | 205 | 0 | 0 | 21,9 | [backend.log](backend.log) | [backend.json](backend.json) |
+| frontend | 1125 | 1123 | 2 | 0 | 150,8 | [frontend.log](frontend.log) | [frontend.json](frontend.json) |
+| agent-server | 1721 | 1676 | 42 | 3 | 378,4 | [agent-server.log](agent-server.log) | [agent-server.json](agent-server.json) |
+
+Artefactos publicados de esa corrida:
+
+- [unit-tests-report.md](unit-tests-report.md) y
+  [unit-tests-report.pdf](unit-tests-report.pdf): informe final con el resultado
+  de cada test.
+- `backend.json`, `frontend.json` y `agent-server.json`: resultado por test.
+- `backend.junit.xml`, `agent-server.junit.xml` y
+  [frontend-results.json](frontend-results.json): resultado crudo del runner.
+- `backend.log`, `frontend.log`, `agent-server.log` y [run.log](run.log):
+  salida de terminal de cada suite y línea de tiempo de las corridas.
+- `backend-screenshot.png`, `frontend-screenshot.png` y
+  `agent-server-screenshot.png`, con sus `*-metadata.json`: capturas reales de
+  Windows Terminal por suite.
+- [summary-all.png](summary-all.png): única imagen con las tres capturas.
+- `history/<timestamp>/`: resumen y logs comprimidos de corridas anteriores,
+  conservados por el runner antes de sobrescribir.
+- [categories.json](categories.json): manifiesto de clasificación original →
+  destino/categoría.
