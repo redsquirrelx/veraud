@@ -3,20 +3,37 @@
 Validaciones reproducibles de los investigators document-driven. Esta carpeta
 reúne los notebooks y bundles de validación; cada agente tiene su sección.
 
-## ArchitectureBoundary v2 doc-driven
+## Escenario
 
-Validación del investigator `architecture_boundary` sobre tres repositorios,
-uno por lenguaje.
+- **ArchitectureBoundary v2:** validación del investigator
+  `architecture_boundary` sobre tres repositorios, uno por lenguaje.
+  - Civicmesh (Python): 12 defectos estructurales; contexto 216 claims, 7/7.
+  - RouteWell (JavaScript): 10 estructurales; contexto 174 claims, 7/7.
+  - LedgerLeaf (TypeScript): 10 estructurales; contexto 128 claims, 5/7.
+  - Los oráculos JS/TS tienen 60 casos (10 por agente); solo cuentan los
+    estructurales de ArchitectureBoundaryAgent. Los demás no son FN.
+- **TestIsolation:** validación del investigator `test_isolation`
+  (doc-driven) sobre tres repositorios, uno por lenguaje.
+  - Harborcold (Python): 8 defectos de aislamiento; contexto 119 claims.
+  - ParcelDesk (JavaScript): 8 de aislamiento; contexto 101 claims.
+  - ClinicQueue (TypeScript): 8 de aislamiento; contexto 112 claims.
+  - Cada fixture trae su oráculo de defectos y su contexto documental
+    precomputado y verificado (límite de generación 32000).
+  - Los oráculos de ParcelDesk y ClinicQueue tienen 13 casos (8 de
+    TestIsolationAgent y 1 por cada uno de los otros cinco agentes); solo
+    cuentan los de TestIsolationAgent. Los hallazgos atribuidos a otros
+    agentes se muestran aparte como FP(other agent) y no son FN de aislamiento.
 
-### Contexto
+Ambas validaciones reutilizan contextos empaquetados verificados contra el
+código del commit exacto: no se vuelve a ejecutar architecture-context al
+correr los notebooks. Las corridas fallidas o degradadas se conservan en la
+evidencia y se excluyen de los agregados.
 
-- Civicmesh (Python): 12 defectos estructurales; contexto 216 claims, 7/7.
-- RouteWell (JavaScript): 10 estructurales; contexto 174 claims, 7/7.
-- LedgerLeaf (TypeScript): 10 estructurales; contexto 128 claims, 5/7.
-- Los oráculos JS/TS tienen 60 casos (10 por agente); solo cuentan los
-  estructurales de ArchitectureBoundaryAgent. Los demás no son FN.
+## Datos técnicos
 
-### Entorno
+### ArchitectureBoundary v2 doc-driven
+
+#### Entorno
 
 - Notebooks: `notebooks/architecture_boundary_v2_local.ipynb` y
   `notebooks/architecture_boundary_v2_colab.ipynb`.
@@ -24,7 +41,7 @@ uno por lenguaje.
   (uso opcional; también puede indicarse con `BOUNDARY_FIXTURES_ZIP`).
 - Modelo `dummy` (gemini-3.1-flash-lite); límite efectivo de salida 32000.
 
-### Código que se ejecuta
+#### Código que se ejecuta
 
 Todo el código vive en `agent-server/` del mismo repositorio. El notebook no
 contiene una implementación paralela: invoca los scripts y el paquete del
@@ -79,37 +96,9 @@ Secuencia por repositorio:
    los hallazgos de otros agentes por separado, exporta CSV/JSON y muestra
    la tabla.
 
-Los TP/FP/FN del notebook son propuestas léxicas, no adjudicación semántica.
+### TestIsolation doc-driven
 
-### Resultados (última corrida local, 3 por repositorio)
-
-| Repositorio | TP | FP | FN | P | R | F1 |
-|---|---:|---:|---:|---:|---:|---:|
-| civicmesh | 10.33 | 0.00 | 1.67 | 1.0000 | 0.8611 | 0.9249 |
-| routewell-js | 4.33 | 2.33 | 5.67 | 0.6270 | 0.4333 | 0.5018 |
-| ledgerleaf-ts | 7.33 | 1.33 | 2.67 | 0.8500 | 0.7333 | 0.7852 |
-| Pooled/micro | 66 | 11 | 30 | 0.8571 | 0.6875 | 0.7630 |
-
-FP(other agent) fue 1 en total (routewell-js-001).
-
-## TestIsolation doc-driven
-
-Validación del investigator `test_isolation` (doc-driven) sobre tres
-repositorios, uno por lenguaje.
-
-### Contexto
-
-- Harborcold (Python): 8 defectos de aislamiento; contexto 119 claims.
-- ParcelDesk (JavaScript): 8 de aislamiento; contexto 101 claims.
-- ClinicQueue (TypeScript): 8 de aislamiento; contexto 112 claims.
-- Cada fixture trae su oráculo de defectos y su contexto documental
-  precomputado y verificado (límite de generación 32000).
-- Los oráculos de ParcelDesk y ClinicQueue tienen 13 casos (8 de
-  TestIsolationAgent y 1 por cada uno de los otros cinco agentes); solo cuentan
-  los de TestIsolationAgent. Los hallazgos atribuidos a otros agentes se
-  muestran aparte como FP(other agent) y no son FN de aislamiento.
-
-### Entorno
+#### Entorno
 
 - Notebooks: `notebooks/test_isolation_local.ipynb` y
   `notebooks/test_isolation_colab.ipynb`.
@@ -122,7 +111,7 @@ repositorios, uno por lenguaje.
 - Se ejecuta desde el checkout local con `uv`; en Colab se clona el branch
   configurado y se instala Python 3.13 con `uv`.
 
-### Código que se ejecuta
+#### Código que se ejecuta
 
 Todo el código vive en `agent-server/` del mismo repositorio. El notebook no
 contiene una implementación paralela: invoca los scripts y el paquete del
@@ -167,9 +156,39 @@ Secuencia por repositorio:
    cerrado), atribuye los hallazgos de otros agentes por separado, exporta
    CSV/JSON y muestra la tabla.
 
+## Salidas
+
+### ArchitectureBoundary v2 doc-driven
+
 Los TP/FP/FN del notebook son propuestas léxicas, no adjudicación semántica.
 
-### Resultados (última corrida local, 3 por repositorio)
+**Resultados (última corrida local, 3 por repositorio)**
+
+| Repositorio | TP | FP | FN | P | R | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| civicmesh | 10.33 | 0.00 | 1.67 | 1.0000 | 0.8611 | 0.9249 |
+| routewell-js | 4.33 | 2.33 | 5.67 | 0.6270 | 0.4333 | 0.5018 |
+| ledgerleaf-ts | 7.33 | 1.33 | 2.67 | 0.8500 | 0.7333 | 0.7852 |
+| Pooled/micro | 66 | 11 | 30 | 0.8571 | 0.6875 | 0.7630 |
+
+FP(other agent) fue 1 en total (routewell-js-001).
+
+Artefactos en esta carpeta:
+
+- `notebooks/architecture_boundary_v2_local.ipynb`: notebook local con las
+  salidas guardadas de la última corrida local.
+- `notebooks/architecture_boundary_v2_colab.ipynb`: variante para Google Colab.
+- `notebooks/architectureboundary-v2-bundle.zip` (~580 KB, 27 entradas):
+  `cases.json`, `evaluation-config.json` y, por repositorio, oráculo, contexto
+  arquitectónico precomputado y `repository.bundle`.
+- El paso 5 de la secuencia exporta además CSV/JSON por repositorio durante la
+  corrida; la evidencia de sesión no se versiona en esta carpeta.
+
+### TestIsolation doc-driven
+
+Los TP/FP/FN del notebook son propuestas léxicas, no adjudicación semántica.
+
+**Resultados (última corrida local, 3 por repositorio)**
 
 | Repositorio | TP | FP | FP(other agent) | FN | P | R | F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -182,9 +201,12 @@ Histórico de referencia del notebook (25 corridas de lotes anteriores,
 Harborcold/Lumenlib/Stagecraft): TP 192, FP 40, FN 8 en pooled; es un
 apéndice comparativo, no el resultado de los tres repositorios actuales.
 
-## Nota común
+Artefactos en esta carpeta:
 
-Ambas validaciones reutilizan contextos empaquetados verificados contra el
-código del commit exacto: no se vuelve a ejecutar architecture-context al
-correr los notebooks. Las corridas fallidas o degradadas se conservan en la
-evidencia y se excluyen de los agregados.
+- `notebooks/test_isolation_local.ipynb` y
+  `notebooks/test_isolation_colab.ipynb`: variantes local y de Google Colab.
+- `notebooks/testisolation-bundle-3lang.zip` (~697 KB, 38 entradas): por
+  repositorio, `repository.bundle`, `<repo>-01-defects.json` y el contexto
+  arquitectónico precomputado.
+- El paso 5 de la secuencia exporta además CSV/JSON por repositorio durante la
+  corrida; la evidencia de sesión no se versiona en esta carpeta.
