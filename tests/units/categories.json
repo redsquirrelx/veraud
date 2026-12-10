@@ -403,13 +403,6 @@
     },
     {
       "app": "agent-server",
-      "category": "http",
-      "original": "agent-server/tests/test_audit_artifacts_http.py",
-      "target": "tests/units/agent-server/http/test_audit_artifacts_http.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
       "category": "configuration",
       "original": "agent-server/tests/test_audit_configuration.py",
       "target": "tests/units/agent-server/configuration/test_audit_configuration.py",
@@ -448,13 +441,6 @@
       "category": "reporting",
       "original": "agent-server/tests/test_audit_snapshot_reports.py",
       "target": "tests/units/agent-server/reporting/test_audit_snapshot_reports.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
-      "category": "reporting",
-      "original": "agent-server/tests/test_audits.py",
-      "target": "tests/units/agent-server/reporting/test_audits.py",
       "rewritten": true
     },
     {
@@ -656,13 +642,6 @@
     {
       "app": "agent-server",
       "category": "pipeline",
-      "original": "agent-server/tests/test_functional_quality_audit.py",
-      "target": "tests/units/agent-server/pipeline/test_functional_quality_audit.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
-      "category": "pipeline",
       "original": "agent-server/tests/test_generic_pipeline_service.py",
       "target": "tests/units/agent-server/pipeline/test_generic_pipeline_service.py",
       "rewritten": true
@@ -690,23 +669,9 @@
     },
     {
       "app": "agent-server",
-      "category": "project-analysis",
-      "original": "agent-server/tests/test_graphify_integration.py",
-      "target": "tests/units/agent-server/project_analysis/test_graphify_integration.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
       "category": "configuration",
       "original": "agent-server/tests/test_groq_model.py",
       "target": "tests/units/agent-server/configuration/test_groq_model.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
-      "category": "http",
-      "original": "agent-server/tests/test_http_trace_middleware.py",
-      "target": "tests/units/agent-server/http/test_http_trace_middleware.py",
       "rewritten": true
     },
     {
@@ -756,13 +721,6 @@
       "category": "pipeline",
       "original": "agent-server/tests/test_maintainability_v2_finalization.py",
       "target": "tests/units/agent-server/pipeline/test_maintainability_v2_finalization.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
-      "category": "pipeline",
-      "original": "agent-server/tests/test_maintainability_v2_integration.py",
-      "target": "tests/units/agent-server/pipeline/test_maintainability_v2_integration.py",
       "rewritten": true
     },
     {
@@ -872,13 +830,6 @@
     },
     {
       "app": "agent-server",
-      "category": "pipeline",
-      "original": "agent-server/tests/test_quality_audit_pipeline.py",
-      "target": "tests/units/agent-server/pipeline/test_quality_audit_pipeline.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
       "category": "project-analysis",
       "original": "agent-server/tests/test_repository_structure.py",
       "target": "tests/units/agent-server/project_analysis/test_repository_structure.py",
@@ -980,13 +931,6 @@
       "category": "verification-suite",
       "original": "agent-server/tests/test_verification_model_configuration.py",
       "target": "tests/units/agent-server/verification_suite/test_verification_model_configuration.py",
-      "rewritten": true
-    },
-    {
-      "app": "agent-server",
-      "category": "verification-suite",
-      "original": "agent-server/tests/test_verification_suite_http.py",
-      "target": "tests/units/agent-server/verification_suite/test_verification_suite_http.py",
       "rewritten": true
     },
     {

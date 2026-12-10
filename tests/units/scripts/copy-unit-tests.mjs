@@ -97,6 +97,12 @@ const FRONTEND_INTEGRATION_CATALOG = new Set([
   "AgentsSettings.test.tsx", "AgentSettingsCard.test.tsx", "AgentSettingsDrawer.test.tsx",
   "HomePage.test.tsx", "auditCancellation.test.ts", "httpClient.test.ts",
 ])
+const AGENT_INTEGRATION_CATALOG = new Set([
+  "test_audits.py", "test_audit_artifacts_http.py", "test_http_trace_middleware.py",
+  "test_quality_audit_pipeline.py", "test_functional_quality_audit.py",
+  "test_maintainability_v2_integration.py", "test_verification_suite_http.py", "test_graphify_integration.py",
+])
+
 const SOURCES = [
   {
     app: "backend",
@@ -111,7 +117,7 @@ const SOURCES = [
   {
     app: "agent-server",
     dir: path.join(ROOT, "agent-server", "tests"),
-    match: (name) => /^test_.*\.py$/.test(name),
+    match: (name) => /^test_.*\.py$/.test(name) && !AGENT_INTEGRATION_CATALOG.has(name),
   },
 ]
 
