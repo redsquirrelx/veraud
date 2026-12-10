@@ -1,0 +1,122 @@
+[2026-12-10T02:00:39.017Z] RUN frontend
+  cwd: C:\Users\Duck\Desktop\Taller\veraud\frontend
+  command: npx vitest run --dir ../tests/integration/frontend --reporter=default --reporter=json --outputFile.json=C:\Users\Duck\Desktop\Taller\veraud\tests\integration\frontend-results.json
+
+
+ RUN  v5.0.3 C:/Users/Duck/Desktop/Taller/veraud/frontend
+
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx (8 tests) 4102ms
+   ✓ keeps the descendant commit list visible and selecting one targets execution 1448ms
+   ✓ counts real outcomes separately and exposes full diagnostics only in expanded detail 669ms
+   ✓ opens only supplied relative file references through the existing baseline source reader 414ms
+   ✓ keeps technical identifiers collapsed and paginates large result lists 1039ms
+ ✓ ../tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx (5 tests) 4592ms
+   ✓ maintainability configuration (5)
+     ✓ discovers investigators from catalog relationships and toggles them independently 2679ms
+     ✓ deselects a subcharacteristic when its last investigator is disabled and restores defaults when reselected 908ms
+     ✓ selects only registered, available subcharacteristics by default and hides unimplemented ones 419ms
+     ✓ renders testability as available with its registered investigators once registered 325ms
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx (7 tests) 5251ms
+   ✓ AgentsSettings (5)
+     ✓ configures shared verification-suite generation from the audit tab without fake budget controls 1807ms
+     ✓ renders discovered types including unconfigured agents and shows saved configuration 727ms
+     ✓ edits and saves drawer selections and generation parameters, retaining values on failure 2158ms
+   ✓ AgentsSettings Spanish (2)
+     ✓ translates headings, statuses and the drawer to Spanish 384ms
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx (16 tests) 7245ms
+   ✓ AuditValidationHistory (16)
+     ✓ replaces history with the chosen revalidation details and returns to the previous branch state 2375ms
+     ✓ localizes details and uses the selected node rather than a fixed revalidation 559ms
+     ✓ opens the shared modal for the chosen revalidation and enables its mock form after selecting a target 1124ms
+     ✓ opens a localized form from another branch and closes via the Modal close button 396ms
+     ✓ collapses only the chosen branch and preserves nested collapse state when it is reopened 1255ms
+     ✓ can toggle the entire tree from Initial Audit using the keyboard 427ms
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx (10 tests) 7566ms
+   ✓ HomePage (10)
+     ✓ sends the current clone preference (false) when registering 2118ms
+     ✓ sends the current clone preference (true) when registering 1102ms
+     ✓ persists the shallow clone preference and restores it when reopening the page 450ms
+     ✓ shows Wait on the button while submitting 1025ms
+     ✓ toasts success in the dock after registering 1045ms
+     ✓ toasts the backend error in the dock 1114ms
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx (18 tests) 11922ms
+   ✓ ExecutionExplorerModal (18)
+     ✓ opens through the provider, closes with the cross and restores focus to the trigger 864ms
+     ✓ preselects the audit requested by the provider 589ms
+     ✓ lists audits and architecture context runs, never other evaluation types 666ms
+     ✓ narrows the list to audits or standalone agents with the type filter 843ms
+     ✓ renders the cancel action only for running quality audits 892ms
+     ✓ shows standalone agents without a hierarchy and with their own detail 561ms
+     ✓ expands the verification suite's generator receipts with their token usage 711ms
+     ✓ shows joint audits as a single grouped row with both attributes 373ms
+     ✓ filters audits by status, keeping the completed ones under their tab 683ms
+     ✓ filters audits by free text and reports an empty result 1391ms
+     ✓ selects an audit in the list and renders its agent hierarchy 820ms
+     ✓ collapses and expands the audit tree branches 1384ms
+     ✓ shows joint audits with one root per attribute 602ms
+     ✓ switches between list and detail panes for the small-screen navigation 932ms
+ ✓ ../tests/integration/frontend/pages/AgentSettingsCard.test.tsx (5 tests) 4380ms
+   ✓ AgentSettingsCard (4)
+     ✓ allows applying unchanged root access to a mixed category through the bulk endpoint 1075ms
+     ✓ filters credentials, clears them on provider changes, retains them for same-provider models and saves 1995ms
+     ✓ keeps selections on failure and disables controls while saving 1018ms
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx (7 tests) 4846ms
+   ✓ adds Incidents after Evidence, deduplicates inherited causes, sorts chronologically and opens individual details 1833ms
+   ✓ loads only on opening, caches tab revisits and reloads on Refresh 793ms
+   ✓ offers retry after a safe loading error and works for unfinished audits without a report 389ms
+   ✓ synchronizes top and bottom pagination with 5, 10 and 20 items without refetching 1398ms
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx (6 tests) 3714ms
+   ✓ shows the reason button only for project-scoped partial or failed audits 1742ms
+   ✓ opens a modal listing the recorded reasons per agent 418ms
+   ✓ shows a retry action when the report cannot be loaded 536ms
+   ✓ leaves the loading state after 15 seconds even if the request never settles 467ms
+ ✓ ../tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx (3 tests) 2124ms
+   ✓ shows inherited output and persists an override or restores inheritance (initial null) 1573ms
+   ✓ shows inherited output and persists an override or restores inheritance (initial 8000) 399ms
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx (33 tests) 15761ms
+   ✓ dedicated audit results (33)
+     ✓ executes the selected commit without changing baseline creation or prior result identity 1820ms
+     ✓ does not mix a previous execution with a newly generated suite 533ms
+     ✓ can rerun an existing ZIP after a completed execution without recreating it 587ms
+     ✓ can rerun an existing ZIP after a failed execution without recreating it 522ms
+     ✓ places suite creation and download in the audit header while keeping execution in verification 667ms
+     ✓ opens the verification tab directly from the URL 305ms
+     ✓ resumes an existing recovery on page entry without starting a new suite 308ms
+     ✓ keeps polling through recovery and displays the result without a second generation request 471ms
+     ✓ shows the explicit empty result while retaining metadata and the zero-count summary 470ms
+     ✓ does not present unfinished Waiting audit artifacts as final results 306ms
+     ✓ reveals results after refreshing an audit that has finished, keeping the selected tab 412ms
+     ✓ retries metadata errors from the findings tab without navigating away 536ms
+     ✓ paginates cached findings by severity without downloading another report or section 1627ms
+     ✓ defaults to General Overview and shows findings directly in their own tab, sharing the section cache 1864ms
+     ✓ supports keyboard tab navigation and retries findings independently 999ms
+     ✓ loads grouped findings only when quality results are expanded and keeps the original details available 685ms
+     ✓ summarizes original findings by attribute and severity without fetching another section 337ms
+     ✓ shows the stored revision, partial report and traceability, and downloads the same audit 474ms
+     ✓ shows metadata while sections load independently, caches them, and renders long lists in batches 643ms
+ ✓ ../tests/integration/frontend/pages/AppNavigation.test.tsx (3 tests) 1662ms
+   ✓ settings navigation (1)
+     ✓ opens settings without navigating and closes only with the X 1247ms
+ ✓ ../tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx (3 tests) 967ms
+   ✓ reuse configuration action (3)
+     ✓ loads the catalog only after an explicit history reuse action 687ms
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts (19 tests) 61ms
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts (8 tests) 44ms
+ ✓ ../tests/integration/frontend/infrastructure/auditCancellation.test.ts (3 tests) 21ms
+ ✓ ../tests/integration/frontend/features/qualityAuditApi.test.ts (2 tests) 15ms
+ ✓ ../tests/integration/frontend/pages/layout.test.tsx (2 tests) 654ms
+   ✓ route layouts (2)
+     ✓ switches headers while retaining shared services, notifications and Dock 636ms
+
+ Test Files  18 passed (18)
+      Tests  158 passed (158)
+   Start at  21:00:40
+   Duration  30.86s (tests 38%, environment 37%, setup 13%, transform 7%, import 5%)
+
+Environment  jsdom was created 18 times · 73.88s total, 37% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend-results.json
+
+[2026-12-10T02:01:11.669Z] EXIT frontend | code=0 | duration=32652ms

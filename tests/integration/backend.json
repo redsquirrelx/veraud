@@ -1,0 +1,928 @@
+{
+  "app": "backend",
+  "generatedAt": "2026-12-10T02:00:39.015Z",
+  "command": "node --import tsx --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend.junit.xml C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-catalog.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-category-settings.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-configuration-execution.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-settings.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-token-persistence.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-events.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\trace.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\infrastructure\\openapi.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture-live.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-graph.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-listing.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-v2.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit-list.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\verification-suite.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\security\\credential-boot.integration.test.ts C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\task\\tasks.integration.test.ts",
+  "exitCode": 1,
+  "durationMs": 191250,
+  "log": "tests/integration/backend.log",
+  "raw": "tests/integration/backend.junit.xml",
+  "summary": {
+    "total": 104,
+    "passed": 104,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "agent execution endpoints::registers an invocation and returns its id immediately",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11059,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::closes the run with the agent result",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 9929,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::records a failure with its error message",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 9786,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::refuses to mark a failure without an error",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12389,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::ignores a duplicate callback on a finished run",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11360,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::marks a run as running",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10453,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::404s for an unknown execution",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12032,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::rejects a malformed id",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11665,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::rejects an open request without an evaluation",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11849,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::returns before the agent finishes",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 15351,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::invokes the agent with the checkout path and this execution's id",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 8877,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::records the result the agent reports back",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 8195,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::records the failure the agent reports back",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 6849,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::fails the run when the agent-server cannot be reached",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 6499,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::never reaches the agent when the project has no checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 6063,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::422s when the evaluation does not exist",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 5308,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::422s when the agent type is not registered",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 3791,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::opens a direct run without an evaluation and hands the input over",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 3789,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::passes a direct input without root_path through untouched",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 4672,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::422s a direct run that escapes the workspace",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 5202,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::400s a direct run without an input",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 4418,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::fails a direct run when the checkout is missing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 4477,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent execution endpoints::422s a direct run with an unknown agent type",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 4515,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::root completion preserves source attribution across HTTP, WebSocket and audit summaries",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "durationMs": 2565,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::child incidents persist under the root and terminal callbacks cannot replace or erase them",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "durationMs": 207,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::legacy failures retain only known data and malformed metadata is rejected",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "durationMs": 41,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::secrets cannot cross callbacks, storage, events or historical read projections",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "durationMs": 525,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "ai providers API::seeds OpenAI, Anthropic, Google and Groq",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "durationMs": 233,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "ai providers API::seeds both Gemini Flash Lite models under Google and remains idempotent",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "durationMs": 51,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "ai providers API::allows browser deletes through CORS",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "ai providers API::manages models scoped by provider",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "durationMs": 258,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "ai providers API::manages credentials without ever exposing the full key",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "durationMs": 192,
+      "error": null,
+      "category": "config"
+    },
+    {
+      "name": "OpenAPI portal::serves Swagger UI, its assets, and the discovered backend specification",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\infrastructure\\openapi.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12435,
+      "error": null,
+      "category": "infrastructure"
+    },
+    {
+      "name": "version-bound architecture context::discovers active context even when newer completed executions fill the recent window",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 13415,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "version-bound architecture context::resolves the path server-side, adopts an active execution and atomically retains native JSON by version",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10976,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "version-bound architecture context::preflights model access before the graph and reuses its verified config exactly once",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 9826,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "version-bound architecture context::rejects an unconfigured agent during preflight without creating project execution records",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12369,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "version-bound architecture context::invalidates preflight when the saved configuration changes before dispatch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12466,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "version-bound architecture context::rejects stale/missing artifacts without closing the execution, preserves retries and separates commits",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 13188,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "version-bound architecture context::keeps explicit direct input unassociated and rejects ambiguous or invalid project targets",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 14362,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::saves the version, creates an evaluation and starts the three-stage pipeline",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 14460,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::lists versions with all three pipeline runs",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11505,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::merges the pipeline-level diagram into the finished architecture row",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10443,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::404s for an unknown project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 13377,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::400s for a malformed hash",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12335,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::422s when the project is syncing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 13111,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::422s when the project has no checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12008,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::422s naming the stage without model and credential configured",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 7857,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::422s when the same version already has an open run",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 8083,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project architecture endpoint::fails all three rows when the pipeline cannot start",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "durationMs": 7300,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::lists remote-only branches too",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 452,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::resolves a branch hash via a task",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 234,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::lists commits paginated",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 237,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::checks out a commit detached with force",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 214,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::re-attaches HEAD by checking out a branch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 1139,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::lists the files tracked at HEAD",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 266,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::follows the checkout when listing files again",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 655,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::rejects invalid branches with 400 without creating side effects",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 34,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::reads a text file from the workspace checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 24,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::rejects traversal paths with 400",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 51,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::rejects missing files with 422",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project git API::rejects unknown projects with 404",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "durationMs": 7,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "project listing API::lists projects with branch and commit when present",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-listing.integration.test.ts",
+      "status": "passed",
+      "durationMs": 240,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "projects API with mocked github::registers a project and enqueues its task",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "durationMs": 392,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "projects API with mocked github::rejects malformed urls with 400",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "durationMs": 56,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "projects API with mocked github::rejects duplicates with 409",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "durationMs": 25,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "projects API with mocked github::rejects inaccessible repos with 422",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "durationMs": 24,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "projects API with mocked github::registers a private SSH URL without GitHub API metadata and reclones with SSH",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "durationMs": 99,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "projects API with the real github api::clones and streams task events over ws",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "durationMs": 15355,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "automatic maintainability context::blocks missing/wrong-project/wrong-commit context before creating an audit, but allows security",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 16356,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "automatic maintainability context::forwards the latest usable JSON unchanged and pins its identity in the audit snapshot",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12795,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "automatic maintainability context::rejects manual substitution, failed-only context and malformed availability queries",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts",
+      "status": "passed",
+      "durationMs": 14913,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "HTTP discovery synchronizes only declared agents and optional children, preserving selections and history",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-catalog.integration.test.ts",
+      "status": "passed",
+      "durationMs": 15994,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "category assignments cover declared model owners atomically and shared agents verify effective access",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-category-settings.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11064,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "model access gates execution; immutable snapshots, credentials and verification revisions",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-configuration-execution.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12719,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "agent settings list discovered types and preserve assignments without exposing keys",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-settings.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10905,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "project cancellation validates ownership, persists one request and broadcasts without claiming termination",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10802,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "persisted requests resume after restart and finish only after agent-server confirms cancellation",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12313,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "persistent dispatch admission cannot win after cancellation and terminal runs remain unchanged",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "durationMs": 9647,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "a persisted request without run_id is delivered after a late running callback, including after restart",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "durationMs": 15905,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "durable events are append-only, idempotent, chronological, isolated and content-free",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-events.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11507,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "writes a parseable NDJSON trace for the audit lifecycle with schema-valid envelopes",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\trace.integration.test.ts",
+      "status": "passed",
+      "durationMs": 12094,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "VERAUD_TRACE_ENABLED=0 disables trace writes without breaking the audit",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\trace.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10674,
+      "error": null,
+      "category": "agent-execution"
+    },
+    {
+      "name": "delete wipes the project database rows, event streams, tasks, artifacts and the checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts",
+      "status": "passed",
+      "durationMs": 14105,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "an open audit execution is asked to cancel first; nothing is deleted until it terminates",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11267,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "a project with a queued/running git task cannot be deleted",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts",
+      "status": "passed",
+      "durationMs": 9434,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "runs Graphify as a detached Task, persists callback state and isolates it from audit execution",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-graph.integration.test.ts",
+      "status": "passed",
+      "durationMs": 13726,
+      "error": null,
+      "category": "project"
+    },
+    {
+      "name": "replaces V1 without deleting history and automatically forwards the version's stored context",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-v2.integration.test.ts",
+      "status": "passed",
+      "durationMs": 16326,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "paginates lightweight audit summaries without materializing stored artifacts",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit-list.integration.test.ts",
+      "status": "passed",
+      "durationMs": 17885,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: false)",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 16797,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: true)",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11403,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a maintainability audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 10882,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a security audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 9915,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a maintainability+security audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 8490,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a security+maintainability audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 7704,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 5187,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a maintainability+functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 6132,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 7023,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a maintainability+security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 6339,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs a maintainability audit after losing its HTTP connection and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "durationMs": 6324,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "runs the verification suite end-to-end over HTTP against a completed audit with artifacts",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\verification-suite.integration.test.ts",
+      "status": "passed",
+      "durationMs": 17687,
+      "error": null,
+      "category": "quality-audit"
+    },
+    {
+      "name": "boots over a plaintext legacy database: encrypts in place, preserves IDs, and is idempotent across reboots",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\security\\credential-boot.integration.test.ts",
+      "status": "passed",
+      "durationMs": 16349,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "fails closed and refuses to boot when the local master key is corrupted after credentials were encrypted",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\security\\credential-boot.integration.test.ts",
+      "status": "passed",
+      "durationMs": 8556,
+      "error": null,
+      "category": "security"
+    },
+    {
+      "name": "lists only Queued/Running tasks in id order with mapped project fields and no internals",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\task\\tasks.integration.test.ts",
+      "status": "passed",
+      "durationMs": 11503,
+      "error": null,
+      "category": "task"
+    }
+  ],
+  "tolerated": {
+    "files": [
+      "agent-token-persistence.integration.test.ts",
+      "project-architecture-live.integration.test.ts",
+      "project-sync.integration.test.ts"
+    ],
+    "summary": {
+      "total": 8,
+      "passed": 5,
+      "failed": 3,
+      "skipped": 0
+    },
+    "tests": [
+      {
+        "name": "project architecture live pipeline::runs three stages over real HTTP closing every row",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture-live.integration.test.ts",
+        "status": "failed",
+        "durationMs": 14992,
+        "error": "expected 201, got 422: {\"message\":\"Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server\",\"agents\":[{\"agentType\":\"orientation\",\"reason\":\"Agent is not declared by the agent-server\"},{\"agentType\":\"architecture\",\"reason\":\"Agent is not declared by the agent-server\"},{\"agentType\":\"semantic_validation\",\"reason\":\"Agent is not declared by the agent-server\"}]}\n\n422 !== 201",
+        "category": "project"
+      },
+      {
+        "name": "project sync API::pulls an existing checkout and returns the updated project",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "durationMs": 1745,
+        "error": null,
+        "category": "project"
+      },
+      {
+        "name": "project sync API::rejects unknown projects with 404",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "durationMs": 20,
+        "error": null,
+        "category": "project"
+      },
+      {
+        "name": "project sync API::rejects non-numeric ids with 400",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "durationMs": 11,
+        "error": null,
+        "category": "project"
+      },
+      {
+        "name": "project sync API::422s when an analysis is running",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "failed",
+        "durationMs": 144,
+        "error": "Invalid `db.agentSettings.update()` invocation in\nC:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts:112:28\n\n  109 const credential = await db.aiCredential.create({\n  110   data: { name: \"sync-guard-credential\", apiKey: \"test-key\", aiProviderId: provider.id },\n  111 })\n→ 112 await db.agentSettings.update(\nAn operation failed because it depends on one or more records that were required but not found. No record was found for an update.",
+        "category": "project"
+      },
+      {
+        "name": "project sync API::fetches a detached checkout keeping HEAD in place",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "durationMs": 1445,
+        "error": null,
+        "category": "project"
+      },
+      {
+        "name": "absolute-limit migration preserves saved budgets, usage and historical snapshots",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-token-persistence.integration.test.ts",
+        "status": "passed",
+        "durationMs": 17,
+        "error": null,
+        "category": "agent-execution"
+      },
+      {
+        "name": "token budgets, immutable snapshots and cumulative usage survive persistence",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-token-persistence.integration.test.ts",
+        "status": "failed",
+        "durationMs": 11293,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    agentType: 'orientation',\n    cancellationRequestedAt: null,\n    configuration: {\n      absoluteTokenLimit: 12001,\n...\n    invocations: [],\n-   monitorContext: {\n-     branch: null,\n-     commitHash: null,\n-     evaluationType: null,\n-     project: null,\n-     qualityAttributes: [],\n-     workflowIds: []\n-   },\n    outputTokens: 2000,\n    result: '{\"summary\":\"partial analysis\"}',\n    startedAt: 2026-12-10T01:57:41.304Z,\n    status: 'Failed'\n  }",
+        "category": "agent-execution"
+      }
+    ]
+  }
+}
