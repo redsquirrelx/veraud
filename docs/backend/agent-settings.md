@@ -228,7 +228,7 @@ and enforcing tolerance will be integrated in the execution phase.
 From `backend/`:
 
 ```bash
-pnpm exec tsx --test src/tests/agent-catalog.integration.test.ts src/tests/agent-settings.integration.test.ts src/tests/agent-configuration-execution.integration.test.ts src/tests/openapi.integration.test.ts
+pnpm exec tsx --test ../tests/integration/backend/agent-execution/agent-catalog.integration.test.ts ../tests/integration/backend/agent-execution/agent-settings.integration.test.ts ../tests/integration/backend/agent-execution/agent-configuration-execution.integration.test.ts ../tests/integration/backend/infrastructure/openapi.integration.test.ts
 ```
 
 The catalog integration uses a real local HTTP discovery stub and migrated SQLite

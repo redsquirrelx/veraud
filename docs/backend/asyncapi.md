@@ -214,7 +214,7 @@ in a browser.
 Run the portal and HTTP documentation checks from `backend/`:
 
 ```bash
-pnpm exec tsx --test ../tests/units/backend/infrastructure/registerAsyncApi.test.ts src/tests/openapi.integration.test.ts
+pnpm exec tsx --test ../tests/units/backend/infrastructure/registerAsyncApi.test.ts ../tests/integration/backend/infrastructure/openapi.integration.test.ts
 pnpm run docs:ws:check
 pnpm run docs:ws:validate
 ```
