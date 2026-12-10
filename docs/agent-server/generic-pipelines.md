@@ -203,4 +203,4 @@ mechanisms; legends are outside the graph, preserving readability and layout spa
    filtering with a recorder sink, failure/skip semantics, and one HTTP test
    per new endpoint behavior. Mirror
    `tests/units/agent-server/architecture/test_project_architecture_definition.py` and
-   `backend/src/tests/project-architecture.integration.test.ts`.
+   `tests/integration/backend/project/project-architecture.integration.test.ts`.

@@ -1,0 +1,35 @@
+[
+  {
+    "app": "backend",
+    "generatedAt": "2026-12-10T01:50:23.726Z",
+    "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failures": 0
+  },
+  {
+    "app": "frontend",
+    "generatedAt": "2026-12-10T01:50:57.346Z",
+    "summary": {
+      "total": 158,
+      "passed": 158,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failures": 0
+  },
+  {
+    "app": "agent-server",
+    "generatedAt": "2026-12-10T01:51:20.785Z",
+    "summary": {
+      "total": 3,
+      "passed": 0,
+      "failed": 3,
+      "skipped": 0
+    },
+    "failures": 3
+  }
+]

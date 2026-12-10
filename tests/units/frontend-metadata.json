@@ -1,14 +1,14 @@
 ﻿{
     "app":  "frontend",
-    "tag":  "VERAUD-CAPTURE-frontend-20261204-202042",
+    "tag":  "VERAUD-CAPTURE-frontend-20261209-211845",
     "command":  "node node_modules/vitest/vitest.mjs run --dir ../tests/units/frontend \u003c nul",
     "cwd":  "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\frontend",
-    "startedAt":  "2026-12-04T20:21:10.4322608-05:00",
-    "capturedAt":  "2026-12-04T20:23:55.0959633-05:00",
+    "startedAt":  "2026-12-09T21:19:22.8826940-05:00",
+    "capturedAt":  "2026-12-09T21:22:21.8032419-05:00",
     "exitCode":  "1",
     "captureMethod":  "Windows Terminal window -\u003e PrintWindow(PW_RENDERFULLCONTENT), sin enfocar",
     "images":  {
-                   "file":  "screenshot.png",
+                   "file":  "frontend-screenshot.png",
                    "width":  1103,
                    "height":  664,
                    "scale":  1

@@ -101,7 +101,7 @@ automatically applied by application startup.
 # backend (deploy only against the intended database)
 pnpm exec prisma migrate deploy
 pnpm exec prisma generate
-pnpm exec tsx --test src/tests/project-graph.integration.test.ts
+pnpm exec tsx --test ../tests/integration/backend/project/project-graph.integration.test.ts
 
 # agent-server
 node tests/units/scripts/run-unit-tests.mjs --only=agent-server

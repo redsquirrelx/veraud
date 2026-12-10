@@ -264,10 +264,10 @@ Para una copia consistente de SQLite, usa la copia online de SQLite o detén el 
 ### Catálogo de integración
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\integration-tests.ps1
+.\tests\integration\run.cmd
 ```
 
-Ejecuta backend, agent-server y frontend. El propio script declara fallos preexistentes tolerados; hay que leer el resumen final en lugar de esperar una salida completamente verde. `-Full` añade las suites completas, que también tienen fallos conocidos.
+Ejecuta backend, agent-server y frontend desde `tests/integration/`. El runner declara 3 fallos preexistentes tolerados de backend (se reportan aparte y no cuentan en el resumen); hay que leer el resumen final en lugar de esperar una salida completamente verde.
 
 ### E2E aislado
 
@@ -384,7 +384,7 @@ Rollback: restaura el backup, vuelve a la revisión anterior del código, instal
 | Base de datos | `pnpm prisma generate` + `pnpm prisma migrate dev` |
 | Arranque | `scripts/run-dev.ps1` |
 | Demo local de producción | `scripts/run-prod.ps1` |
-| Integración | `integration-tests.ps1` |
+| Integración | `tests\integration\run.cmd` |
 | E2E | `cd e2e && pnpm test` |
 | Puerto por defecto | `7500` / `7501` / `7502` |
 | Puertos E2E | `7600` / `7601` / `7602` |

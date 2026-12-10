@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "agent-server" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tests" / "integration" / "agent-server"))  # fallback: helpers movidos a tests/integration
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 

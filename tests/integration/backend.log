@@ -1,0 +1,235 @@
+[2026-12-10T01:57:27.751Z] RUN backend
+  cwd: C:\Users\Duck\Desktop\Taller\veraud\backend
+  command: node --import tsx --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend.junit.xml C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-catalog.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-category-settings.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-configuration-execution.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-settings.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\audit-cancellation.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-error-details.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-events.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\trace.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\infrastructure\openapi.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture-live.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-deletion.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-graph.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-listing.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-context.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-v2.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit-list.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\verification-suite.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\security\credential-boot.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\task\tasks.integration.test.ts
+
+✔ HTTP discovery synchronizes only declared agents and optional children, preserving selections and history (15994.2437ms)
+✔ category assignments cover declared model owners atomically and shared agents verify effective access (11063.8968ms)
+✔ model access gates execution; immutable snapshots, credentials and verification revisions (12719.3808ms)
+▶ agent execution endpoints
+  ✔ registers an invocation and returns its id immediately (11059.1771ms)
+  ✔ closes the run with the agent result (9929.473ms)
+  ✔ records a failure with its error message (9785.9294ms)
+  ✔ refuses to mark a failure without an error (12389.1489ms)
+  ✔ ignores a duplicate callback on a finished run (11359.5613ms)
+  ✔ marks a run as running (10453.4274ms)
+  ✔ 404s for an unknown execution (12032.415ms)
+  ✔ rejects a malformed id (11665.4046ms)
+  ✔ rejects an open request without an evaluation (11849.0613ms)
+  ✔ returns before the agent finishes (15350.8391ms)
+  ✔ invokes the agent with the checkout path and this execution's id (8877.4072ms)
+  ✔ records the result the agent reports back (8194.8785ms)
+  ✔ records the failure the agent reports back (6849.0985ms)
+  ✔ fails the run when the agent-server cannot be reached (6498.812ms)
+  ✔ never reaches the agent when the project has no checkout (6062.7954ms)
+  ✔ 422s when the evaluation does not exist (5308.3083ms)
+  ✔ 422s when the agent type is not registered (3790.6301ms)
+  ✔ opens a direct run without an evaluation and hands the input over (3788.5283ms)
+  ✔ passes a direct input without root_path through untouched (4671.7421ms)
+  ✔ 422s a direct run that escapes the workspace (5202.2726ms)
+  ✔ 400s a direct run without an input (4418.3483ms)
+  ✔ fails a direct run when the checkout is missing (4476.8996ms)
+  ✔ 422s a direct run with an unknown agent type (4514.8348ms)
+✔ agent execution endpoints (188539.8114ms)
+✔ agent settings list discovered types and preserve assignments without exposing keys (10905.152ms)
+✔ absolute-limit migration preserves saved budgets, usage and historical snapshots (17.0814ms)
+✖ token budgets, immutable snapshots and cumulative usage survive persistence (11293.2869ms)
+✔ project cancellation validates ownership, persists one request and broadcasts without claiming termination (10801.8114ms)
+✔ persisted requests resume after restart and finish only after agent-server confirms cancellation (12313.1721ms)
+✔ persistent dispatch admission cannot win after cancellation and terminal runs remain unchanged (9647.2614ms)
+✔ a persisted request without run_id is delivered after a late running callback, including after restart (15904.7389ms)
+▶ structured errors survive callbacks, projections, stale updates and database reconnection
+  ✔ root completion preserves source attribution across HTTP, WebSocket and audit summaries (2565.3393ms)
+  ✔ child incidents persist under the root and terminal callbacks cannot replace or erase them (207.2116ms)
+  ✔ legacy failures retain only known data and malformed metadata is rejected (40.8658ms)
+  ✔ secrets cannot cross callbacks, storage, events or historical read projections (524.7556ms)
+✔ structured errors survive callbacks, projections, stale updates and database reconnection (15735.7031ms)
+✔ durable events are append-only, idempotent, chronological, isolated and content-free (11506.7423ms)
+✔ writes a parseable NDJSON trace for the audit lifecycle with schema-valid envelopes (12094.442ms)
+✔ VERAUD_TRACE_ENABLED=0 disables trace writes without breaking the audit (10673.5068ms)
+▶ ai providers API
+  ✔ seeds OpenAI, Anthropic, Google and Groq (233.1257ms)
+  ✔ seeds both Gemini Flash Lite models under Google and remains idempotent (50.7264ms)
+  ✔ allows browser deletes through CORS (11.0307ms)
+  ✔ manages models scoped by provider (257.9687ms)
+  ✔ manages credentials without ever exposing the full key (191.6104ms)
+✔ ai providers API (11955.0663ms)
+▶ OpenAPI portal
+  ✔ serves Swagger UI, its assets, and the discovered backend specification (12435.2416ms)
+✔ OpenAPI portal (12439.8233ms)
+▶ version-bound architecture context
+  ✔ discovers active context even when newer completed executions fill the recent window (13414.6769ms)
+  ✔ resolves the path server-side, adopts an active execution and atomically retains native JSON by version (10975.6633ms)
+  ✔ preflights model access before the graph and reuses its verified config exactly once (9826.3124ms)
+  ✔ rejects an unconfigured agent during preflight without creating project execution records (12368.6063ms)
+  ✔ invalidates preflight when the saved configuration changes before dispatch (12465.5568ms)
+  ✔ rejects stale/missing artifacts without closing the execution, preserves retries and separates commits (13188.4941ms)
+  ✔ keeps explicit direct input unassociated and rejects ambiguous or invalid project targets (14361.918ms)
+✔ version-bound architecture context (86608.5428ms)
+▶ project architecture live pipeline
+  ✖ runs three stages over real HTTP closing every row (14992.4181ms)
+✖ project architecture live pipeline (14999.4019ms)
+▶ project architecture endpoint
+  ✔ saves the version, creates an evaluation and starts the three-stage pipeline (14459.6812ms)
+  ✔ lists versions with all three pipeline runs (11505.1628ms)
+  ✔ merges the pipeline-level diagram into the finished architecture row (10443.3739ms)
+  ✔ 404s for an unknown project (13377.201ms)
+  ✔ 400s for a malformed hash (12335.2114ms)
+  ✔ 422s when the project is syncing (13111.2911ms)
+  ✔ 422s when the project has no checkout (12008.2607ms)
+  ✔ 422s naming the stage without model and credential configured (7856.7802ms)
+  ✔ 422s when the same version already has an open run (8083.2368ms)
+  ✔ fails all three rows when the pipeline cannot start (7299.7073ms)
+✔ project architecture endpoint (110491.5277ms)
+✔ delete wipes the project database rows, event streams, tasks, artifacts and the checkout (14104.9923ms)
+✔ an open audit execution is asked to cancel first; nothing is deleted until it terminates (11267.2991ms)
+✔ a project with a queued/running git task cannot be deleted (9434.2514ms)
+▶ project git API
+  ✔ lists remote-only branches too (451.718ms)
+  ✔ resolves a branch hash via a task (233.9455ms)
+  ✔ lists commits paginated (236.7562ms)
+  ✔ checks out a commit detached with force (214.0452ms)
+  ✔ re-attaches HEAD by checking out a branch (1139.2207ms)
+  ✔ lists the files tracked at HEAD (265.7057ms)
+  ✔ follows the checkout when listing files again (654.934ms)
+  ✔ rejects invalid branches with 400 without creating side effects (33.7515ms)
+  ✔ reads a text file from the workspace checkout (24.4546ms)
+  ✔ rejects traversal paths with 400 (50.6157ms)
+  ✔ rejects missing files with 422 (9.6416ms)
+  ✔ rejects unknown projects with 404 (7.0986ms)
+✔ project git API (20540.3173ms)
+✔ runs Graphify as a detached Task, persists callback state and isolates it from audit execution (13726.2968ms)
+▶ project listing API
+  ✔ lists projects with branch and commit when present (239.8787ms)
+✔ project listing API (12516.5821ms)
+▶ project sync API
+  ✔ pulls an existing checkout and returns the updated project (1745.0979ms)
+  ✔ rejects unknown projects with 404 (20.031ms)
+  ✔ rejects non-numeric ids with 400 (11.199ms)
+  ✖ 422s when an analysis is running (144.1153ms)
+  ✔ fetches a detached checkout keeping HEAD in place (1445.4492ms)
+✖ project sync API (20112.4045ms)
+▶ projects API with mocked github
+  ✔ registers a project and enqueues its task (391.6462ms)
+  ✔ rejects malformed urls with 400 (55.8737ms)
+  ✔ rejects duplicates with 409 (25.101ms)
+  ✔ rejects inaccessible repos with 422 (24.3872ms)
+  ✔ registers a private SSH URL without GitHub API metadata and reclones with SSH (99.2507ms)
+✔ projects API with mocked github (15027.9722ms)
+▶ projects API with the real github api
+  ✔ clones and streams task events over ws (15354.8874ms)
+✔ projects API with the real github api (15355.7055ms)
+▶ automatic maintainability context
+  ✔ blocks missing/wrong-project/wrong-commit context before creating an audit, but allows security (16355.8133ms)
+  ✔ forwards the latest usable JSON unchanged and pins its identity in the audit snapshot (12794.7415ms)
+  ✔ rejects manual substitution, failed-only context and malformed availability queries (14912.682ms)
+✔ automatic maintainability context (44071.4784ms)
+✔ replaces V1 without deleting history and automatically forwards the version's stored context (16326.4602ms)
+✔ paginates lightweight audit summaries without materializing stored artifacts (17884.7475ms)
+✔ runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: false) (16797.4549ms)
+✔ runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: true) (11403.2467ms)
+✔ runs a maintainability audit and persists one partial report and Word artifact independently of architecture (10881.898ms)
+✔ runs a security audit and persists one partial report and Word artifact independently of architecture (9915.1511ms)
+✔ runs a maintainability+security audit and persists one partial report and Word artifact independently of architecture (8489.9633ms)
+✔ runs a security+maintainability audit and persists one partial report and Word artifact independently of architecture (7703.9477ms)
+✔ runs a functional_adequacy audit and persists one partial report and Word artifact independently of architecture (5187.083ms)
+✔ runs a maintainability+functional_adequacy audit and persists one partial report and Word artifact independently of architecture (6132.4826ms)
+✔ runs a security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture (7022.9628ms)
+✔ runs a maintainability+security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture (6338.9851ms)
+✔ runs a maintainability audit after losing its HTTP connection and persists one partial report and Word artifact independently of architecture (6323.841ms)
+✔ runs the verification suite end-to-end over HTTP against a completed audit with artifacts (17687.1202ms)
+✔ boots over a plaintext legacy database: encrypts in place, preserves IDs, and is idempotent across reboots (16348.9313ms)
+✔ fails closed and refuses to boot when the local master key is corrupted after credentials were encrypted (8556.2981ms)
+✔ lists only Queued/Running tasks in id order with mapped project fields and no internals (11502.5287ms)
+ℹ tests 113
+ℹ suites 12
+ℹ pass 110
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191103.5491
+
+✖ failing tests:
+
+test at ..\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts:16:2425
+✖ token budgets, immutable snapshots and cumulative usage survive persistence (11293.2869ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      agentType: 'orientation',
+      cancellationRequestedAt: null,
+      configuration: {
+        absoluteTokenLimit: 12001,
+  ...
+      invocations: [],
+  -   monitorContext: {
+  -     branch: null,
+  -     commitHash: null,
+  -     evaluationType: null,
+  -     project: null,
+  -     qualityAttributes: [],
+  -     workflowIds: []
+  -   },
+      outputTokens: 2000,
+      result: '{"summary":"partial analysis"}',
+      startedAt: 2026-12-10T01:57:41.304Z,
+      status: 'Failed'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts:140:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{"summary":"partial analysis"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: 2026-12-10T01:57:41.248Z, startedAt: 2026-12-10T01:57:41.304Z, finishedAt: 2026-12-10T01:57:41.524Z, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: { model: [Object], credential: [Object], temperature: 0.5, maxTokens: null, tokenBudget: 10001, absoluteTokenLimit: 12001 } },
+    expected: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{"summary":"partial analysis"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: 2026-12-10T01:57:41.248Z, startedAt: 2026-12-10T01:57:41.304Z, finishedAt: 2026-12-10T01:57:41.524Z, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: { model: [Object], credential: [Object], temperature: 0.5, maxTokens: null, tokenBudget: 10001, absoluteTokenLimit: 12001 }, monitorContext: { project: null, branch: null, commitHash: null, evaluationType: null, qualityAttributes: [], workflowIds: [] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\tests\integration\backend\project\project-architecture-live.integration.test.ts:2:3324
+✖ runs three stages over real HTTP closing every row (14992.4181ms)
+  AssertionError [ERR_ASSERTION]: expected 201, got 422: {"message":"Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server","agents":[{"agentType":"orientation","reason":"Agent is not declared by the agent-server"},{"agentType":"architecture","reason":"Agent is not declared by the agent-server"},{"agentType":"semantic_validation","reason":"Agent is not declared by the agent-server"}]}
+  
+  422 !== 201
+  
+      at TestContext.<anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture-live.integration.test.ts:145:14)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at runNextTicks (node:internal/process/task_queues:69:3)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\tests\integration\backend\project\project-sync.integration.test.ts:2:4547
+✖ 422s when an analysis is running (144.1153ms)
+  PrismaClientKnownRequestError: 
+  Invalid `db.agentSettings.update()` invocation in
+  C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:28
+  
+    109 const credential = await db.aiCredential.create({
+    110   data: { name: "sync-guard-credential", apiKey: "test-key", aiProviderId: provider.id },
+    111 })
+  → 112 await db.agentSettings.update(
+  An operation failed because it depends on one or more records that were required but not found. No record was found for an update.
+      at vn.handleRequestError (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
+      at vn.request (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async a (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+      at async TestContext.<anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+[2026-12-10T02:00:39.001Z] EXIT backend | code=1 | duration=191250ms

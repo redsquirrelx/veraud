@@ -1,0 +1,16 @@
+﻿{
+    "app":  "agent-server",
+    "tag":  "VERAUD-CAPTURE-agent-server-20261209-210652",
+    "command":  "uv run --directory agent-server python -m pytest ../tests/integration/agent-server --tb=no -q",
+    "cwd":  "C:\\Users\\Duck\\Desktop\\Taller\\veraud",
+    "startedAt":  "2026-12-09T21:06:52.6469560-05:00",
+    "capturedAt":  "2026-12-09T21:07:56.9402393-05:00",
+    "exitCode":  "1",
+    "captureMethod":  "Windows Terminal window -\u003e PrintWindow(PW_RENDERFULLCONTENT), sin enfocar",
+    "images":  {
+                   "file":  "agent-server-screenshot.png",
+                   "width":  1103,
+                   "height":  664,
+                   "scale":  1
+               }
+}

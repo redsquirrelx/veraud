@@ -64,7 +64,7 @@ The frontend header has **Backend docs** and **Agent-server docs** links; they u
 ## Testing
 
 - [`TESTING.md`](TESTING.md) — how to run tests per layer.
-- [`integration-tests.ps1`](integration-tests.ps1) — full integration catalog.
+- [`tests/integration/`](tests/integration/README.md) — integration suite (backend, frontend, agent-server).
 - [`e2e/README.md`](e2e/README.md) — black-box Playwright suite (isolated `.appdata`).
 
 ## Documentation

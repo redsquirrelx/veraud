@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="HTTP discovery synchronizes only declared agents and optional children, preserving selections and history" time="15.994244" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-catalog.integration.test.ts"/>
+	<testcase name="category assignments cover declared model owners atomically and shared agents verify effective access" time="11.063897" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-category-settings.integration.test.ts"/>
+	<testcase name="model access gates execution; immutable snapshots, credentials and verification revisions" time="12.719381" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-configuration-execution.integration.test.ts"/>
+	<testsuite name="agent execution endpoints" time="188.539811" disabled="0" errors="0" tests="23" failures="0" skipped="0" timestamp="2026-12-10T01:57:30.356Z" hostname="TAMJQ79">
+		<testcase name="registers an invocation and returns its id immediately" time="11.059177" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="closes the run with the agent result" time="9.929473" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="records a failure with its error message" time="9.785929" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="refuses to mark a failure without an error" time="12.389149" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="ignores a duplicate callback on a finished run" time="11.359561" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="marks a run as running" time="10.453427" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="404s for an unknown execution" time="12.032415" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="rejects a malformed id" time="11.665405" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="rejects an open request without an evaluation" time="11.849061" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="returns before the agent finishes" time="15.350839" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="invokes the agent with the checkout path and this execution's id" time="8.877407" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="records the result the agent reports back" time="8.194879" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="records the failure the agent reports back" time="6.849099" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="fails the run when the agent-server cannot be reached" time="6.498812" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="never reaches the agent when the project has no checkout" time="6.062795" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="422s when the evaluation does not exist" time="5.308308" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="422s when the agent type is not registered" time="3.790630" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="opens a direct run without an evaluation and hands the input over" time="3.788528" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="passes a direct input without root_path through untouched" time="4.671742" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="422s a direct run that escapes the workspace" time="5.202273" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="400s a direct run without an input" time="4.418348" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="fails a direct run when the checkout is missing" time="4.476900" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+		<testcase name="422s a direct run with an unknown agent type" time="4.514835" classname="agent execution endpoints" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts"/>
+	</testsuite>
+	<testcase name="agent settings list discovered types and preserve assignments without exposing keys" time="10.905152" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-settings.integration.test.ts"/>
+	<testcase name="absolute-limit migration preserves saved budgets, usage and historical snapshots" time="0.017081" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts"/>
+	<testcase name="token budgets, immutable snapshots and cumulative usage survive persistence" time="11.293287" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts" failure="Expected values to be strictly deep-equal:&#10;+ actual - expected&#10;... Skipped lines&#10;&#10;  {&#10;    agentType: 'orientation',&#10;    cancellationRequestedAt: null,&#10;    configuration: {&#10;      absoluteTokenLimit: 12001,&#10;...&#10;    invocations: [],&#10;-   monitorContext: {&#10;-     branch: null,&#10;-     commitHash: null,&#10;-     evaluationType: null,&#10;-     project: null,&#10;-     qualityAttributes: [],&#10;-     workflowIds: []&#10;-   },&#10;    outputTokens: 2000,&#10;    result: '{&quot;summary&quot;:&quot;partial analysis&quot;}',&#10;    startedAt: 2026-12-10T01:57:41.304Z,&#10;    status: 'Failed'&#10;  }&#10;">
+		<failure type="testCodeFailure" message="Expected values to be strictly deep-equal:&#10;+ actual - expected&#10;... Skipped lines&#10;&#10;  {&#10;    agentType: 'orientation',&#10;    cancellationRequestedAt: null,&#10;    configuration: {&#10;      absoluteTokenLimit: 12001,&#10;...&#10;    invocations: [],&#10;-   monitorContext: {&#10;-     branch: null,&#10;-     commitHash: null,&#10;-     evaluationType: null,&#10;-     project: null,&#10;-     qualityAttributes: [],&#10;-     workflowIds: []&#10;-   },&#10;    outputTokens: 2000,&#10;    result: '{&quot;summary&quot;:&quot;partial analysis&quot;}',&#10;    startedAt: 2026-12-10T01:57:41.304Z,&#10;    status: 'Failed'&#10;  }">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    agentType: 'orientation',
+    cancellationRequestedAt: null,
+    configuration: {
+      absoluteTokenLimit: 12001,
+...
+    invocations: [],
+-   monitorContext: {
+-     branch: null,
+-     commitHash: null,
+-     evaluationType: null,
+-     project: null,
+-     qualityAttributes: [],
+-     workflowIds: []
+-   },
+    outputTokens: 2000,
+    result: '{"summary":"partial analysis"}',
+    startedAt: 2026-12-10T01:57:41.304Z,
+    status: 'Failed'
+  }
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      agentType: 'orientation',
+      cancellationRequestedAt: null,
+      configuration: {
+        absoluteTokenLimit: 12001,
+  ...
+      invocations: [],
+  -   monitorContext: {
+  -     branch: null,
+  -     commitHash: null,
+  -     evaluationType: null,
+  -     project: null,
+  -     qualityAttributes: [],
+  -     workflowIds: []
+  -   },
+      outputTokens: 2000,
+      result: '{"summary":"partial analysis"}',
+      startedAt: 2026-12-10T01:57:41.304Z,
+      status: 'Failed'
+    }
+  
+      at TestContext.&lt;anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts:140:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{"summary":"partial analysis"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: 2026-12-10T01:57:41.248Z, startedAt: 2026-12-10T01:57:41.304Z, finishedAt: 2026-12-10T01:57:41.524Z, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: [Object] },
+    expected: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{"summary":"partial analysis"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: 2026-12-10T01:57:41.248Z, startedAt: 2026-12-10T01:57:41.304Z, finishedAt: 2026-12-10T01:57:41.524Z, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: [Object], monitorContext: [Object] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="project cancellation validates ownership, persists one request and broadcasts without claiming termination" time="10.801811" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\audit-cancellation.integration.test.ts"/>
+	<testcase name="persisted requests resume after restart and finish only after agent-server confirms cancellation" time="12.313172" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\audit-cancellation.integration.test.ts"/>
+	<testcase name="persistent dispatch admission cannot win after cancellation and terminal runs remain unchanged" time="9.647261" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\audit-cancellation.integration.test.ts"/>
+	<testcase name="a persisted request without run_id is delivered after a late running callback, including after restart" time="15.904739" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\audit-cancellation.integration.test.ts"/>
+	<testsuite name="structured errors survive callbacks, projections, stale updates and database reconnection" time="15.735703" disabled="0" errors="0" tests="4" failures="0" skipped="0" timestamp="2026-12-10T02:00:23.216Z" hostname="TAMJQ79">
+		<testcase name="root completion preserves source attribution across HTTP, WebSocket and audit summaries" time="2.565339" classname="structured errors survive callbacks, projections, stale updates and database reconnection" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-error-details.integration.test.ts"/>
+		<testcase name="child incidents persist under the root and terminal callbacks cannot replace or erase them" time="0.207212" classname="structured errors survive callbacks, projections, stale updates and database reconnection" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-error-details.integration.test.ts"/>
+		<testcase name="legacy failures retain only known data and malformed metadata is rejected" time="0.040866" classname="structured errors survive callbacks, projections, stale updates and database reconnection" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-error-details.integration.test.ts"/>
+		<testcase name="secrets cannot cross callbacks, storage, events or historical read projections" time="0.524756" classname="structured errors survive callbacks, projections, stale updates and database reconnection" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-error-details.integration.test.ts"/>
+	</testsuite>
+	<testcase name="durable events are append-only, idempotent, chronological, isolated and content-free" time="11.506742" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-events.integration.test.ts"/>
+	<testcase name="writes a parseable NDJSON trace for the audit lifecycle with schema-valid envelopes" time="12.094442" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\trace.integration.test.ts"/>
+	<testcase name="VERAUD_TRACE_ENABLED=0 disables trace writes without breaking the audit" time="10.673507" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\trace.integration.test.ts"/>
+	<testsuite name="ai providers API" time="11.955066" disabled="0" errors="0" tests="5" failures="0" skipped="0" timestamp="2026-12-10T02:00:26.997Z" hostname="TAMJQ79">
+		<testcase name="seeds OpenAI, Anthropic, Google and Groq" time="0.233126" classname="ai providers API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts"/>
+		<testcase name="seeds both Gemini Flash Lite models under Google and remains idempotent" time="0.050726" classname="ai providers API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts"/>
+		<testcase name="allows browser deletes through CORS" time="0.011031" classname="ai providers API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts"/>
+		<testcase name="manages models scoped by provider" time="0.257969" classname="ai providers API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts"/>
+		<testcase name="manages credentials without ever exposing the full key" time="0.191610" classname="ai providers API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="OpenAPI portal" time="12.439823" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-10T02:00:26.513Z" hostname="TAMJQ79">
+		<testcase name="serves Swagger UI, its assets, and the discovered backend specification" time="12.435242" classname="OpenAPI portal" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\infrastructure\openapi.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="version-bound architecture context" time="86.608543" disabled="0" errors="0" tests="7" failures="0" skipped="0" timestamp="2026-12-10T01:59:12.344Z" hostname="TAMJQ79">
+		<testcase name="discovers active context even when newer completed executions fill the recent window" time="13.414677" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+		<testcase name="resolves the path server-side, adopts an active execution and atomically retains native JSON by version" time="10.975663" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+		<testcase name="preflights model access before the graph and reuses its verified config exactly once" time="9.826312" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+		<testcase name="rejects an unconfigured agent during preflight without creating project execution records" time="12.368606" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+		<testcase name="invalidates preflight when the saved configuration changes before dispatch" time="12.465557" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+		<testcase name="rejects stale/missing artifacts without closing the execution, preserves retries and separates commits" time="13.188494" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+		<testcase name="keeps explicit direct input unassociated and rejects ambiguous or invalid project targets" time="14.361918" classname="version-bound architecture context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="project architecture live pipeline" time="14.999402" disabled="0" errors="0" tests="1" failures="1" skipped="0" timestamp="2026-12-10T02:00:23.965Z" hostname="TAMJQ79">
+		<testcase name="runs three stages over real HTTP closing every row" time="14.992418" classname="project architecture live pipeline" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture-live.integration.test.ts" failure="expected 201, got 422: {&quot;message&quot;:&quot;Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server&quot;,&quot;agents&quot;:[{&quot;agentType&quot;:&quot;orientation&quot;,&quot;reason&quot;:&quot;Agent is not declared by the agent-server&quot;},{&quot;agentType&quot;:&quot;architecture&quot;,&quot;reason&quot;:&quot;Agent is not declared by the agent-server&quot;},{&quot;agentType&quot;:&quot;semantic_validation&quot;,&quot;reason&quot;:&quot;Agent is not declared by the agent-server&quot;}]}&#10;&#10;422 !== 201&#10;">
+			<failure type="testCodeFailure" message="expected 201, got 422: {&quot;message&quot;:&quot;Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server&quot;,&quot;agents&quot;:[{&quot;agentType&quot;:&quot;orientation&quot;,&quot;reason&quot;:&quot;Agent is not declared by the agent-server&quot;},{&quot;agentType&quot;:&quot;architecture&quot;,&quot;reason&quot;:&quot;Agent is not declared by the agent-server&quot;},{&quot;agentType&quot;:&quot;semantic_validation&quot;,&quot;reason&quot;:&quot;Agent is not declared by the agent-server&quot;}]}&#10;&#10;422 !== 201">
+Error [ERR_TEST_FAILURE]: expected 201, got 422: {"message":"Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server","agents":[{"agentType":"orientation","reason":"Agent is not declared by the agent-server"},{"agentType":"architecture","reason":"Agent is not declared by the agent-server"},{"agentType":"semantic_validation","reason":"Agent is not declared by the agent-server"}]}
+
+422 !== 201
+
+    at async Promise.all (index 0) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: expected 201, got 422: {"message":"Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server","agents":[{"agentType":"orientation","reason":"Agent is not declared by the agent-server"},{"agentType":"architecture","reason":"Agent is not declared by the agent-server"},{"agentType":"semantic_validation","reason":"Agent is not declared by the agent-server"}]}
+  
+  422 !== 201
+  
+      at TestContext.&lt;anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture-live.integration.test.ts:145:14)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at runNextTicks (node:internal/process/task_queues:69:3)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="project architecture endpoint" time="110.491528" disabled="0" errors="0" tests="10" failures="0" skipped="0" timestamp="2026-12-10T01:58:48.473Z" hostname="TAMJQ79">
+		<testcase name="saves the version, creates an evaluation and starts the three-stage pipeline" time="14.459681" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="lists versions with all three pipeline runs" time="11.505163" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="merges the pipeline-level diagram into the finished architecture row" time="10.443374" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="404s for an unknown project" time="13.377201" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="400s for a malformed hash" time="12.335211" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="422s when the project is syncing" time="13.111291" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="422s when the project has no checkout" time="12.008261" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="422s naming the stage without model and credential configured" time="7.856780" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="422s when the same version already has an open run" time="8.083237" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+		<testcase name="fails all three rows when the pipeline cannot start" time="7.299707" classname="project architecture endpoint" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts"/>
+	</testsuite>
+	<testcase name="delete wipes the project database rows, event streams, tasks, artifacts and the checkout" time="14.104992" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-deletion.integration.test.ts"/>
+	<testcase name="an open audit execution is asked to cancel first; nothing is deleted until it terminates" time="11.267299" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-deletion.integration.test.ts"/>
+	<testcase name="a project with a queued/running git task cannot be deleted" time="9.434251" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-deletion.integration.test.ts"/>
+	<testsuite name="project git API" time="20.540317" disabled="0" errors="0" tests="12" failures="0" skipped="0" timestamp="2026-12-10T02:00:18.426Z" hostname="TAMJQ79">
+		<testcase name="lists remote-only branches too" time="0.451718" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="resolves a branch hash via a task" time="0.233946" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="lists commits paginated" time="0.236756" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="checks out a commit detached with force" time="0.214045" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="re-attaches HEAD by checking out a branch" time="1.139221" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="lists the files tracked at HEAD" time="0.265706" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="follows the checkout when listing files again" time="0.654934" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="rejects invalid branches with 400 without creating side effects" time="0.033751" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="reads a text file from the workspace checkout" time="0.024455" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="rejects traversal paths with 400" time="0.050616" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="rejects missing files with 422" time="0.009642" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+		<testcase name="rejects unknown projects with 404" time="0.007099" classname="project git API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts"/>
+	</testsuite>
+	<testcase name="runs Graphify as a detached Task, persists callback state and isolates it from audit execution" time="13.726297" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-graph.integration.test.ts"/>
+	<testsuite name="project listing API" time="12.516582" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-10T02:00:26.450Z" hostname="TAMJQ79">
+		<testcase name="lists projects with branch and commit when present" time="0.239879" classname="project listing API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-listing.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="project sync API" time="20.112405" disabled="0" errors="0" tests="5" failures="1" skipped="0" timestamp="2026-12-10T02:00:18.854Z" hostname="TAMJQ79">
+		<testcase name="pulls an existing checkout and returns the updated project" time="1.745098" classname="project sync API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts"/>
+		<testcase name="rejects unknown projects with 404" time="0.020031" classname="project sync API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts"/>
+		<testcase name="rejects non-numeric ids with 400" time="0.011199" classname="project sync API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts"/>
+		<testcase name="422s when an analysis is running" time="0.144115" classname="project sync API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts" failure="&#10;Invalid `db.agentSettings.update()` invocation in&#10;C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:28&#10;&#10;  109 const credential = await db.aiCredential.create({&#10;  110   data: { name: &quot;sync-guard-credential&quot;, apiKey: &quot;test-key&quot;, aiProviderId: provider.id },&#10;  111 })&#10;→ 112 await db.agentSettings.update(&#10;An operation failed because it depends on one or more records that were required but not found. No record was found for an update.">
+			<failure type="testCodeFailure" message="Invalid `db.agentSettings.update()` invocation in&#10;C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:28&#10;&#10;  109 const credential = await db.aiCredential.create({&#10;  110   data: { name: &quot;sync-guard-credential&quot;, apiKey: &quot;test-key&quot;, aiProviderId: provider.id },&#10;  111 })&#10;→ 112 await db.agentSettings.update(&#10;An operation failed because it depends on one or more records that were required but not found. No record was found for an update.">
+[Error [ERR_TEST_FAILURE]: 
+Invalid `db.agentSettings.update()` invocation in
+C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:28
+
+  109 const credential = await db.aiCredential.create({
+  110   data: { name: "sync-guard-credential", apiKey: "test-key", aiProviderId: provider.id },
+  111 })
+→ 112 await db.agentSettings.update(
+An operation failed because it depends on one or more records that were required but not found. No record was found for an update.] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: PrismaClientKnownRequestError: 
+  Invalid `db.agentSettings.update()` invocation in
+  C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:28
+  
+    109 const credential = await db.aiCredential.create({
+    110   data: { name: "sync-guard-credential", apiKey: "test-key", aiProviderId: provider.id },
+    111 })
+  → 112 await db.agentSettings.update(
+  An operation failed because it depends on one or more records that were required but not found. No record was found for an update.
+      at vn.handleRequestError (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
+      at vn.request (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async a (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+      at async TestContext.&lt;anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+}
+			</failure>
+		</testcase>
+		<testcase name="fetches a detached checkout keeping HEAD in place" time="1.445449" classname="project sync API" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="projects API with mocked github" time="15.027972" disabled="0" errors="0" tests="5" failures="0" skipped="0" timestamp="2026-12-10T02:00:23.939Z" hostname="TAMJQ79">
+		<testcase name="registers a project and enqueues its task" time="0.391646" classname="projects API with mocked github" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts"/>
+		<testcase name="rejects malformed urls with 400" time="0.055874" classname="projects API with mocked github" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts"/>
+		<testcase name="rejects duplicates with 409" time="0.025101" classname="projects API with mocked github" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts"/>
+		<testcase name="rejects inaccessible repos with 422" time="0.024387" classname="projects API with mocked github" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts"/>
+		<testcase name="registers a private SSH URL without GitHub API metadata and reclones with SSH" time="0.099251" classname="projects API with mocked github" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="projects API with the real github api" time="15.355706" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-10T02:00:23.611Z" hostname="TAMJQ79">
+		<testcase name="clones and streams task events over ws" time="15.354887" classname="projects API with the real github api" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts"/>
+	</testsuite>
+	<testsuite name="automatic maintainability context" time="44.071478" disabled="0" errors="0" tests="3" failures="0" skipped="0" timestamp="2026-12-10T01:59:54.895Z" hostname="TAMJQ79">
+		<testcase name="blocks missing/wrong-project/wrong-commit context before creating an audit, but allows security" time="16.355813" classname="automatic maintainability context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-context.integration.test.ts"/>
+		<testcase name="forwards the latest usable JSON unchanged and pins its identity in the audit snapshot" time="12.794742" classname="automatic maintainability context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-context.integration.test.ts"/>
+		<testcase name="rejects manual substitution, failed-only context and malformed availability queries" time="14.912682" classname="automatic maintainability context" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-context.integration.test.ts"/>
+	</testsuite>
+	<testcase name="replaces V1 without deleting history and automatically forwards the version's stored context" time="16.326460" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-v2.integration.test.ts"/>
+	<testcase name="paginates lightweight audit summaries without materializing stored artifacts" time="17.884747" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit-list.integration.test.ts"/>
+	<testcase name="runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: false)" time="16.797455" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: true)" time="11.403247" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a maintainability audit and persists one partial report and Word artifact independently of architecture" time="10.881898" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a security audit and persists one partial report and Word artifact independently of architecture" time="9.915151" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a maintainability+security audit and persists one partial report and Word artifact independently of architecture" time="8.489963" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a security+maintainability audit and persists one partial report and Word artifact independently of architecture" time="7.703948" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a functional_adequacy audit and persists one partial report and Word artifact independently of architecture" time="5.187083" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a maintainability+functional_adequacy audit and persists one partial report and Word artifact independently of architecture" time="6.132483" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture" time="7.022963" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a maintainability+security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture" time="6.338985" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs a maintainability audit after losing its HTTP connection and persists one partial report and Word artifact independently of architecture" time="6.323841" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts"/>
+	<testcase name="runs the verification suite end-to-end over HTTP against a completed audit with artifacts" time="17.687120" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\verification-suite.integration.test.ts"/>
+	<testcase name="boots over a plaintext legacy database: encrypts in place, preserves IDs, and is idempotent across reboots" time="16.348931" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\security\credential-boot.integration.test.ts"/>
+	<testcase name="fails closed and refuses to boot when the local master key is corrupted after credentials were encrypted" time="8.556298" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\security\credential-boot.integration.test.ts"/>
+	<testcase name="lists only Queued/Running tasks in id order with mapped project fields and no internals" time="11.502529" classname="test" file="C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\task\tasks.integration.test.ts"/>
+	<!-- tests 113 -->
+	<!-- suites 12 -->
+	<!-- pass 110 -->
+	<!-- fail 3 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 191103.5491 -->
+</testsuites>

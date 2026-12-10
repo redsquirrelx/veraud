@@ -41,7 +41,7 @@ userinfo/query credentials. No real provider runs, real secrets or working-datab
 migrations are needed.
 
 - [`test_public_error_security.py`](../../tests/units/agent-server/security/test_public_error_security.py): outgoing root/child callbacks, rejected response bodies, transport logs, unknown codes/types.
-- [`execution-error-details.integration.test.ts`](../src/tests/execution-error-details.integration.test.ts): actual HTTP root/child callbacks, database values, WebSocket events, historical HTTP projections and reconnects against temporary databases.
+- [`execution-error-details.integration.test.ts`](../../tests/integration/backend/agent-execution/execution-error-details.integration.test.ts): actual HTTP root/child callbacks, database values, WebSocket events, historical HTTP projections and reconnects against temporary databases.
 - [`audit-reconciliation.test.ts`](../../tests/units/backend/agent-execution/audit-reconciliation.test.ts): backend dispatch logs and unchanged reconciliation semantics.
 - [`PublicErrorSecurity.test.tsx`](../../tests/units/frontend/audit-monitor/PublicErrorSecurity.test.tsx): legacy and forged structured messages cannot appear in modal HTML; the browser receives no secret-comparison configuration.
 - Existing lifecycle, cancellation, pagination and modal tests now assert public descriptions rather than trusting arbitrary fixture messages.
