@@ -1,0 +1,233 @@
+{
+  "generatedBy": "scripts/copy-integration-tests.mjs",
+  "appCount": 3,
+  "files": [
+    {
+      "app": "backend",
+      "category": "config",
+      "original": "backend/src/modules/ai-provider/ai-providers.integration.test.ts",
+      "source": "backend/src/modules/ai-provider/ai-providers.integration.test.ts",
+      "target": "tests/integration/backend/config/ai-providers.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/projects.integration.test.ts",
+      "source": "backend/src/projects.integration.test.ts",
+      "target": "tests/integration/backend/project/projects.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/agent-catalog.integration.test.ts",
+      "source": "backend/src/tests/agent-catalog.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/agent-catalog.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/agent-category-settings.integration.test.ts",
+      "source": "backend/src/tests/agent-category-settings.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/agent-category-settings.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/agent-configuration-execution.integration.test.ts",
+      "source": "backend/src/tests/agent-configuration-execution.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/agent-configuration-execution.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/agent-execution.integration.test.ts",
+      "source": "backend/src/tests/agent-execution.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/agent-execution.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/agent-settings.integration.test.ts",
+      "source": "backend/src/tests/agent-settings.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/agent-settings.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/agent-token-persistence.integration.test.ts",
+      "source": "backend/src/tests/agent-token-persistence.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/agent-token-persistence.integration.test.ts",
+      "rewritten": true,
+      "tolerated": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/architecture-context.integration.test.ts",
+      "source": "backend/src/tests/architecture-context.integration.test.ts",
+      "target": "tests/integration/backend/project/architecture-context.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/audit-cancellation.integration.test.ts",
+      "source": "backend/src/tests/audit-cancellation.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/audit-cancellation.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "security",
+      "original": "backend/src/tests/credential-boot.integration.test.ts",
+      "source": "backend/src/tests/credential-boot.integration.test.ts",
+      "target": "tests/integration/backend/security/credential-boot.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/execution-error-details.integration.test.ts",
+      "source": "backend/src/tests/execution-error-details.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/execution-error-details.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/execution-events.integration.test.ts",
+      "source": "backend/src/tests/execution-events.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/execution-events.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/tests/maintainability-context.integration.test.ts",
+      "source": "backend/src/tests/maintainability-context.integration.test.ts",
+      "target": "tests/integration/backend/quality-audit/maintainability-context.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/tests/maintainability-v2.integration.test.ts",
+      "source": "backend/src/tests/maintainability-v2.integration.test.ts",
+      "target": "tests/integration/backend/quality-audit/maintainability-v2.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "infrastructure",
+      "original": "backend/src/tests/openapi.integration.test.ts",
+      "source": "backend/src/tests/openapi.integration.test.ts",
+      "target": "tests/integration/backend/infrastructure/openapi.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-architecture-live.integration.test.ts",
+      "source": "backend/src/tests/project-architecture-live.integration.test.ts",
+      "target": "tests/integration/backend/project/project-architecture-live.integration.test.ts",
+      "rewritten": true,
+      "tolerated": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-architecture.integration.test.ts",
+      "source": "backend/src/tests/project-architecture.integration.test.ts",
+      "target": "tests/integration/backend/project/project-architecture.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-deletion.integration.test.ts",
+      "source": "backend/src/tests/project-deletion.integration.test.ts",
+      "target": "tests/integration/backend/project/project-deletion.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-git.integration.test.ts",
+      "source": "backend/src/tests/project-git.integration.test.ts",
+      "target": "tests/integration/backend/project/project-git.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-graph.integration.test.ts",
+      "source": "backend/src/tests/project-graph.integration.test.ts",
+      "target": "tests/integration/backend/project/project-graph.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-listing.integration.test.ts",
+      "source": "backend/src/tests/project-listing.integration.test.ts",
+      "target": "tests/integration/backend/project/project-listing.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "project",
+      "original": "backend/src/tests/project-sync.integration.test.ts",
+      "source": "backend/src/tests/project-sync.integration.test.ts",
+      "target": "tests/integration/backend/project/project-sync.integration.test.ts",
+      "rewritten": true,
+      "tolerated": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/tests/quality-audit-list.integration.test.ts",
+      "source": "backend/src/tests/quality-audit-list.integration.test.ts",
+      "target": "tests/integration/backend/quality-audit/quality-audit-list.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/tests/quality-audit.integration.test.ts",
+      "source": "backend/src/tests/quality-audit.integration.test.ts",
+      "target": "tests/integration/backend/quality-audit/quality-audit.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "task",
+      "original": "backend/src/tests/tasks.integration.test.ts",
+      "source": "backend/src/tests/tasks.integration.test.ts",
+      "target": "tests/integration/backend/task/tasks.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "agent-execution",
+      "original": "backend/src/tests/trace.integration.test.ts",
+      "source": "backend/src/tests/trace.integration.test.ts",
+      "target": "tests/integration/backend/agent-execution/trace.integration.test.ts",
+      "rewritten": true
+    },
+    {
+      "app": "backend",
+      "category": "quality-audit",
+      "original": "backend/src/tests/verification-suite.integration.test.ts",
+      "source": "backend/src/tests/verification-suite.integration.test.ts",
+      "target": "tests/integration/backend/quality-audit/verification-suite.integration.test.ts",
+      "rewritten": true
+    }
+  ]
+}
