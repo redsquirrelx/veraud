@@ -228,6 +228,150 @@
       "source": "backend/src/tests/verification-suite.integration.test.ts",
       "target": "tests/integration/backend/quality-audit/verification-suite.integration.test.ts",
       "rewritten": true
+    },
+    {
+      "app": "frontend",
+      "category": "audit-monitor",
+      "original": "frontend/src/shared/audit-monitor/AuditMonitorIssues.test.tsx",
+      "source": "tests/units/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "target": "tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditIncidentsTab.test.tsx",
+      "source": "tests/units/frontend/features/AuditIncidentsTab.test.tsx",
+      "target": "tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/AuditValidationHistory.test.tsx",
+      "source": "tests/units/frontend/features/AuditValidationHistory.test.tsx",
+      "target": "tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/shared/execution-explorer/ExecutionExplorerModal.test.tsx",
+      "source": "tests/units/frontend/features/ExecutionExplorerModal.test.tsx",
+      "target": "tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/MaintainabilityConfiguration.test.tsx",
+      "source": "tests/units/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "target": "tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/QualityAuditResults.test.tsx",
+      "source": "tests/units/frontend/features/QualityAuditResults.test.tsx",
+      "target": "tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/ReuseAuditConfiguration.test.tsx",
+      "source": "tests/units/frontend/features/ReuseAuditConfiguration.test.tsx",
+      "target": "tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/VerificationWorkspace.test.tsx",
+      "source": "tests/units/frontend/features/VerificationWorkspace.test.tsx",
+      "target": "tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/qualityAuditApi.test.ts",
+      "source": "tests/units/frontend/features/qualityAuditApi.test.ts",
+      "target": "tests/integration/frontend/features/qualityAuditApi.test.ts",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "features",
+      "original": "frontend/src/features/project-management/qualityAuditVerification.test.ts",
+      "source": "tests/units/frontend/features/qualityAuditVerification.test.ts",
+      "target": "tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "infrastructure",
+      "original": "frontend/src/infrastructure/http-client/auditCancellation.test.ts",
+      "source": "tests/units/frontend/infrastructure/auditCancellation.test.ts",
+      "target": "tests/integration/frontend/infrastructure/auditCancellation.test.ts",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "infrastructure",
+      "original": "frontend/src/infrastructure/http-client/httpClient.test.ts",
+      "source": "tests/units/frontend/infrastructure/httpClient.test.ts",
+      "target": "tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentSettingsCard.test.tsx",
+      "source": "tests/units/frontend/pages/AgentSettingsCard.test.tsx",
+      "target": "tests/integration/frontend/pages/AgentSettingsCard.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentSettingsDrawer.test.tsx",
+      "source": "tests/units/frontend/pages/AgentSettingsDrawer.test.tsx",
+      "target": "tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/settings/AgentsSettings.test.tsx",
+      "source": "tests/units/frontend/pages/AgentsSettings.test.tsx",
+      "target": "tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/navigation/AppNavigation.test.tsx",
+      "source": "tests/units/frontend/pages/AppNavigation.test.tsx",
+      "target": "tests/integration/frontend/pages/AppNavigation.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/pages/home/HomePage.test.tsx",
+      "source": "tests/units/frontend/pages/HomePage.test.tsx",
+      "target": "tests/integration/frontend/pages/HomePage.test.tsx",
+      "rewritten": false
+    },
+    {
+      "app": "frontend",
+      "category": "pages",
+      "original": "frontend/src/app/layout.test.tsx",
+      "source": "tests/units/frontend/pages/layout.test.tsx",
+      "target": "tests/integration/frontend/pages/layout.test.tsx",
+      "rewritten": false
     }
   ]
 }

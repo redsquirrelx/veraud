@@ -87,6 +87,16 @@ function categoryFor(app, relPath) {
   return "pipeline"
 }
 
+// Catálogo de integración (tests/integration/): frontend y agent-server no tienen
+// patrón de nombre que lo distinga, así que la exclusión es por lista explícita.
+const FRONTEND_INTEGRATION_CATALOG = new Set([
+  "QualityAuditResults.test.tsx", "VerificationWorkspace.test.tsx", "qualityAuditVerification.test.ts",
+  "qualityAuditApi.test.ts", "AuditValidationHistory.test.tsx", "AuditIncidentsTab.test.tsx",
+  "AuditMonitorIssues.test.tsx", "ExecutionExplorerModal.test.tsx", "AppNavigation.test.tsx",
+  "layout.test.tsx", "MaintainabilityConfiguration.test.tsx", "ReuseAuditConfiguration.test.tsx",
+  "AgentsSettings.test.tsx", "AgentSettingsCard.test.tsx", "AgentSettingsDrawer.test.tsx",
+  "HomePage.test.tsx", "auditCancellation.test.ts", "httpClient.test.ts",
+])
 const SOURCES = [
   {
     app: "backend",
@@ -96,7 +106,7 @@ const SOURCES = [
   {
     app: "frontend",
     dir: path.join(ROOT, "frontend", "src"),
-    match: (name) => /\.test\.(ts|tsx)$/.test(name),
+    match: (name) => /\.test\.(ts|tsx)$/.test(name) && !FRONTEND_INTEGRATION_CATALOG.has(name),
   },
   {
     app: "agent-server",

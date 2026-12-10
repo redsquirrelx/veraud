@@ -12,12 +12,13 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       {
-        // Los tests viven en tests/units/frontend/, fuera del árbol que tiene node_modules.
+        // Los tests viven en tests/units/frontend/ y tests/integration/frontend/, fuera del árbol que tiene node_modules.
         // Resuelve sus imports desnudos como si estuvieran en frontend/.
         name: "resolve-unit-test-deps-from-frontend",
         enforce: "pre",
         async resolveId(source, importer) {
-          if (!importer || !importer.replace(/\\/g, "/").includes("/tests/units/frontend/")) return null
+          const normalizedImporter = importer?.replace(/\\/g, "/") ?? ""
+          if (!importer || !(normalizedImporter.includes("/tests/units/frontend/") || normalizedImporter.includes("/tests/integration/frontend/"))) return null
           if (source.startsWith(".") || source.startsWith("/") || source.startsWith("\0")) return null
           const resolved = await this.resolve(source, path.resolve(process.cwd(), "package.json"), { skipSelf: true })
           return resolved?.id ?? null

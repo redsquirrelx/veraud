@@ -1300,20 +1300,6 @@
     {
       "app": "frontend",
       "category": "pages",
-      "original": "frontend/src/app/layout.test.tsx",
-      "target": "tests/units/frontend/pages/layout.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "pages",
-      "original": "frontend/src/app/navigation/AppNavigation.test.tsx",
-      "target": "tests/units/frontend/pages/AppNavigation.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "pages",
       "original": "frontend/src/app/project-navigation.test.tsx",
       "target": "tests/units/frontend/pages/project-navigation.test.tsx",
       "rewritten": true
@@ -1412,29 +1398,8 @@
     {
       "app": "frontend",
       "category": "features",
-      "original": "frontend/src/features/project-management/AuditIncidentsTab.test.tsx",
-      "target": "tests/units/frontend/features/AuditIncidentsTab.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/features/project-management/AuditValidationHistory.test.tsx",
-      "target": "tests/units/frontend/features/AuditValidationHistory.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
       "original": "frontend/src/features/project-management/ExecutionEventDescription.test.tsx",
       "target": "tests/units/frontend/features/ExecutionEventDescription.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/features/project-management/MaintainabilityConfiguration.test.tsx",
-      "target": "tests/units/frontend/features/MaintainabilityConfiguration.test.tsx",
       "rewritten": true
     },
     {
@@ -1496,22 +1461,8 @@
     {
       "app": "frontend",
       "category": "features",
-      "original": "frontend/src/features/project-management/QualityAuditResults.test.tsx",
-      "target": "tests/units/frontend/features/QualityAuditResults.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
       "original": "frontend/src/features/project-management/QualityAudits.test.tsx",
       "target": "tests/units/frontend/features/QualityAudits.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/features/project-management/ReuseAuditConfiguration.test.tsx",
-      "target": "tests/units/frontend/features/ReuseAuditConfiguration.test.tsx",
       "rewritten": true
     },
     {
@@ -1526,13 +1477,6 @@
       "category": "features",
       "original": "frontend/src/features/project-management/StructuralGraph.test.tsx",
       "target": "tests/units/frontend/features/StructuralGraph.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/features/project-management/VerificationWorkspace.test.tsx",
-      "target": "tests/units/frontend/features/VerificationWorkspace.test.tsx",
       "rewritten": true
     },
     {
@@ -1603,20 +1547,6 @@
       "category": "features",
       "original": "frontend/src/features/project-management/projectPipeline.test.ts",
       "target": "tests/units/frontend/features/projectPipeline.test.ts",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/features/project-management/qualityAuditApi.test.ts",
-      "target": "tests/units/frontend/features/qualityAuditApi.test.ts",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/features/project-management/qualityAuditVerification.test.ts",
-      "target": "tests/units/frontend/features/qualityAuditVerification.test.ts",
       "rewritten": true
     },
     {
@@ -1720,20 +1650,6 @@
     {
       "app": "frontend",
       "category": "infrastructure",
-      "original": "frontend/src/infrastructure/http-client/auditCancellation.test.ts",
-      "target": "tests/units/frontend/infrastructure/auditCancellation.test.ts",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "infrastructure",
-      "original": "frontend/src/infrastructure/http-client/httpClient.test.ts",
-      "target": "tests/units/frontend/infrastructure/httpClient.test.ts",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "infrastructure",
       "original": "frontend/src/infrastructure/storage/LocalStorage.test.ts",
       "target": "tests/units/frontend/infrastructure/LocalStorage.test.ts",
       "rewritten": true
@@ -1757,13 +1673,6 @@
       "category": "pages",
       "original": "frontend/src/pages/home/HomePage.i18n.test.tsx",
       "target": "tests/units/frontend/pages/HomePage.i18n.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "pages",
-      "original": "frontend/src/pages/home/HomePage.test.tsx",
-      "target": "tests/units/frontend/pages/HomePage.test.tsx",
       "rewritten": true
     },
     {
@@ -1799,27 +1708,6 @@
       "category": "pages",
       "original": "frontend/src/pages/settings/AgentAccessVerification.test.tsx",
       "target": "tests/units/frontend/pages/AgentAccessVerification.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "pages",
-      "original": "frontend/src/pages/settings/AgentSettingsCard.test.tsx",
-      "target": "tests/units/frontend/pages/AgentSettingsCard.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "pages",
-      "original": "frontend/src/pages/settings/AgentSettingsDrawer.test.tsx",
-      "target": "tests/units/frontend/pages/AgentSettingsDrawer.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "pages",
-      "original": "frontend/src/pages/settings/AgentsSettings.test.tsx",
-      "target": "tests/units/frontend/pages/AgentsSettings.test.tsx",
       "rewritten": true
     },
     {
@@ -1916,13 +1804,6 @@
     {
       "app": "frontend",
       "category": "audit-monitor",
-      "original": "frontend/src/shared/audit-monitor/AuditMonitorIssues.test.tsx",
-      "target": "tests/units/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "audit-monitor",
       "original": "frontend/src/shared/audit-monitor/AuditStatusDisclosure.test.tsx",
       "target": "tests/units/frontend/audit-monitor/AuditStatusDisclosure.test.tsx",
       "rewritten": true
@@ -1981,13 +1862,6 @@
       "category": "audit-monitor",
       "original": "frontend/src/shared/audit-monitor/useExpansion.test.ts",
       "target": "tests/units/frontend/audit-monitor/useExpansion.test.ts",
-      "rewritten": true
-    },
-    {
-      "app": "frontend",
-      "category": "features",
-      "original": "frontend/src/shared/execution-explorer/ExecutionExplorerModal.test.tsx",
-      "target": "tests/units/frontend/features/ExecutionExplorerModal.test.tsx",
       "rewritten": true
     },
     {
