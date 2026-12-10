@@ -1,10 +1,10 @@
 [
   {
     "app": "backend",
-    "generatedAt": "2026-12-04T02:46:51.617Z",
+    "generatedAt": "2026-12-05T02:37:40.309Z",
     "summary": {
-      "total": 148,
-      "passed": 148,
+      "total": 205,
+      "passed": 205,
       "failed": 0,
       "skipped": 0
     },
@@ -12,7 +12,7 @@
   },
   {
     "app": "frontend",
-    "generatedAt": "2026-12-04T02:49:37.218Z",
+    "generatedAt": "2026-12-10T01:48:31.110Z",
     "summary": {
       "total": 1125,
       "passed": 1123,

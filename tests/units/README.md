@@ -10,6 +10,11 @@ Directorio canónico de los tests unitarios de Veraud. Antes estaban repartidos 
   artefactos de la corrida en esta misma carpeta.
 - Los tests copiados importan el código fuente desde `backend/src`,
   `frontend/src` y `agent-server/src`; esos directorios **no** se mueven.
+- Los archivos que el catálogo histórico declaraba de integración (18 de frontend
+  y 8 de agent-server, que la copia inicial había barrido a esta carpeta) viven
+  ahora en `tests/integration/`; units conserva solo pruebas unitarias. Los
+  `conftest.py` de ambas suites resuelven los imports cruzados restantes mediante
+  `sys.path` (packages por categoría, cada suite prioriza sus propios módulos).
 
 ## Datos técnicos
 
@@ -62,15 +67,17 @@ Cada suite se ejecuta con su runner nativo (node:test/JUnit, vitest/JSON, pytest
 
 ## Salidas
 
-Última ejecución registrada en esta carpeta (2026-12-05T02:37:40Z):
-**3051 tests · 3004 passed (98,5 %) · 44 failed · 3 skipped**, según
-[unit-tests-report.md](unit-tests-report.md).
+Última ejecución registrada en esta carpeta (2026-12-10T02:18:42Z):
+**2816 tests · 2772 passed (98,4 %) · 42 failed · 2 skipped**, según
+[unit-tests-report.md](unit-tests-report.md). El total baja respecto de la corrida
+del 2026-12-05 porque los 26 archivos del catálogo de integración se movieron a
+`tests/integration/` (18 de frontend, 8 de agent-server).
 
 | App | Total | Passed | Failed | Skipped | Duración (s) | Log | JSON |
 |---|---:|---:|---:|---:|---:|---|---|
-| backend | 205 | 205 | 0 | 0 | 21,9 | [backend.log](backend.log) | [backend.json](backend.json) |
-| frontend | 1125 | 1123 | 2 | 0 | 150,8 | [frontend.log](frontend.log) | [frontend.json](frontend.json) |
-| agent-server | 1721 | 1676 | 42 | 3 | 378,4 | [agent-server.log](agent-server.log) | [agent-server.json](agent-server.json) |
+| backend | 205 | 205 | 0 | 0 | 30,8 | [backend.log](backend.log) | [backend.json](backend.json) |
+| frontend | 967 | 965 | 2 | 0 | 179,2 | [frontend.log](frontend.log) | [frontend.json](frontend.json) |
+| agent-server | 1644 | 1602 | 40 | 2 | 414,6 | [agent-server.log](agent-server.log) | [agent-server.json](agent-server.json) |
 
 Artefactos publicados de esa corrida:
 
