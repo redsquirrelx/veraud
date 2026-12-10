@@ -93,8 +93,11 @@ specialist schemas.
 | Audit/Blackboard | `tests/test_audits.py`, `tests/test_app_lifespan.py`, `tests/test_blackboard_publication.py`, `tests/test_audit_configuration.py` |
 | Maintainability runtime/contracts | `src/test-agents/test_agent_schemes.py`, `test_shared_coordinator_runtime.py`, affected investigator/coordinator tests |
 | Repository tools/providers | affected `tests/repository_runtime/` tests and `tests/test_global_provider_quotas.py` |
-| Functional, security or reports | `tests/test_functional_adequacy_integration.py`, `tests/test_security_audit.py`, report/DOCX tests |
+| Functional, security or reports | `tests/integration/test_functional_adequacy_integration.py`, `tests/integration/test_functional_adequacy_pipeline.py`, `tests/test_security_audit.py`, report/DOCX tests |
 | Packaging/layout | `uv build`, then import and read prompts from a location outside the checkout |
+
+For the four Functional Adequacy integration scenarios and their verified run, see
+[Functional adequacy integration tests](../../docs/agent-server/functional-adequacy-integration.md).
 
 Run Ruff on changed Python packages. `uv run --no-sync pytest ...` requires pytest to be
 available in the environment; a missing executable is a blocked check, not a passing test.

@@ -410,20 +410,24 @@ An inherited incomplete path produces:
 
 The same rule applies to intermediate implemented methods that participate in the chain and to the skeleton target itself. This is a static dependency classification; it does not establish functional correctness or noncompliance.
 
-### Unit tests
+### Focused tests
 
-The five Functional Adequacy suites were executed with:
+The historical focused run covered five Functional Adequacy suites. With the
+integration suites now under `tests/integration/`, the command is:
 
 ```bash
 cd agent-server
 uv run pytest tests/test_functional_adequacy.py \
   tests/test_functional_adequacy_exploratory.py \
-  tests/test_functional_adequacy_integration.py \
-  tests/test_functional_adequacy_pipeline.py \
+  tests/integration/test_functional_adequacy_integration.py \
+  tests/integration/test_functional_adequacy_pipeline.py \
   tests/test_functional_adequacy_repository_adapter.py -q
 ```
 
-Verified result: **83 passed**.
+Historical verified result for the five-suite run: **83 passed**. This result
+does not describe the separate four-test integration run. Its scenarios,
+execution command and verified result are documented in
+[Functional adequacy integration tests](agent-server/functional-adequacy-integration.md).
 
 The propagation tests cover direct calls to `NotImplementedError`, `pass`, and `...`; a single intermediate method; a multi-level chain; cycle prevention; ambiguous calls without propagation; an unrelated skeleton that must not affect an implemented method; and line-level evidence for every call in a transitive chain.
 
