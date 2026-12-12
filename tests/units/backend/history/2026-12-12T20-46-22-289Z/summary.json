@@ -1,0 +1,13 @@
+[
+  {
+    "app": "backend",
+    "generatedAt": "2026-12-12T20:45:57.679Z",
+    "summary": {
+      "total": 205,
+      "passed": 205,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failures": 0
+  }
+]
