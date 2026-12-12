@@ -276,3 +276,13 @@ export function WrapIcon({ size = 14 }: IconProps) {
     </svg>
   )
 }
+
+export function HelpIcon({ size = 14 }: IconProps) {
+  return (
+    <svg {...baseProps(size)} aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" />
+      <path d="M6.2 6.2A1.9 1.9 0 1 1 8 8.6v.7" />
+      <circle cx="8" cy="11.2" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
