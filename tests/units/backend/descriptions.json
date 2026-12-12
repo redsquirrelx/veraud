@@ -1,0 +1,283 @@
+{
+  "config/ai-provider.service.test.ts": {
+    "maskApiKey::hides everything but the last four characters": "Verifies that maskApiKey keeps only the last four characters and fully masks shorter keys.",
+    "AiProviderService providers::lists seeded providers with masked credentials": "Verifies that listing providers returns their models and credentials with masked previews and inUse flags.",
+    "AiProviderService providers::marks models and credentials assigned to an agent": "Verifies that models and credentials referenced by agent settings are reported with inUse true.",
+    "AiProviderService providers::rejects unknown providers": "Verifies that get, createModel and createCredential for an unknown provider reject with AiProviderNotFoundError.",
+    "AiProviderService models::renames in-use models but rejects duplicates and foreign ids": "Verifies that renaming an in-use model trims whitespace while duplicate, invalid, foreign or missing models are rejected.",
+    "AiProviderService models::creates a model trimming its name": "Verifies that creating a model trims surrounding whitespace from its name.",
+    "AiProviderService models::rejects duplicate and invalid model names": "Verifies that creating a duplicate model or names with spaces, symbols, emptiness or double dots is rejected.",
+    "AiProviderService models::deletes a model of the same provider": "Verifies that deleting a model owned by the given provider records its deletion.",
+    "AiProviderService models::rejects deleting missing, foreign or in-use models": "Verifies that deleting a missing, foreign-provider or in-use model is rejected.",
+    "AiProviderService credentials::renames credentials without changing the key unless a replacement is supplied": "Verifies that renaming a credential keeps its stored key unless a replacement is given, and rejects duplicate, invalid or foreign updates.",
+    "AiProviderService credentials::creates a credential returning only its preview": "Verifies that creating a credential returns only its masked preview, not the raw API key.",
+    "AiProviderService credentials::rejects duplicate and invalid credentials": "Verifies that creating a duplicate credential or one with an empty name or key containing spaces is rejected.",
+    "AiProviderService credentials::deletes a credential of the same provider": "Verifies that deleting a credential owned by the given provider records its deletion.",
+    "AiProviderService credentials::rejects deleting missing, foreign or in-use credentials": "Verifies that deleting a missing, foreign-provider or in-use credential is rejected."
+  },
+  "config/cors-origins.test.ts": {
+    "CORS origin normalization::adds https to a bare Cloudflare Quick Tunnel hostname": "Verifies that a bare trycloudflare.com hostname is normalized to an https origin.",
+    "CORS origin normalization::removes trailing slashes and paths": "Verifies that trailing slashes, paths and query strings are stripped from CORS origins.",
+    "CORS origin normalization::uses http for local development hosts": "Verifies that localhost, 127.0.0.1 and [::1] origins are normalized with http instead of https.",
+    "CORS origin normalization::accepts comma-separated values, trims, and deduplicates": "Verifies that comma-separated entries are split, trimmed and deduplicated case-insensitively.",
+    "CORS origin normalization::ignores blanks and invalid entries": "Verifies that blank and non-URL CORS entries are ignored, keeping only valid origins."
+  },
+  "config/workspace.test.ts": {
+    "workspace resolution::finds the repo root by git marker from any nested package": "Verifies that the repo root is found by walking up to a .git marker from a nested package directory.",
+    "workspace resolution::falls back to the historical layout without a git marker": "Verifies that without a .git marker the workspace falls back to the historical ../appdata/workspace layout.",
+    "workspace resolution::prefers the explicit override": "Verifies that an explicit workspace override is preferred over the default resolution."
+  },
+  "project/project-git.service.test.ts": {
+    "ProjectService git commands::lists branches parsing local and remote names once": "Verifies that branch listing parses local and remote names once, reporting the current branch and enqueued task.",
+    "ProjectService git commands::reports a detached HEAD with its hash": "Verifies that a detached HEAD is reported with its hash and no current branch.",
+    "ProjectService git commands::resolves a branch hash trimming newlines": "Verifies that resolving a branch hash trims trailing newlines from the runner output.",
+    "ProjectService git commands::lists commits paginated parsing hash and subject": "Verifies that commit listing parses hash and subject pairs and forwards limit and offset to the runner.",
+    "ProjectService git commands::checks out a hash lowering case": "Verifies that checking out a commit lowercases an uppercase hash before returning it.",
+    "ProjectService git commands::lists the tracked files at HEAD": "Verifies that listing tracked files at HEAD returns non-empty paths and enqueues a list-tree task.",
+    "ProjectService git commands::maps a failed tree listing to a git error": "Verifies that a failed tree-listing task rejects with GitOperationError.",
+    "ProjectService git commands::reads a file from the workspace checkout": "Verifies that reading a workspace file returns its path, content and size without enqueueing a task.",
+    "ProjectService git commands::reads a nested file normalizing the path": "Verifies that reading a nested file normalizes backslash separators to forward slashes.",
+    "ProjectService git commands::rejects traversal, absolute and git paths without touching the runner": "Verifies that traversal, absolute, empty and .git paths are rejected as invalid without using the runner.",
+    "ProjectService git commands::rejects missing files, directories and binary content": "Verifies that missing files, directories and binary content reject with ProjectFileError.",
+    "ProjectService git commands::rejects unknown projects when reading files": "Verifies that reading a file for an unknown project rejects with ProjectNotFoundError.",
+    "ProjectService git commands::checks out a branch attaching HEAD": "Verifies that checking out a branch enqueues a checkout-branch task and returns its branch and task id.",
+    "ProjectService git commands::rejects invalid branches without creating tasks": "Verifies that shell-like branch names, oversized limits and invalid hashes reject without creating tasks.",
+    "ProjectService git commands::keeps tasks on git failure and maps to 422 errors": "Verifies that git failures in branch listing and commit checkout reject with GitOperationError.",
+    "ProjectService git commands::rejects missing workspaces without enqueueing": "Verifies that git commands on a missing workspace reject with WorkspaceMissingError without enqueueing.",
+    "ProjectService git commands::rejects unknown projects": "Verifies that listing branches for an unknown project rejects with ProjectNotFoundError."
+  },
+  "project/project-listing.unit.test.ts": {
+    "project listing unit::returns every project with its selected version": "Verifies that listing projects returns every stored project including its selected branch and commit version.",
+    "project listing unit::returns an empty list when nothing is registered": "Verifies that listing projects returns an empty array when no projects are registered."
+  },
+  "project/project.controller.test.ts": {
+    "POST /api/projects clone preference::accepts both modes, defaults omitted values to full, and rejects invalid values": "Verifies that POST /api/projects accepts shallow and full modes, defaults omitted to full, and rejects invalid values with 400."
+  },
+  "project/project.service.test.ts": {
+    "ProjectService.registerProject::persists and requests a shallow clone for https://github.com/octocat/Hello-World": "Verifies that registering an HTTPS repository persists it and requests a shallow clone when requested.",
+    "ProjectService.registerProject::persists and requests a shallow clone for git@github.com:octocat/Hello-World.git": "Verifies that registering an SSH repository persists it and requests a shallow clone when requested.",
+    "ProjectService.registerProject::clones private SSH repositories without requesting public GitHub metadata": "Verifies that private SSH repositories clone without GitHub metadata, storing a null repository id and ssh protocol.",
+    "ProjectService.registerProject::rolls back a failed SSH clone": "Verifies that a failed SSH clone rejects with RepoNotAccessibleError and deletes the task and project.",
+    "ProjectService.registerProject::creates a QUEUED project once its clone succeeds": "Verifies that a successful HTTPS clone creates a QUEUED project, enqueues the clone task and keeps both records.",
+    "ProjectService.registerProject::rolls back when the clone fails": "Verifies that a failed HTTPS clone rejects and rolls back by deleting the task and project.",
+    "ProjectService.registerProject::rejects malformed urls": "Verifies that registering a malformed repository URL rejects with InvalidUrlError.",
+    "ProjectService.registerProject::rejects already registered repositories": "Verifies that registering an already registered repository rejects with DuplicateProjectError.",
+    "ProjectService.registerProject::wraps unexpected github failures as access errors without persisting": "Verifies that an unexpected GitHub lookup failure is wrapped as a reachability error without persisting anything.",
+    "ProjectService.syncProject::pulls when the workspace already has files": "Verifies that syncing a project whose workspace has files enqueues a pull instead of a clone.",
+    "ProjectService.syncProject::fetches without moving HEAD when detached": "Verifies that syncing a detached checkout enqueues a fetch so HEAD is not moved.",
+    "ProjectService.syncProject::clones when the workspace is empty": "Verifies that syncing a project with an empty workspace enqueues an HTTPS clone.",
+    "ProjectService.syncProject::reclones over SSH when an SSH project's workspace is empty": "Verifies that syncing an SSH project with an empty workspace reclones over SSH using its stored protocol.",
+    "ProjectService.syncProject::rejects unknown projects": "Verifies that syncing an unknown project rejects with ProjectNotFoundError.",
+    "ProjectService.syncProject::preserves shallow mode when recloning over https": "Verifies that recloning over HTTPS into an empty workspace preserves the project's shallow mode.",
+    "ProjectService.syncProject::preserves shallow mode when recloning over ssh": "Verifies that recloning over SSH into an empty workspace preserves the project's shallow mode.",
+    "ProjectService.syncProject::restores the previous status when sync fails": "Verifies that a failed sync rejects with SyncFailedError, deletes its task and restores the previous READY status."
+  },
+  "project/project-historical-file.test.ts": {
+    "reads the audited Git blob rather than later or dirty checkout content, without changing HEAD or status": "Verifies that reading at a commit returns the audited blob, not later or dirty content, without changing HEAD or status.",
+    "rejects missing history, absent paths, directories, symlinks, binary and oversized blobs without falling back": "Verifies that missing commits, absent, directory, symlink, binary or oversized blobs and unsafe paths are rejected without fallback."
+  },
+  "infrastructure/direct-input.guard.test.ts": {
+    "direct input guard::passes inputs without root_path through untouched": "Verifies that inputs without root_path are returned unchanged, as the same object.",
+    "direct input guard::resolves a relative root_path inside the workspace": "Verifies that a relative root_path is resolved to an absolute path inside the workspace.",
+    "direct input guard::rejects traversal outside the workspace": "Verifies that ../, .., empty and non-string root_path values throw InvalidDirectInputError.",
+    "direct input guard::rejects a sibling sharing a string prefix with the workspace": "Verifies that a sibling path sharing the workspace string prefix is rejected as invalid direct input.",
+    "direct input guard::fails the checkout check when the folder is missing or empty": "Verifies that assertDirectCheckout throws WorkspaceMissingError for missing or empty folders.",
+    "direct input guard::accepts a checkout with content": "Verifies that assertDirectCheckout does not throw when the checkout folder contains a file."
+  },
+  "infrastructure/git.executor.test.ts": {
+    "git executor::accepts new SSH hosts non-interactively and retains the external SSH environment": "Verifies that remote Git env disables prompts, adds non-interactive SSH options, and preserves external SSH_AUTH_SOCK, HOME and GIT_SSH_COMMAND.",
+    "git executor::reports captured SSH authentication errors instead of waiting for terminal input": "Verifies that a remote command failing with captured stderr rejects with that authentication error instead of waiting.",
+    "git executor::times out remote commands and terminates their child process tree": "Verifies that a remote command exceeding its timeout rejects as timed out and its spawned child is terminated.",
+    "git executor::formats arguments with spaces, quotes and empty values unambiguously": "Verifies that formatCommand quotes arguments containing spaces or quotes, and empty values, unambiguously.",
+    "git executor::uses depth 1 only for shallow clones over HTTPS and SSH": "Verifies that gitArgv adds --depth 1 only to shallow clones over HTTPS and SSH, omitting it for full clones.",
+    "git executor::builds argv without shell interpolation": "Verifies that gitArgv builds exact argv arrays for clone, pull, fetch, listing, checkout and log commands.",
+    "git executor::marks only clone and pull as mutating": "Verifies that touchesProjectStatus is true for clone, pull and fetch, and false for listing, rev-parse, checkout and log commands.",
+    "git executor::describes the execution resolving the workspace folder": "Verifies that describeGitCommand describes rev-parse as git binary with matching argv and mutating false."
+  },
+  "infrastructure/github.client.test.ts": {
+    "parseGithubUrl::parses a plain repo url": "Verifies that parseGithubUrl parses a plain github.com HTTPS URL into owner, repo and https protocol.",
+    "parseGithubUrl::trims .git suffix, slashes and extra path noise": "Verifies that parseGithubUrl strips the .git suffix and trailing slash from a GitHub HTTPS URL.",
+    "parseGithubUrl::rejects non-github hosts": "Verifies that parseGithubUrl returns null for a non-GitHub host URL.",
+    "parseGithubUrl::accepts GitHub SSH URLs without consulting the public API": "Verifies that git@github.com and ssh://git@github.com URLs parse to owner and repo with ssh protocol.",
+    "parseGithubUrl::rejects malformed and unexpected Git/SSH addresses": "Verifies that parseGithubUrl returns null for evil hosts, root SSH user, traversal, query strings, file URLs and extra paths.",
+    "parseGithubUrl::rejects urls without owner and repo": "Verifies that parseGithubUrl returns null for a GitHub URL without repo and for non-URL input.",
+    "GithubClient.checkAccess::returns metadata when the repo exists": "Verifies that checkAccess returns id, owner and name metadata when the GitHub API responds 200.",
+    "GithubClient.checkAccess::throws when the repo is missing": "Verifies that checkAccess rejects as not accessible when the GitHub API responds 404."
+  },
+  "infrastructure/registerApiSchemas.test.ts": {
+    "shared API schemas::resolves every schema and converts nullable fields and references to OpenAPI 3.0": "Verifies that all API_SCHEMAS resolve in OpenAPI 3.0 with nullable converted, refs resolved, and required nullable fields enforced.",
+    "shared API schemas::serializes nested public provider responses without exposing stored API keys": "Verifies that nested AiProvider responses serialize without exposing the stored apiKey secret.",
+    "shared API schemas::preserves Date serialization, nullable task fields and the existing success spelling": "Verifies that ProjectSummary serializes Date and nulls, and Task preserves nullable fields and the Succeded spelling."
+  },
+  "infrastructure/registerAsyncApi.test.ts": {
+    "AsyncAPI portal::serves the generated specification and local assets alongside Swagger": "Verifies that /docs/ws serves the portal, /docs/ws/spec serves valid AsyncAPI YAML, local assets load, Swagger works and missing assets 404.",
+    "AsyncAPI portal::loads the same-origin spec, shows ws/wss addresses and handles HTTP errors": "Verifies that portal.js fetches the same-origin spec, renders it, shows matching ws/wss address, and shows status on HTTP errors."
+  },
+  "infrastructure/responseSerializationAudit.test.ts": {
+    "response serialization audit::detects fields silently removed by a response schema": "Verifies that the audit makes app.close() reject when a response schema silently strips a controller field.",
+    "response serialization audit::accepts normal Date conversion, nulls and empty 204 responses": "Verifies that the audit accepts Date-to-string conversion, null values and empty 204 responses without error."
+  },
+  "infrastructure/status.test.ts": {
+    "status endpoint::reports the agent server online": "Verifies that GET /status reports agentServer online when the agent server answers /api/status with ok.",
+    "status endpoint::reports the agent server offline": "Verifies that GET /status reports agentServer offline when the configured agent server URL is unreachable.",
+    "status endpoint::reports unknown without a configured url": "Verifies that GET /status reports agentServer unknown when no agent server URL is configured."
+  },
+  "infrastructure/agent-server.client.test.ts": {
+    "suite dispatch uses execution transport, forwards attempt identity and preserves uncertainty on socket loss": "Verifies that suite dispatch uses execution transport, forwards attempt/config/commit, and socket loss is uncertain.",
+    "snapshot reads only the existing live GET endpoint and validates audit identity": "Verifies that getAuditSnapshot only GETs the live audit endpoint, rejects mismatched run_id, and maps 404 to unavailable.",
+    "access verification distinguishes provider failures without exposing response bodies": "Verifies that verify maps provider HTTP statuses to distinct ModelAccessError codes without leaking response bodies.",
+    "HTTP dispatch sends captured config and access checks do not expose provider errors": "Verifies that verify and run POST captured config to the correct endpoints and never expose provider secrets in errors.",
+    "generic pipeline dispatch posts stage maps to the named pipeline": "Verifies that runPipelineByName POSTs input, execution_ids and stage_configs to the named pipeline, preserving audit timeout.",
+    "catalog discovery bounds stalled requests and rejects non-JSON responses with a controlled error": "Verifies that getAgentCatalog rejects stalled and non-JSON responses with a controlled AgentCatalogError hiding the body.",
+    "agent output default reads catalog detail without requesting developer controls": "Verifies that getAgentOutputDefault returns output_token_default from catalog detail without level=developer.",
+    "execution transport waits for delayed headers independently of fetch and bounds a stalled response body": "Verifies that execution succeeds with delayed headers despite broken fetch, and a stalled response body aborts by timeout.",
+    "a socket loss after dispatch is an uncertain outcome, not proof that the agent failed": "Verifies that socket reset after dispatch is uncertain ECONNRESET, while refused connection is certain ECONNREFUSED.",
+    "audit cancellation posts to the existing run and treats cancelling as active during reconciliation": "Verifies that cancelAudit POSTs to the existing run, cancelling stays active with null result, and wrong run_id is rejected.",
+    "reconciliation prefers compact summary and artifact manifests": "Verifies that getAuditArtifacts returns null while running, then prefers summary and artifacts manifest endpoints once partial.",
+    "reconciliation reads only the existing run and downloads artifacts only after termination": "Verifies that getAuditResult only GETs the existing run, downloads report/docx only after termination, and 404 is unavailable."
+  },
+  "infrastructure/service.task-executor.test.ts": {
+    "service tasks::runs registered procedures with context, persisted states and events, without CLI or project sync": "Verifies that a registered handler receives input and task/project context, emits Queued/Running/Succeeded, truncates the log, and skips git and project sync.",
+    "service tasks::supports async service calls and handlers with no return value": "Verifies that an async handler with no return value calls the service once and succeeds with null exit code/log and empty output.",
+    "service tasks::can call an HTTP service without launching a command": "Verifies that a service handler making a real HTTP fetch returns its body as output with one request and no git command launched.",
+    "service tasks::fails unknown handlers without leaving queued rows or executing arbitrary work": "Verifies that missing, toString and __proto__ handlers fail without executing work, leaving no queued rows or leaking input in updates.",
+    "service tasks::persists service failure safely, releases its locks and continues the queue": "Verifies that a failing exclusive service is persisted as Failed without leaking its error, releases its lock, and lets the next task run.",
+    "service tasks::does not execute work if its Running state cannot be persisted and releases the queue": "Verifies that when persisting Running fails, the handler is not executed, that task fails, and the next queued task then runs successfully.",
+    "service tasks::lets independent services run during clone, but checkout readers wait": "Verifies that during a clone an independent service runs immediately while a shared checkout reader waits until the clone finishes.",
+    "service tasks::fails checkout-dependent services if clone fails, without invoking them": "Verifies that when a clone fails, a queued checkout-dependent service fails citing the clone without its handler being invoked.",
+    "service tasks::shares checkout locks with Git and does not let a later reader overtake a writer": "Verifies that git checkout writers share the project lock with service readers and a later reader cannot overtake the waiting writer.",
+    "service tasks::serializes a service group across projects without blocking unrelated work": "Verifies that handlers in the same serialGroup run one at a time across projects while unrelated services in other projects still run."
+  },
+  "infrastructure/task-git.test.ts": {
+    "TaskRunner git commands::lists local branches without touching project status": "Verifies that list-branches succeeds returning main and feature in the log without changing project status or synced state.",
+    "TaskRunner git commands::resolves a branch hash without touching project status": "Verifies that rev-parse for main succeeds with its exact hash as the last log line and leaves project status untouched.",
+    "TaskRunner git commands::lists commits with pagination": "Verifies that log-commits pagination returns one line for limit 1 offset 0 and an empty page for limit 10 offset 1.",
+    "TaskRunner git commands::checks out a commit detached with force": "Verifies that checkout-detach moves HEAD to the given commit hash and leaves project status and sync state untouched.",
+    "TaskRunner git commands::re-attaches a detached HEAD by checking out a branch": "Verifies that after a detached checkout, checkout-branch re-attaches HEAD to feature without touching project status or sync.",
+    "TaskRunner git commands::lists the files tracked at HEAD without touching the project status": "Verifies that list-tree succeeds listing file.txt tracked at HEAD without touching project status or synced state.",
+    "TaskRunner git commands::returns the whole listing even when it does not fit in the log trail": "Verifies that list-tree over 300 files truncates logTrail to 4000 chars but taskOutput returns all 301 lines starting with src/.",
+    "TaskRunner git commands::fails cleanly for unknown branches": "Verifies that rev-parse for an unknown branch fails with status Failed and exit code 1."
+  },
+  "infrastructure/task.runner.test.ts": {
+    "TaskRunner.enqueue::clones only the latest commit in shallow mode and all history in full mode": "Verifies that shallow clones are shallow with one commit and no origin/other, while full clones have all 3 commits and remote branches.",
+    "TaskRunner.enqueue::announces the queued task before running it": "Verifies that a failing clone still emits Queued before Running/Failed with the persisted git command, sets SYNCING, and never marks synced.",
+    "TaskRunner.enqueue::marks an SSH clone as failed and preserves the public-key diagnostic": "Verifies that an SSH clone failing with a publickey error is Failed, preserves that diagnostic, and leaves the project only SYNCING.",
+    "TaskRunner.enqueue::marks the project READY on success": "Verifies that a successful clone transitions the project from SYNCING to READY and records one synced timestamp for that project.",
+    "TaskRunner.enqueue::pulls an existing checkout keeping its branch": "Verifies that pull on an existing checkout succeeds staying on branch main and emits Queued, Running, then Succeded events for the pull task.",
+    "TaskRunner.enqueue::fetches without moving a detached HEAD while marking sync": "Verifies that fetch on a detached checkout succeeds without moving HEAD from the pinned hash, marking the project SYNCING then READY and synced."
+  },
+  "infrastructure/task.scheduler.test.ts": {
+    "TaskRunner scheduling::keeps clones FIFO while unrelated queries run in parallel": "Verifies that clones run FIFO (second clone starts only after the first) while an unrelated project's branch query runs in parallel.",
+    "TaskRunner scheduling::blocks commands for both queued and active clones of their project": "Verifies that a query for project 2 stays Queued behind its queued clone and its active clone, starting only after that clone finishes.",
+    "TaskRunner scheduling::allows concurrent reads but does not let reads overtake a waiting writer": "Verifies that two reads run concurrently, but a third read queued after a checkout writer waits until that writer finishes.",
+    "TaskRunner scheduling::makes pull exclusive only within its project": "Verifies that pull runs exclusively within its project: a same-project query waits while another project's pull runs in parallel.",
+    "TaskRunner scheduling::makes fetch exclusive only within its project": "Verifies that fetch runs exclusively within its project: a same-project query waits while another project's fetch runs in parallel.",
+    "TaskRunner scheduling::makes checkout-branch exclusive only within its project": "Verifies that checkout-branch runs exclusively within its project: a same-project query waits while another project's checkout runs in parallel.",
+    "TaskRunner scheduling::makes checkout-detach exclusive only within its project": "Verifies that checkout-detach runs exclusively within its project: a same-project query waits while another project's detach runs in parallel.",
+    "TaskRunner scheduling::fails clone dependents without executing them and continues the clone queue": "Verifies that when a clone fails its dependent query fails without executing citing the clone, while the next project's clone still runs.",
+    "TaskRunner scheduling::waits for active reads before cloning and lets a pending clone precede waiting reads": "Verifies that a clone waits for the active read, then runs before a waiting read for the same project, which runs last."
+  },
+  "quality-audit/quality-audit-artifacts.test.ts": {
+    "quality audit filesystem artifacts::serves compact execution issues and enforces project ownership": "Verifies that execution-issues returns compact issues without private evidence and 404s audits from another project.",
+    "quality audit filesystem artifacts::validates compact artifacts and serves only the selected section": "Verifies that manifest validation rejects escaping run_ids and section/report/document lookups return only requested artifacts.",
+    "quality audit filesystem artifacts::streams report JSON and DOCX without materializing the artifacts in Node memory": "Verifies that report and report.docx endpoints return 200 with JSON/DOCX payloads for the owned audit.",
+    "quality audit filesystem artifacts::revalidates findings from the quality section instead of an embedded DOCX": "Verifies that finding resolution revalidates F-1 from quality_results and starts execution 99 with that finding."
+  },
+  "quality-audit/verification-commits.test.ts": {
+    "project verification commits::lists strict descendants of the baseline and never the baseline itself": "Verifies that verificationCommits returns only descendants of baseline, paginated newest-first, excluding baseline, with hasMore and branch tip.",
+    "project verification commits::fails explicitly when the baseline does not exist locally": "Verifies that verificationCommits rejects with 'Could not read descendants' when baseline hash does not exist locally."
+  },
+  "quality-audit/verification-suite.test.ts": {
+    "verification-suite fire-and-poll flow::forwards saved suite access only for generation, without exposing the credential": "Verifies that generation forwards saved suite config with allowExecution and no secret in responses, while execute forwards no config.",
+    "verification-suite fire-and-poll flow::rejects unconfigured generation before dispatch but allows model-free re-execution": "Verifies that unconfigured generation returns 422 without dispatch, while model-free execute returns 202 and dispatches once.",
+    "verification-suite fire-and-poll flow::forwards an explicit commit only for execution and rejects invalid hashes before dispatch": "Verifies that invalid or create targetCommit returns 400 without dispatch, while execute lowercases a valid 40-char commit and forwards it.",
+    "verification-suite fire-and-poll flow::POST returns 202 building and GET reaches ready with the agent summary": "Verifies that POST returns 202 building, duplicate POST does not redispatch, and GET becomes ready with one verification after completion.",
+    "verification-suite fire-and-poll flow::failure of the agent call surfaces status=failed with the error message": "Verifies that a rejected agent generation call surfaces GET status failed with a 'generation failed' message.",
+    "verification-suite fire-and-poll flow::not built yet and unknown audit behave predictably": "Verifies that GET for unknown audit returns 404 and for known audit without suite returns status not_built.",
+    "verification-suite fire-and-poll flow::a summary on disk wins over the agent-server: status read works while the agent is busy": "Verifies that an on-disk create summary returns ready without consulting agent-server, even if it would fail.",
+    "verification-suite fire-and-poll flow::gates create and execute statuses against each other across actions": "Verifies that create GET is not_built when only execute summary exists, execute GET is ready, and execute forwards greenControl.",
+    "verification-suite fire-and-poll flow::falls back to the agent-server when the disk summary is absent": "Verifies that without a disk summary, GET consults agent-server once and returns its summary as ready.",
+    "verification-suite fire-and-poll flow::an unreachable agent-server does not turn status reads into terminal failures": "Verifies that GET when agent-server is unreachable returns recovering with an agent-server message, not failed.",
+    "verification-suite fire-and-poll flow::recovers the current artifact after a transport failure, rejecting stale results and duplicate dispatch": "Verifies that after transport failure GET is recovering (not stale), duplicate POST does not redispatch, and matching-attempt summary becomes ready.",
+    "verification-suite fire-and-poll flow::threads a group filter through execute and rejects it for create": "Verifies that group is rejected for create/invalid, valid execute forwards group/testability with provider LLM and 30-min timeout, and GET is ready."
+  },
+  "security/security-scan.test.ts": {
+    "security-scan routes::forwards only the run id to agent-server and returns the deterministic summary": "Verifies that POST security-scan forwards only POST {} to agent-server run endpoint and returns sha256 digest summary.",
+    "security-scan routes::rejects an audit from another project and downloads the stored JSON": "Verifies that POST from another project returns 404 and GET security-scan.json downloads stored JSON with digest."
+  },
+  "task/task.controller.test.ts": {
+    "GET /api/tasks/active::returns saved commands and null for tasks without a recorded command": "Verifies that GET /api/tasks/active returns 200 with saved command for one task and command null for task without recorded command."
+  },
+  "task/task.service.test.ts": {
+    "TaskService.listActive::returns whatever the repository reports": "Verifies that listActive returns exactly the rows reported by the repository findActive store.",
+    "TaskService.launch::creates a queued task and awaits its queueing": "Verifies that launch creates a Queued task, enqueues it with its command, and returns task plus Succeeded result.",
+    "TaskService.launch::removes tasks by id": "Verifies that remove(id) deletes the task by calling store delete with that id."
+  },
+  "agent-execution/agent-execution.monitor.test.ts": {
+    "context monitor keeps native status but excludes documentary evidence": "Verifies that context monitor keeps schema_version/status/finalization_reason, drops knowledge documentary evidence, and leaves original unchanged.",
+    "compact monitor preserves actual invocation parents without exposing retained reports": "Verifies that compact monitor reconstructs invocation parents from blackboard, hides private evidence/DOCX/blackboard, and leaves original unchanged."
+  },
+  "agent-execution/agent-execution.repository.test.ts": {
+    "recordInvocation uses a serializable transaction and retries serialization failures": "Verifies that recordInvocation retries P2034 twice under Serializable isolation (3 attempts) and stores receipt i-1.",
+    "recordInvocation gives up after repeated serialization failures": "Verifies that recordInvocation rejects with P2034 after 5 attempts when serialization failures repeat.",
+    "recordInvocation does not retry non-serialization errors": "Verifies that recordInvocation rejects immediately with P2002 after 1 attempt for non-serialization errors.",
+    "partial invocation usage keeps increasing and stale receipts cannot erase uncertainty": "Verifies that later partial receipts keep tokens 150/60 and unknown_usage_attempts=1, and stale receipts cannot erase them."
+  },
+  "agent-execution/agent-monitor-cache.test.ts": {
+    "monitor polls reuse the cached compact projection until something mutates the row": "Verifies that repeated monitor polls reuse cached projection (one findById), and completion causes re-projection on next poll.",
+    "an unknown execution is reported as not found": "Verifies that findMonitorExecution for unknown id rejects with AgentExecutionNotFoundError."
+  },
+  "agent-execution/audit-cancellation.test.ts": {
+    "a persisted request/remote acknowledgement is not terminal; repeated requests forward only once": "Verifies that cancelling acknowledgment stays Running, repeats forward once, and cancelled snapshot completes preserving tokens/evidence.",
+    "a cancellation requested before dispatch prevents the pipeline POST": "Verifies that cancellation requested before dispatch prevents pipeline POST and marks execution cancelled.",
+    "a request without run_id is resumed by the running callback and survives service recovery": "Verifies that cancellation without run_id sends nothing until markRunning supplies it, then recovery processing forwards once staying Running.",
+    "an unavailable agent-server leaves the request pending, including failed execution callbacks": "Verifies that unavailable agent-server leaves cancellation pending, and a failed completion callback cannot finish the Running row.",
+    "an interrupted pipeline POST after a cancellation request preserves the pending run": "Verifies that interrupted pipeline POST after cancellation preserves Running pending run with no error or finishedAt.",
+    "normal completion wins a concurrent cancellation response; late callbacks cannot overwrite it": "Verifies that normal completion wins over concurrent cancelled snapshot, and late cancellation callbacks cannot overwrite its result."
+  },
+  "agent-execution/audit-reconciliation.test.ts": {
+    "an active run remains Running across status polls and closes only when its report is recovered": "Verifies that active audit stays Running on null poll with no event, then completes as partial when report is recovered on next poll.",
+    "transient reconciliation errors preserve Running; recovery has a finite deadline": "Verifies that transient reconciliation error past deadline rejects as unconfirmed while preserving Running, unfinished, and no events.",
+    "audit delivery and reconciliation retain the child's structured incident independently of Completed status": "Verifies that both dispatch delivery and reconciliation retain child error_detail with Completed/partial status.",
+    "a missing retained run terminates recovery explicitly instead of waiting forever": "Verifies that missing retained run rejects reconciliation explicitly with 'no longer retains the run' instead of waiting.",
+    "dispatch preserves the run identity when recovery is unavailable, instead of recording a generic agent failure": "Verifies that uncertain dispatch with unavailable recovery fails as audit_outcome_unconfirmed, preserving run_id and detail.",
+    "a connection refused before dispatch fails promptly without polling a nonexistent audit": "Verifies that ECONNREFUSED before dispatch fails promptly as backend_dispatch_failed without polling audit result.",
+    "dispatch logs never include exception payloads or connection credentials": "Verifies that dispatch failures with secrets in thrown errors store/log generic errors and never persist or log the secret strings."
+  },
+  "agent-execution/invocationReceipt.test.ts": {
+    "invocation HTTP validation and serialization retain partial-usage metadata": "Verifies that invocation receipt HTTP round-trip retains unknown_usage_attempts=1 and tokens, and rejects negative attempts with 400."
+  },
+  "quality-audit/audit-issues.test.ts": {
+    "extracts incidents after a large nested inventory without retaining it": "Verifies that readAuditIssues returns root execution_issues after scanning a large nested inventory containing decoy fields.",
+    "handles escaped top-level keys, primitive siblings and missing incidents": "Verifies that escaped top-level execution_issues key is read despite primitive siblings, while nested-only or null issues return [].",
+    "stops reading once incidents are available and rejects oversized incident payloads": "Verifies that readAuditIssues returns [1] despite truncated tail after issues, and rejects payloads exceeding size limit.",
+    "projects only incident metadata, never evidence or arbitrary producer fields": "Verifies that projectAuditIssues strips evidence_inventory/private source, keeps only string incidents, and maps null to []."
+  },
+  "quality-audit/audit-run-configuration.test.ts": {
+    "snapshots the selected hierarchy and available techniques without mutable catalog references or secrets": "Verifies that snapshot captures selected hierarchy, investigators and available techniques, detached from later mutations and free of secrets."
+  },
+  "quality-audit/quality-audit-evidence.test.ts": {
+    "reads published evidence while running with provenance and no private Blackboard details": "Verifies that running evidence returns partial items with E-1/content/provenance and excludes secrets, foreign items, findings and assessments.",
+    "checks project scope before querying agent-server": "Verifies that evidence for wrong project rejects AuditNotFoundError without querying agent-server.",
+    "can resolve the live run from recorded invocation receipts before a result is stored": "Verifies that evidence resolves live run_id from invocation receipts when projection runId is null before result stored.",
+    "uses the original persisted report after completion even if agent-server is unavailable": "Verifies that after completion evidence uses persisted report (stored, non-partial) without calling unavailable agent-server.",
+    "distinguishes an empty published inventory from an unavailable live run": "Verifies that empty live evidence is available true, unlike unavailable run returning partial true/available false/data null.",
+    "fails safely on upstream errors and mismatched snapshot identity": "Verifies that mismatched snapshot run_id and upstream errors reject as AuditEvidenceUnavailableError without leaking private body.",
+    "exposes a scoped no-store endpoint with partial data and explicit upstream failure": "Verifies that evidence endpoint returns 200 no-store partial data for owner, 404 for other project, and 503 on upstream failure."
+  },
+  "quality-audit/quality-audit-file.test.ts": {
+    "scopes historical reads to the audit and immutable configuration, and rejects client-supplied revisions": "Verifies that file reads use audited commit from immutable snapshot: wrong project 404/no call, client commitHash 400, history failure 422."
+  },
+  "quality-audit/quality-audit-finding-resolution.test.ts": {
+    "maps persisted report findings and starts the standalone execution": "Verifies that startFindingResolution maps selected F-1 findings (violation/accepted) for main/commit/audit and returns execution 99.",
+    "refuses a commit other than the audited revision": "Verifies that startFindingResolution rejects a commit different from audited revision with InvalidGitRequestError.",
+    "refuses unknown finding selections": "Verifies that startFindingResolution rejects unknown finding selection 'missing' with InvalidGitRequestError.",
+    "maps the persisted report without forwarding historical evidence bodies": "Verifies that findingResolutionFindings maps two persisted findings with empty evidence and second marked insufficient_evidence."
+  },
+  "security/credential-encryption.test.ts": {
+    "AES-GCM authenticates identity, ciphertext, preview and master key without disclosing secrets": "Verifies that AES-GCM round-trips with fresh nonces/previews, hides secret, and rejects tampered, wrong-identity/key, or malformed ciphertext.",
+    "DPAPI survives restart and refuses to replace a missing/corrupt local master": "Verifies that DPAPI master survives reload/decrypts, and corrupt or missing local master throws without overwriting corrupt file.",
+    "legacy credential migration is atomic, idempotent, restores access and preserves revisions": "Verifies that legacy migration encrypts once preserving revision/name/decryptability, is idempotent (second 0), and wrong key leaves row unmigrated.",
+    "application migrates on startup, keeps API previews and unlocks replaced keys after restart": "Verifies that startup migrates legacy keys, previews show last 4 only, replacement verifies after restart, and rename/restart keep ciphertext."
+  }
+}
