@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * Ejecuta TODOS los tests unitarios y deja evidencia:
- *   - salida en terminal (en vivo) y captura limpia en tests/units/<app>.log
- *   - resultado por test en tests/units/<app>.json
+ * Ejecuta UNA suite unitaria y deja evidencia en tests/units/<app>/:
+ *   - salida en terminal (en vivo) y captura limpia en tests/units/<app>/<app>.log
+ *   - resultado por test en tests/units/<app>/<app>.json
  *
- * Uso:
- *   node tests/units/scripts/run-unit-tests.mjs
+ * Uso (--only es obligatorio; cada app se ejecuta con su propio run.cmd):
  *   node tests/units/scripts/run-unit-tests.mjs --only=backend
  *   node tests/units/scripts/run-unit-tests.mjs --reparse --only=backend  # sin ejecutar, relee el crudo
  */
@@ -26,11 +25,11 @@ import { fileURLToPath } from "node:url"
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, "..", "..", "..")
 const UNITS = path.join(ROOT, "tests", "units")
-const REPORTS = UNITS
 const MANIFEST_PATH = path.join(UNITS, "categories.json")
-const appJsonPath = (app) => path.join(REPORTS, `${app}.json`)
-const appLogPath = (app) => path.join(REPORTS, `${app}.log`)
-const appRawPath = (app) => path.join(REPORTS, app === "frontend" ? "frontend-results.json" : `${app}.junit.xml`)
+const appDir = (app) => path.join(UNITS, app)
+const appJsonPath = (app) => path.join(appDir(app), `${app}.json`)
+const appLogPath = (app) => path.join(appDir(app), `${app}.log`)
+const appRawPath = (app) => path.join(appDir(app), app === "frontend" ? "frontend-results.json" : `${app}.junit.xml`)
 
 const args = process.argv.slice(2)
 const argValue = (name, fallback) => {
@@ -39,8 +38,12 @@ const argValue = (name, fallback) => {
 }
 const ONLY = argValue("only", "")
 const REPARSE = args.includes("--reparse")
+if (!["backend", "frontend", "agent-server"].includes(ONLY)) {
+  process.stderr.write("Se requiere --only=<backend|frontend|agent-server> (cada app tiene su propio run.cmd)\n")
+  process.exit(2)
+}
 
-mkdirSync(REPORTS, { recursive: true })
+mkdirSync(UNITS, { recursive: true })
 
 function walk(dir, predicate) {
   if (!existsSync(dir)) return []
@@ -65,6 +68,88 @@ for (const item of manifest.files ?? []) {
   if (item.app === "agent-server") {
     pytestModuleToFile.set(path.basename(item.original, ".py"), item.original)
   }
+}
+
+// Catálogo opcional de descripciones redactadas: tests/units/<app>/descriptions.json
+// Forma: { "<archivo relativo a la app>": { "<nombre exacto del test>": "Verifies that ..." } }
+const descriptionsPath = path.join(appDir(ONLY), "descriptions.json")
+const descriptionsCatalog = existsSync(descriptionsPath)
+  ? JSON.parse(readFileSync(descriptionsPath, "utf8"))
+  : {}
+const targetByOriginalForDesc = new Map()
+for (const item of manifest.files ?? []) {
+  const target = String(item.target ?? "").replace(/\\/g, "/")
+  const prefix = `tests/units/${item.app}/`
+  if (target.startsWith(prefix)) {
+    targetByOriginalForDesc.set(String(item.original ?? "").replace(/\\/g, "/"), target.slice(prefix.length))
+  }
+}
+const descriptionByFileAndName = new Map()
+for (const [file, entries] of Object.entries(descriptionsCatalog)) {
+  for (const [name, description] of Object.entries(entries ?? {})) {
+    descriptionByFileAndName.set(`${String(file).replace(/\\/g, "/")}::${name}`, String(description))
+  }
+}
+
+// Los ids de parámetros pytest pueden contener corchetes (p. ej. "[TODO_LIST = []]"),
+// así que el nombre base se recorta en el PRIMER "[" cuando el nombre termina en "]".
+function baseTestName(name) {
+  const s = String(name ?? "")
+  return s.endsWith("]") ? s.slice(0, s.indexOf("[")) : s
+}
+// Fallback por módulo+función: cubre nombres JUnit con ruta punteada y file vacío.
+const descriptionByModuleAndBare = new Map()
+for (const [file, entries] of Object.entries(descriptionsCatalog)) {
+  const mod = String(file).replace(/\\/g, "/").split("/").pop().replace(/\.py$/, "")
+  for (const [name, description] of Object.entries(entries ?? {})) {
+    const bare = baseTestName(name).split("::").pop().split(".").pop()
+    const key = `${mod}::${bare}`
+    if (!descriptionByModuleAndBare.has(key)) descriptionByModuleAndBare.set(key, String(description))
+  }
+}
+
+// Comando visible en el JSON/informe: rutas bajo la raíz del repo, relativas y portables.
+// (Los argumentos de ejecución en sí no cambian.)
+function relativizeArg(arg) {
+  const s = String(arg)
+  const eq = s.indexOf("=")
+  const head = eq > 0 ? s.slice(0, eq + 1) : ""
+  const val = eq > 0 ? s.slice(eq + 1) : s
+  const normVal = val.replace(/\\/g, "/")
+  const normRoot = ROOT.replace(/\\/g, "/")
+  return normVal.startsWith(normRoot + "/") ? head + normVal.slice(normRoot.length + 1) : s
+}
+
+function relativeTestFile(app, filePath) {
+  const raw = String(filePath ?? "").replace(/\\/g, "/")
+  if (!raw) return ""
+  const marker = `/tests/units/${app}/`
+  const index = raw.indexOf(marker)
+  if (index >= 0) return raw.slice(index + marker.length)
+  return targetByOriginalForDesc.get(raw) ?? raw
+}
+
+function humanizeDescription(name) {
+  let text = String(name ?? "").split("::").pop() ?? ""
+  text = baseTestName(text).replace(/^test_/, "").replace(/_/g, " ")
+    .replace(/\s+/g, " ").trim()
+  if (!text) return "Test case."
+  text = text.charAt(0).toUpperCase() + text.slice(1)
+  return text.endsWith(".") ? text : `${text}.`
+}
+
+function descriptionFor(app, test) {
+  const file = relativeTestFile(app, test.file)
+  const exact = descriptionByFileAndName.get(`${file}::${test.name}`)
+  if (exact) return { description: exact, descriptionSource: "catalog" }
+  const baseName = baseTestName(test.name)
+  const byBase = descriptionByFileAndName.get(`${file}::${baseName}`)
+  if (byBase) return { description: byBase, descriptionSource: "catalog" }
+  const modulePart = String(test.name ?? "").split("::")[0].split(".").pop()
+  const bareFunc = baseName.split("::").pop().split(".").pop()
+  const byModule = descriptionByModuleAndBare.get(`${modulePart}::${bareFunc}`)
+  if (byModule) return { description: byModule, descriptionSource: "catalog" }
+  return { description: humanizeDescription(test.name), descriptionSource: "fallback" }
 }
 
 function categoryFor(app, filePath) {
@@ -227,34 +312,31 @@ const runResults = []
 // Guarda un resumen compacto de la corrida anterior antes de sobrescribirla.
 // El historial no duplica JSON, crudos ni capturas: solo summary + logs gz.
 function snapshotPreviousRuns() {
-  const historyRoot = path.join(REPORTS, "history")
-  const previous = []
+  // Historial propio de cada app: tests/units/<app>/history/<timestamp>/
   for (const app of apps) {
     const reportPath = appJsonPath(app)
     if (!existsSync(reportPath)) continue
     const report = JSON.parse(readFileSync(reportPath, "utf8"))
-    previous.push({
+    const previous = [{
       app,
       generatedAt: report.generatedAt,
       summary: report.summary,
       failures: (report.tests ?? []).filter((t) => t.status === "failed").length,
-    })
-  }
-  if (previous.length === 0) return
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-")
-  const snapshot = path.join(historyRoot, stamp)
-  mkdirSync(snapshot, { recursive: true })
-  writeFileSync(path.join(snapshot, "summary.json"), JSON.stringify(previous, null, 2) + "\n", "utf8")
-  for (const app of apps) {
-    const logPath = path.join(REPORTS, `${app}.log`)
+    }]
+    const historyRoot = path.join(appDir(app), "history")
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-")
+    const snapshot = path.join(historyRoot, stamp)
+    mkdirSync(snapshot, { recursive: true })
+    writeFileSync(path.join(snapshot, "summary.json"), JSON.stringify(previous, null, 2) + "\n", "utf8")
+    const logPath = appLogPath(app)
     if (existsSync(logPath)) {
       writeFileSync(path.join(snapshot, `${app}.log.gz`), gzipSync(readFileSync(logPath)))
     }
+    const keep = Math.max(0, Number(argValue("keep", "5")) || 0)
+    const dirs = readdirSync(historyRoot, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort().reverse()
+    for (const old of dirs.slice(keep)) rmSync(path.join(historyRoot, old), { recursive: true, force: true })
   }
-  const keep = Math.max(0, Number(argValue("keep", "5")) || 0)
-  const dirs = readdirSync(historyRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort().reverse()
-  for (const old of dirs.slice(keep)) rmSync(path.join(historyRoot, old), { recursive: true, force: true })
 }
 if (!REPARSE) snapshotPreviousRuns()
 
@@ -332,15 +414,20 @@ for (const app of apps) {
     }
   }
 
-  const testsWithCategory = tests.map((t) => ({
-    ...t,
-    category: categoryFor(app, t.file || ""),
-  }))
+  const testsWithCategory = tests.map((t) => {
+    const { description, descriptionSource } = descriptionFor(app, t)
+    return {
+      ...t,
+      category: categoryFor(app, t.file || ""),
+      description,
+      descriptionSource,
+    }
+  })
 
   const report = {
     app,
     generatedAt: new Date().toISOString(),
-    command: `${command} ${cmdArgs.join(" ")}`,
+    command: `${command} ${cmdArgs.map(relativizeArg).join(" ")}`,
     exitCode: execution.code,
     durationMs: execution.durationMs,
     log: path.relative(ROOT, logPath).replace(/\\/g, "/"),
@@ -362,7 +449,7 @@ for (const r of runResults) {
       + pad(r.summary.failed, 8) + pad(r.summary.skipped, 8) + r.log,
   )
 }
-const appendLog = path.join(REPORTS, "run.log")
+const appendLog = path.join(appDir(apps[0]), "run.log")
 const entry = `[${new Date().toISOString()}] apps=${apps.join(",")}\n`
 writeFileSync(appendLog, (existsSync(appendLog) ? readFileSync(appendLog, "utf8") : "") + entry, "utf8")
 

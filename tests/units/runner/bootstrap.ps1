@@ -27,7 +27,7 @@ function Test-PinnedVersion([string]$Name, [string]$VersionOutput) {
 }
 
 # Usa la herramienta del sistema si coincide con la versión fijada; si no,
-# reutiliza el runtime local de black-box en vez de descargar otra copia.
+# la copia portable de tests/black-box/.runtime/tools/.
 function Resolve-PinnedTool([string]$Name) {
   $available = Get-Command $Name -ErrorAction SilentlyContinue
   if ($available) {
@@ -59,13 +59,13 @@ try {
 
   Push-Location $RepoRoot
   try {
-    Write-Status "Ejecutando suites, informe, verificación y capturas reales de Windows Terminal..."
+    Write-Status "Ejecutando suite (--only obligatorio), informe, verificación y captura real de Windows Terminal..."
     & $node "tests/units/scripts/run-and-report.mjs" @RunnerArguments "--verify" "--with-captures"
     if ($LASTEXITCODE -ne 0) { throw "run-and-report.mjs terminó con código $LASTEXITCODE" }
   } finally {
     Pop-Location
   }
-  Write-Status "Informe final: tests/units/unit-tests-report.md"
+  Write-Status "Informe final e artefactos en la carpeta de la app ejecutada (tests/units/<app>/)."
   exit 0
 } catch {
   Write-Error $_

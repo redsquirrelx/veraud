@@ -1,11 +1,14 @@
 # Ejecuta las suites unitarias en Windows Terminal REAL y captura la pantalla final.
 # La captura es una imagen de la ventana (CopyFromScreen), no texto redirigido.
-# Uso:
-#   powershell -ExecutionPolicy Bypass -File tests\units\scripts\capture-wt-runs.ps1
-#   powershell -ExecutionPolicy Bypass -File ... -Only backend
+# Uso (-Only es obligatorio; cada app tiene su propio run.cmd):
+#   powershell -ExecutionPolicy Bypass -File tests\units\scripts\capture-wt-runs.ps1 -Only backend
 param([string]$Only = "", [int]$TimeoutSeconds = 900)
 
 $ErrorActionPreference = "Stop"
+
+if ($Only -notin @("backend", "frontend", "agent-server")) {
+    throw "-Only es obligatorio: backend|frontend|agent-server (cada app tiene su propio run.cmd)"
+}
 
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 Add-Type -TypeDefinition @'
@@ -150,13 +153,14 @@ function Save-Capture($handle, $directory, $name) {
     return @([pscustomobject]@{ file = "$name-screenshot.png"; width = $width; height = $height; scale = 1 })
 }
 
-Write-Host "Capturas reales de Windows Terminal -> $SNAP_ROOT"
+Write-Host "Captura real de Windows Terminal -> tests/units/$Only/"
 
 foreach ($app in $apps) {
     if ($Only -and $app.Name -ne $Only) { continue }
 
     $tag = "VERAUD-CAPTURE-$($app.Name)-$stamp"
-    $directory = $SNAP_ROOT
+    $directory = Join-Path $SNAP_ROOT $app.Name
+    New-Item -ItemType Directory -Force -Path $directory | Out-Null
     $sentinel = Join-Path $TEMP "wt-sentinel-$($app.Name)-$stamp.txt"
     $batch = Join-Path $TEMP "wt-run-$($app.Name)-$stamp.cmd"
     if (Test-Path $sentinel) { Remove-Item $sentinel -Force }
@@ -220,26 +224,4 @@ foreach ($app in $apps) {
     Remove-Item $batch, $sentinel -Force -ErrorAction SilentlyContinue
 }
 
-# Una única imagen con el resumen final de las tres corridas, apiladas.
-$sourceImages = @()
-foreach ($appName in @("backend", "frontend", "agent-server")) {
-    $file = Join-Path $SNAP_ROOT "$appName-screenshot.png"
-    if (Test-Path $file) { $sourceImages += [System.Drawing.Image]::FromFile($file) }
-}
-if ($sourceImages.Count -gt 0) {
-    $combinedWidth = [int]($sourceImages | ForEach-Object { $_.Width } | Measure-Object -Maximum).Maximum
-    $combinedHeight = [int]($sourceImages | ForEach-Object { $_.Height } | Measure-Object -Sum).Sum
-    $combined = New-Object System.Drawing.Bitmap($combinedWidth, $combinedHeight)
-    $combinedGraphics = [System.Drawing.Graphics]::FromImage($combined)
-    $combinedGraphics.Clear([System.Drawing.Color]::White)
-    $offset = 0
-    foreach ($image in $sourceImages) {
-        $combinedGraphics.DrawImage($image, 0, $offset)
-        $offset += $image.Height
-        $image.Dispose()
-    }
-    $combinedGraphics.Dispose()
-    $combined.Save((Join-Path $SNAP_ROOT "summary-all.png"), [System.Drawing.Imaging.ImageFormat]::Png)
-    $combined.Dispose()
-    Write-Host "Resumen unico: tests/units/summary-all.png"
-}
+# Sin summary-all.png: cada app guarda su captura final en su propia carpeta.
