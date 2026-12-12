@@ -233,8 +233,23 @@ class DirectPDF:
         self.paragraph(label, size=9.5, font="F2", color=BLACK, after=1.2, leading=12.4, keep_next=True)
         self.paragraph(text, size=9.5, font="F1", color=BLACK, after=after, leading=12.4)
 
+    def list_item(self, marker: str, text: str, *, size: float = 9.5, after: float = 5.0, leading: float | None = None) -> None:
+        """Numbered/bulleted item with a bold marker and hanging indent:
+        wrapped lines align under the text column, not under the marker."""
+        leading = leading or size * 1.32
+        marker_x = LEFT + 14
+        text_x = marker_x + text_width(marker, size, True) + 6.0
+        lines = wrap_words(text, PAGE_W - RIGHT - text_x, size, False)
+        self.ensure(leading * len(lines) + after)
+        for index, line in enumerate(lines):
+            if index == 0:
+                self.draw_line(marker, marker_x, size, "F2")
+            self.draw_line(line, text_x, size, "F1")
+            self.y -= leading
+        self.y -= after
+
     def bullet(self, text: str) -> None:
-        self.paragraph("•  " + text, size=9.2, font="F1", indent=14, after=2.4, leading=11.7)
+        self.list_item("•", text, size=9.2, after=3.2, leading=11.7)
 
     def image(self, path: Path, caption: str, crop: tuple[int, int, int, int] | None = None) -> None:
         width, height, pixels = png_rgb(path)
@@ -252,19 +267,19 @@ class DirectPDF:
         scale = min(max_w / width, max_h / height)
         draw_w, draw_h = width * scale, height * scale
         caption_lines = wrap_words(caption, TEXT_W - 20, 8.2)
-        caption_h = len(caption_lines) * 10.5 + 4
-        self.ensure(draw_h + caption_h + 6)
+        caption_h = len(caption_lines) * 10.5
+        self.ensure(draw_h + 10 + caption_h + 12)
         image_object = self.add_object(pdf_image_object(width, height, pixels))
         name = f"Im{image_object}"
         self.current["xobjects"][name] = image_object
         x = LEFT + (TEXT_W - draw_w) / 2
         self.command(f"q {draw_w:.2f} 0 0 {draw_h:.2f} {x:.2f} {self.y - draw_h:.2f} cm /{name} Do Q")
-        self.y -= draw_h + 5
+        self.y -= draw_h + 10
         for line in caption_lines:
             line_w = text_width(line, 8.2, True)
             self.draw_line(line, LEFT + (TEXT_W - line_w) / 2, 8.2, "F2", GRAY)
             self.y -= 10.5
-        self.y -= 6
+        self.y -= 12
 
     def finish(self) -> None:
         page_refs = []
@@ -336,7 +351,6 @@ def load_report_index(report: dict[str, Any]) -> dict[tuple[str, str], dict[str,
 
 def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tuple[str, str], dict[str, Any]], execution: dict[str, Any], environment: dict[str, Any], summary: str) -> tuple[int, int]:
     pdf = DirectPDF(output)
-    global_condition = 0
     image_count = 0
     pdf.heading("Documento de Pruebas de Caja Negra", 1)
     pdf.heading("Descripción del Caso de Prueba:", 2)
@@ -376,36 +390,36 @@ def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tupl
         pdf.label("Respuesta de otros módulos:", scenario.response)
         pdf.paragraph("Condiciones iniciales:", size=9.5, font="F2", color=BLACK, after=3, keep_next=True)
         for c in scenario.cases:
-            pdf.paragraph(f"{c.number}. {c.input}", indent=14, after=3, leading=12.0)
+            pdf.list_item(f"{c.number}.", c.input, after=4.0, leading=12.4)
 
         pdf.heading("Datos de Salida:", 2)
         pdf.paragraph("Resultados entregados:", size=9.5, font="F2", color=BLACK, after=3, keep_next=True)
         for c in scenario.cases:
-            global_condition += 1
             expected = c.expected.strip().rstrip(".; ")
             observed = c.observed.strip().rstrip(".; ")
+            if expected:
+                expected = expected[0].upper() + expected[1:]
+            if observed:
+                observed = observed[0].upper() + observed[1:]
             refs = []
             if c.citation:
                 refs.append(c.citation)
             refs.extend(f"Ilustración {scenario_number}({img['letter']})" for img in c.resolved_evidence)
-            citation = f" (véase {', '.join(refs)})." if refs else ""
-            if global_condition % 3 == 1:
-                text = f"Para la condición {c.number}, se esperaba que {expected}; la comprobación mostró que {observed}.{citation}"
-            elif global_condition % 3 == 2:
-                text = f"La expectativa de la condición {c.number} era que {expected}. En la ejecución, {observed}.{citation}"
-            else:
-                text = f"Se previó que {expected} en la condición {c.number}; el resultado obtenido fue que {observed}.{citation}"
+            citation = f" (véase {', '.join(refs)})." if refs else "."
             if c.result["status"] != "passed":
-                text = f"Para la condición {c.number}, se esperaba que {expected}. El informe de esta ejecución registró el estado {c.result['status']}; no se atribuye un resultado observado satisfactorio ni se infiere un defecto funcional. Consulte el log de la prueba para el diagnóstico técnico."
-            pdf.paragraph(text, after=7.0, leading=12.8)
+                text = f"Esperado: {expected}. Resultado de esta ejecución: {c.result['status']}; no se atribuye un resultado observado satisfactorio ni se infiere un defecto funcional. Consulte el log de la prueba para el diagnóstico técnico."
+            else:
+                text = f"Esperado: {expected}. Observado: {observed}{citation}"
+            pdf.list_item(f"{c.number}.", text, after=6.5, leading=12.8)
 
-        pdf.paragraph("Estado final de las variables:", size=9.5, font="F2", color=BLACK, after=2, keep_next=True)
-        pdf.paragraph(scenario.evidence_intro or "Se incluyen las capturas necesarias para respaldar los estados descritos.", after=5)
+        pdf.paragraph("Estado final de las variables:", size=9.5, font="F2", color=BLACK, after=4, keep_next=True)
+        if scenario.evidence_intro:
+            pdf.paragraph(scenario.evidence_intro, after=6)
         if any(c.resolved_evidence for c in scenario.cases):
-            pdf.paragraph(f"Ilustración {scenario_number}: {scenario.figure_title}", size=9.2, font="F2", color=NAVY, after=6, leading=11.5, keep_next=True)
+            pdf.paragraph(f"Ilustración {scenario_number}: {scenario.figure_title}", size=9.2, font="F2", color=NAVY, after=8, leading=11.5, keep_next=True)
         scenario_images = [(c, img) for c in scenario.cases for img in c.resolved_evidence]
         for i, (c, img) in enumerate(scenario_images):
-            pdf.image(img["path"], f"({img['letter']}) Condición {c.number}: {img['caption']}", img.get("crop"))
+            pdf.image(img["path"], f"Ilustración {scenario_number}({img['letter']}). Condición {c.number}: {img['caption']}", img.get("crop"))
             image_count += 1
         if scenario_images:
             pdf.paragraph("Fuente: Capturas originales de la ejecución automatizada de Veraud con Playwright y Chromium; se insertaron recortes solo dentro del PDF cuando ayudaban a leer la evidencia.", size=8, font="F3", color=GRAY, after=8, leading=10.2)
@@ -433,10 +447,43 @@ def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tupl
     for number, scenario in enumerate(scenarios, start=1):
         pdf.bullet(f"tests/{scenario.feature}/{scenario.spec} — condiciones observables del Escenario {number}.")
     pdf.paragraph("El soporte de ejecución y evidencia comprende playwright.config.ts, run.cmd, runner/bootstrap.ps1, runner/run.mjs, runner/global-setup.ts, runner/fixtures/prepare.mjs, seed.mjs, synthetic-repository.mjs, stack.mjs, helpers.ts, test.ts, evidence.ts y runner/reporting/generate_pdf.py. Las fixtures preparan SQLite y un repositorio Git sintético; los helpers registran resultados y capturas.", after=7)
-    pdf.paragraph("Componentes de interfaz: frontend/src/pages/home/HomePage.tsx; frontend/src/features/project-management/ProjectRegistrationForm.tsx, ProjectList.tsx y ProjectCard.tsx; frontend/src/pages/project/ProjectDetailPage.tsx, ProjectSidebar.tsx, ProjectHeader.tsx y ProjectAuditSummary.tsx; frontend/src/features/project-management/ArchitectureContextCard.tsx, ArchitectureContextCoverage.tsx, QualityAudits.tsx y QualityAuditResults.tsx; frontend/src/shared/execution-explorer/ExecutionExplorerModal.tsx, ExecutionList.tsx, ExecutionInspector.tsx y ExecutionTree.tsx; frontend/src/pages/settings/SettingsPage.tsx y AgentsSettings.tsx; frontend/src/pages/help/HelpModal.tsx, HelpPage.tsx y HelpContent.tsx. Controladores backend participantes: backend/src/modules/project/project.controller.ts, backend/src/modules/quality-audit/quality-audit.controller.ts, backend/src/modules/agent-execution/agent-execution.controller.ts y backend/src/modules/ai-provider/ai-provider.controller.ts. Se indican componentes funcionales; las pruebas no inspeccionaron su lógica interna.", after=8)
+    pdf.paragraph("Componentes de interfaz (frontend) por área:")
+    for component in (
+        "frontend/src/pages/home/HomePage.tsx",
+        "frontend/src/features/project-management/ProjectRegistrationForm.tsx",
+        "frontend/src/features/project-management/ProjectList.tsx",
+        "frontend/src/features/project-management/ProjectCard.tsx",
+        "frontend/src/pages/project/ProjectDetailPage.tsx",
+        "frontend/src/pages/project/ProjectSidebar.tsx",
+        "frontend/src/pages/project/ProjectHeader.tsx",
+        "frontend/src/pages/project/ProjectAuditSummary.tsx",
+        "frontend/src/features/project-management/ArchitectureContextCard.tsx",
+        "frontend/src/features/project-management/ArchitectureContextCoverage.tsx",
+        "frontend/src/features/project-management/QualityAudits.tsx",
+        "frontend/src/features/project-management/QualityAuditResults.tsx",
+        "frontend/src/shared/execution-explorer/ExecutionExplorerModal.tsx",
+        "frontend/src/shared/execution-explorer/ExecutionList.tsx",
+        "frontend/src/shared/execution-explorer/ExecutionInspector.tsx",
+        "frontend/src/shared/execution-explorer/ExecutionTree.tsx",
+        "frontend/src/pages/settings/SettingsPage.tsx",
+        "frontend/src/pages/settings/AgentsSettings.tsx",
+        "frontend/src/pages/help/HelpModal.tsx",
+        "frontend/src/pages/help/HelpPage.tsx",
+        "frontend/src/pages/help/HelpContent.tsx",
+    ):
+        pdf.bullet(component)
+    pdf.paragraph("Controladores backend participantes:")
+    for controller in (
+        "backend/src/modules/project/project.controller.ts",
+        "backend/src/modules/quality-audit/quality-audit.controller.ts",
+        "backend/src/modules/agent-execution/agent-execution.controller.ts",
+        "backend/src/modules/ai-provider/ai-provider.controller.ts",
+    ):
+        pdf.bullet(controller)
+    pdf.paragraph("Se indican componentes funcionales; las pruebas no inspeccionaron su lógica interna.", after=8)
 
     pdf.heading("Sistemas y Bibliotecas:", 2)
-    pdf.paragraph(f"El entorno registrado fue {environment['os']} ({environment['architecture']}); Node.js {environment['node']}; pnpm {environment['pnpm']}; Playwright {environment['playwright']}; Chromium {environment['browser']}, proyecto {environment['browserProject']}. Frontend, backend y agent-server se ejecutaron localmente en 127.0.0.1:7600, :7601 y :7602. La interfaz usa React (versión no registrada). SQLite y Git se utilizaron para la base y el repositorio sintéticos; sus versiones y las de los servicios no se consignaron. No se realizaron llamadas a proveedores de modelos. No se registraron especificaciones del equipo físico ni versiones mínimas compatibles.", after=8)
+    pdf.paragraph(f"El entorno registrado fue {environment['os']} ({environment['architecture']}); Node.js {environment['node']}; pnpm {environment['pnpm']}; Playwright {environment['playwright']}; {environment['browser']}, proyecto {environment['browserProject']}. Frontend, backend y agent-server se ejecutaron localmente en 127.0.0.1:7600, :7601 y :7602. La interfaz usa React (versión no registrada). SQLite y Git se utilizaron para la base y el repositorio sintéticos; sus versiones y las de los servicios no se consignaron. No se realizaron llamadas a proveedores de modelos. No se registraron especificaciones del equipo físico ni versiones mínimas compatibles.", after=8)
 
     pdf.heading("Errores:", 2)
     if failed == 0 and timed_out == 0 and interrupted == 0:

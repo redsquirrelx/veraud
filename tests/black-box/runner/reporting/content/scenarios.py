@@ -33,7 +33,7 @@ class Scenario:
     procedure: str
     dependencies: str
     cases: list[Case]
-    evidence_intro: str = "Se incluyen las capturas necesarias para respaldar los estados descritos."
+    evidence_intro: str = ""
 
 
 def ev(filename: str, caption: str, crop: tuple[int, int, int, int] | None = None) -> dict[str, Any]:
