@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import "../../shared/ui-kit/Field.css"
 import type { ParseKeys } from "i18next"
 import { ApiError, getAgentOutputDefault, saveAgentSettings, type AgentSettings, type AiProviderDetail } from "../../infrastructure/http-client/httpClient.ts"
-import { Badge, Button, Drawer, ItemSelector } from "../../shared/ui-kit/index.ts"
+import { Badge, Button, Drawer, FieldLimitHint, ItemSelector } from "../../shared/ui-kit/index.ts"
 import { AgentAccessVerification } from "./AgentAccessVerification.tsx"
 import { DEFAULT_TOKEN_BUDGET, DEFAULT_ABSOLUTE_TOKEN_LIMIT } from "../../shared/agent-monitor/tokenBudgets.ts"
 import { formatNumber } from "../../shared/i18n/format.ts"
@@ -93,15 +93,19 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
   const numericMaxTokens = maxTokens.trim() === "" ? null : Number(maxTokens)
   const numericBudget = tokenBudget.trim() === "" ? null : Number(tokenBudget)
   const numericAbsolute = absoluteTokenLimit.trim() === "" ? null : Number(absoluteTokenLimit)
-  const positiveTokens = (value: number | null) => value === null || (Number.isInteger(value) && value >= 1 && value <= 2147483647)
-  const budgetValid = positiveTokens(numericBudget)
-  const absoluteValid = positiveTokens(numericAbsolute)
+  const TOKEN_BUDGET_MIN = 1000
+  const TOKEN_BUDGET_MAX = 1_000_000
+  const ABSOLUTE_TOKEN_LIMIT_MAX = 2_000_000
+  const MAX_OUTPUT_TOKENS_MAX = 40_000
+  const budgetValid = numericBudget === null || (Number.isInteger(numericBudget) && numericBudget >= TOKEN_BUDGET_MIN && numericBudget <= TOKEN_BUDGET_MAX)
   const effectiveBudget = numericBudget ?? DEFAULT_TOKEN_BUDGET
+  const absoluteMaximum = Math.min(ABSOLUTE_TOKEN_LIMIT_MAX, effectiveBudget * 2)
+  const absoluteValid = numericAbsolute === null || (Number.isInteger(numericAbsolute) && numericAbsolute >= TOKEN_BUDGET_MIN && numericAbsolute <= absoluteMaximum)
   const effectiveAbsolute = numericAbsolute ?? DEFAULT_ABSOLUTE_TOKEN_LIMIT
   const limitsValid = effectiveAbsolute >= effectiveBudget
-  const temperatureValid = numericTemperature === null || (Number.isFinite(numericTemperature) && numericTemperature >= 0 && numericTemperature <= 2)
-  const outputMinimum = Math.max(1, schemaMinimum, ...inheritedOutputs.map((entry) => entry.minimum))
-  const tokensValid = numericMaxTokens === null || (Number.isInteger(numericMaxTokens) && numericMaxTokens >= outputMinimum && numericMaxTokens <= 2147483647)
+  const temperatureValid = numericTemperature === null || (Number.isFinite(numericTemperature) && numericTemperature >= 0 && numericTemperature <= 1)
+  const outputMinimum = Math.max(256, schemaMinimum, ...inheritedOutputs.map((entry) => entry.minimum))
+  const tokensValid = numericMaxTokens === null || (Number.isInteger(numericMaxTokens) && numericMaxTokens >= outputMinimum && numericMaxTokens <= MAX_OUTPUT_TOKENS_MAX)
   const inheritedValue = inheritedOutputs.length && inheritedOutputs.every((entry) => entry.value === inheritedOutputs[0]?.value)
     ? inheritedOutputs[0]?.value : agentDefault ?? undefined
   const dirty = modelId !== (agent.configuration?.model.id ?? null)
@@ -177,16 +181,16 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
         <div className="settings-agent-parameters">
           <div className="settings-agent-parameter">
             <label className="ui-field ui-text-input">
-            <span className="ui-field-label">{t("agents.drawer.temperature")}</span>
-            <input className="ui-input" type="number" min="0" max="2" step="any" value={temperature} placeholder={t("agents.drawer.defaultPlaceholder")} disabled={saving}
+            <span className="ui-field-label">{t("agents.drawer.temperature")}<FieldLimitHint minimum={0} maximum={1} defaultValue={0.2} /></span>
+            <input className="ui-input" type="number" min="0" max="1" step="0.1" value={temperature} placeholder={t("agents.drawer.defaultPlaceholder")} disabled={saving}
               aria-invalid={!temperatureValid} onChange={(event) => { setTemperature(event.target.value); setError(null) }} />
             </label>
             <span className="settings-hint">{t("agents.drawer.temperatureHint")}</span>
           </div>
           <div className="settings-agent-parameter">
             <label className="ui-field ui-text-input">
-             <span className="ui-field-label">{t("agents.drawer.maxTokens")}</span>
-             <input className="ui-input" type="number" min={outputMinimum} max="2147483647" step="1" value={maxTokens}
+             <span className="ui-field-label">{t("agents.drawer.maxTokens")}<FieldLimitHint minimum={outputMinimum} maximum={MAX_OUTPUT_TOKENS_MAX} defaultValue={inheritedValue} /></span>
+             <input className="ui-input" type="number" min={outputMinimum} max={MAX_OUTPUT_TOKENS_MAX} step="1" value={maxTokens}
                placeholder={inheritedValue === undefined ? t("agents.drawer.defaultPlaceholder") : String(inheritedValue)} disabled={saving}
               aria-invalid={!tokensValid} onChange={(event) => { setMaxTokens(event.target.value); setError(null) }} />
             </label>
@@ -210,16 +214,16 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
         <div className="settings-agent-parameters">
           <div className="settings-agent-parameter">
           <label className="ui-field ui-text-input">
-            <span className="ui-field-label">{t("agents.drawer.initialBudget")}</span>
-             <input className="ui-input" type="number" min="1" max="2147483647" step="1" value={tokenBudget} placeholder={t("agents.drawer.initialBudgetPlaceholder", { default: formatNumber(DEFAULT_TOKEN_BUDGET) })} disabled={saving}
+            <span className="ui-field-label">{t("agents.drawer.initialBudget")}<FieldLimitHint minimum={TOKEN_BUDGET_MIN} maximum={TOKEN_BUDGET_MAX} defaultValue={DEFAULT_TOKEN_BUDGET} /></span>
+             <input className="ui-input" type="number" min={TOKEN_BUDGET_MIN} max={TOKEN_BUDGET_MAX} step="1" value={tokenBudget} placeholder={t("agents.drawer.initialBudgetPlaceholder", { default: formatNumber(DEFAULT_TOKEN_BUDGET) })} disabled={saving}
               aria-invalid={!budgetValid || !limitsValid} onChange={(event) => { setTokenBudget(event.target.value); setError(null) }} />
           </label>
           <span className="settings-hint">{t("agents.drawer.initialBudgetHint", { default: formatNumber(DEFAULT_TOKEN_BUDGET) })}</span>
           </div>
           <div className="settings-agent-parameter">
           <label className="ui-field ui-text-input">
-            <span className="ui-field-label">{t("agents.drawer.absoluteLimit")}</span>
-             <input className="ui-input" type="number" min="1" max="2147483647" step="1" value={absoluteTokenLimit} placeholder={t("agents.drawer.absoluteLimitPlaceholder", { default: formatNumber(DEFAULT_ABSOLUTE_TOKEN_LIMIT) })} disabled={saving}
+            <span className="ui-field-label">{t("agents.drawer.absoluteLimit")}<FieldLimitHint minimum={effectiveBudget} maximum={absoluteMaximum} defaultValue={DEFAULT_ABSOLUTE_TOKEN_LIMIT} note={t("agents.drawer.absoluteLimitRule")} /></span>
+             <input className="ui-input" type="number" min={effectiveBudget} max={absoluteMaximum} step="1" value={absoluteTokenLimit} placeholder={t("agents.drawer.absoluteLimitPlaceholder", { default: formatNumber(DEFAULT_ABSOLUTE_TOKEN_LIMIT) })} disabled={saving}
               aria-invalid={!absoluteValid || !limitsValid} onChange={(event) => { setAbsoluteTokenLimit(event.target.value); setError(null) }} />
           </label>
           <span className="settings-hint">{t("agents.drawer.absoluteLimitHint", { default: formatNumber(DEFAULT_ABSOLUTE_TOKEN_LIMIT) })}</span>

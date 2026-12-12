@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import type { ParseKeys } from "i18next"
 import { ApiError } from "../../infrastructure/http-client/httpClient.ts"
 import "../../shared/ui-kit/Field.css"
-import { Button, Drawer, Spinner } from "../../shared/ui-kit/index.ts"
+import { Button, Drawer, FieldLimitHint, Spinner } from "../../shared/ui-kit/index.ts"
 import { configFields, fieldValue, getAuditSettings, saveAuditSettings, settingsValues, preserveHiddenSettings,
   type AuditSettingsDescriptor } from "./auditSettingsApi.ts"
 
@@ -71,7 +71,7 @@ export function AuditSettingsDrawer({ attribute, label, open, onClose }: Props) 
     }
     finally { setSaving(false) }
   }
-  return <Drawer open={open} title={t("audit.drawer.title", { category: label })}
+  return <Drawer open size="wide" title={t("audit.drawer.title", { category: label })}
     description={t("audit.drawer.description")} onClose={() => { if (!saving) onClose() }}
     footer={<>
       <Button variant="secondary" disabled={saving} onClick={onClose}>{t("agents.drawer.cancel")}</Button>
@@ -83,6 +83,10 @@ export function AuditSettingsDrawer({ attribute, label, open, onClose }: Props) 
       {!descriptor && !error && <Spinner />}
       {!descriptor && error && <Button variant="secondary" onClick={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }}>{t("agents.retry")}</Button>}
       {descriptor && groups.map((group) => {
+        // The "call_limits" section is intentionally hidden: per-level call budgets
+        // are not enforced while budgets are disabled (budgets_enabled=false).
+        // Its fields stay loaded in the form and are saved unchanged.
+        if (group === "call_limits") return null
         const members = fields.filter((field) => field.path[0] === group)
         if (!members.length) return null
         return <section className="settings-agent-editor-section" key={group} aria-label={headings[group]}>
@@ -94,13 +98,23 @@ export function AuditSettingsDrawer({ attribute, label, open, onClose }: Props) 
               const key = path.join(".")
               const numeric = schema.type !== "string"
               const labelKey = fieldLabelKeys[key]
+              // The schema carries the generic 4000 default, but maintainability
+              // participants keep their own (8,000 manager/coordinators, 32,000
+              // doc-driven investigators) unless an explicit value overrides them.
+              const perAgentOutputDefault = attribute === "maintainability" && key === "agent_defaults.max_output_tokens"
+              // For maintainability these two fields are intentionally hidden:
+              // per-agent call budgets are not enforced while budgets are disabled
+              // (budgets_enabled=false). They stay loaded in the form and are
+              // saved unchanged, like the hidden "call_limits" group above.
+              if (attribute === "maintainability"
+                && (key === "agent_defaults.max_model_calls" || key === "agent_defaults.max_tool_calls")) return null
               return <div className="settings-agent-parameter" key={key}>
                 <label className="ui-field ui-text-input" htmlFor={`${id}-${key}`}>
-                  <span className="ui-field-label">{labelKey ? t(labelKey) : path.slice(1).join(" · ")}</span>
+                  <span className="ui-field-label">{labelKey ? t(labelKey) : path.slice(1).join(" · ")}{numeric && <FieldLimitHint minimum={schema.minimum} exclusiveMinimum={schema.minimum === undefined ? schema.exclusiveMinimum : undefined} maximum={schema.maximum} defaultValue={perAgentOutputDefault ? t("audit.drawer.maxOutputDefaults") : typeof schema.default === "number" ? schema.default : undefined} note={key.endsWith("tokens_per_minute") ? t("audit.drawer.tokensPerMinuteRule") : undefined} />}</span>
                   <input id={`${id}-${key}`} className="ui-input" type={numeric ? "number" : "text"}
                     value={form[key] ?? ""} min={schema.minimum} max={schema.maximum} minLength={schema.minLength}
                     step={schema.type === "integer" ? "1" : "any"} disabled={saving}
-                    placeholder={schema.default === undefined || schema.default === null ? t("agents.drawer.defaultPlaceholder") : String(schema.default)}
+                    placeholder={perAgentOutputDefault || schema.default === undefined || schema.default === null ? t("agents.drawer.defaultPlaceholder") : String(schema.default)}
                     onChange={(event) => setForm((current) => ({ ...current, [key]: event.target.value }))} />
                 </label>
                 {schema.description && <span className="settings-hint">{schema.description}</span>}

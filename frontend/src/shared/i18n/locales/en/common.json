@@ -125,6 +125,14 @@
     },
     "splitView": {
       "resize": "Resize panes"
+    },
+    "fieldLimits": {
+      "hint": "Show limits",
+      "range": "Limit: {{min}} – {{max}}",
+      "minimum": "Minimum: {{min}}",
+      "exclusiveMinimum": "Greater than: {{min}}",
+      "maximum": "Maximum: {{max}}",
+      "default": "Default: {{default}}"
     }
   },
   "testPages": {

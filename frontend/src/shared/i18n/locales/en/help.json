@@ -76,7 +76,7 @@
       "id": "audits",
       "title": "4. Audits",
       "paragraphs": [
-        "To launch an audit, open the Audits section and click Configure audit. Enable at least one category: Maintainability, Security or Functional adequacy.",
+        "To launch an audit, open the Analysis section and click Configure audit. The Audits section shows the history and details of each run. Enable at least one category: Maintainability, Security or Functional adequacy.",
         "For Maintainability, select at least one of Modularity, Reusability or Testability. Functional adequacy has no requirements to load: the application performs a static exploration and does not calculate a compliance percentage.",
         "Important: before starting, Veraud checks that a model and credential are available. If something is missing, you will see a clear notice and can check again with Re-check agents.",
         "The history tells the story of each run: Waiting, Running, Completed, Partial or Failed.",

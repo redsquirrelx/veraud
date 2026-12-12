@@ -76,7 +76,7 @@
       "id": "audits",
       "title": "4. Auditorías",
       "paragraphs": [
-        "Para lanzar una auditoría, abre la sección «Auditorías» y pulsa «Configurar auditoría». Activa al menos una categoría: Mantenibilidad, Seguridad o Adecuación funcional.",
+        "Para lanzar una auditoría, abre la sección «Análisis» y pulsa «Configurar auditoría». La sección «Auditorías» muestra el historial y el detalle de las ejecuciones. Activa al menos una categoría: Mantenibilidad, Seguridad o Adecuación funcional.",
         "En Mantenibilidad marca al menos una de Modularidad, Reusabilidad o Testabilidad. En Adecuación funcional no hay requisitos que cargar: la aplicación hace una exploración estática y no calcula un porcentaje de cumplimiento.",
         "Importante: antes de empezar, Veraud comprueba que haya un modelo y una credencial disponibles. Si falta algo, verás un aviso claro y podrás volver a comprobarlo con «Volver a comprobar agentes».",
         "El historial cuenta la historia de cada ejecución: En espera, En ejecución, Completada, Parcial o Fallida.",
