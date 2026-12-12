@@ -1,0 +1,13 @@
+[
+  {
+    "app": "agent-server",
+    "generatedAt": "2026-12-12T21:56:43.956Z",
+    "summary": {
+      "total": 1644,
+      "passed": 1602,
+      "failed": 40,
+      "skipped": 2
+    },
+    "failures": 40
+  }
+]

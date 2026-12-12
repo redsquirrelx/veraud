@@ -1,6 +1,6 @@
-[2026-12-10T02:11:47.298Z] RUN agent-server
+[2026-12-12T22:03:04.100Z] RUN agent-server
   cwd: C:\Users\Duck\Desktop\Taller\veraud
-  command: uv run --directory agent-server python -m pytest ..\tests\units\agent-server --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\units\agent-server.junit.xml --ignore=../tests/units/agent-server/repository_runtime/test_retry_hints.py -q
+  command: uv run --directory agent-server python -m pytest ..\tests\units\agent-server --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\units\agent-server\agent-server.junit.xml --ignore=../tests/units/agent-server/repository_runtime/test_retry_hints.py -q
 
 ........................................................................ [  4%]
 ........................................................................ [  8%]
@@ -28,7 +28,7 @@ FFF.F................................................................... [ 43%]
 ================================== FAILURES ===================================
 __ test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits __
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_tool_count_caps_are_disab0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_tool_count_caps_are_disab0')
 
     def test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits(tmp_path):
         contents = {path: content + "\n".join(f"value{i} = {i}" for i in range(40)) + "\n"
@@ -55,8 +55,8 @@ tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-4
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:233: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002695F743680>
-decide = <function test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits.<locals>.decide at 0x000002695FD284A0>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F5BED7680>
+decide = <function test_tool_count_caps_are_disabled_without_disabling_usage_or_other_limits.<locals>.decide at 0x0000015F5C4A3740>
 request = None
 overrides = {'max_tool_calls': 1, 'max_calls_per_investigation': 10, 'unlimited_model_calls': False, 'max_tokens_per_investigation': 150000, ...}
 
@@ -76,7 +76,7 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:70: ValidationError
 _____________ test_finite_tool_limits_can_be_explicitly_reenabled _____________
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_finite_tool_limits_can_be0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_finite_tool_limits_can_be0')
 
     def test_finite_tool_limits_can_be_explicitly_reenabled(tmp_path):
         tools = tools_for(tmp_path, cycles())
@@ -86,8 +86,8 @@ tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-4
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:246: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002695F7438A0>
-decide = <function test_finite_tool_limits_can_be_explicitly_reenabled.<locals>.<lambda> at 0x000002695FD4C360>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F5BED78A0>
+decide = <function test_finite_tool_limits_can_be_explicitly_reenabled.<locals>.<lambda> at 0x0000015F5C4C7CE0>
 request = None, overrides = {'unlimited_tool_calls': False, 'max_tool_calls': 1}
 
     def run(tools, decide, request=None, **overrides):
@@ -106,7 +106,7 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:70: ValidationError
 _ test_unlimited_default_is_boundary_only_and_repository_defaults_remain_limited _
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_unlimited_default_is_boun0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_unlimited_default_is_boun0')
 
     def test_unlimited_default_is_boundary_only_and_repository_defaults_remain_limited(tmp_path):
 >       assert BoundaryConfig().unlimited_tool_calls is True
@@ -151,7 +151,7 @@ E                   AttributeError: 'BoundaryConfig' object has no attribute 'un
 .venv\Lib\site-packages\pydantic\main.py:1105: AttributeError
 _________ test_global_model_budget_marks_remaining_tasks_inconclusive _________
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_global_model_budget_marks0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_global_model_budget_marks0')
 
     def test_global_model_budget_marks_remaining_tasks_inconclusive(tmp_path):
         tools = tools_for(tmp_path, cycles(count=5))
@@ -161,8 +161,8 @@ tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-4
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:275: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002695FC06580>
-decide = <function test_global_model_budget_marks_remaining_tasks_inconclusive.<locals>.<lambda> at 0x0000026960F04E00>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F5C386580>
+decide = <function test_global_model_budget_marks_remaining_tasks_inconclusive.<locals>.<lambda> at 0x0000015F5C6ACE00>
 request = None
 overrides = {'max_model_calls': 4, 'unlimited_model_calls': False}
 
@@ -182,7 +182,7 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:70: ValidationError
 _ test_model_and_task_call_caps_are_disabled_including_indirect_graph_step_cap _
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_model_and_task_call_caps_0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_model_and_task_call_caps_0')
 
     def test_model_and_task_call_caps_are_disabled_including_indirect_graph_step_cap(tmp_path):
         contents = {path: content + "\n".join(f"value{i} = {i}" for i in range(70)) + "\n"
@@ -227,10 +227,10 @@ src\server\agents\maintainability\v1\modularity\architecture_boundary\execution.
     super().__init__(model, BoundaryConfig.model_validate(config.model_dump()), tools, request)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <server.agents.maintainability.v1.modularity.architecture_boundary.execution.BoundaryExecution object at 0x000002695FA06990>
-model = <test_architecture_boundary_investigation.Investigator object at 0x0000026960F08350>
+self = <server.agents.maintainability.v1.modularity.architecture_boundary.execution.BoundaryExecution object at 0x0000015F5BF9E990>
+model = <test_architecture_boundary_investigation.Investigator object at 0x0000015F5C690710>
 config = BoundaryConfig(provider_request_timeout_seconds=90.0, max_provider_retries=4, provider_request_interval_seconds=0.0, p...vestigation=60.0, max_planned_investigations=12, max_integration_scan_files=60, max_integration_scan_characters=120000)
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002695FC04050>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F5C384050>
 request = ArchitectureBoundaryRequest(objective='Investigate dependencies that may contradict architectural boundaries inferred ...ISO rule or a documented project constraint.')], follow_up=[], follow_up_diagnostics=[], targets=[], continuation=None)
 
     def __init__(self, model, config, tools, request):
@@ -264,7 +264,7 @@ E           ValueError: The repository budget must permit at least four model ca
 src\server\runtimes\investigation\agent.py:162: ValueError
 __ test_blackboard_publishes_evidence_not_provisional_candidates_as_findings __
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_blackboard_publishes_evid0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_blackboard_publishes_evid0')
 
     def test_blackboard_publishes_evidence_not_provisional_candidates_as_findings(tmp_path):
         tools = tools_for(tmp_path, cycles())
@@ -285,7 +285,7 @@ E       KeyError: 'investigation'
 ..\tests\units\agent-server\architecture\test_architecture_boundary_investigation.py:478: KeyError
 ______ test_local_configuration_defaults_levels_and_parent_compatibility ______
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_local_configuration_defau0')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_local_configuration_defau0')
 
     def test_local_configuration_defaults_levels_and_parent_compatibility(tmp_path):
         config = validate_developer_agent_config("architecture_boundary", {"max_planned_investigations": 15})
@@ -297,8 +297,8 @@ E        +  where False = isinstance(BoundaryConfig(provider_request_timeout_sec
 _ test_doc_driven_loads_canonical_context_into_request[architecture_boundary_doc_driven] _
 
 runner = <module 'boundary_runner' from 'C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\test-agents\\run_architecture_boundary_doc_driven.py'>
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_doc_driven_loads_canonica1')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002695FCF1630>
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_doc_driven_loads_canonica1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F5C46D630>
 
     def test_doc_driven_loads_canonical_context_into_request(runner, tmp_path, monkeypatch):
         if not Path(runner.__file__).stem.endswith("_doc_driven"):
@@ -338,7 +338,7 @@ E         Use -v to get more diff
 C:\Users\Duck\Desktop\Taller\veraud\tests\units\agent-server\architecture\test_architecture_boundary_runner.py:59: AssertionError
 ___ test_extraction_exception_is_logged_and_empty_knowledge_skips_coverage ____
 
-caplog = <_pytest.logging.LogCaptureFixture object at 0x000002696122A7A0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x0000015F5D94E7A0>
 
     def test_extraction_exception_is_logged_and_empty_knowledge_skips_coverage(caplog):
         class Model:
@@ -362,12 +362,12 @@ caplog = <_pytest.logging.LogCaptureFixture object at 0x000002696122A7A0>
         assert result["coverage_assessment_status"] == "not_run"
 >       assert "ValueError" in caplog.text and "provider unavailable" in caplog.text
 E       AssertionError: assert ('ValueError' in '')
-E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002696122A7A0>.text
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x0000015F5D94E7A0>.text
 
 ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:239: AssertionError
 ____ test_invalid_citation_does_not_discard_valid_claim_or_prior_knowledge ____
 
-caplog = <_pytest.logging.LogCaptureFixture object at 0x000002696122ACF0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x0000015F5D94ECF0>
 
     def test_invalid_citation_does_not_discard_valid_claim_or_prior_knowledge(caplog):
         original = KnowledgeExtraction.model_validate({"sections": [{
@@ -412,12 +412,12 @@ caplog = <_pytest.logging.LogCaptureFixture object at 0x000002696122ACF0>
         assert result["covered_categories"] == []
 >       assert "section_id=s1" in caplog.text
 E       AssertionError: assert 'section_id=s1' in ''
-E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002696122ACF0>.text
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x0000015F5D94ECF0>.text
 
 ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:283: AssertionError
 ______ test_compact_coverage_overflow_is_explicit_and_does_not_truncate _______
 
-caplog = <_pytest.logging.LogCaptureFixture object at 0x000002695FA20D50>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x0000015F5C123850>
 
     def test_compact_coverage_overflow_is_explicit_and_does_not_truncate(caplog):
         data = claim("", "Component")
@@ -441,12 +441,12 @@ caplog = <_pytest.logging.LogCaptureFixture object at 0x000002695FA20D50>
         assert result["evaluated_categories"] == result["covered_categories"] == []
 >       assert "compact coverage context exceeds limit" in caplog.text
 E       AssertionError: assert 'compact coverage context exceeds limit' in ''
-E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002695FA20D50>.text
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x0000015F5C123850>.text
 
 ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:826: AssertionError
 _____ test_cross_section_evidence_ids_are_rejected_and_section_is_failed ______
 
-caplog = <_pytest.logging.LogCaptureFixture object at 0x000002695FA21950>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x0000015F5C120950>
 
     def test_cross_section_evidence_ids_are_rejected_and_section_is_failed(caplog):
         data = KnowledgeExtraction.model_validate({"sections": [{
@@ -474,12 +474,12 @@ caplog = <_pytest.logging.LogCaptureFixture object at 0x000002695FA21950>
         assert result["extraction_section_status"]["s1"] == "failed"
 >       assert "outside its batch" in caplog.text
 E       AssertionError: assert 'outside its batch' in ''
-E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002695FA21950>.text
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x0000015F5C120950>.text
 
 ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:855: AssertionError
 ________ test_coverage_exception_is_logged_and_call_has_coverage_stage ________
 
-caplog = <_pytest.logging.LogCaptureFixture object at 0x000002695F983C50>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x0000015F5C15FC50>
 
     def test_coverage_exception_is_logged_and_call_has_coverage_stage(caplog):
         data = KnowledgeExtraction.model_validate({"sections": [{
@@ -509,12 +509,12 @@ caplog = <_pytest.logging.LogCaptureFixture object at 0x000002695F983C50>
         assert model.stages == ["initial_extraction", "coverage_assessment"]
 >       assert "RuntimeError" in caplog.text and "coverage provider unavailable" in caplog.text
 E       AssertionError: assert ('RuntimeError' in '')
-E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x000002695F983C50>.text
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x0000015F5C15FC50>.text
 
 ..\tests\units\agent-server\architecture\test_architecture_context_extraction.py:946: AssertionError
 _________ TestHooksAdapter.test_tracks_rows_and_ignores_diagram_node __________
 
-self = <test_project_architecture_definition.TestHooksAdapter object at 0x0000026958B7A350>
+self = <test_project_architecture_definition.TestHooksAdapter object at 0x0000015F552DA350>
 
     def test_tracks_rows_and_ignores_diagram_node(self):
         sink = RecorderSink()
@@ -552,7 +552,7 @@ E           Failed and 'boom' in (('Error details withheld because their safety 
 ..\tests\units\agent-server\architecture\test_project_architecture_definition.py:257: AssertionError
 ____ TestHooksAdapter.test_skipped_stage_closes_its_row_instead_of_hanging ____
 
-self = <test_project_architecture_definition.TestHooksAdapter object at 0x0000026958B7A490>
+self = <test_project_architecture_definition.TestHooksAdapter object at 0x0000015F552DA490>
 
     def test_skipped_stage_closes_its_row_instead_of_hanging(self):
         sink = RecorderSink()
@@ -584,8 +584,8 @@ E       AssertionError: assert 'Skipped' in (('Error details withheld because th
 ..\tests\units\agent-server\architecture\test_project_architecture_definition.py:284: AssertionError
 _________ test_configured_budgets_block_real_provider_calls[calls-4] __________
 
-audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_configured_budgets_block_0...92'>, client=namespace(close=<Mock id='2651629251488'>), async_client=namespace(aclose=<AsyncMock id='2651629250480'>))
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000269612B0590>
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_configured_budgets_block_0...20'>, client=namespace(close=<Mock id='1509108493216'>), async_client=namespace(aclose=<AsyncMock id='1509108492208'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F5DCF8360>
 case = 'calls', expected_calls = 4
 
     @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
@@ -646,8 +646,8 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
 ________ test_configured_budgets_block_real_provider_calls[context-0] _________
 
-audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_configured_budgets_block_1...00'>, client=namespace(close=<Mock id='2651594222496'>), async_client=namespace(aclose=<AsyncMock id='2651594220144'>))
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000269612B1DA0>
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_configured_budgets_block_1...28'>, client=namespace(close=<Mock id='1509073611680'>), async_client=namespace(aclose=<AsyncMock id='1509073609328'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F5DCF9940>
 case = 'context', expected_calls = 0
 
     @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
@@ -708,8 +708,8 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
 ______ test_configured_budgets_block_real_provider_calls[local_tokens-0] ______
 
-audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_configured_budgets_block_2...60'>, client=namespace(close=<Mock id='2651629249808'>), async_client=namespace(aclose=<AsyncMock id='2651629247456'>))
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026961333700>
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_configured_budgets_block_2...88'>, client=namespace(close=<Mock id='1509108491536'>), async_client=namespace(aclose=<AsyncMock id='1509108489184'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F5DD27A10>
 case = 'local_tokens', expected_calls = 0
 
     @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
@@ -770,8 +770,8 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
 _____ test_configured_budgets_block_real_provider_calls[shared_tokens-0] ______
 
-audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_configured_budgets_block_3...92'>, client=namespace(close=<Mock id='2651629255184'>), async_client=namespace(aclose=<AsyncMock id='2651629255520'>))
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000269615E6BA0>
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_configured_budgets_block_3...20'>, client=namespace(close=<Mock id='1509108496912'>), async_client=namespace(aclose=<AsyncMock id='1509108497248'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F5DBE9550>
 case = 'shared_tokens', expected_calls = 0
 
     @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
@@ -832,8 +832,8 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
 ____ test_configured_budgets_block_real_provider_calls[unlimited_tokens-1] ____
 
-audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_configured_budgets_block_4...16'>, client=namespace(close=<Mock id='2651600504208'>), async_client=namespace(aclose=<AsyncMock id='2651600504544'>))
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000269615E6890>
+audit_environment = namespace(root=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_configured_budgets_block_4...20'>, client=namespace(close=<Mock id='1509107008912'>), async_client=namespace(aclose=<AsyncMock id='1509107009248'>))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F5DBE9A20>
 case = 'unlimited_tokens', expected_calls = 1
 
     @pytest.mark.parametrize("case,expected_calls", [("calls", 4), ("context", 0), ("local_tokens", 0),
@@ -894,7 +894,7 @@ E           For further information visit https://errors.pydantic.dev/2.14/v/ext
 ..\tests\units\agent-server\configuration\test_functional_audit_configuration.py:148: ValidationError
 __________________ test_portal_and_exact_operation_coverage ___________________
 
-api = (<starlette.testclient.TestClient object at 0x0000026961263240>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002695F54F380>, <server.app.execution_service.AgentExecutionService object at 0x00000269610ADDD0>)
+api = (<starlette.testclient.TestClient object at 0x0000015F5DD67240>, <test_openapi_contracts.api.<locals>.StubService object at 0x0000015F5BCBF230>, <server.app.execution_service.AgentExecutionService object at 0x0000015F5C09D9D0>)
 
     def test_portal_and_exact_operation_coverage(api):
         client, _, _ = api
@@ -968,18 +968,18 @@ api = (<starlette.testclient.TestClient object at 0x0000026961263240>, <test_ope
 E       AssertionError: assert {('DELETE', '...ibute}'), ...} == {('DELETE', '...ibute}'), ...}
 E         
 E         Extra items in the left set:
-E         ('POST', '/api/audits/{run_id}/verification-suite')
-E         ('GET', '/api/audits/{run_id}/security-scan.json')
 E         ('POST', '/api/audits/{run_id}/security-scan')
+E         ('GET', '/api/audits/{run_id}/security-scan')
+E         ('POST', '/api/audits/{run_id}/verification-suite')
 E         ('GET', '/api/audits/{run_id}/verification-suite')
-E         ('GET', '/api/audits/{run_id}/security-scan')...
+E         ('GET', '/api/audits/{run_id}/security-scan.json')...
 E         
 E         ...Full output truncated (9 lines hidden), use '-vv' to show
 
 ..\tests\units\agent-server\http\test_openapi_contracts.py:138: AssertionError
 __________ test_domain_errors_match_documented_responses[error0-404] __________
 
-api = (<starlette.testclient.TestClient object at 0x000002695F94A9C0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002695FB4F620>, <server.app.execution_service.AgentExecutionService object at 0x00000269614C84B0>)
+api = (<starlette.testclient.TestClient object at 0x0000015F5DDE1370>, <test_openapi_contracts.api.<locals>.StubService object at 0x0000015F5DC9B620>, <server.app.execution_service.AgentExecutionService object at 0x0000015F5DC95320>)
 error = UnknownAgentError("Unknown agent: 'missing'"), status = 404
 
     @pytest.mark.parametrize(
@@ -1009,7 +1009,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
 __________ test_domain_errors_match_documented_responses[error1-422] __________
 
-api = (<starlette.testclient.TestClient object at 0x000002695F94ACF0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002695FB4F4D0>, <server.app.execution_service.AgentExecutionService object at 0x00000269614C8750>)
+api = (<starlette.testclient.TestClient object at 0x0000015F5C51A9C0>, <test_openapi_contracts.api.<locals>.StubService object at 0x0000015F5DC9B380>, <server.app.execution_service.AgentExecutionService object at 0x0000015F5DC97AF0>)
 error = InvalidConfigError("Unsupported model provider: 'groq'"), status = 422
 
     @pytest.mark.parametrize(
@@ -1039,7 +1039,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
 __________ test_domain_errors_match_documented_responses[error2-422] __________
 
-api = (<starlette.testclient.TestClient object at 0x000002695F94A7A0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002695FB4F8C0>, <server.app.execution_service.AgentExecutionService object at 0x00000269614CB540>)
+api = (<starlette.testclient.TestClient object at 0x0000015F5C51AF10>, <test_openapi_contracts.api.<locals>.StubService object at 0x0000015F5DC9B8C0>, <server.app.execution_service.AgentExecutionService object at 0x0000015F5DC96A50>)
 error = InvalidInputError("Invalid input for agent 'dummy'"), status = 422
 
     @pytest.mark.parametrize(
@@ -1069,7 +1069,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
 __________ test_domain_errors_match_documented_responses[error3-422] __________
 
-api = (<starlette.testclient.TestClient object at 0x000002695F9496A0>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002695FB4FB60>, <server.app.execution_service.AgentExecutionService object at 0x000002695F9D1C50>)
+api = (<starlette.testclient.TestClient object at 0x0000015F5C51ACF0>, <test_openapi_contracts.api.<locals>.StubService object at 0x0000015F5DC9BB60>, <server.app.execution_service.AgentExecutionService object at 0x0000015F5DC957F0>)
 error = FileNotFoundError('Repository path does not exist'), status = 422
 
     @pytest.mark.parametrize(
@@ -1099,7 +1099,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\http\test_openapi_contracts.py:350: AssertionError
 __________________________ test_unknown_agent_schema __________________________
 
-api = (<starlette.testclient.TestClient object at 0x00000269610B3130>, <test_openapi_contracts.api.<locals>.StubService object at 0x000002695F9E02F0>, <server.app.execution_service.AgentExecutionService object at 0x0000026961267230>)
+api = (<starlette.testclient.TestClient object at 0x0000015F5C51AAD0>, <test_openapi_contracts.api.<locals>.StubService object at 0x0000015F5DB3C2F0>, <server.app.execution_service.AgentExecutionService object at 0x0000015F5DC95780>)
 
     def test_unknown_agent_schema(api):
         client, _, _ = api
@@ -1170,7 +1170,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\pipeline\test_maintainability_context_input.py:28: AssertionError
 ___________ test_real_catalog_contains_only_documentary_boundary_v2 ___________
 
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x00000269610B3790>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F5C5196A0>
 
     def test_real_catalog_contains_only_documentary_boundary_v2(tools):
         update, context = execute(tools, plan(assignment()))
@@ -1184,7 +1184,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:83: AssertionError
 __ test_catalogs_bind_real_contracts_and_discovery_does_not_construct_agents __
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026916683EE0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F0F22F070>
 
     def test_catalogs_bind_real_contracts_and_discovery_does_not_construct_agents(monkeypatch):
         specs = registered_investigators()
@@ -1198,7 +1198,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:183: AssertionError
 _ test_catalog_override_cannot_reintroduce_legacy_investigators[responsibility] _
 
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x000002691604ECF0>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F0EBE2690>
 identifier = 'responsibility'
 
     @pytest.mark.parametrize("identifier", ["responsibility", "dependency_impact"])
@@ -1226,7 +1226,7 @@ E         Use -v to get more diff
 ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:217: AssertionError
 ____________ test_manager_default_node_state_discovers_modularity _____________
 
-tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x00000269610B3350>
+tools = <server.runtimes.repository.tools.RepositoryToolset object at 0x0000015F5C51B570>
 
     def test_manager_default_node_state_discovers_modularity(tools):
         execution = MaintainabilityManagerExecution(Model({}), MaintainabilityConfig(provider_request_interval_seconds=0), tools,
@@ -1241,7 +1241,7 @@ E         Use -v to get more diff
 _ test_runner_rejects_unregistered_selection_before_model_creation[responsibility] _
 
 runner = <module 'modularity_v2_runner' from 'C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\test-agents\\run_modularity_coordinator_v2.py'>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002691032B930>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F0F159550>
 identifier = 'responsibility'
 
     @pytest.mark.parametrize("identifier", ["invented", "responsibility", "dependency_impact"])
@@ -1279,8 +1279,8 @@ E       AssertionError: Unknown selection must fail before loading a provider.
 ..\tests\units\agent-server\pipeline\test_modularity_v2_plan_assessment.py:348: AssertionError
 ____ test_graph_jobs_report_failure_and_cancel_without_exposing_exception _____
 
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_graph_jobs_report_failure0')
-caplog = <_pytest.logging.LogCaptureFixture object at 0x00000269103543D0>
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_graph_jobs_report_failure0')
+caplog = <_pytest.logging.LogCaptureFixture object at 0x0000015F0F1889F0>
 
     def test_graph_jobs_report_failure_and_cancel_without_exposing_exception(tmp_path, caplog):
         delivered = []
@@ -1315,12 +1315,12 @@ caplog = <_pytest.logging.LogCaptureFixture object at 0x00000269103543D0>
         asyncio.run(run())
 >       assert "exception_type=RuntimeError" in caplog.text
 E       AssertionError: assert 'exception_type=RuntimeError' in ''
-E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x00000269103543D0>.text
+E        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x0000015F0F1889F0>.text
 
 ..\tests\units\agent-server\project_analysis\test_graph_extraction.py:235: AssertionError
 _____ test_confirmed_vulnerabilities_carry_the_test_code_that_found_them ______
 
-repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_confirmed_vulnerabilities0/repo')
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_confirmed_vulnerabilities0/repo')
 
     def test_confirmed_vulnerabilities_carry_the_test_code_that_found_them(repository):
         reviews = by_rule(SecurityVerifierAgent(str(repository)).review_all_findings(scan_repository(repository)))
@@ -1333,7 +1333,7 @@ E       KeyError: 'outcome'
 ..\tests\units\agent-server\security\test_security_verifier.py:50: KeyError
 __ test_secrets_are_confirmed_by_a_black_box_test_without_exposing_the_value __
 
-repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_secrets_are_confirmed_by_0/repo')
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_secrets_are_confirmed_by_0/repo')
 
     def test_secrets_are_confirmed_by_a_black_box_test_without_exposing_the_value(repository):
         secret = by_rule(SecurityVerifierAgent(str(repository)).review_all_findings(scan_repository(repository)))["SEC-PWD-003"]
@@ -1345,8 +1345,8 @@ E       KeyError: 'test_kind'
 ..\tests\units\agent-server\security\test_security_verifier.py:58: KeyError
 _ test_seed_reexecutes_only_changed_files_and_resolved_findings_drop_the_code _
 
-repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_seed_reexecutes_only_chan0/repo')
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_seed_reexecutes_only_chan0')
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_seed_reexecutes_only_chan0/repo')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_seed_reexecutes_only_chan0')
 
     def test_seed_reexecutes_only_changed_files_and_resolved_findings_drop_the_code(repository, tmp_path):
         reviewer, seed = SecurityVerifierAgent(str(repository)), tmp_path / "seed.json"
@@ -1362,8 +1362,8 @@ E       KeyError: 'test_kind'
 ..\tests\units\agent-server\security\test_security_verifier.py:70: KeyError
 __________ test_evidence_report_is_read_only_and_documents_the_basis __________
 
-repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_evidence_report_is_read_o0/repo')
-tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-479/test_evidence_report_is_read_o0')
+repository = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_evidence_report_is_read_o0/repo')
+tmp_path = WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-483/test_evidence_report_is_read_o0')
 
     def test_evidence_report_is_read_only_and_documents_the_basis(repository, tmp_path):
         before = digest(repository)
@@ -1379,7 +1379,7 @@ E       assert 'Prueba de integraci\xf3n que confirma la vulnerabilidad' in "Inf
 ____ test_all_34_patches_and_control_run_independently_and_preserve_oracle ____
 
 scenarios = <module 'run_finding_resolution_scenarios' from 'C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\test-agents\\run_finding_resolution_scenarios.py'>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002691C3279A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F0F22F690>
 
     def test_all_34_patches_and_control_run_independently_and_preserve_oracle(scenarios, monkeypatch):
         suite = scenarios.DEFAULT_SUITE
@@ -1409,8 +1409,8 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002691C3279A0>
 >       assert len(reports) == len(set(roots)) == 35
 E       AssertionError: assert 35 == 1
 E        +  where 35 = len([{'scenario': {'id': '000-baseline', 'patch': None, 'expected': {'candidate:domain_infrastructure_dependency': 'persis...c inventory operation', 'category': 'fix', ...}, 'passed': False, 'error_type': 'ValueError', 'matches': [], ...}, ...])
-E        +  and   1 = len({'C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-xu116egy\\repository'})
-E        +    where {'C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-xu116egy\\repository'} = set(['C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-xu116egy\\repository'])
+E        +  and   1 = len({'C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-6iraf77a\\repository'})
+E        +    where {'C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-6iraf77a\\repository'} = set(['C:\\Users\\Duck\\AppData\\Local\\Temp\\finding-resolution-6iraf77a\\repository'])
 
 ..\tests\units\agent-server\verification_suite\test_finding_resolution_scenarios.py:83: AssertionError
 ---------------------------- Captured stdout call -----------------------------
@@ -1516,6 +1516,6 @@ FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_secr
 FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_seed_reexecutes_only_changed_files_and_resolved_findings_drop_the_code
 FAILED ..\tests\units\agent-server\security\test_security_verifier.py::test_evidence_report_is_read_only_and_documents_the_basis
 FAILED ..\tests\units\agent-server\verification_suite\test_finding_resolution_scenarios.py::test_all_34_patches_and_control_run_independently_and_preserve_oracle
-40 failed, 1602 passed, 2 skipped, 6 warnings in 409.35s (0:06:49)
+40 failed, 1602 passed, 2 skipped, 6 warnings in 428.48s (0:07:08)
 
-[2026-12-10T02:18:41.849Z] EXIT agent-server | code=1 | duration=414551ms
+[2026-12-12T22:10:18.795Z] EXIT agent-server | code=1 | duration=434695ms
