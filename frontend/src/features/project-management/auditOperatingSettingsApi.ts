@@ -39,6 +39,75 @@ export function resolveSchema(schema: ConfigSchema, root: ConfigSchema): ConfigS
 
 export interface ConfigField { path: string[], schema: ConfigSchema }
 
+interface FieldLimits { minimum?: number, maximum?: number }
+
+// Frontend guardrails for numeric audit settings. The server schema is the
+// authority for what exists; these bounds only tighten what the UI accepts
+// (input range, save validation and the (?) hint all read the same values).
+const DIRECT_FIELD_LIMITS: Record<string, FieldLimits> = {
+  "audit_budget.max_total_tokens": { minimum: 1000, maximum: 3_000_000 },
+  "agent_defaults.max_context_characters": { minimum: 4000, maximum: 400_000 },
+  "agent_defaults.max_output_tokens": { minimum: 256, maximum: 40_000 },
+  "agent_defaults.max_total_tokens": { minimum: 1000, maximum: 1_000_000 },
+  "agent_defaults.max_model_calls": { minimum: 4, maximum: 100 },
+  "agent_defaults.max_tool_calls": { minimum: 0, maximum: 200 },
+  "security_config.max_context_characters": { minimum: 4000, maximum: 400_000 },
+  "security_config.max_total_tokens": { minimum: 1000, maximum: 1_000_000 },
+  "security_config.max_model_calls": { minimum: 4, maximum: 100 },
+  "security_config.max_tool_calls": { minimum: 0, maximum: 10_000 },
+  "security_config.max_schema_retries": { minimum: 0, maximum: 2 },
+  "security_config.max_scan_files": { minimum: 1, maximum: 5000 },
+  "security_config.max_source_lines": { minimum: 1, maximum: 10_000 },
+  "security_config.max_source_characters": { minimum: 256, maximum: 1_000_000 },
+  "security_config.max_retrieved_characters": { minimum: 1000, maximum: 50_000_000 },
+  "security_config.timeout_seconds": { minimum: 10, maximum: 7200 },
+  "functional_config.timeout_seconds": { minimum: 10, maximum: 7200 },
+  "security_config.max_wall_time_seconds": { minimum: 60, maximum: 14_400 },
+  "functional_config.max_wall_time_seconds": { minimum: 60, maximum: 14_400 },
+  "security_config.cancellation_grace_seconds": { minimum: 0, maximum: 30 },
+  "functional_config.cancellation_grace_seconds": { minimum: 0, maximum: 30 },
+  "functional_config.retrieval_top_k": { minimum: 1, maximum: 20 },
+}
+
+const PROVIDER_FIELD_LIMITS: Record<string, FieldLimits> = {
+  provider_request_timeout_seconds: { minimum: 1, maximum: 600 },
+  max_provider_retries: { minimum: 0, maximum: 8 },
+  provider_request_interval_seconds: { minimum: 0, maximum: 120 },
+  provider_retry_backoff_seconds: { minimum: 0, maximum: 120 },
+  provider_max_retry_wait_seconds: { minimum: 0, maximum: 3600 },
+  provider_recovery_budget_seconds: { minimum: 0, maximum: 600 },
+}
+
+function frontendFieldLimits(path: string[]): FieldLimits | undefined {
+  const key = path.join(".")
+  const direct = DIRECT_FIELD_LIMITS[key]
+  if (direct) return direct
+  if (path[0] === "call_limits" && path.length === 3) {
+    const leaf = path[2]!
+    if (leaf === "max_model_calls") return { minimum: 4, maximum: path[1] === "investigator" ? 100 : 1000 }
+    if (leaf === "max_tool_calls") return { minimum: 0, maximum: 200 }
+  }
+  if (path[1] === "provider_rate_limits" && path.length === 3) {
+    return path[2] === "requests_per_minute"
+      ? { minimum: 1, maximum: 60_000 }
+      : { minimum: 1000, maximum: 10_000_000 }
+  }
+  if (path[0] === "security_config" || path[0] === "functional_config") {
+    return PROVIDER_FIELD_LIMITS[path[path.length - 1]!]
+  }
+  return undefined
+}
+
+function applyFrontendLimits(path: string[], schema: ConfigSchema): ConfigSchema {
+  const limits = frontendFieldLimits(path)
+  if (!limits) return schema
+  return {
+    ...schema,
+    ...(limits.minimum !== undefined ? { minimum: limits.minimum, exclusiveMinimum: undefined } : {}),
+    ...(limits.maximum !== undefined ? { maximum: limits.maximum } : {}),
+  }
+}
+
 export function configFields(root: ConfigSchema, attribute?: string): ConfigField[] {
   const fields: ConfigField[] = []
   function visit(schema: ConfigSchema, path: string[]) {
@@ -54,7 +123,7 @@ export function configFields(root: ConfigSchema, attribute?: string): ConfigFiel
         visit(child, [...path, name])
       }
     } else if (["integer", "number", "string"].includes(resolved.type ?? "")
-      && (attribute !== "functional_adequacy" || isExploratoryFunctionalField(path))) fields.push({ path, schema: resolved })
+      && (attribute !== "functional_adequacy" || isExploratoryFunctionalField(path))) fields.push({ path, schema: applyFrontendLimits(path, resolved) })
   }
   visit(root, [])
   return fields

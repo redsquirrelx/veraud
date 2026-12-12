@@ -429,26 +429,26 @@ describe("project quality audits", () => {
     const scan = await security.findByRole("spinbutton", { name: "security_config · max_scan_files" })
     await user.type(scan, "25")
     await user.click(functional.getByRole("button", { name: "Advanced settings for this run (developer)" }))
-    await user.type(await functional.findByRole("spinbutton", { name: "functional_config · timeout_seconds" }), "3")
+    await user.type(await functional.findByRole("spinbutton", { name: "functional_config · timeout_seconds" }), "30")
     expect(screen.queryByRole("spinbutton", { name: /audit_budget/ })).not.toBeInTheDocument()
     await user.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
     await user.click(screen.getByRole("button", { name: "Configure audit" }))
     expect(screen.getByRole("spinbutton", { name: "security_config · max_scan_files" })).toHaveValue(25)
-    expect(screen.getByRole("spinbutton", { name: "functional_config · timeout_seconds" })).toHaveValue(3)
+    expect(screen.getByRole("spinbutton", { name: "functional_config · timeout_seconds" })).toHaveValue(30)
     await user.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
     await user.click(screen.getByRole("button", { name: "Start audit" }))
     expect(api.startQualityAudit).toHaveBeenCalledWith(5, "main", "a".repeat(40), ["security", "functional_adequacy"], {
       functional_requirements: [],
-      attribute_options: { security: { security_config: { max_scan_files: 25 } }, functional_adequacy: { functional_config: { timeout_seconds: 3 } } },
+      attribute_options: { security: { security_config: { max_scan_files: 25 } }, functional_adequacy: { functional_config: { timeout_seconds: 30 } } },
     })
     vi.mocked(api.startQualityAudit).mockClear()
     await toggleAttribute("Security")
     await user.click(screen.getByRole("button", { name: "Start audit" }))
     expect(api.startQualityAudit).toHaveBeenCalledWith(5, "main", "a".repeat(40), ["functional_adequacy"], {
       functional_requirements: [],
-      attribute_options: { functional_adequacy: { functional_config: { timeout_seconds: 3 } } },
+      attribute_options: { functional_adequacy: { functional_config: { timeout_seconds: 30 } } },
     })
     expect(operating.saveAuditSettings).not.toHaveBeenCalled()
   })
@@ -504,7 +504,7 @@ describe("project quality audits", () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole("button", { name: "Configure audit" }))
     await user.click(screen.getByRole("button", { name: "Advanced settings for this run (developer)" }))
-    await user.type(await screen.findByRole("spinbutton", { name: "security_config · max_scan_files" }), "101")
+    await user.type(await screen.findByRole("spinbutton", { name: "security_config · max_scan_files" }), "5001")
     await user.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
     expect(screen.getByRole("button", { name: "Start audit" })).toBeDisabled()
