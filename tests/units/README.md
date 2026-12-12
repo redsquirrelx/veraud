@@ -2,12 +2,17 @@
 
 Directorio canónico de los tests unitarios de Veraud. Antes estaban repartidos en `backend/src/`, `frontend/src/` y `agent-server/tests/`; ahora están organizados por aplicación y categoría funcional.
 
+Cada aplicación es **ejecutable por sí misma**: `tests/units/backend/run.cmd`, `tests/units/frontend/run.cmd` y `tests/units/agent-server/run.cmd` ejecutan su suite, regeneran su informe y dejan todos sus artefactos dentro de su propia carpeta. No hay `run.cmd` en la raíz.
+
 ## Escenario
 
 - Tres suites unitarias: `backend/`, `frontend/` y `agent-server/`, cada una
-  organizada por categoría funcional.
-- El runner canónico ejecuta las suites con su runner nativo y publica los
-  artefactos de la corrida en esta misma carpeta.
+  organizada por categoría funcional e independiente de las demás.
+- Cada suite deja su evidencia (JSON, log, crudo, captura WT, informe) en su
+  propia carpeta `tests/units/<app>/`.
+- El motor compartido (`scripts/` + `runner/`) vive en la raíz de `units/` y
+  valida las versiones fijadas; los `run.cmd` de cada app son wrappers finos
+  que lo invocan con `--only=<app>`.
 - Los tests copiados importan el código fuente desde `backend/src`,
   `frontend/src` y `agent-server/src`; esos directorios **no** se mueven.
 - Los archivos que el catálogo histórico declaraba de integración (18 de frontend
@@ -22,78 +27,99 @@ Directorio canónico de los tests unitarios de Veraud. Antes estaban repartidos 
 
 ```
 units/
-├── run.cmd                    # entrada única: bootstrap -> run-and-report + capturas WT
-├── runner/bootstrap.ps1       # valida versiones fijadas y ejecuta desde la raíz del repo
-├── backend/{project,quality-audit,agent-execution,task,security,config,infrastructure}/
-├── frontend/{ui-kit,pages,features,audit-monitor,agent-monitor,task-manager,i18n,infrastructure}/
-├── agent-server/{pipeline,architecture,security,verification_suite,repository_runtime,reporting,configuration,http,project_analysis}/
-├── scripts/
+├── runner/bootstrap.ps1       # valida versiones fijadas (con fallback a tests/black-box/.runtime/tools/ si el sistema no coincide)
+├── scripts/                   # motor compartido (sin cambios por app)
 │   ├── copy-unit-tests.mjs    # bootstrap idempotente; clasificación y reescritura de imports
-│   ├── run-unit-tests.mjs     # ejecuta todo, escribe JSON + capturas de terminal
-│   ├── build-report.mjs       # JSON -> Markdown -> PDF
-│   ├── capture-wt-runs.ps1    # ejecuta las 3 suites en Windows Terminal real y captura PNG
-│   └── run-and-report.mjs     # ejecuta + informa + verifica (--with-captures)
-├── categories.json            # manifiesto original -> destino/categoría
-├── unit-tests-report.md / .pdf # informe final
-├── <app>.json                 # resultado por test (backend/frontend/agent-server)
-├── <app>.log                  # salida de terminal de la suite
-├── <app>.junit.xml / frontend-results.json   # resultado crudo del runner
-├── <app>-screenshot.png / <app>-metadata.json # captura real de WT
-├── summary-all.png            # única imagen con las tres capturas
-├── run.log
-└── history/<timestamp>/{summary.json, <app>.log.gz}
+│   ├── run-unit-tests.mjs     # ejecuta UNA suite (--only obligatorio); JSON + capturas de terminal
+│   ├── build-report.mjs       # JSON -> Markdown -> PDF de esa app (--only obligatorio)
+│   ├── capture-wt-runs.ps1    # ejecuta la suite en Windows Terminal real y captura PNG (-Only obligatorio)
+│   └── run-and-report.mjs     # suite + informe + verificación (--only=<app>)
+├── categories.json            # manifiesto original -> destino/categoría (compartido)
+├── README.md
+├── backend/
+│   ├── run.cmd                # doble clic / terminal: ejecuta SOLO backend
+│   ├── {project,quality-audit,agent-execution,task,security,config,infrastructure}/
+│   ├── backend.json           # resultado por test
+│   ├── backend.log            # salida de terminal
+│   ├── backend.junit.xml      # resultado crudo del runner
+│   ├── descriptions.json      # descripciones redactadas por test (una frase en inglés, por archivo)
+│   ├── backend-screenshot.png / backend-metadata.json  # captura real de WT
+│   ├── unit-tests-report.md / .pdf
+│   ├── run.log
+│   └── history/<timestamp>/{summary.json, backend.log.gz}
+├── frontend/
+│   ├── run.cmd                # ejecuta SOLO frontend
+│   ├── {ui-kit,pages,features,audit-monitor,agent-monitor,task-manager,i18n,infrastructure}/
+│   ├── frontend.json / frontend.log / frontend-results.json
+│   ├── frontend-screenshot.png / frontend-metadata.json
+│   ├── unit-tests-report.md / .pdf
+│   ├── run.log
+│   └── history/<timestamp>/{summary.json, frontend.log.gz}
+└── agent-server/
+    ├── run.cmd                # ejecuta SOLO agent-server
+    ├── {pipeline,architecture,security,verification_suite,repository_runtime,reporting,configuration,http,project_analysis}/
+    ├── agent-server.json / agent-server.log / agent-server.junit.xml
+    ├── agent-server-screenshot.png / agent-server-metadata.json
+    ├── unit-tests-report.md / .pdf
+    ├── run.log
+    └── history/<timestamp>/{summary.json, agent-server.log.gz}
 ```
 
 Los nombres de categoría de `agent-server` usan `_` en el directorio porque Python no admite `-` en los nombres de paquete; el JSON de resultados conserva la etiqueta con guion.
 
 ### Ejecución
 
+Cada app se ejecuta por sí misma, desde cualquier directorio (el `run.cmd` resuelve rutas con `%~dp0`):
+
+```bat
+tests\units\backend\run.cmd
+tests\units\frontend\run.cmd
+tests\units\agent-server\run.cmd
+:: argumentos extra se reenvían, p. ej. --reparse (sin volver a ejecutar la suite)
+tests\units\backend\run.cmd --reparse
+```
+
+Equivalente manual con el motor compartido (`--only` es obligatorio):
+
 ```sh
-node tests/units/scripts/run-unit-tests.mjs
 node tests/units/scripts/run-unit-tests.mjs --only=backend
-tests\units\run.cmd                       # todo: suites + informe + verificación + capturas WT
-tests\units\run.cmd --only=backend        # argumentos reenviados
-node tests/units/scripts/run-and-report.mjs --verify
-node tests/units/scripts/build-report.mjs
-powershell -ExecutionPolicy Bypass -File tests\units\scripts\capture-wt-runs.ps1
+node tests/units/scripts/run-and-report.mjs --only=backend --verify
+node tests/units/scripts/build-report.mjs --only=backend
+powershell -ExecutionPolicy Bypass -File tests\units\scripts\capture-wt-runs.ps1 -Only backend
 node tests/units/scripts/copy-unit-tests.mjs --dry-run          # ver qué incorporaría
 ```
 
-Cada suite se ejecuta con su runner nativo (node:test/JUnit, vitest/JSON, pytest/JUnit), se muestra en terminal y se captura en `<app>.log`. El resultado por test se escribe en `<app>.json`. Antes de sobrescribir, el runner guarda un resumen de la corrida anterior en `history/` y conserva los logs comprimidos. Todos los artefactos principales están directamente en esta carpeta, sin subcarpetas intermedias.
+Cada suite se ejecuta con su runner nativo (node:test/JUnit, vitest/JSON, pytest/JUnit), se muestra en terminal y se captura en `<app>.log` de su carpeta. El resultado por test se escribe en `<app>.json`. Antes de sobrescribir, el runner guarda un resumen de la corrida anterior en `<app>/history/` y conserva los logs comprimidos (máx. 5 por app).
 
-`capture-wt-runs.ps1` abre una ventana real de `wt.exe` por suite, ejecuta el comando crudo (`node --import tsx`, `node vitest.mjs`, `uv ... pytest`) y toma una captura PNG final con `PrintWindow(PW_RENDERFULLCONTENT)` **sin enfocar ni minimizar** la ventana. Guarda `<app>-screenshot.png`, `<app>-metadata.json` y un `summary-all.png` con las tres capturas apiladas, todos en esta carpeta. No genera las imágenes a partir de los logs.
+**Descripciones de tests:** cada test puede tener una descripción redactada desde su código en `<app>/descriptions.json` (archivo → nombre exacto → una frase en inglés sobre qué se prueba y qué se espera). El runner la inyecta como campo `description` en `<app>.json` (`descriptionSource: catalog`); el inventario del informe la muestra como línea `Descripción:` bajo cada test catalogado. Si un test no está en el catálogo, se usa un fallback automático humanizado desde el nombre (`descriptionSource: fallback`) y la verificación avisa en cuanto la app tiene catálogo. Cobertura catalogada actual: **backend 205/205, frontend 970/970 y agent-server 1644/1644 casos** (en agent-server, una descripción por función base cubre sus casos parametrizados).
+
+`capture-wt-runs.ps1 -Only <app>` abre una ventana real de `wt.exe`, ejecuta el comando crudo (`node --import tsx`, `node vitest.mjs`, `uv ... pytest`) y toma una captura PNG final con `PrintWindow(PW_RENDERFULLCONTENT)` **sin enfocar ni minimizar** la ventana. Guarda `<app>-screenshot.png` y `<app>-metadata.json` en la carpeta de la app (sin `summary-all.png`). No genera las imágenes a partir de los logs.
 
 `frontend/vite.config.ts` permite resolver dependencias desnudas desde este directorio y `backend` recibe `NODE_PATH` apuntando a su `node_modules`.
 
 ## Salidas
 
-Última ejecución registrada en esta carpeta (2026-12-10T02:18:42Z):
-**2816 tests · 2772 passed (98,4 %) · 42 failed · 2 skipped**, según
-[unit-tests-report.md](unit-tests-report.md). El total baja respecto de la corrida
-del 2026-12-05 porque los 26 archivos del catálogo de integración se movieron a
-`tests/integration/` (18 de frontend, 8 de agent-server).
+Última ejecución registrada (2026-12-12), ejecutando cada `run.cmd` por separado:
+**2819 tests · 2775 passed (98,4 %) · 42 failed · 2 skipped**.
 
-| App | Total | Passed | Failed | Skipped | Duración (s) | Log | JSON |
-|---|---:|---:|---:|---:|---:|---|---|
-| backend | 205 | 205 | 0 | 0 | 30,8 | [backend.log](backend.log) | [backend.json](backend.json) |
-| frontend | 967 | 965 | 2 | 0 | 179,2 | [frontend.log](frontend.log) | [frontend.json](frontend.json) |
-| agent-server | 1644 | 1602 | 40 | 2 | 414,6 | [agent-server.log](agent-server.log) | [agent-server.json](agent-server.json) |
+| App | Total | Passed | Failed | Skipped | Duración (s) | Log | JSON | Informe |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| backend | 205 | 205 | 0 | 0 | 31,2 | [backend.log](backend/backend.log) | [backend.json](backend/backend.json) | [unit-tests-report.md](backend/unit-tests-report.md) |
+| frontend | 970 | 968 | 2 | 0 | 149,3 | [frontend.log](frontend/frontend.log) | [frontend.json](frontend/frontend.json) | [unit-tests-report.md](frontend/unit-tests-report.md) |
+| agent-server | 1644 | 1602 | 40 | 2 | 407,1 | [agent-server.log](agent-server/agent-server.log) | [agent-server.json](agent-server/agent-server.json) | [unit-tests-report.md](agent-server/unit-tests-report.md) |
 
-Artefactos publicados de esa corrida:
+Artefactos por app (dentro de `tests/units/<app>/`):
 
-- [unit-tests-report.md](unit-tests-report.md) y
-  [unit-tests-report.pdf](unit-tests-report.pdf): informe final con el resultado
-  de cada test.
-- `backend.json`, `frontend.json` y `agent-server.json`: resultado por test.
-- `backend.junit.xml`, `agent-server.junit.xml` y
-  [frontend-results.json](frontend-results.json): resultado crudo del runner.
-- `backend.log`, `frontend.log`, `agent-server.log` y [run.log](run.log):
-  salida de terminal de cada suite y línea de tiempo de las corridas.
-- `backend-screenshot.png`, `frontend-screenshot.png` y
-  `agent-server-screenshot.png`, con sus `*-metadata.json`: capturas reales de
-  Windows Terminal por suite.
-- [summary-all.png](summary-all.png): única imagen con las tres capturas.
-- `history/<timestamp>/`: resumen y logs comprimidos de corridas anteriores,
-  conservados por el runner antes de sobrescribir.
+- `unit-tests-report.md` y `unit-tests-report.pdf`: informe de la suite con el
+  resultado de cada test, uno por uno.
+- `<app>.json`: resultado por test.
+- `backend.junit.xml`, `agent-server.junit.xml`, `frontend-results.json`:
+  resultado crudo del runner (solo la última corrida).
+- `<app>.log` y `run.log`: salida de terminal de la suite y línea de tiempo
+  de las corridas de esa app.
+- `<app>-screenshot.png` con `<app>-metadata.json`: captura real de Windows
+  Terminal de la suite.
+- `history/<timestamp>/`: resumen y log comprimido de corridas anteriores,
+  conservado por el runner antes de sobrescribir.
 - [categories.json](categories.json): manifiesto de clasificación original →
-  destino/categoría.
+  destino/categoría (compartido, en raíz).
