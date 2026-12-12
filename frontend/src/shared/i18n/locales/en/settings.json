@@ -16,6 +16,8 @@
       "callLimits": "Hierarchy call limits", "securityOptions": "Security audit options", "functionalOptions": "Exploratory functional adequacy · execution limits",
       "agentDefaults": "Generic agent parameters", "agentDefaultsHint": "Applied to every agent in this category. max_output_tokens is the output token maximum per response, including managers and coordinators. An explicit individual value replaces the inherited value; no second model cap applies. In maintainability, model/tool call defaults apply to investigators; hierarchy limits above control manager and coordinator aggregate budgets.",
       "defaultsHint": "Leave a field empty to use server defaults. Exclusive settings of individual maintainability agents are configured separately.",
+      "tokensPerMinuteRule": "Must be greater than the maximum output tokens per call.",
+      "maxOutputDefaults": "per agent (manager/coordinators: 8,000; doc-driven investigators: 32,000; others: 4,000)",
       "fields": {
         "sharedTotalTokens": "Shared total token budget",
         "contextCharacters": "Context characters per call",

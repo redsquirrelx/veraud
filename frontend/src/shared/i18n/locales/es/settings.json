@@ -16,6 +16,8 @@
       "callLimits": "Límites de llamadas por nivel", "securityOptions": "Configuración de auditoría de seguridad", "functionalOptions": "Adecuación funcional exploratoria · límites de ejecución",
       "agentDefaults": "Parámetros genéricos de los agentes", "agentDefaultsHint": "Se aplican a los agentes de esta categoría. max_output_tokens es el máximo de tokens de salida por respuesta, también para managers y coordinadores. Un valor individual explícito sustituye al heredado; no se aplica un segundo tope del modelo. En mantenibilidad, los límites genéricos de llamadas y herramientas se aplican a investigadores; los límites por nivel controlan los presupuestos agregados del manager y coordinadores.",
       "defaultsHint": "Deja un campo vacío para usar los valores del servidor. Los ajustes exclusivos de agentes individuales de mantenibilidad se configuran por separado.",
+      "tokensPerMinuteRule": "Debe ser mayor que los tokens de salida por llamada.",
+      "maxOutputDefaults": "según el agente (manager/coordinadores: 8.000; investigadores doc-driven: 32.000; resto: 4.000)",
       "fields": {
         "sharedTotalTokens": "Presupuesto total compartido de tokens",
         "contextCharacters": "Caracteres de contexto por llamada",

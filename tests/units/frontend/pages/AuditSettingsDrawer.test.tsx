@@ -79,6 +79,9 @@ it("translates known field labels without discarding edits", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(descriptor))))
   render(<AuditSettingsDrawer attribute="maintainability" label="Maintainability" open onClose={vi.fn()} />)
   const budget = await screen.findByLabelText("Shared total token budget")
+  expect(budget).toHaveAttribute("max", "3000000")
+  screen.getByRole("button", { name: "Show limits" }).focus()
+  expect(await screen.findByRole("tooltip")).toHaveTextContent("Limit: 1,000 – 3,000,000")
   await userEvent.clear(budget)
   await userEvent.type(budget, "5000")
 
@@ -87,4 +90,87 @@ it("translates known field labels without discarding edits", async () => {
   expect(screen.getByLabelText("Presupuesto total compartido de tokens")).toHaveValue(5000)
   expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled()
   expect(fetch).toHaveBeenCalledTimes(1)
+})
+
+it("does not present the generic 4000 as the maintainability output default", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    schema: { properties: { agent_defaults: { properties: {
+      max_output_tokens: { type: "integer", minimum: 256, default: 4000 },
+    } } } },
+    values: {},
+  }))))
+  render(<AuditSettingsDrawer attribute="maintainability" label="Maintainability" open onClose={vi.fn()} />)
+  expect(screen.getByRole("dialog", { name: /Configure audit/ })).toHaveClass("ui-drawer-wide")
+  const output = await screen.findByLabelText("Maximum output tokens per call")
+  expect(output).toHaveAttribute("placeholder", "Default")
+  expect(output).toHaveAttribute("max", "40000")
+  screen.getByRole("button", { name: "Show limits" }).focus()
+  const tooltip = await screen.findByRole("tooltip")
+  expect(tooltip).toHaveTextContent("32,000")
+  expect(tooltip).not.toHaveTextContent("Default: 4,000")
+})
+
+it("hides the call limits section for maintainability but saves its values unchanged", async () => {
+  const callLimits = { manager: { max_model_calls: 48, max_tool_calls: 90 },
+    coordinator: { max_model_calls: 32, max_tool_calls: 60 },
+    investigator: { max_model_calls: 16, max_tool_calls: 16 } }
+  const level = { type: "object", properties: {
+    max_model_calls: { type: "integer", minimum: 1 },
+    max_tool_calls: { type: "integer", minimum: 0 },
+  } }
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(new Response(JSON.stringify({
+      schema: { properties: {
+        audit_budget: { type: "object", properties: { max_total_tokens: { type: "integer", minimum: 1000 } } },
+        call_limits: { type: "object", properties: { manager: level, coordinator: level, investigator: level } },
+      } },
+      values: { audit_budget: { max_total_tokens: 3000 }, call_limits: callLimits },
+    })))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ values: {} })))
+  vi.stubGlobal("fetch", fetch)
+  const close = vi.fn()
+  const user = userEvent.setup()
+  render(<AuditSettingsDrawer attribute="maintainability" label="Maintainability" open onClose={close} />)
+  const budget = await screen.findByLabelText("Shared total token budget")
+  expect(screen.queryByText("Hierarchy call limits")).not.toBeInTheDocument()
+  expect(screen.queryByLabelText(/max_model_calls/)).not.toBeInTheDocument()
+  await user.clear(budget)
+  await user.type(budget, "5000")
+  await user.click(screen.getByRole("button", { name: "Save changes" }))
+  await waitFor(() => expect(close).toHaveBeenCalledOnce())
+  expect(JSON.parse(fetch.mock.calls[1]?.[1]?.body)).toEqual({
+    audit_budget: { max_total_tokens: 5000 }, call_limits: callLimits,
+  })
+})
+
+it("hides generic call limits for maintainability but saves them unchanged", async () => {
+  const agentDefaults = { max_context_characters: 120000, max_output_tokens: 16000,
+    max_total_tokens: 200000, max_model_calls: 24, max_tool_calls: 40 }
+  const int = { type: "integer" }
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(new Response(JSON.stringify({
+      schema: { properties: { agent_defaults: { type: "object", properties: {
+        max_context_characters: int, max_output_tokens: int, max_total_tokens: int,
+        max_model_calls: int, max_tool_calls: int,
+      } } } },
+      values: { agent_defaults: agentDefaults },
+    })))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ values: {} })))
+  vi.stubGlobal("fetch", fetch)
+  const close = vi.fn()
+  const user = userEvent.setup()
+  render(<AuditSettingsDrawer attribute="maintainability" label="Maintainability" open onClose={close} />)
+  expect(await screen.findByLabelText("Context characters per call")).toBeVisible()
+  expect(screen.getByLabelText("Maximum output tokens per call")).toBeVisible()
+  expect(screen.getByLabelText("Token budget per agent")).toBeVisible()
+  expect(screen.queryByLabelText("Maximum model calls per agent")).not.toBeInTheDocument()
+  expect(screen.queryByLabelText("Maximum tool calls per agent")).not.toBeInTheDocument()
+  const context = screen.getByLabelText("Context characters per call")
+  await user.clear(context)
+  await user.type(context, "150000")
+  await user.click(screen.getByRole("button", { name: "Save changes" }))
+  await waitFor(() => expect(close).toHaveBeenCalledOnce())
+  expect(JSON.parse(fetch.mock.calls[1]?.[1]?.body)).toEqual({
+    agent_defaults: { ...agentDefaults, max_context_characters: 150000 },
+  })
 })
