@@ -18,7 +18,6 @@ if __package__ in (None, ""):
 
 
 from config.agents.repository_execution import ExecutionBudget
-
 from server.agent_services.budgeting import policy
 from server.agent_services.budgeting.shared_tokens import SharedTokenBudget
 from server.agent_services.budgeting.timing import ActiveDeadline
@@ -216,7 +215,38 @@ async def run_graph(service, index, args, *, usage_calls: list[dict] | None = No
 
     try:
         managed = None
-        limits = InvestigationConfig()
+        config_type = InvestigationConfig
+        agent_nodes = None
+        if getattr(args, "workflow", "v1") == "v2":
+            from server.agents.architecture_context import (
+                discover_documents as discover_node,
+            )
+            from server.agents.architecture_context.v2 import (
+                extraction,
+                finalization,
+                planning,
+                retrieval,
+            )
+            from server.agents.architecture_context.v2.config import (
+                ArchitectureContextV2Config,
+            )
+            from server.agents.architecture_context.v2.workflow import (
+                build_workflow,
+                refresh_coverage,
+            )
+
+            config_type = ArchitectureContextV2Config
+            agent_nodes = {
+                "discover_documents": discover_node,
+                "plan_retrieval": planning.plan_retrieval,
+                "retrieve_documents": retrieval.retrieve_documents,
+                "extract_knowledge": extraction.extract_knowledge,
+                "validate_and_finalize": finalization.validate_and_finalize,
+                "refresh_coverage": refresh_coverage,
+            }
+        else:
+            from server.agents.architecture_context.workflow import build_workflow
+        limits = config_type()
         retrieval_budget = ExecutionBudget()
         if index.documents and not args.discovery_only:
             trace("model_setup_started", agent_config=args.agent_config)
@@ -226,17 +256,23 @@ async def run_graph(service, index, args, *, usage_calls: list[dict] | None = No
                 for key, value in {
                     "max_output_tokens": getattr(args, "max_output_tokens", None),
                     "timeout_seconds": args.timeout,
+                    "max_claims_per_category": (
+                        getattr(args, "max_claims_per_category", None)
+                        if getattr(args, "workflow", "v1") == "v2"
+                        else None
+                    ),
                 }.items()
                 if value is not None
             }
-            limits = InvestigationConfig(**options)
-            limits = limits.model_copy(
-                update={
-                    "max_output_tokens": min(
-                        limits.max_output_tokens, settings.max_tokens
-                    )
-                }
-            )
+            limits = config_type(**options)
+            if getattr(args, "workflow", "v1") != "v2":
+                limits = limits.model_copy(
+                    update={
+                        "max_output_tokens": min(
+                            limits.max_output_tokens, settings.max_tokens
+                        )
+                    }
+                )
             managed = BudgetedModel(
                 client,
                 limits,
@@ -460,12 +496,10 @@ async def run_graph(service, index, args, *, usage_calls: list[dict] | None = No
             )
             return destination
 
-        from server.agents.architecture_context.workflow import build_workflow
-
         graph = build_workflow(
             service, managed, retrieval_budget, node_runner=run_node,
             discovery_only=args.discovery_only, trace=trace, discovery_router=route_discovery,
-            nodes={
+            nodes=agent_nodes or {
                 "discover_documents": discover_documents,
                 "plan_retrieval": plan_retrieval,
                 "retrieve_documents": retrieve_documents,
@@ -474,9 +508,16 @@ async def run_graph(service, index, args, *, usage_calls: list[dict] | None = No
             },
         )
         # The process-wide budget switch governs the CLI and production equally.
+        # Each documentary round is plan -> retrieve -> extract, so the graph
+        # recursion backstop must cover the iteration policy, not only tool calls.
         result = await graph.ainvoke(
             {"document_index": service.get_index(index.index_id)},
-            config={"recursion_limit": max(25, 3 * retrieval_budget.max_tool_calls + 4)},
+            config={
+                "recursion_limit": max(
+                    25,
+                    3 * max(retrieval_budget.max_tool_calls, limits.max_iterations) + 8,
+                )
+            },
         )
         trace(
             "execution_finished",
@@ -499,6 +540,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         "directory",
         type=Path,
         help="Exact Git directory scope to index (not expanded to its parent)",
+    )
+    parser.add_argument(
+        "--max-claims-per-category",
+        type=int,
+        default=None,
+        help="V2 only: optional cap on claims sent to one coverage request (retained knowledge is never capped)",
+    )
+    parser.add_argument(
+        "--workflow",
+        choices=("v1", "v2"),
+        default="v1",
+        help="Documentary workflow version (default: v1)",
     )
     parser.add_argument(
         "--discovery-only",
