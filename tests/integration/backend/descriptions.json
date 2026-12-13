@@ -1,0 +1,170 @@
+{
+  "agent-execution/agent-catalog.integration.test.ts": {
+    "HTTP discovery synchronizes only declared agents and optional children, preserving selections and history": "Verifies that catalog sync imports only declared agents and children, preserves settings and history, and leaves data unchanged for invalid catalogs."
+  },
+  "agent-execution/agent-category-settings.integration.test.ts": {
+    "category assignments cover declared model owners atomically and shared agents verify effective access": "Verifies that category assignment atomically covers declared model owners, and shared agents verify through their effective access."
+  },
+  "agent-execution/agent-configuration-execution.integration.test.ts": {
+    "model access gates execution; immutable snapshots, credentials and verification revisions": "Verifies that access checks gate execution and later config or credential changes reset verification without altering prior snapshots."
+  },
+  "agent-execution/agent-execution.integration.test.ts": {
+    "agent execution endpoints::registers an invocation and returns its id immediately": "Verifies that creating an evaluation-bound execution returns 201 immediately with its id and Waiting status.",
+    "agent execution endpoints::closes the run with the agent result": "Verifies that a completion callback stores the agent result, token counts, status and finish time.",
+    "agent execution endpoints::records a failure with its error message": "Verifies that a failure completion is stored as Failed with a withheld error and no result.",
+    "agent execution endpoints::refuses to mark a failure without an error": "Verifies that marking a run Failed without an error is rejected with 422.",
+    "agent execution endpoints::ignores a duplicate callback on a finished run": "Verifies that a second failure callback on a completed run returns 200 without changing its Completed result.",
+    "agent execution endpoints::marks a run as running": "Verifies that the running callback returns 200 and changes the run status to Running.",
+    "agent execution endpoints::404s for an unknown execution": "Verifies that reading or completing unknown execution 4242 returns 404.",
+    "agent execution endpoints::rejects a malformed id": "Verifies that a non-numeric execution id is rejected with 400.",
+    "agent execution endpoints::rejects an open request without an evaluation": "Verifies that opening an execution with only an agent type and no evaluationId returns 400.",
+    "agent execution endpoints::returns before the agent finishes": "Verifies that opening returns 201 with Waiting status even when the agent invoker never settles.",
+    "agent execution endpoints::invokes the agent with the checkout path and this execution's id": "Verifies that dispatch passes the resolved checkout root_path and the new execution id to the agent.",
+    "agent execution endpoints::records the result the agent reports back": "Verifies that running then completing callbacks persist the reported result with start and finish times.",
+    "agent execution endpoints::records the failure the agent reports back": "Verifies that a reported failure persists as Failed with a withheld error and null result.",
+    "agent execution endpoints::fails the run when the agent-server cannot be reached": "Verifies that an unreachable agent-server fails the run with sanitized backend_dispatch_failed detail and no result.",
+    "agent execution endpoints::never reaches the agent when the project has no checkout": "Verifies that a project without checkout never invokes the agent and the run fails as undispatched.",
+    "agent execution endpoints::422s when the evaluation does not exist": "Verifies that opening with a nonexistent evaluationId returns 422 naming the missing evaluation.",
+    "agent execution endpoints::422s when the agent type is not registered": "Verifies that opening with the unregistered agent type not-an-agent returns 422 naming it.",
+    "agent execution endpoints::opens a direct run without an evaluation and hands the input over": "Verifies that a direct run returns 201 with null evaluationId and passes its input to the invoker.",
+    "agent execution endpoints::passes a direct input without root_path through untouched": "Verifies that a direct input without root_path reaches the invoker unchanged and unassociated.",
+    "agent execution endpoints::422s a direct run that escapes the workspace": "Verifies that a direct root_path escaping the workspace is rejected with 422.",
+    "agent execution endpoints::400s a direct run without an input": "Verifies that a direct run without an input payload is rejected with 400.",
+    "agent execution endpoints::fails a direct run when the checkout is missing": "Verifies that a direct run with a missing checkout fails without ever invoking the agent.",
+    "agent execution endpoints::422s a direct run with an unknown agent type": "Verifies that a direct run with an unknown agent type returns 422 naming that type."
+  },
+  "agent-execution/agent-settings.integration.test.ts": {
+    "agent settings list discovered types and preserve assignments without exposing keys": "Verifies that settings list discovered types with preserved assignments and parameters, reject mismatched providers, and never expose keys."
+  },
+  "agent-execution/agent-token-persistence.integration.test.ts": {
+    "absolute-limit migration preserves saved budgets, usage and historical snapshots": "Verifies that the absolute-limit migration derives limits and totals while preserving budgets, usage and historical snapshots.",
+    "token budgets, immutable snapshots and cumulative usage survive persistence": "Verifies that budgets, immutable snapshots and cumulative usage survive persistence; tolerated failure: monitorContext is missing."
+  },
+  "agent-execution/audit-cancellation.integration.test.ts": {
+    "project cancellation validates ownership, persists one request and broadcasts without claiming termination": "Verifies that cancellation for a wrong project 404s, then persists one request, broadcasts Running and sends only once.",
+    "persisted requests resume after restart and finish only after agent-server confirms cancellation": "Verifies that a persisted cancellation resumes after restart and completes only after the agent-server reports cancelled.",
+    "persistent dispatch admission cannot win after cancellation and terminal runs remain unchanged": "Verifies that dispatch claim fails after cancellation is requested, and cancelling a completed run leaves it unchanged.",
+    "a persisted request without run_id is delivered after a late running callback, including after restart": "Verifies that a cancellation saved without run_id is sent once after a late running callback, even across restart."
+  },
+  "agent-execution/execution-error-details.integration.test.ts": {
+    "structured errors survive callbacks, projections, stale updates and database reconnection::root completion preserves source attribution across HTTP, WebSocket and audit summaries": "Verifies that root errorDetail attribution survives HTTP, WebSocket and audit summaries, and repeat callbacks cannot replace it.",
+    "structured errors survive callbacks, projections, stale updates and database reconnection::child incidents persist under the root and terminal callbacks cannot replace or erase them": "Verifies that child invocation error_detail persists under the root despite late or changed terminal callbacks.",
+    "structured errors survive callbacks, projections, stale updates and database reconnection::legacy failures retain only known data and malformed metadata is rejected": "Verifies that legacy failures keep only known data, and malformed errorDetail dates, codes or long messages return 400.",
+    "structured errors survive callbacks, projections, stale updates and database reconnection::secrets cannot cross callbacks, storage, events or historical read projections": "Verifies that secrets sent in errors never leak into storage, events, responses or historical read projections."
+  },
+  "agent-execution/execution-events.integration.test.ts": {
+    "durable events are append-only, idempotent, chronological, isolated and content-free": "Verifies that durable events are append-only and idempotent, ordered, isolated by execution and stripped of private content."
+  },
+  "agent-execution/trace.integration.test.ts": {
+    "writes a parseable NDJSON trace for the audit lifecycle with schema-valid envelopes": "Verifies that a real audit writes a parseable, schema-valid NDJSON trace with lifecycle events and no secrets.",
+    "VERAUD_TRACE_ENABLED=0 disables trace writes without breaking the audit": "Verifies that VERAUD_TRACE_ENABLED=0 creates no trace directory while the audit still completes."
+  },
+  "config/ai-providers.integration.test.ts": {
+    "ai providers API::seeds OpenAI, Anthropic, Google and Groq": "Verifies that the provider list seeds Anthropic, Google, Groq and OpenAI in order.",
+    "ai providers API::seeds both Gemini Flash Lite models under Google and remains idempotent": "Verifies that Google seeds both Gemini Flash Lite models idempotently without duplicating seeded ids.",
+    "ai providers API::allows browser deletes through CORS": "Verifies that a browser DELETE preflight for provider models is allowed through CORS headers.",
+    "ai providers API::manages models scoped by provider": "Verifies that provider-scoped model CRUD returns 201, 200 and 204 and rejects duplicates, invalid names and wrong providers.",
+    "ai providers API::manages credentials without ever exposing the full key": "Verifies that credential create, rename, rotate and delete expose only a masked preview, never the full key."
+  },
+  "infrastructure/openapi.integration.test.ts": {
+    "OpenAPI portal::serves Swagger UI, its assets, and the discovered backend specification": "Verifies that /docs serves Swagger UI and assets and /docs/json exposes a valid spec matching the expected 66 operations."
+  },
+  "project/architecture-context.integration.test.ts": {
+    "version-bound architecture context::discovers active context even when newer completed executions fill the recent window": "Verifies that /recent returns 50 ids including a running architecture-context execution despite 55 newer completions, without payloads.",
+    "version-bound architecture context::resolves the path server-side, adopts an active execution and atomically retains native JSON by version": "Verifies that server-side path resolution adopts one active execution, then atomically retains its native JSON artifact by version.",
+    "version-bound architecture context::preflights model access before the graph and reuses its verified config exactly once": "Verifies that preflight verifies the model once, issues a one-time token, and dispatch reuses it without re-verifying.",
+    "version-bound architecture context::rejects an unconfigured agent during preflight without creating project execution records": "Verifies that preflight for an agent without model and credential returns 422 and creates no execution records.",
+    "version-bound architecture context::invalidates preflight when the saved configuration changes before dispatch": "Verifies that changing saved model or credential after preflight makes dispatch return 422 and creates no execution.",
+    "version-bound architecture context::rejects stale/missing artifacts without closing the execution, preserves retries and separates commits": "Verifies that stale or null context results return 422 without closing the run, and retries stay separated by commit.",
+    "version-bound architecture context::keeps explicit direct input unassociated and rejects ambiguous or invalid project targets": "Verifies that explicit direct input stays unassociated, while ambiguous or invalid project targets are rejected."
+  },
+  "project/project-architecture-live.integration.test.ts": {
+    "project architecture live pipeline::runs three stages over real HTTP closing every row": "Verifies that three live pipeline stages run over real HTTP and close every row; tolerated failure: opening returns 422 with agents undeclared."
+  },
+  "project/project-architecture.integration.test.ts": {
+    "project architecture endpoint::saves the version, creates an evaluation and starts the three-stage pipeline": "Verifies that POST architecture saves version and evaluation and starts the three-stage pipeline with per-stage configs.",
+    "project architecture endpoint::lists versions with all three pipeline runs": "Verifies that listing versions returns the saved version with all three completed pipeline executions.",
+    "project architecture endpoint::merges the pipeline-level diagram into the finished architecture row": "Verifies that the pipeline-level architecture diagram is merged into the finished architecture execution result.",
+    "project architecture endpoint::404s for an unknown project": "Verifies that requesting architecture for an unknown project returns 404.",
+    "project architecture endpoint::400s for a malformed hash": "Verifies that a malformed commit hash is rejected with 400.",
+    "project architecture endpoint::422s when the project is syncing": "Verifies that architecture for a syncing project returns 422 mentioning syncing.",
+    "project architecture endpoint::422s when the project has no checkout": "Verifies that architecture for a project without a checkout returns 422.",
+    "project architecture endpoint::422s naming the stage without model and credential configured": "Verifies that a missing semantic_validation model and credential returns 422 naming that stage.",
+    "project architecture endpoint::422s when the same version already has an open run": "Verifies that a second architecture run for a version with an open run returns 422.",
+    "project architecture endpoint::fails all three rows when the pipeline cannot start": "Verifies that an unreachable pipeline start fails all three stage executions."
+  },
+  "project/project-deletion.integration.test.ts": {
+    "delete wipes the project database rows, event streams, tasks, artifacts and the checkout": "Verifies that DELETE removes all project rows, events, tasks, artifacts and checkout, then a retry returns 404.",
+    "an open audit execution is asked to cancel first; nothing is deleted until it terminates": "Verifies that deleting with an open audit sends one cancellation, returns 202 cancelling and deletes nothing until it terminates.",
+    "a project with a queued/running git task cannot be deleted": "Verifies that a project with a Running git task returns 422 on delete and remains stored."
+  },
+  "project/project-git.integration.test.ts": {
+    "project git API::lists remote-only branches too": "Verifies that branch listing includes main and feature, reports main as current with no detached hash.",
+    "project git API::resolves a branch hash via a task": "Verifies that rev-parse for main returns its commit hash and a task id.",
+    "project git API::lists commits paginated": "Verifies that log with limit 1 and offset 1 returns only the first commit with matching pagination fields.",
+    "project git API::checks out a commit detached with force": "Verifies that checking out the main commit returns its hash and a task id.",
+    "project git API::re-attaches HEAD by checking out a branch": "Verifies that after a detached checkout, checkout-branch feature re-attaches HEAD and log shows its third commit.",
+    "project git API::lists the files tracked at HEAD": "Verifies that tree listing at HEAD includes file.txt and returns a task id.",
+    "project git API::follows the checkout when listing files again": "Verifies that after checking out feature, tree listing includes feature-only files from that checkout.",
+    "project git API::rejects invalid branches with 400 without creating side effects": "Verifies that rev-parse rejects the malformed branch bad;branch with 400.",
+    "project git API::reads a text file from the workspace checkout": "Verifies that reading file.txt from the checkout returns its path, non-empty content and byte size.",
+    "project git API::rejects traversal paths with 400": "Verifies that a file path escaping the checkout is rejected with 400.",
+    "project git API::rejects missing files with 422": "Verifies that reading a nonexistent file returns 422.",
+    "project git API::rejects unknown projects with 404": "Verifies that listing branches for an unknown project returns 404."
+  },
+  "project/project-graph.integration.test.ts": {
+    "runs Graphify as a detached Task, persists callback state and isolates it from audit execution": "Verifies that Graphify runs as a detached task with token-protected callbacks, persists phases, and creates no audit execution."
+  },
+  "project/project-listing.integration.test.ts": {
+    "project listing API::lists projects with branch and commit when present": "Verifies that GET /projects lists both projects, exposing branch and commit only for the selected version."
+  },
+  "project/project-sync.integration.test.ts": {
+    "project sync API::pulls an existing checkout and returns the updated project": "Verifies that syncing an existing checkout returns 200 with the project READY and lastSyncedAt set.",
+    "project sync API::rejects unknown projects with 404": "Verifies that syncing an unknown project returns 404.",
+    "project sync API::rejects non-numeric ids with 400": "Verifies that a non-numeric project id is rejected with 400.",
+    "project sync API::422s when an analysis is running": "Verifies that sync returns 422 while an analysis execution is open; tolerated failure: setup update finds no orientation settings row.",
+    "project sync API::fetches a detached checkout keeping HEAD in place": "Verifies that syncing a detached checkout returns READY and leaves HEAD at the pinned commit."
+  },
+  "project/projects.integration.test.ts": {
+    "projects API with mocked github::registers a project and enqueues its task": "Verifies that registering a mocked GitHub URL returns 201 QUEUED and leaves one active task.",
+    "projects API with mocked github::rejects malformed urls with 400": "Verifies that a malformed repository URL is rejected with 400.",
+    "projects API with mocked github::rejects duplicates with 409": "Verifies that registering the same GitHub repository twice returns 409 on retry.",
+    "projects API with mocked github::rejects inaccessible repos with 422": "Verifies that a GitHub 404 repository response is rejected with 422.",
+    "projects API with mocked github::registers a private SSH URL without GitHub API metadata and reclones with SSH": "Verifies that a private SSH URL registers without GitHub metadata, lists as ssh, and reclones via SSH on sync.",
+    "projects API with the real github api::clones and streams task events over ws": "Verifies that a real GitHub registration clones Hello-World and streams Queued, Running and Succeeded task events over WS."
+  },
+  "quality-audit/maintainability-context.integration.test.ts": {
+    "automatic maintainability context::blocks missing/wrong-project/wrong-commit context before creating an audit, but allows security": "Verifies that missing, wrong-project or wrong-commit context blocks maintainability audits with 422 but allows security.",
+    "automatic maintainability context::forwards the latest usable JSON unchanged and pins its identity in the audit snapshot": "Verifies that the latest usable context JSON is forwarded unchanged and its identity is pinned in the audit snapshot.",
+    "automatic maintainability context::rejects manual substitution, failed-only context and malformed availability queries": "Verifies that manual context substitution, failed-only context and malformed availability queries are rejected."
+  },
+  "quality-audit/maintainability-v2.integration.test.ts": {
+    "replaces V1 without deleting history and automatically forwards the version's stored context": "Verifies that replacing V1 agents keeps historical executions, rejects manual context, and forwards the version stored context."
+  },
+  "quality-audit/quality-audit-list.integration.test.ts": {
+    "paginates lightweight audit summaries without materializing stored artifacts": "Verifies that audit listing paginates lightweight summaries without returning stored report or configuration artifacts."
+  },
+  "quality-audit/quality-audit.integration.test.ts": {
+    "runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: false)": "Verifies that exploratory functional adequacy alone runs via the audits endpoint with no model config or snapshot.",
+    "runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: true)": "Verifies that exploratory functional adequacy with security runs via the audits endpoint verifying only the security agent.",
+    "runs a maintainability audit and persists one partial report and Word artifact independently of architecture": "Verifies that a maintainability audit persists one partial report and Word artifact independently of architecture.",
+    "runs a security audit and persists one partial report and Word artifact independently of architecture": "Verifies that a security audit persists one partial report and Word artifact independently of architecture.",
+    "runs a maintainability+security audit and persists one partial report and Word artifact independently of architecture": "Verifies that a maintainability plus security audit persists one partial report and Word artifact independently of architecture.",
+    "runs a security+maintainability audit and persists one partial report and Word artifact independently of architecture": "Verifies that a security plus maintainability audit persists one partial report and Word artifact independently of architecture.",
+    "runs a functional_adequacy audit and persists one partial report and Word artifact independently of architecture": "Verifies that a functional_adequacy audit persists one partial report and Word artifact independently of architecture.",
+    "runs a maintainability+functional_adequacy audit and persists one partial report and Word artifact independently of architecture": "Verifies that a maintainability plus functional_adequacy audit persists one partial report and Word artifact independently of architecture.",
+    "runs a security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture": "Verifies that a security plus functional_adequacy audit persists one partial report and Word artifact independently of architecture.",
+    "runs a maintainability+security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture": "Verifies that a maintainability, security and functional_adequacy audit persists one partial report and Word artifact independently.",
+    "runs a maintainability audit after losing its HTTP connection and persists one partial report and Word artifact independently of architecture": "Verifies that a maintainability audit losing its HTTP connection recovers without duplicate dispatch and still persists report and Word artifact."
+  },
+  "quality-audit/verification-suite.integration.test.ts": {
+    "runs the verification suite end-to-end over HTTP against a completed audit with artifacts": "Verifies that verification-suite generation over HTTP returns 202 without leaking credentials, reaches ready and serves a ZIP."
+  },
+  "security/credential-boot.integration.test.ts": {
+    "boots over a plaintext legacy database: encrypts in place, preserves IDs, and is idempotent across reboots": "Verifies that booting over a plaintext legacy database encrypts credentials in place, preserves ids and stays idempotent on reboot.",
+    "fails closed and refuses to boot when the local master key is corrupted after credentials were encrypted": "Verifies that corrupting the DPAPI master key after encryption makes buildApp reject with CredentialEncryptionError."
+  },
+  "task/tasks.integration.test.ts": {
+    "lists only Queued/Running tasks in id order with mapped project fields and no internals": "Verifies that active tasks list only Queued and Running tasks in id order with mapped project fields and no internal fields."
+  }
+}
