@@ -6,11 +6,11 @@ Los PDFs están directamente en esta carpeta. Las fuentes y los estilos quedan s
 manual/
   README.md
   manual-usuario.pdf
-  manual-despliegue.pdf
+  manual-instalacion.pdf
   manual-veraud-completo.pdf
   fuentes/
     usuario.md
-    despliegue.md
+    instalacion.md
   estilos/
     manual.css
 ```
@@ -20,7 +20,7 @@ manual/
 | Documento | Fuente | PDF |
 | --- | --- | --- |
 | Manual de usuario | `fuentes/usuario.md` | `manual-usuario.pdf` |
-| Manual de despliegue e instalación reproducible | `fuentes/despliegue.md` | `manual-despliegue.pdf` |
+| Manual de instalación reproducible y operación local | `fuentes/instalacion.md` | `manual-instalacion.pdf` |
 | Manual completo | ambos | `manual-veraud-completo.pdf` |
 | Ayuda en la aplicación | `frontend/src/shared/i18n/locales/{es,en}/help.json` | Integrada en la UI |
 

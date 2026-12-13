@@ -70,7 +70,7 @@ The frontend header has **Backend docs** and **Agent-server docs** links; they u
 ## Documentation
 
 - [`manual/README.md`](manual/README.md) — manuals index and generation instructions.
-- [`manual/fuentes/despliegue.md`](manual/fuentes/despliegue.md) — deployment, reproducible installation, operation and troubleshooting manual.
+- [`manual/fuentes/instalacion.md`](manual/fuentes/instalacion.md) — reproducible installation, local operation and troubleshooting manual.
 - [`manual/fuentes/usuario.md`](manual/fuentes/usuario.md) — user manual (also available in the in-app help).
-- [`manual/`](manual/) — generated user, deployment and combined PDFs; build with `scripts/build-manual.ps1`.
+- [`manual/`](manual/) — generated user, installation and combined PDFs; build with `scripts/build-manual.ps1`.
 - [`docs/data-dictionary.md`](docs/data-dictionary.md) — data dictionary; PDF at [`docs/data-dictionary.pdf`](docs/data-dictionary.pdf), built with `scripts/build-data-dictionary.ps1`.
