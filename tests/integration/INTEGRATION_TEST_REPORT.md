@@ -2,9 +2,9 @@
 
 Generated: 2026-11-18 · Branch `main` (a50955a) · No commits made (working tree only)
 
-> Historical report. The integration suite now lives in `tests/integration/` (this
-> directory) and runs with `tests\integration\run.cmd`; current results are in
-> `integration-tests-report.md`. Paths in the body below refer to the pre-move layout.
+> Historical report. The integration suites now live in `tests/integration/<app>/` (this
+> directory) and each runs standalone with `tests\integration\<app>\run.cmd`; current
+> results are in `tests/integration/<app>/integration-tests-report.md`. Paths in the body below refer to the pre-move layout.
 
 ## How to read this
 
