@@ -76,4 +76,16 @@
   .cover-meta dd { margin: 0; }
   .part-title { break-before: page; margin-top: 0; }
   .part-title:first-of-type { break-before: auto; }
+  .combined-toc { page-break-after: always; }
+  .combined-toc h2 { margin-top: 0; }
+  .combined-toc h3 { margin-bottom: 4pt; }
+  .combined-toc ul { margin-bottom: 16pt; }
+  .part-nav {
+    margin: 12pt 0;
+    padding: 8pt 11pt;
+    border-left: 4px solid #2a6f97;
+    background: #eef6fb;
+    color: #21435c;
+    page-break-inside: avoid;
+  }
   .doc-body { }
