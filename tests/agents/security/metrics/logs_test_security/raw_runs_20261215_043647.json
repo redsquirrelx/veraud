@@ -1,0 +1,171 @@
+[
+  {
+    "run_number": 1,
+    "case_id": "RUN-01",
+    "file": "users.py",
+    "cwe": "CWE-89",
+    "latency_ms": 228.39,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 2,
+    "case_id": "RUN-02",
+    "file": "orders.js",
+    "cwe": "CWE-89",
+    "latency_ms": 82.35,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 3,
+    "case_id": "RUN-03",
+    "file": "UserDao.java",
+    "cwe": "CWE-89",
+    "latency_ms": 83.48,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 4,
+    "case_id": "RUN-04",
+    "file": "session.py",
+    "cwe": "CWE-502",
+    "latency_ms": 68.27,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 5,
+    "case_id": "RUN-05",
+    "file": "SessionLoader.java",
+    "cwe": "CWE-502",
+    "latency_ms": 72.09,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 6,
+    "case_id": "RUN-06",
+    "file": "settings.py",
+    "cwe": "CWE-798",
+    "latency_ms": 75.15,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 7,
+    "case_id": "RUN-07",
+    "file": "aws_client.py",
+    "cwe": "CWE-798",
+    "latency_ms": 62.45,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 8,
+    "case_id": "RUN-08",
+    "file": "backup.py",
+    "cwe": "CWE-78",
+    "latency_ms": 69.18,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 9,
+    "case_id": "RUN-09",
+    "file": "requirements.txt",
+    "cwe": "CWE-1395",
+    "latency_ms": 70.82,
+    "status": "WARN",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'",
+      "error": "Error calling model 'gemini-2.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  },
+  {
+    "run_number": 10,
+    "case_id": "RUN-10",
+    "file": "users_safe.py",
+    "cwe": "SAFE",
+    "latency_ms": 0.68,
+    "status": "OK",
+    "details": {
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "scanner_note": "No module named 'server'"
+    }
+  }
+]
