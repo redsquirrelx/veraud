@@ -182,9 +182,33 @@ async function main() {
       invocationReceipts: receipts([
         receipt({ invocation_id: "inv-architecture-context", agent_id: "architecture_context", status: "completed", started_at: minutes(89).toISOString(), finished_at: minutes(70).toISOString(), input_tokens: 50, output_tokens: 12, run_id: "e2e-run-201" }),
       ]),
-      result: JSON.stringify({ status: "complete", execution_status: "complete", run_id: "e2e-run-201" }),
+      result: JSON.stringify({
+        schema_version: "1",
+        execution_status: "partial",
+        finalization_reason: "coverage_context_exhausted",
+        run_id: "e2e-run-201",
+        document_index: { commit: mainCommit },
+        knowledge: [{
+          category: "components", subject: "Gateway", statement: "Routes requests to services.",
+          related_subjects: [], certainty: "explicit", constraint: "required", reasoning: "Documented in the architecture guide.",
+          section_ids: ["section-1"], evidence: [{ section_id: "section-1", start_line: 1, end_line: 2, quote: "The gateway routes every request." }],
+        }],
+        knowledge_issues: [], covered_categories: ["components"],
+        pending_categories: ["architectural_style", "responsibilities", "relationships", "constraints", "interfaces_and_contracts", "architectural_decisions"],
+        evaluated_categories: ["components"], coverage_assessment_status: "completed",
+        coverage_assessments: [], comments: [], consulted_documents: [], section_paths: { "section-1": "docs/architecture.md" },
+        validation_errors: [],
+      }),
     },
   })
+  const architectureContextResult = JSON.parse(architectureContext.result)
+  await db.architectureContextArtifact.create({ data: {
+    executionId: architectureContext.id,
+    projectVersionId: mainVersion.id,
+    schemaVersion: architectureContextResult.schema_version,
+    executionStatus: architectureContextResult.execution_status,
+    result: architectureContext.result,
+  } })
 
   // Dedicated running audit for the cancellation flow: the cancel test
   // permanently persists its own mutation, so other scenarios must not observe it.

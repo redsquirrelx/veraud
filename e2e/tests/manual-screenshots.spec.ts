@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { seed, useSpanish } from "./helpers.ts"
 
-/** Opt-in: regenerates the figures used by docs/manual-usuario.md and the in-app manual.
+/** Opt-in: regenerates the figures used by manual/fuentes/usuario.md and the in-app manual.
  *  Uses the isolated synthetic stack, so no developer database or provider is touched. */
 const here = dirname(fileURLToPath(import.meta.url))
 const figures = resolve(here, "..", "..", "frontend", "public", "manual")

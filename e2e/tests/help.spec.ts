@@ -2,6 +2,19 @@ import { test, expect } from "@playwright/test"
 import { useSpanish } from "./helpers.ts"
 
 test.describe("Manual de usuario", () => {
+  test("empty search shows a recoverable no-results state", async ({ page }) => {
+    await useSpanish(page)
+    await page.goto("/")
+    await page.getByRole("button", { name: "Manual de usuario" }).first().click()
+
+    const modal = page.getByRole("dialog", { name: "Manual de usuario" })
+    const search = modal.getByRole("searchbox", { name: "Buscar en el manual…" })
+    await search.fill("no existe ninguna sección con este texto")
+    await expect(modal.locator(".help-explorer-index").getByText("No hay secciones que coincidan con la búsqueda.").first()).toBeVisible()
+    await search.clear()
+    await expect(modal.getByRole("heading", { name: "1. Inicio rápido" })).toBeVisible()
+  })
+
   test("explora el manual por secciones, búsqueda y abre la página completa", async ({ page }) => {
     await useSpanish(page)
     await page.goto("/")

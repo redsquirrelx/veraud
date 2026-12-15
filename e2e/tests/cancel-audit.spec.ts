@@ -9,6 +9,20 @@ async function openExplorerAndSelect(page: Page, name: string | RegExp) {
 }
 
 test.describe("Cancel audit from the explorer", () => {
+  test("keeping a running audit dismisses confirmation without requesting cancellation", async ({ page }) => {
+    await page.goto(`/projects/${seed.projectId}`)
+    const dialog = await openExplorerAndSelect(page, new RegExp(`Maintainability · #${seed.executions.runningAudit}`))
+
+    await dialog.getByRole("button", { name: "Cancel audit" }).click()
+    const confirmDialog = page.getByRole("dialog", { name: "Cancel audit?" })
+    await expect(confirmDialog).toBeVisible()
+    await confirmDialog.getByRole("button", { name: "Keep running" }).click()
+
+    await expect(confirmDialog).toHaveCount(0)
+    await expect(dialog.getByRole("button", { name: "Cancel audit" })).toBeVisible()
+    await expect(dialog.getByText("Running", { exact: true }).first()).toBeVisible()
+  })
+
   test("a running audit shows the cancel action and asks for confirmation", async ({ page }) => {
     await page.goto(`/projects/${seed.projectId}`)
     const dialog = await openExplorerAndSelect(page, new RegExp(`Maintainability · #${seed.executions.cancelAudit}`))
