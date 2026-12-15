@@ -18,6 +18,8 @@
     "live:restore": "node helpers/restore-live.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0"
+    "@playwright/test": "^1.49.0",
+    "docx": "^9.16.2",
+    "marked": "4.3.0"
   }
 }
