@@ -1,4 +1,4 @@
-[2026-12-05T16:17:20.419Z] RUN agents
+[2026-12-14T22:24:48.894Z] RUN agents
   cwd: C:\Users\Duck\Desktop\Taller\veraud
   command: uv run --directory agent-server python -m pytest ../tests/agents/maintainability/cases -v --tb=short --durations=10 --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\agents\maintainability\agents.junit.xml
 
@@ -59,16 +59,16 @@ collecting ... collected 47 items
 
 - generated xml file: C:\Users\Duck\Desktop\Taller\veraud\tests\agents\maintainability\agents.junit.xml -
 ============================ slowest 10 durations =============================
-1.27s call     tests/agents/maintainability/cases/test_manager.py::test_manager_without_selection_delegates_to_registered_coordinators
-1.23s call     tests/agents/maintainability/cases/test_manager.py::test_manager_executes_all_three_coordinators_and_six_investigators
-0.92s call     tests/agents/maintainability/cases/test_abstraction.py::test_manager_executes_the_abstraction_branch
-0.84s call     tests/agents/maintainability/cases/test_manager.py::test_full_v2_hierarchy_is_repeatable_with_one_scripted_transcript
-0.64s call     tests/agents/maintainability/cases/test_manager.py::test_manager_runs_keep_different_investigator_selections_isolated
-0.63s call     tests/agents/maintainability/cases/test_reusability.py::test_reusability_executes_both_registered_investigator_branches
-0.57s call     tests/agents/maintainability/cases/test_modularity.py::test_modularity_executes_both_registered_investigator_branches
-0.57s call     tests/agents/maintainability/cases/test_manager.py::test_manager_keeps_findings_grounded_in_repository_snapshot
-0.51s call     tests/agents/maintainability/cases/test_testability.py::test_testability_executes_both_registered_investigator_branches
-0.50s call     tests/agents/maintainability/cases/test_reuse_parametrization.py::test_manager_executes_the_reuse_parametrization_branch
-============================= 47 passed in 14.43s =============================
+2.22s call     tests/agents/maintainability/cases/test_manager.py::test_manager_executes_all_three_coordinators_and_six_investigators
+1.98s call     tests/agents/maintainability/cases/test_manager.py::test_manager_without_selection_delegates_to_registered_coordinators
+1.26s call     tests/agents/maintainability/cases/test_abstraction.py::test_manager_executes_the_abstraction_branch
+1.18s call     tests/agents/maintainability/cases/test_manager.py::test_manager_runs_keep_different_investigator_selections_isolated
+1.16s call     tests/agents/maintainability/cases/test_modularity.py::test_modularity_selection_dispatches_only_architecture_boundary
+1.08s call     tests/agents/maintainability/cases/test_testability.py::test_testability_executes_both_registered_investigator_branches
+1.07s call     tests/agents/maintainability/cases/test_manager.py::test_full_v2_hierarchy_is_repeatable_with_one_scripted_transcript
+0.97s call     tests/agents/maintainability/cases/test_modularity.py::test_modularity_executes_both_registered_investigator_branches
+0.96s call     tests/agents/maintainability/cases/test_reusability.py::test_reusability_executes_both_registered_investigator_branches
+0.89s call     tests/agents/maintainability/cases/test_test_controllability.py::test_manager_executes_the_test_controllability_branch
+============================= 47 passed in 24.50s =============================
 
-[2026-12-05T16:17:36.493Z] EXIT agents | code=0 | duration=16074ms
+[2026-12-14T22:25:16.126Z] EXIT agents | code=0 | duration=27232ms
