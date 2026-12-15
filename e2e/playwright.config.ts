@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 
 const here = dirname(fileURLToPath(import.meta.url))
 
-export const appdata = join(here, ".appdata")
+export const appdata = process.env.VERAUD_E2E_APPDATA ?? join(here, ".appdata")
 export const FRONTEND_PORT = 7600
 export const BACKEND_PORT = 7601
 export const AGENT_SERVER_PORT = 7602

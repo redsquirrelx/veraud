@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 const here = dirname(fileURLToPath(import.meta.url))
 const e2eDir = resolve(here, "..")
 const repoRoot = resolve(here, "..", "..")
-const appdata = join(e2eDir, ".appdata")
+const appdata = process.env.VERAUD_E2E_APPDATA ?? join(e2eDir, ".appdata")
 const workspace = join(appdata, "workspace")
 const databaseUrl = "file:" + join(appdata, "database.db").replaceAll("\\", "/")
 

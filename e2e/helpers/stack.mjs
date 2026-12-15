@@ -11,8 +11,8 @@ export const stack = {
   frontendPort: 7600,
   backendPort: 7601,
   agentServerPort: 7602,
-  appdata: join(e2eDir, ".appdata"),
-  databaseUrl: "file:" + join(e2eDir, ".appdata", "database.db").replaceAll("\\", "/"),
+  appdata: process.env.VERAUD_E2E_APPDATA ?? join(e2eDir, ".appdata"),
+  databaseUrl: "file:" + (process.env.VERAUD_E2E_APPDATA ?? join(e2eDir, ".appdata")).replaceAll("\\", "/") + "/database.db",
 }
 
 function launch(name, commandLine, cwd, env) {
