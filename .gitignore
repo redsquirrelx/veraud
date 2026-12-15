@@ -27,6 +27,13 @@ appdata/
 ~*.xlsx
 agent-server/artifacts/testability-probe/
 
+# Generated Word manuals (regenerate with scripts/build-manual.ps1 -Format docx)
+manual/*.docx
+
+# Generated cross-suite test summary (regenerate with tests\summary\run.cmd)
+tests/summary/*.docx
+tests/summary/test-summary.json
+
 # E2E tests (Playwright, isolated appdata)
 e2e/.appdata/
 e2e/.live-appdata/
