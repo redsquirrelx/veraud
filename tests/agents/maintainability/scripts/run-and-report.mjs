@@ -44,6 +44,18 @@ function verify() {
   const raw = readFileSync(path.resolve(ROOT, report.raw), "utf8")
   const rawCount = (raw.match(/<testcase\b/g) ?? []).length
   if (rawCount !== report.summary.total) problems.push(`agents: crudo ${rawCount} != ${report.summary.total}`)
+  for (const test of report.tests ?? []) {
+    if (!test.description) problems.push(`agents: sin descripción: ${test.name}`)
+    else if (test.descriptionSource !== "catalog") problems.push(`agents: descripción no catalogada (${test.descriptionSource}): ${test.name}`)
+  }
+  const descPath = path.join(REPORTS, "descriptions.json")
+  if (!existsSync(descPath)) problems.push("falta descriptions.json (catálogo de descripciones)")
+  else {
+    const catalog = JSON.parse(readFileSync(descPath, "utf8"))
+    const catalogCount = Object.values(catalog).reduce((acc, entries) => acc + Object.keys(entries ?? {}).length, 0)
+    const cataloged = (report.tests ?? []).filter((t) => t.descriptionSource === "catalog").length
+    if (catalogCount !== cataloged) problems.push(`descriptions.json: ${catalogCount} entradas != ${cataloged} tests catalogados en agents.json`)
+  }
   if (existsSync(path.join(REPORTS, "reports"))) problems.push("artefacto obsoleto: reports/")
   for (const file of readdirSync(REPORTS)) if (file.endsWith(".html")) problems.push(`HTML no deseado: ${file}`)
 
