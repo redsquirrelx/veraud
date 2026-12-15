@@ -88,15 +88,25 @@ def cyclomatic_complexity():
     return values
 
 
+def short_message(element):
+    if element is None:
+        return ""
+    text = (element.get("message") or element.text or "").strip()
+    return " ".join(text.split())[:500]
+
+
 def collect_cases(junit):
     cases = defaultdict(list)
     for case in junit.iter("testcase"):
         classname = case.get("classname", "")
         module, _, klass = classname.rpartition(".")
-        status = "falla" if case.find("failure") is not None or case.find("error") is not None else (
+        failure = case.find("failure")
+        error = case.find("error")
+        status = "falla" if failure is not None or error is not None else (
             "omitida" if case.find("skipped") is not None else "pasa")
         cases[(module.rsplit(".", 1)[-1] + ".py", klass)].append(
-            {"prueba": case.get("name"), "estado": status, "segundos": float(case.get("time", 0))})
+            {"prueba": case.get("name"), "estado": status, "segundos": float(case.get("time", 0)),
+             "mensaje": short_message(failure if failure is not None else error)})
     return cases
 
 

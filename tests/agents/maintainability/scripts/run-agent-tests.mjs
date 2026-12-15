@@ -128,6 +128,51 @@ function categoryFor(file) {
   return categoryByPath.get(String(file).replace(/\\/g, "/")) ?? "agents-uncategorized"
 }
 
+// Catálogo de descripciones redactadas: tests/agents/maintainability/descriptions.json
+// Forma: { "<archivo relativo a la suite>": { "<nombre exacto del test>": "Verifies that ..." } }
+const DESCRIPTIONS_PATH = path.join(REPORTS, "descriptions.json")
+const descriptionsCatalog = existsSync(DESCRIPTIONS_PATH)
+  ? JSON.parse(readFileSync(DESCRIPTIONS_PATH, "utf8"))
+  : {}
+function baseTestName(name) {
+  const s = String(name ?? "")
+  return s.endsWith("]") ? s.slice(0, s.indexOf("[")) : s
+}
+const descriptionByFileAndName = new Map()
+const descriptionByModuleAndBare = new Map()
+for (const [file, entries] of Object.entries(descriptionsCatalog)) {
+  const relFile = String(file).replace(/\\/g, "/")
+  const mod = relFile.split("/").pop().replace(/\.py$/, "")
+  for (const [name, description] of Object.entries(entries ?? {})) {
+    descriptionByFileAndName.set(`${relFile}::${name}`, String(description))
+    const bare = baseTestName(name).split("::").pop().split(".").pop()
+    const key = `${mod}::${bare}`
+    if (!descriptionByModuleAndBare.has(key)) descriptionByModuleAndBare.set(key, String(description))
+  }
+}
+function humanizeDescription(name) {
+  let text = String(name ?? "").split("::").pop() ?? ""
+  text = baseTestName(text).replace(/^test_/, "").replace(/_/g, " ").replace(/\s+/g, " ").trim()
+  if (!text) return "Test case."
+  text = text.charAt(0).toUpperCase() + text.slice(1)
+  return text.endsWith(".") ? text : `${text}.`
+}
+function descriptionFor(test) {
+  const fullFile = String(test.file ?? "").replace(/\\/g, "/")
+  const marker = "tests/agents/maintainability/"
+  const at = fullFile.indexOf(marker)
+  const file = at >= 0 ? fullFile.slice(at + marker.length) : fullFile
+  const exact = descriptionByFileAndName.get(`${file}::${test.name}`)
+  if (exact) return { description: exact, descriptionSource: "catalog" }
+  const byBase = descriptionByFileAndName.get(`${file}::${baseTestName(test.name)}`)
+  if (byBase) return { description: byBase, descriptionSource: "catalog" }
+  const modulePart = String(test.name ?? "").split("::")[0].split(".").pop()
+  const bareFunc = baseTestName(test.name).split("::").pop().split(".").pop()
+  const byModule = descriptionByModuleAndBare.get(`${modulePart}::${bareFunc}`)
+  if (byModule) return { description: byModule, descriptionSource: "catalog" }
+  return { description: humanizeDescription(test.name), descriptionSource: "fallback" }
+}
+
 function normalizePytestName(name) {
   const pieces = name.split("::")
   const dotted = (pieces[0] ?? "").split(".")
@@ -156,7 +201,8 @@ if (!existsSync(RAW_PATH)) {
       test.file = normalized.file
       test.name = normalized.name
     }
-    return { ...test, category: categoryFor(test.file) }
+    const { description, descriptionSource } = descriptionFor(test)
+    return { ...test, category: categoryFor(test.file), description, descriptionSource }
   })
   const summary = { total: tests.length, passed: 0, failed: 0, skipped: 0 }
   for (const test of tests) summary[test.status] = (summary[test.status] ?? 0) + 1

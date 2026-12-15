@@ -42,4 +42,12 @@ test.describe("Audit history", () => {
     await page.goto(`/projects/${seed.projectId}/audits/${jointMaintainabilityId}`)
     await expect(page.getByRole("heading", { name: new RegExp(`#${jointMaintainabilityId}`) }).first()).toBeVisible()
   })
+
+  test("hidden revalidation deep link falls back to the general results tab", async ({ page }) => {
+    await page.goto(`/projects/${seed.projectId}/audits/${jointMaintainabilityId}?tab=revalidation`)
+
+    const tabs = page.getByRole("tablist", { name: "Audit result views" })
+    await expect(tabs.getByRole("tab", { name: "General Overview", exact: true })).toHaveAttribute("aria-selected", "true")
+    await expect(tabs.getByRole("tab", { name: /Revalidation/i })).toHaveCount(0)
+  })
 })

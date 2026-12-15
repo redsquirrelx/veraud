@@ -1,0 +1,71 @@
+{
+  "cases/test_abstraction.py": {
+    "test_abstraction::test_abstraction_builds_its_cognitive_graph": "Verifies that the abstraction investigator builds its own cognitive graph.",
+    "test_abstraction::test_abstraction_owns_its_prompt_package": "Verifies that the abstraction investigator owns its prompt package.",
+    "test_abstraction::test_abstraction_returns_no_finding_for_empty_candidate_menu": "Verifies that an empty candidate menu yields no candidates, no model contexts, and no findings.",
+    "test_abstraction::test_manager_executes_the_abstraction_branch": "Verifies that the manager executes the abstraction branch through reusability, completing with tool calls."
+  },
+  "cases/test_architecture_boundary.py": {
+    "test_architecture_boundary::test_architecture_boundary_builds_its_cognitive_graph": "Verifies that the architecture_boundary investigator builds its own cognitive graph.",
+    "test_architecture_boundary::test_architecture_boundary_owns_its_prompt_package": "Verifies that the architecture_boundary investigator owns its prompt package.",
+    "test_architecture_boundary::test_architecture_boundary_returns_no_finding_for_empty_candidate_menu": "Verifies that an empty candidate menu yields no hypotheses, no model contexts, and no findings."
+  },
+  "cases/test_manager.py": {
+    "test_manager::test_full_v2_hierarchy_is_repeatable_with_one_scripted_transcript": "Verifies that the full V2 hierarchy is repeatable with one scripted transcript, producing the same catalogs and projection in two runs.",
+    "test_manager::test_manager_executes_all_three_coordinators_and_six_investigators": "Verifies that the manager executes all three coordinators and their six investigators, each completing with tool calls and snapshot-bound findings.",
+    "test_manager::test_manager_executes_real_v2_cognitive_hierarchy_with_tools": "Verifies that the manager executes the real V2 cognitive hierarchy through plan, delegate, collect, synthesize, and finalize with tool-backed evidence.",
+    "test_manager::test_manager_keeps_findings_grounded_in_repository_snapshot": "Verifies that every finding references existing evidence bound to the run snapshot hash, commit, and src/ paths.",
+    "test_manager::test_manager_owns_its_prompt_package": "Verifies that the manager owns its prompt package.",
+    "test_manager::test_manager_rejects_unregistered_coordinator": "Verifies that the manager rejects an unregistered coordinator with no plan, no coordinator results, and no legacy identifiers in the output.",
+    "test_manager::test_manager_runs_keep_different_investigator_selections_isolated": "Verifies that runs with different investigator selections stay isolated, with no cross-contamination between architecture_boundary and test_isolation.",
+    "test_manager::test_manager_uses_its_own_langgraph": "Verifies that the manager uses its own LangGraph cognitive graph.",
+    "test_manager::test_manager_without_selection_delegates_to_registered_coordinators": "Verifies that without an explicit selection the manager delegates to all three registered coordinators without leaking legacy identifiers."
+  },
+  "cases/test_modularity.py": {
+    "test_modularity::test_modularity_executes_both_registered_investigator_branches": "Verifies that modularity executes both registered branches, architecture_boundary and responsibility, to completion with tool calls.",
+    "test_modularity::test_modularity_owns_its_prompt_package": "Verifies that the modularity coordinator owns its prompt package.",
+    "test_modularity::test_modularity_rejects_unregistered_investigator": "Verifies that modularity rejects an unregistered investigator with unknown_investigator, no invocations, and no findings.",
+    "test_modularity::test_modularity_selection_dispatches_only_architecture_boundary": "Verifies that a modularity selection dispatching only architecture_boundary is the sole assignment in the manager plan and catalogs.",
+    "test_modularity::test_modularity_uses_its_own_langgraph": "Verifies that the modularity coordinator uses its own LangGraph."
+  },
+  "cases/test_prompt_catalog.py": {
+    "test_prompt_catalog::test_each_v2_participant_uses_a_distinct_prompt_directory": "Verifies that each V2 participant uses a distinct prompt directory, with no shared prompt package."
+  },
+  "cases/test_responsibility.py": {
+    "test_responsibility::test_manager_dispatches_the_responsibility_branch": "Verifies that the manager dispatches the responsibility branch through modularity to completion with tool calls.",
+    "test_responsibility::test_responsibility_builds_its_cognitive_graph": "Verifies that the responsibility investigator builds its own cognitive graph.",
+    "test_responsibility::test_responsibility_owns_its_prompt_package": "Verifies that the responsibility investigator owns its prompt package.",
+    "test_responsibility::test_responsibility_returns_no_finding_for_empty_candidate_menu": "Verifies that an empty candidate menu yields no candidates, no model contexts, and no findings."
+  },
+  "cases/test_reusability.py": {
+    "test_reusability::test_reusability_executes_both_registered_investigator_branches": "Verifies that reusability executes both registered branches, abstraction and reuse_parametrization_doc_driven, to completion with tool calls.",
+    "test_reusability::test_reusability_owns_its_prompt_package": "Verifies that the reusability coordinator owns its prompt package.",
+    "test_reusability::test_reusability_rejects_unregistered_investigator": "Verifies that reusability rejects an unregistered investigator with unknown_investigator, no invocations, and no findings.",
+    "test_reusability::test_reusability_uses_its_own_langgraph": "Verifies that the reusability coordinator uses its own LangGraph."
+  },
+  "cases/test_reuse_parametrization.py": {
+    "test_reuse_parametrization::test_manager_executes_the_reuse_parametrization_branch": "Verifies that the manager executes the reuse_parametrization_doc_driven branch through reusability, completing with tool calls.",
+    "test_reuse_parametrization::test_reuse_parametrization_builds_its_cognitive_graph": "Verifies that the reuse_parametrization investigator builds its own cognitive graph.",
+    "test_reuse_parametrization::test_reuse_parametrization_owns_its_prompt_package": "Verifies that the reuse_parametrization investigator owns its prompt package.",
+    "test_reuse_parametrization::test_reuse_parametrization_returns_no_finding_for_empty_candidate_menu": "Verifies that an empty candidate menu yields no candidates, no model contexts, and no findings."
+  },
+  "cases/test_test_controllability.py": {
+    "test_test_controllability::test_manager_executes_the_test_controllability_branch": "Verifies that the manager executes the test_controllability branch through testability, completing with tool calls.",
+    "test_test_controllability::test_test_controllability_builds_its_cognitive_graph": "Verifies that the test_controllability investigator builds its own cognitive graph.",
+    "test_test_controllability::test_test_controllability_owns_its_prompt_package": "Verifies that the test_controllability investigator owns its prompt package.",
+    "test_test_controllability::test_test_controllability_returns_no_finding_for_empty_candidate_menu": "Verifies that an empty candidate menu yields no candidates, no model contexts, and no findings."
+  },
+  "cases/test_test_isolation.py": {
+    "test_test_isolation::test_manager_executes_the_test_isolation_branch": "Verifies that the manager executes the test_isolation branch through testability, completing with tool calls.",
+    "test_test_isolation::test_test_isolation_builds_its_cognitive_graph": "Verifies that the test_isolation investigator builds its own cognitive graph.",
+    "test_test_isolation::test_test_isolation_owns_its_prompt_package": "Verifies that the test_isolation investigator owns its prompt package.",
+    "test_test_isolation::test_test_isolation_returns_no_finding_for_empty_candidate_menu": "Verifies that an empty candidate menu yields no candidates, no model contexts, and no findings."
+  },
+  "cases/test_testability.py": {
+    "test_testability::test_testability_executes_both_registered_investigator_branches": "Verifies that testability executes both registered branches, test_isolation and test_controllability, to completion with tool calls.",
+    "test_testability::test_testability_owns_its_prompt_package": "Verifies that the testability coordinator owns its prompt package.",
+    "test_testability::test_testability_rejects_unregistered_investigator": "Verifies that testability rejects an unregistered investigator with unknown_investigator, no invocations, and no findings.",
+    "test_testability::test_testability_selection_dispatches_only_test_isolation": "Verifies that a testability selection dispatching only test_isolation is the sole assignment in the manager plan and catalogs.",
+    "test_testability::test_testability_uses_its_own_langgraph": "Verifies that the testability coordinator uses its own LangGraph."
+  }
+}

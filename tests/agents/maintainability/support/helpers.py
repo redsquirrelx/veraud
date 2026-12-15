@@ -11,8 +11,15 @@ No hay llamadas a proveedores reales: el modelo es el ``Model`` offline de
 import asyncio
 import json
 import re
+from pathlib import Path
 
-from agent_context import Model, assess_all, claim, context, verified_tools
+from agent_context import (
+    Model,
+    assess_all,
+    claim,
+    context_from_packaged,
+    verified_tools,
+)
 from langchain_core.messages import AIMessage
 
 from config.agents import InvestigationConfig, ProviderRateLimits
@@ -26,59 +33,40 @@ from server.agents.maintainability.v2.modularity.coordinator.config import (
 )
 from server.runtimes.repository.context import RepositoryContext
 
-REPOSITORY = {
-    "app/__init__.py": "",
-    "app/api.py": """from abc import ABC, abstractmethod
-from datetime import datetime
-import os
-import secrets
+# Fixture empaquetado parceldesk (ver fixtures/PROVENANCE.md): repo JS de
+# 408 líneas con puertos/adaptadores, relojes y reglas documentales propias.
+FIXTURE_ROOT = Path(__file__).resolve().parent.parent / "fixtures" / "parceldesk"
+PACKAGED_CONTEXT_PATH = FIXTURE_ROOT.parent / "parceldesk-architecture-context.json"
 
-from .store import MemoryStore, SqlStore, StorePort
 
-CACHE = {}
+def packaged_documentary_context(tools):
+    """Contexto documental real de parceldesk (101 claims), rebindeado al checkout.
 
-class Api:
-    def __init__(self):
-        self.store = SqlStore()
+    Suplemento mínimo de siembra: los puertos JS de parceldesk son clases sin
+    herencia, así que el planificador de abstraction solo genera candidatos
+    para helpers documentados por nombre de función (buildDesk).
+    """
+    raw = json.loads(PACKAGED_CONTEXT_PATH.read_text(encoding="utf-8"))
+    extra = [
+        claim(
+            "buildDesk composes the parcel store and system clock adapters "
+            "behind the application ports.",
+            subject="buildDesk",
+            related_subjects=["Clock"],
+            category="interfaces_and_contracts",
+        )
+    ]
+    return context_from_packaged(tools, raw, extra_claims=extra)
 
-    def create(self, key, value):
-        CACHE[key] = value
-        return self.store.write(key, value)
 
-    def read(self, key):
-        return self.store.read(key)
+def fixture_repository():
+    return {
+        path.relative_to(FIXTURE_ROOT).as_posix(): path.read_text(encoding="utf-8")
+        for path in sorted(FIXTURE_ROOT.rglob("*"))
+        if path.is_file()
+    }
 
-    def delete(self, key):
-        CACHE.pop(key, None)
-        return self.store.delete(key)
 
-    def report(self, records):
-        return [{"id": secrets.token_hex(4), "created": datetime.now().isoformat(), "record": item}
-                for item in records]
-
-def encode_json(value):
-    return "json:" + str(value)
-
-def encode_xml(value):
-    return "xml:" + str(value)
-""",
-    "app/store.py": """from abc import ABC, abstractmethod
-
-class StorePort(ABC):
-    @abstractmethod
-    def read(self, key): ...
-
-class MemoryStore(StorePort):
-    def read(self, key): return key
-    def write(self, key, value): return value
-    def delete(self, key): return key
-
-class SqlStore(StorePort):
-    def read(self, key): return key
-    def write(self, key, value): return value
-    def delete(self, key): return key
-""",
-}
 LEGACY_IDENTIFIERS = (
     "dependency_impact",
     "reuse_opportunity",
@@ -308,7 +296,7 @@ class ScriptedV2Model(Model):
                     {
                         "coordinator_id": identifier,
                         "objective": f"Evaluar app con {identifier}.",
-                        "scope": ["app"],
+                        "scope": ["src"],
                         "constraints": [],
                         "rationale": "Seleccionado explícitamente por el llamador.",
                     }
@@ -340,7 +328,7 @@ class ScriptedV2Model(Model):
                     {
                         "investigator_id": identifier,
                         "objective": "Investigar el límite documentado de app.",
-                        "targets": ["app"],
+                        "targets": ["src"],
                         "constraints": [],
                         "rationale": "Seleccionado explícitamente por el llamador.",
                     }
@@ -396,7 +384,7 @@ class ScriptedV2Model(Model):
 
 def checkout(directory):
     directory.mkdir(parents=True, exist_ok=True)
-    tools = verified_tools(directory, REPOSITORY)
+    tools = verified_tools(directory, fixture_repository())
     tools.context = RepositoryContext(
         tools.context.snapshot,
         tools.context.input.model_copy(
@@ -459,10 +447,10 @@ def run(
     selection=None,
 ):
     request = MaintainabilityRequest(
-        objective="Inspeccionar la mantenibilidad de app.",
-        targets=["app"],
+        objective="Inspeccionar la mantenibilidad de parceldesk.",
+        targets=["src"],
         constraints=["No modificar archivos."],
-        documented_architecture=context(tools, [claim()]),
+        documented_architecture=packaged_documentary_context(tools),
         maintainability_selection=(
             selection
             if selection is not None

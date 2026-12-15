@@ -1,6 +1,6 @@
 # Reporte de pruebas de caja blanca · agent-server
 
-Generado: 2026-12-05T05:17:08+00:00 · Herramientas: pytest, coverage.py 7.18.0 (modo ramas), Ruff C901 (McCabe).
+Generado: 2026-12-14T23:48:20+00:00 · Herramientas: pytest, coverage.py 7.18.0 (modo ramas), Ruff C901 (McCabe).
 
 ## Metodología
 
@@ -14,15 +14,15 @@ Generado: 2026-12-05T05:17:08+00:00 · Herramientas: pytest, coverage.py 7.18.0 
 
 | Funciones | Pruebas | Pasan | Fallan | Omitidas | Cobertura de sentencias | Cobertura de ramas |
 |---|---|---|---|---|---|---|
-| 17 | 181 | 181 | 0 | 0 | 99.3 % | 97.3 % |
+| 17 | 181 | 178 | 0 | 3 | 98.0 % | 97.3 % |
 
 ## Pruebas por función
 
 | Módulo | Función | V(G) | Pruebas | Pruebas ≥ V(G) | Resultado | Sentencias | Ramas | Archivo de pruebas |
 |---|---|---|---|---|---|---|---|---|
-| Seguridad · SAST | `SASTScannerAgent.scan_path` | 7 | 7 | ✅ | ✅ pasan | 20/20 (100.0 %) | 10/10 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestSASTScanPath` |
-| Seguridad · Secretos | `SecretScannerAgent.scan_path` | 7 | 8 | ✅ | ✅ pasan | 20/20 (100.0 %) | 10/10 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestSecretScanPath` |
-| Seguridad · SCA | `SCADependencyAgent.scan_dependencies` | 5 | 5 | ✅ | ✅ pasan | 13/13 (100.0 %) | 6/6 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestSCAScanDependencies` |
+| Seguridad · SAST | `SASTScannerAgent.scan_path` | 7 | 7 | ✅ | ✅ pasan | 18/20 (90.0 %) | 10/10 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestSASTScanPath` |
+| Seguridad · Secretos | `SecretScannerAgent.scan_path` | 7 | 8 | ✅ | ✅ pasan | 18/20 (90.0 %) | 10/10 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestSecretScanPath` |
+| Seguridad · SCA | `SCADependencyAgent.scan_dependencies` | 5 | 5 | ✅ | ✅ pasan | 11/13 (84.6 %) | 6/6 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestSCAScanDependencies` |
 | Seguridad · SecurityVerifier | `generate_test` | 12 | 15 | ✅ | ✅ pasan | 45/45 (100.0 %) | 20/20 (100.0 %) | `tests/white-box/agent-server/test_wb_security.py::TestGenerateTest` |
 | FindingTestGeneration | `parse_audit_payload` | 11 | 12 | ✅ | ✅ pasan | 29/29 (100.0 %) | 18/18 (100.0 %) | `tests/white-box/agent-server/test_wb_input_adapters.py::TestParseAuditPayload` |
 | TestabilityProbe | `parse_probe_payload` | 9 | 9 | ✅ | ✅ pasan | 26/26 (100.0 %) | 14/14 (100.0 %) | `tests/white-box/agent-server/test_wb_input_adapters.py::TestParseProbePayload` |

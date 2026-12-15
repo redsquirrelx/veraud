@@ -1,0 +1,785 @@
+{
+  "schema_version": "1.1",
+  "generator": "testability-probe",
+  "generator_version": "testability-probe-0.1",
+  "audit_id": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\appdata\\workspace\\1373928788-Cesar-Sanchez-sof-Polleria",
+  "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+  "suite_id": "probe-c--users-duck-desktop-taller-veraud-appd-64dd3cca",
+  "runner": "uv",
+  "root_layout": ".tallercito",
+  "language": "mixed",
+  "framework": "mixed",
+  "verifications": [
+    {
+      "verification_id": "probe-001",
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "test_path": "tests/test_048c42df_1e95_5fe2_a765_5448b9ff03e8_1.test.tsx",
+      "test_name": "test_no_direct_prisma_import_in_api_route",
+      "strategy": "static_ast",
+      "covered_property": "Enforces that API route handlers do not directly reference the low-level Prisma client, requiring them to use service or repository abstractions instead.",
+      "target_components": [
+        "app/api/journal-entries/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis check assumes standard ES module import syntax; aliased or dynamically required imports might bypass detection."
+      ],
+      "condition": "The file 'app/api/journal-entries/route.ts' contains an 'import { prisma } from \"@/lib/prisma\"' statement, which violates the architectural boundary between the Route layer and the Persistence layer.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "17efc828-5de3-52e7-85ba-228568dafe9a"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-002",
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "test_path": "tests/test_05d00f01_702a_5471_810f_bfec0a5684e0_2.test.tsx",
+      "test_name": "test_route_does_not_import_prisma",
+      "strategy": "static_ast",
+      "covered_property": "Architectural boundaries prevent direct database client dependency in the API route layer.",
+      "target_components": [
+        "app/api/cash-flow-statement/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only checks static imports, not dynamic imports via require()."
+      ],
+      "condition": "An import statement for '@/lib/prisma' exists within 'app/api/cash-flow-statement/route.ts'.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "727ea5d3-fac4-592d-8d34-822e9ac965eb",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-003",
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "test_path": "tests/test_0e9cdece_c5df_5909_a428_9967c3649cbf_3.test.tsx",
+      "test_name": "test_no_direct_prisma_dependency_in_api_route",
+      "strategy": "static_ast",
+      "covered_property": "Architectural boundary enforcement requires that the Route layer does not directly consume database access primitives.",
+      "target_components": [
+        "app/api/accounts/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis check assumes standard file structure and import paths; it does not check if the variable 'prisma' is used if imported via an alias or other dynamic means."
+      ],
+      "condition": "The file app/api/accounts/route.ts contains an 'import { prisma }' statement from '@/lib/prisma'.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "89bea767-90fd-5529-afd1-609dc148eacb",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-004",
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "test_path": "tests/test_30ec4048_ca91_5480_b743_19f3b0e1be59_4.test.tsx",
+      "test_name": "test_route_layer_does_not_import_prisma",
+      "strategy": "static_ast",
+      "covered_property": "Static analysis of the AST confirms that the route layer does not contain an ImportDeclaration specifying @/lib/prisma as the source.",
+      "target_components": [
+        "app/api/journal-entries/[id]/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Does not verify runtime behavior, only the static structural dependency.",
+        "Does not check if the prohibition extends to other layers if they were not specified in the finding components."
+      ],
+      "condition": "The file app/api/journal-entries/[id]/route.ts imports the prisma instance directly from @/lib/prisma.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "9a3a233a-eb2b-5be4-b4fb-f1b688639070",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-005",
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "test_path": "tests/test_36ef754a_bcfc_566b_ad5c_396ab709fd2e_5.test.tsx",
+      "test_name": "test_route_does_not_import_prisma_2",
+      "strategy": "static_ast",
+      "covered_property": "Architectural constraint verification: Route handlers must use service layers for database access, not direct database client imports.",
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only checks for the specific '@/lib/prisma' import path; aliased imports or dynamic requires are not covered."
+      ],
+      "condition": "The file app/api/accounting-periods/route.ts contains an import statement referencing '@/lib/prisma'.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "67317ffb-2b79-52c2-8608-e9726ee8e49b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-006",
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "test_path": "tests/test_68410e01_ab41_5454_a4b6_b8c51fd8067f_6.test.tsx",
+      "test_name": "test_route_layer_does_not_import_prisma_2",
+      "strategy": "static_ast",
+      "covered_property": "Architectural boundary enforcement by verifying forbidden dependency imports using AST analysis.",
+      "target_components": [
+        "app/api/journal-entries/accounts/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only checks the specific file identified in the finding; does not monitor other potential routes that might also violate this rule."
+      ],
+      "condition": "The file 'app/api/journal-entries/accounts/route.ts' imports the Prisma client directly from '@/lib/prisma'.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "17783266-7bdf-55a9-b2fe-9ac8b22e1348"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-007",
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "test_path": "tests/test_79153b3d_2b27_5d64_8cbc_3a2b16136b04_7.test.tsx",
+      "test_name": "test_no_prisma_import_in_api_route",
+      "strategy": "static_ast",
+      "covered_property": "Enforces architectural boundary by verifying that no import statement in the target file references the forbidden path '@/lib/prisma'.",
+      "target_components": [
+        "app/api/leaves/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only checks imports in the specified file; does not verify if indirect access through other internal modules occurs."
+      ],
+      "condition": "The file app/api/leaves/route.ts imports the Prisma client instance from @/lib/prisma",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "716c32a9-6d3f-5a05-be3c-fd0112a64bd5"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-008",
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "test_path": "tests/test_95f29391_1da6_5d71_a3e1_aaa2bc43bf00_8.test.tsx",
+      "test_name": "test_no_prisma_import_in_route",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer must not import the database client directly, enforcing abstraction boundaries.",
+      "target_components": [
+        "app/api/executive-summary/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Does not prevent transitive imports via other local files; only detects direct imports."
+      ],
+      "condition": "Import of @/lib/prisma within app/api/executive-summary/route.ts",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "a52cc37c-95cd-5f2a-9b86-8ceb0c7ebea5"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-009",
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "test_path": "tests/test_aa0c0fd3_cf6f_558c_8489_206f250f1b5e_9.test.tsx",
+      "test_name": "test_no_direct_prisma_import_in_route",
+      "strategy": "static_ast",
+      "covered_property": "Architectural boundaries require that API routes access the database only through intermediate service layers. Importing the concrete Prisma client directly violates this.",
+      "target_components": [
+        "app/api/daily-book/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This check only identifies direct imports of the specific prisma client path; it does not verify if the logic was correctly moved to a service layer."
+      ],
+      "condition": "The file app/api/daily-book/route.ts imports the prisma client instance from '@/lib/prisma'.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "f26652d1-803e-5505-9d68-588a7a893c8d"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-011",
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "test_path": "tests/test_da382520_8739_5a54_95d5_2ace59ade95c_11.test.tsx",
+      "test_name": "test_route_does_not_import_prisma_3",
+      "strategy": "static_ast",
+      "covered_property": "Architectural boundaries prohibit direct database access in the API route layer. This check ensures the import statement is absent, forcing the use of a service layer.",
+      "target_components": [
+        "app/api/accounting/dashboard/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Does not prevent transitive imports via intermediate files that might also violate the boundary; checks only the direct import.",
+        "Relies on the static file path; renaming the file without updating this test would bypass the check."
+      ],
+      "condition": "The file app/api/accounting/dashboard/route.ts contains an import statement for @/lib/prisma",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "41ed32fc-3cde-50e6-8202-28198761b709",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-012",
+      "finding_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+      "test_path": "tests/test_0b28531c_db24_5a38_bd04_0c9c8f2ad2bf_12.test.tsx",
+      "test_name": "test_today_is_controllable",
+      "strategy": "static_ast",
+      "covered_property": "The code under test contains an opaque, hard-coded dependency on the global `Date` object, making the result non-deterministic for testing scenarios that require specific historical or future dates.",
+      "target_components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This static analysis detects the hard-coded dependency but does not enforce a specific refactoring pattern (like a factory or parameter injection), just that the dependency is no longer hidden."
+      ],
+      "condition": "The `todayIsoUtc` function is defined within the route module and calls `new Date()` internally, preventing dependency injection or manual control over the 'today' reference date during testing.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "14d14e8a-4722-5cd8-860b-65108c3be01e"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-013",
+      "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_13.test.tsx",
+      "test_name": "test_no_direct_date_instantiation",
+      "strategy": "static_ast",
+      "covered_property": "Detects usage of the global 'Date' constructor in top-level or state-logic functions, which prevents time-mocking.",
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis cannot detect dynamic injection patterns if the injection is obscured by complex obfuscation, but it reliably detects direct instantiation."
+      ],
+      "condition": "The component imports and executes 'new Date()' directly within its module-level functions or state initializers without an injectable provider.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+        "74f6d5ad-989c-5e6d-88e7-205f98a9a74b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-014",
+      "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_14.test.tsx",
+      "test_name": "test_the_component_uses_settimeout_in_useeffect_witho_14",
+      "strategy": "static_ast",
+      "covered_property": "Detects usage of 'setTimeout' which forces asynchronous behavior in tests, leading to flaky test outcomes.",
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The check is limited to explicit 'setTimeout' calls; it will not detect if a third-party scheduler library is used, though it correctly flags the current pattern."
+      ],
+      "condition": "The component uses 'setTimeout' in 'useEffect' without an injectable scheduler or immediate execution parameter.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+        "74f6d5ad-989c-5e6d-88e7-205f98a9a74b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-015",
+      "finding_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+      "test_path": "tests/test_19cb3766_4fa2_5d01_a4d6_5807e52e0412_15.test.tsx",
+      "test_name": "test_no_direct_prisma_import",
+      "strategy": "static_ast",
+      "covered_property": "A testable architecture should not bind to a global singleton; it should allow passing a database client or interface through a constructor, factory, or helper function.",
+      "target_components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This check only flags the presence of the import; it does not verify the architectural quality of the replacement DI pattern."
+      ],
+      "condition": "The file app/api/balance-sheet/route.ts contains a top-level import of the 'prisma' singleton from '@/lib/prisma', which prohibits DI.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "03afde6e-30b1-591d-a639-46233ed357a2"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-016",
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "test_path": "tests/test_244fd479_3b73_5f07_861e_d4640c59b771_16.test.tsx",
+      "test_name": "test_component_has_no_direct_fetch_dependency",
+      "strategy": "static_ast",
+      "covered_property": "Presence of concrete 'fetch' calls inside component methods (like handleSaveProduct or loadData) indicates a missing service abstraction layer.",
+      "target_components": [
+        "app/sales/kitchen/products/page.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This relies on static analysis of source code; if the component uses a wrapper that hides the 'fetch' call, this might need refinement to detect the abstraction instead.",
+        "Does not enforce the quality of the service interface, only its structural presence."
+      ],
+      "condition": "The component directly invokes global 'fetch' for backend communication, lacking a prop-based dependency injection for product operations.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "dd4f7498-0041-5334-a57b-8e0f8dab8210"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-017",
+      "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "test_path": "tests/test_4d2ee017_72a5_57b8_b46c_8127cf3c5f3f_17.test.tsx",
+      "test_name": "test_no_ambient_clock_usage",
+      "strategy": "static_ast",
+      "covered_property": "The presence of `new Date()` or `Date.now()` inside the GET handler signifies non-deterministic time dependency, preventing temporal control in tests.",
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis may flag legitimate local uses of Date unrelated to the stream if they exist elsewhere in the file.",
+        "Does not verify the actual behavior of the injected clock, only the absence of the ambient one."
+      ],
+      "condition": "The module directly invokes the global `Date` constructor and `Date.now()` within the ReadableStream lifecycle instead of using an injected clock provider.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "4d582b4a-6516-52cb-873b-b54913c18f23"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-018",
+      "finding_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+      "test_path": "tests/test_5e52c6b6_7372_53af_9d60_faec9406833b_18.test.tsx",
+      "test_name": "test_accounting_periods_no_direct_date_usage",
+      "strategy": "static_ast",
+      "covered_property": "The code uses the ambient system clock directly instead of a provided temporal dependency, preventing deterministic testing of default year calculations.",
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Does not detect clock usage if obfuscated through local variables or indirect helper functions outside the file scope."
+      ],
+      "condition": "Direct instantiation of 'new Date().getFullYear()' within the request handler logic",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "39b48386-9d7e-56ea-948c-4a9e0a6b8e91"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-019",
+      "finding_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+      "test_path": "tests/test_5fcf45ff_cd4b_54e8_be35_c4a44f732fb5_19.test.tsx",
+      "test_name": "test_schedule_dialogs_has_no_injected_fetcher",
+      "strategy": "static_ast",
+      "covered_property": "A testable component should accept dependency-injected services (like a fetcher/API client) via props instead of relying on a hard-coded local `send` function that calls global `fetch`.",
+      "target_components": [
+        "app/hr/schedules/ScheduleDialogs.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This check verifies the existence of the anti-pattern; it does not validate the runtime behavior of a specific mock framework."
+      ],
+      "condition": "The `send` function in ScheduleDialogs.tsx relies on the global `fetch` API and is not configurable via props.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "cce3d21a-3f85-589d-a1ce-36a5bdd22c16",
+        "1d436dc2-ed1e-5a75-89d2-3814f419d271"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-020",
+      "finding_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+      "test_path": "tests/test_7dc9e7c2_cd7b_53aa_92ab_37ef8b83296b_20.test.tsx",
+      "test_name": "test_accounting_page_time_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The presence of 'new Date()' constructor call within the component body outside of a controlled provider or parameter binding.",
+      "target_components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis may flag other valid usages of 'new Date()' if not scoped strictly to state initialization."
+      ],
+      "condition": "The component initializes state using 'new Date()' without any injection mechanism, hardcoding current time into the UI state.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "e3d31ac6-4149-5104-8cb0-d435a4ec40c4"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-021",
+      "finding_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+      "test_path": "tests/test_adc77723_ccde_5cbd_984e_30f8a0b2aaf7_21.py",
+      "test_name": "test_script_dependencies_are_not_hardcoded",
+      "strategy": "static_ast",
+      "covered_property": "Checks if the module directly accesses global environment (os.environ) and filesystem (Path.write_text) within the script scope instead of an injectable interface",
+      "target_components": [
+        "ai-service/scripts/extract_erp_modules.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis checks for the presence of dangerous patterns, not their usage context, so it may flag benign usages if the pattern matches."
+      ],
+      "condition": "The script uses os.environ to fetch configuration and sys.argv for output path without abstraction",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "2b03c7c0-dc77-59f3-8c67-3352727eeff8"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-022",
+      "finding_id": "b645d244-846f-5525-978c-74420ad55905",
+      "test_path": "tests/test_b645d244_846f_5525_978c_74420ad55905_22.test.tsx",
+      "test_name": "test_get_preset_range_is_parameterized",
+      "strategy": "static_ast",
+      "covered_property": "A testable implementation must allow an optional 'now' parameter (Date) to override the internal system clock usage.",
+      "target_components": [
+        "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static AST analysis cannot verify that the internal logic correctly uses the injected date, only that the injection seam exists."
+      ],
+      "condition": "The function getPresetRange relies exclusively on the ambient system clock via 'new Date()' without accepting an optional injection parameter.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "77f715a5-339d-5ad8-95d3-ab9218f99888"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-023",
+      "finding_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+      "test_path": "tests/test_bb8e0cc9_6982_5416_8247_2513d915b8af_23.py",
+      "test_name": "test_model_state_constructor_injection_seam",
+      "strategy": "static_ast",
+      "covered_property": "Checks if the constructor accepts an optional lock parameter to support dependency injection for concurrency testing.",
+      "target_components": [
+        "ai-service/inference_server/app.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only checks the presence of a constructor injection seam; does not enforce the specific interface of the lock object."
+      ],
+      "condition": "The ModelState constructor instantiates its own threading.Lock without allowing injection of a synchronization primitive.",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "6953746b-80f9-5e70-9bf4-d96ccdf628dc"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-024",
+      "finding_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+      "test_path": "tests/test_bdf7c55c_947c_5536_9d43_e047e32a3184_24.test.tsx",
+      "test_name": "test_transformation_date_is_controllable",
+      "strategy": "static_ast",
+      "covered_property": "A function that generates business records (like Transformations) must accept a date argument to ensure determinism, rather than relying on the system clock via `new Date()`.",
+      "target_components": [
+        "lib/services/purchases/transformation.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis cannot guarantee that a new optional parameter is properly used in all test cases, only that the hardcoded dependency is removed."
+      ],
+      "condition": "The `executeTransformation` function hardcodes `new Date()` within the database transaction, preventing date injection.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "5b6ffd0a-4a00-5390-a0b4-5631b1ce53d5"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-026",
+      "finding_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+      "test_path": "tests/test_def21daa_2f49_5a8b_baf1_942bb6639f67_26.py",
+      "test_name": "test_gemini_http_client_constructor_hardcodes_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The constructor of GeminiHttpClient should receive a pre-configured http client or factory to allow full dependency control, preventing internal hardcoded instantiation.",
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis only confirms the presence of hardcoded instantiation, not the operational behavior of the client."
+      ],
+      "condition": "GeminiHttpClient instantiates its own httpx.Client rather than accepting an injected client instance",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "87f03087-a1da-5562-8d8c-1277d123a237"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-027",
+      "finding_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+      "test_path": "tests/test_eab17b12_52d6_592e_b4e5_728cd8f89759_27.py",
+      "test_name": "test_retry_logic_uses_injectable_sleeper",
+      "strategy": "static_ast",
+      "covered_property": "The presence of `time.sleep` calls inside the `_post_with_retry` function indicates a lack of dependency injection for timing, forcing real-time delays during tests.",
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Static analysis checks for the existence of the call, not the availability of an alternative interface."
+      ],
+      "condition": "The `_post_with_retry` function makes direct calls to `time.sleep` instead of an injectable sleeper dependency.",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "87f03087-a1da-5562-8d8c-1277d123a237"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-028",
+      "finding_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+      "test_path": "tests/test_f09adba5_be68_55a3_a575_4d711e2d5092_28.test.tsx",
+      "test_name": "test_no_hardcoded_fetch_in_accounting_periods",
+      "strategy": "static_ast",
+      "covered_property": "The presence of 'fetch' calls inside the component body prevents dependency injection and modular network substitution.",
+      "target_components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This check identifies the violation via static analysis and cannot confirm the successful injection of a mock in future states, only the removal of the hard-coded dependency."
+      ],
+      "condition": "The component directly invokes global 'fetch' within internal 'fetchPeriods' and 'handleCreate' methods.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "c10e5a82-3d0d-5711-ba46-4d16ea807e7d",
+        "6cd24106-f6e7-5a51-bee8-c7eabd6df5d3"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-029",
+      "finding_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+      "test_path": "tests/test_2dfbfa8c_bbc8_5409_8531_2d196fa01b69_29.py",
+      "test_name": "test_post_with_retry_no_hardcoded_sleep",
+      "strategy": "static_ast",
+      "covered_property": "Static analysis detects the presence of the `time.sleep` call within the retry loop, which prevents test-time injection of a non-blocking or mockable time provider.",
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only checks for the presence of the built-in function call; cannot enforce a specific design pattern for the replacement interface."
+      ],
+      "condition": "The `_post_with_retry` function contains a hard-coded dependency on `time.sleep` instead of accepting an injectable sleeper interface.",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "355663ac-02d8-5245-8cd3-c7c91d20e6e1"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-030",
+      "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_30.py",
+      "test_name": "test_transformers_engine_no_env_mutation",
+      "strategy": "static_ast",
+      "covered_property": "Detects usage of global environment mutation within the method body using AST analysis.",
+      "target_components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "invalid",
+      "coverage_limitations": [
+        "Static analysis only detects presence; it does not confirm the existence of a substitute mechanism."
+      ],
+      "condition": "The load() method assigns values to os.environ['HF_HUB_OFFLINE'] and os.environ['TRANSFORMERS_OFFLINE'].",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "319d1b04-f455-5355-9c2c-9541a86e5ff8"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-031",
+      "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_31.py",
+      "test_name": "test_the_transformersengine_interacts_with_path_objec_31",
+      "strategy": "static_ast",
+      "covered_property": "Check for direct instantiation or usage of Path objects inside the load method, indicating lack of an abstraction layer.",
+      "target_components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Detection relies on standard Path class usage; aliased or wrapper imports might bypass this."
+      ],
+      "condition": "The TransformersEngine interacts with Path objects directly rather than via a filesystem gateway.",
+      "language": "python",
+      "framework": "pytest",
+      "evidence_refs": [
+        "319d1b04-f455-5355-9c2c-9541a86e5ff8"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-032",
+      "finding_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+      "test_path": "tests/test_da735c1f_0928_5eff_9b0b_94c7876cc593_32.test.tsx",
+      "test_name": "test_no_direct_global_timer_usage",
+      "strategy": "static_ast",
+      "covered_property": "The presence of direct calls to global timer/clock functions within the ReadableStream constructor scope indicates a failure to inject a time-provider dependency.",
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "Only flags direct usage; does not verify if the injected provider actually functions correctly."
+      ],
+      "condition": "Use of global setInterval or Date.now() within the ReadableStream start() callback",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "9df4fdec-2089-5d35-9eb3-b8aa08faaa0a"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "verification_id": "probe-033",
+      "finding_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+      "test_path": "tests/test_e14e7f51_db12_555f_b142_32b2a4f5a24d_33.test.tsx",
+      "test_name": "test_no_direct_date_instantiation_2",
+      "strategy": "static_ast",
+      "covered_property": "The presence of 'new Date()' calls within module-level initializer functions proves that the component is locked to system time and lacks a clock injection seam.",
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "This check does not verify if the injection mechanism is actually used by the parent, only that the direct coupling to the global Date constructor is removed."
+      ],
+      "condition": "Functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' instantiate 'new Date()' internally.",
+      "language": "typescript",
+      "framework": "vitest",
+      "evidence_refs": [
+        "e1ec2e9a-59e3-5e61-8aea-a7a9b3a8db63",
+        "30ac30e9-1a49-5c23-a13e-a5f0370e492b"
+      ],
+      "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    }
+  ],
+  "limitations": [
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 05d00f01-702a-5471-810f-bfec0a5684e0: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 0e9cdece-c5df-5909-a428-9967c3649cbf: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 30ec4048-ca91-5480-b743-19f3b0e1be59: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding da382520-8739-5a54-95d5-2ace59ade95c: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding b645d244-846f-5525-978c-74420ad55905: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: no embedded evidence records; the agent will rely on components and ids only.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: no embedded evidence records; the agent will rely on components and ids only.",
+    "e8a17931-ab81-5fda-9165-af9176f5f40b: planning failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); no verification planned for this finding.",
+    "36ef754a-bcfc-566b-ad5c-396ab709fd2e: investigation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); generation relies on preloaded evidence.",
+    "68410e01-ab41-5454-a4b6-b8c51fd8067f: investigation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); generation relies on preloaded evidence.",
+    "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: investigation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); generation relies on preloaded evidence.",
+    "adc77723-ccde-5cbd-984e-30f8a0b2aaf7: investigation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); generation relies on preloaded evidence.",
+    "da735c1f-0928-5eff-9b0b-94c7876cc593: investigation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); generation relies on preloaded evidence.",
+    "probe-010: generation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}).",
+    "probe-025: generation failed (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}).",
+    "Test execution is disabled; results were not validated in this generation run.",
+    "probe-030: outcome=invalid_test; the verification does not discriminate the denounced condition (trivial test rejected before execution)",
+    "Not shipped (not discriminating the condition or never generated): probe-010, probe-025"
+  ]
+}

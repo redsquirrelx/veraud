@@ -214,3 +214,50 @@ def context(tools, claims, **updates):
             **updates,
         }
     )
+
+
+def context_from_packaged(tools, raw, extra_claims=()):
+    """Contexto empaquetado (archivo de la suite) rebindeado al snapshot temporal.
+
+    Los section_id del JSON son hashes de contenido+ruta y se conservan; solo
+    cambian repository_id/commit del document_index, igual que en los
+    notebooks de validación, que verifican el contexto contra el commit exacto.
+    """
+    root = Path(tools.accessible_snapshot.repository.root_path).resolve()
+    claims = [KnowledgeClaim.model_validate(item) for item in raw["knowledge"]]
+    claims.extend(extra_claims)
+    section_paths = {
+        section_id: path
+        for section_id, path in raw.get("section_paths", {}).items()
+        if (root / path).is_file()
+    }
+    # Las claims extra de soporte usan la sección sintética s1 de claim().
+    section_paths.setdefault("s1", "docs/architecture/03-rules.md")
+    snapshot = tools.accessible_snapshot
+    index = IndexReference(
+        index_id="index",
+        repository_id=identifier(str(root)),
+        commit=snapshot.repository.commit,
+    )
+    consulted = [
+        DocumentRecord(
+            **index.model_dump(),
+            path=item["path"],
+            content_hash=item["content_hash"],
+            line_count=item["line_count"],
+        )
+        for item in raw.get("consulted_documents", [])
+        if (root / item["path"]).is_file()
+    ]
+    return context(
+        tools,
+        claims,
+        section_paths=section_paths,
+        consulted_documents=consulted,
+        covered_categories=raw.get("covered_categories", []),
+        pending_categories=raw.get("pending_categories", []),
+        evaluated_categories=raw.get("evaluated_categories", []),
+        coverage_assessment_status=raw.get("coverage_assessment_status", "completed"),
+        execution_status=raw.get("execution_status", "partial"),
+        finalization_reason=raw.get("finalization_reason", "incomplete_coverage"),
+    )

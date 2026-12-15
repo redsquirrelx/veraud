@@ -1,10 +1,10 @@
 ﻿{
     "app":  "agents",
-    "tag":  "VERAUD-CAPTURE-AGENTS-20261205-111737",
+    "tag":  "VERAUD-CAPTURE-AGENTS-20261214-172516",
     "command":  "uv run --directory agent-server python -m pytest ../tests/agents/maintainability/cases -v --tb=short --durations=10",
     "cwd":  "C:\\Users\\Duck\\Desktop\\Taller\\veraud",
-    "startedAt":  "2026-12-05T11:17:37.0572092-05:00",
-    "capturedAt":  "2026-12-05T11:18:00.5367222-05:00",
+    "startedAt":  "2026-12-14T17:25:16.5086888-05:00",
+    "capturedAt":  "2026-12-14T17:25:50.9049360-05:00",
     "exitCode":  "0",
     "captureMethod":  "Windows Terminal window -\u003e PrintWindow(PW_RENDERFULLCONTENT), sin enfocar",
     "images":  {

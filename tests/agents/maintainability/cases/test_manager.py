@@ -62,7 +62,7 @@ def test_manager_keeps_findings_grounded_in_repository_snapshot(tmp_path):
     for reference in result.evidence.values():
         assert reference.snapshot_hash == result.snapshot_hash
         assert reference.commit == result.commit
-        assert reference.path in {"app/api.py", "app/store.py"}
+        assert reference.path.startswith("src/")
 
 
 def test_manager_runs_keep_different_investigator_selections_isolated(tmp_path):

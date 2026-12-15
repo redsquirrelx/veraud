@@ -15,7 +15,8 @@ export interface SeedState {
   executions: Record<string, number>
 }
 
-export const seed: SeedState = JSON.parse(readFileSync(join(here, "..", ".appdata", "seed-state.json"), "utf8")) as SeedState
+const appdata = process.env.VERAUD_E2E_APPDATA ?? join(here, "..", ".appdata")
+export const seed: SeedState = JSON.parse(readFileSync(join(appdata, "seed-state.json"), "utf8")) as SeedState
 
 /** Switches the UI to Spanish for this browser context. Must be called before navigation. */
 export async function useSpanish(page: Page) {
