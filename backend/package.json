@@ -16,7 +16,7 @@
   },
   "keywords": [],
   "author": "students",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@asyncapi/react-component": "3.2.1",
