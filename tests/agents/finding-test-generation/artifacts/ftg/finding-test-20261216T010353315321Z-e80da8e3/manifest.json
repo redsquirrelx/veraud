@@ -1,0 +1,1275 @@
+{
+  "schema_version": "1.0",
+  "audit_id": 1,
+  "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+  "suite_id": "audit-1-1a6ab89a",
+  "generator_version": "prototype-0.1",
+  "project_language": "mixed",
+  "runner": "mixed",
+  "root_layout": ".tallercito",
+  "documentary_references": [
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "document_claim_id": "claim-107",
+      "constraint": "unspecified",
+      "status": "applicable",
+      "sources": [
+        "specs/049-migracion-arquitectura-dominio-compras-inventario/spec.md"
+      ],
+      "lines": {
+        "specs/049-migracion-arquitectura-dominio-compras-inventario/spec.md": [
+          38,
+          45
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    }
+  ],
+  "verifications": [
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "verification_id": "verification-001",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/journal-entries/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "verification_id": "verification-002",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/cash-flow-statement/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "verification_id": "verification-003",
+      "test_path": "tests/test_prohibited_direct_dependency_on_prisma_in_route.test.tsx",
+      "test_name": "test_prohibited_direct_dependency_on_prisma_in_route",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/accounts/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "verification_id": "verification-004",
+      "test_path": "tests/test_violation_of_route_layer_import_restriction.test.tsx",
+      "test_name": "test_violation_of_route_layer_import_restriction",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/journal-entries/[id]/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "verification_id": "verification-005",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "verification_id": "verification-006",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/journal-entries/accounts/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "verification_id": "verification-007",
+      "test_path": "tests/test_route_layer_imports_prohibited_prisma_client.test.tsx",
+      "test_name": "test_route_layer_imports_prohibited_prisma_client",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/leaves/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "verification_id": "verification-008",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/executive-summary/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "verification_id": "verification-009",
+      "test_path": "tests/test_unauthorized_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_unauthorized_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/daily-book/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "verification_id": "verification-010",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/orders/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "verification_id": "verification-011",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/accounting/dashboard/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+      "verification_id": "verification-012",
+      "test_path": "tests/test_uncontrollable_date_logic.test.tsx",
+      "test_name": "test_uncontrollable_date_logic",
+      "strategy": "static_ast",
+      "covered_property": "The 'todayIsoUtc' function is called when the 'hasta' query parameter is missing. Because it instantiates 'new Date()' internally, tests cannot simulate different 'today' dates to verify the balance sheet logic for past or future periods.",
+      "target_components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "verification_id": "verification-013",
+      "test_path": "tests/test_uncontrollable_ambient_clock_and_timer.test.tsx",
+      "test_name": "test_uncontrollable_ambient_clock_and_timer",
+      "strategy": "static_ast",
+      "covered_property": "The component directly instantiates 'new Date()' in its state initializers and uses a hard-coded 'setTimeout' in 'useEffect'. There is no constructor or prop-based injection for a clock or a scheduler, preventing tests from controlling the 'from'/'to' date range or the timing of the 'load' execution.",
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+      "verification_id": "verification-014",
+      "test_path": "tests/test_hard_coded_database_dependency.test.tsx",
+      "test_name": "test_hard_coded_database_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The 'GET' function performs database queries using the imported 'prisma' object. Since this object is a singleton/module-level instance, it cannot be swapped for a test-specific database or mock during unit testing.",
+      "target_components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "verification_id": "verification-015",
+      "test_path": "tests/test_direct_dependency_on_api_coupled_logic.test.tsx",
+      "test_name": "test_direct_dependency_on_api_coupled_logic",
+      "strategy": "static_ast",
+      "covered_property": "lib/services/products.service.ts exposes methods for listing products by filter, getting product by ID with recipe and inputs, creating products with validation rules, updating products, setting product active state, and logical deletion.",
+      "target_components": [
+        "app/sales/kitchen/products/page.tsx"
+      ],
+      "document_claim_ids": [
+        "claim-107"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference claim-107 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "verification_id": "verification-016",
+      "test_path": "tests/test_uncontrollable_ambient_clock_usage.test.tsx",
+      "test_name": "test_uncontrollable_ambient_clock_usage",
+      "strategy": "static_ast",
+      "covered_property": "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps.",
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+      "verification_id": "verification-017",
+      "test_path": "tests/test_uncontrolled_system_clock_dependency.test.tsx",
+      "test_name": "test_uncontrolled_system_clock_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The code reads the ambient system clock directly. Because there is no injected clock or time-provider parameter, tests cannot simulate different years to verify the logic for period boundaries, making the behavior non-deterministic relative to the test environment.",
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+      "verification_id": "verification-018",
+      "test_path": "tests/test_uncontrolled_global_fetch_dependency.test.tsx",
+      "test_name": "test_uncontrolled_global_fetch_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The 'send' function is defined locally and calls 'fetch' directly. There is no mechanism to inject a custom fetcher or transport, meaning tests cannot isolate the dialog logic from the network layer without global side effects.",
+      "target_components": [
+        "app/hr/schedules/ScheduleDialogs.tsx"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+      "verification_id": "verification-019",
+      "test_path": "tests/test_uncontrollable_time_dependency.test.tsx",
+      "test_name": "test_uncontrollable_time_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The component reads the ambient system clock via 'new Date()' during initialization. There is no parameter or context provider to inject a specific date, making it impossible to test behavior for different fiscal periods deterministically.",
+      "target_components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+      "verification_id": "verification-020",
+      "test_path": "tests/test_hardcoded_environment_and_filesystem_dependencie.py",
+      "test_name": "test_hardcoded_environment_and_filesystem_dependencie",
+      "strategy": "static_ast",
+      "covered_property": "The 'main' function reads 'READONLY_DSN_VAR' from 'os.environ' and writes to the path provided in 'sys.argv[1]' using 'Path(out).write_text()'. Because these are hardcoded interactions with the host environment, a test cannot redirect the output to a memory buffer or provide a mock database connection without modifying the global environment or the filesystem.",
+      "target_components": [
+        "ai-service/scripts/extract_erp_modules.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "b645d244-846f-5525-978c-74420ad55905",
+      "verification_id": "verification-021",
+      "test_path": "tests/test_hard_coded_dependency_on_system_clock.test.tsx",
+      "test_name": "test_hard_coded_dependency_on_system_clock",
+      "strategy": "static_ast",
+      "covered_property": "The function relies on the ambient system clock by calling 'new Date()' at the start of its execution. Because it does not accept a date parameter or a clock interface, it is impossible to exercise the logic for historical dates in a deterministic way.",
+      "target_components": [
+        "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+      "verification_id": "verification-022",
+      "test_path": "tests/test_hard_coded_threading_primitives_in_modelstate.py",
+      "test_name": "test_hard_coded_threading_primitives_in_modelstate",
+      "strategy": "static_ast",
+      "covered_property": "The component lacks injection points for its concurrency primitives. The constructor creates a threading.Lock, and the lifespan manager creates a threading.Thread, both of which are private to the instance and not configurable by the test suite.",
+      "target_components": [
+        "ai-service/inference_server/app.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+      "verification_id": "verification-023",
+      "test_path": "tests/test_uncontrollable_time_dependency_via_hardcoded_new.test.tsx",
+      "test_name": "test_uncontrollable_time_dependency_via_hardcoded_new",
+      "strategy": "static_ast",
+      "covered_property": "The `executeTransformation` function performs a direct call to `new Date()` inside a database transaction. Because this is a module-level function without any dependency injection or clock provider parameter, the time of the transaction is fixed to the system clock at the moment of execution, preventing deterministic testing of historical records.",
+      "target_components": [
+        "lib/services/purchases/transformation.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+      "verification_id": "verification-024",
+      "test_path": "tests/test_uncontrollable_heartbeat_timer.test.tsx",
+      "test_name": "test_uncontrollable_heartbeat_timer",
+      "strategy": "static_ast",
+      "covered_property": "The component initiates a `setInterval` within the request handler. Because this timer is not injected or managed by a test-aware scheduler, tests cannot trigger heartbeats or observe their timing behavior without waiting for real-time intervals.",
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+      "verification_id": "verification-025",
+      "test_path": "tests/test_uninjectable_http_client.py",
+      "test_name": "test_uninjectable_http_client",
+      "strategy": "static_ast",
+      "covered_property": "While the constructor accepts a transport, the client itself is instantiated inside the constructor. This limits the ability to easily swap the entire client for a mock or a test-specific instance.",
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+      "verification_id": "verification-026",
+      "test_path": "tests/test_hard_coded_filesystem_and_environment_dependenci.py",
+      "test_name": "test_hard_coded_filesystem_and_environment_dependenci",
+      "strategy": "static_ast",
+      "covered_property": "The 'load' method forces 'HF_HUB_OFFLINE' and 'TRANSFORMERS_OFFLINE' to '1' and reads 'adapter_config.json' from a path derived from 'self._settings.adapter_dir'. There is no mechanism to inject a mock filesystem or override these environment settings, locking the component to the local environment.",
+      "target_components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+      "verification_id": "verification-027",
+      "test_path": "tests/test_uncontrollable_retry_delay.py",
+      "test_name": "test_uncontrollable_retry_delay",
+      "strategy": "static_ast",
+      "covered_property": "The _post_with_retry function calls time.sleep directly. There is no mechanism to inject a sleeper or scheduler, making tests that exercise retry logic slow and non-deterministic.",
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+      "verification_id": "verification-028",
+      "test_path": "tests/test_hard_coded_network_dependency.test.tsx",
+      "test_name": "test_hard_coded_network_dependency",
+      "strategy": "static_ast",
+      "covered_property": "The component encapsulates its data fetching logic internally. Without an injected service or repository, tests cannot mock the network response or simulate failure conditions (e.g., 500 errors, timeouts).",
+      "target_components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+      "verification_id": "verification-029",
+      "test_path": "tests/test_direct_dependency_on_httpx_and_time_sleep.py",
+      "test_name": "test_direct_dependency_on_httpx_and_time_sleep",
+      "strategy": "static_ast",
+      "covered_property": "The function _post_with_retry uses httpx.Client and time.sleep directly. These are hard-coded dependencies that cannot be substituted per-instance.",
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "verification_id": "verification-030",
+      "test_path": "tests/test_hard_coded_environment_and_filesystem_dependenci.py",
+      "test_name": "test_hard_coded_environment_and_filesystem_dependenci",
+      "strategy": "static_ast",
+      "covered_property": "The load() method hard-codes environment variable assignments (HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE) and uses Path objects to read local configuration files. These actions are performed directly on the global environment and local disk, preventing test isolation.",
+      "target_components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "python",
+      "framework": "pytest"
+    },
+    {
+      "finding_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+      "verification_id": "verification-031",
+      "test_path": "tests/test_direct_use_of_uncontrolled_time_and_timer_depend.test.tsx",
+      "test_name": "test_direct_use_of_uncontrolled_time_and_timer_depend",
+      "strategy": "static_ast",
+      "covered_property": "The component relies on global browser/Node.js APIs (setInterval, Date.now) for its core heartbeat functionality. Because these are invoked directly within the stream's start method without any abstraction or injection, they cannot be mocked or controlled by a test suite.",
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+      "verification_id": "verification-032",
+      "test_path": "tests/test_direct_dependency_on_system_clock_via_new_date.test.tsx",
+      "test_name": "test_direct_dependency_on_system_clock_via_new_date",
+      "strategy": "static_ast",
+      "covered_property": "The functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' are used as initializers for React state hooks. Since they are hard-coded to call 'new Date()', the component cannot be tested with a fixed or mocked date without global monkeypatching of the Date object.",
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    }
+  ],
+  "limitations": [
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 05d00f01-702a-5471-810f-bfec0a5684e0: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 0e9cdece-c5df-5909-a428-9967c3649cbf: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 30ec4048-ca91-5480-b743-19f3b0e1be59: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding da382520-8739-5a54-95d5-2ace59ade95c: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding b645d244-846f-5525-978c-74420ad55905: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding b645d244-846f-5525-978c-74420ad55905: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a python verification.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a python verification.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a typescript verification.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a typescript verification.",
+    "Local execution is disabled; the suite is packaged without in-loop validation. Run it on the target machine with .tallercito/run.bat (or run.sh)."
+  ]
+}

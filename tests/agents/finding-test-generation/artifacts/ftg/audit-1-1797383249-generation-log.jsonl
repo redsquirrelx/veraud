@@ -1,0 +1,4 @@
+{"ts": "2026-12-16T01:07:29", "kind": "prepare_input", "ok": true, "findings": 32}
+{"ts": "2026-12-16T01:07:29", "kind": "plan_tests", "planned": 32}
+{"ts": "2026-12-16T01:07:29", "kind": "rule_selection", "verification_id": "verification-001", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-16T01:07:33", "kind": "generate_test_failed", "verification_id": "verification-001", "error": "GoogleAPIError", "message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"}
