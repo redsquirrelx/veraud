@@ -3,7 +3,7 @@
 Validaciones reproducibles de los investigators document-driven. Esta carpeta
 reúne los notebooks y bundles de validación; cada agente tiene su sección.
 
-## Escenario
+## Contexto
 
 - **ArchitectureBoundary v2:** validación del investigator
   `architecture_boundary` sobre tres repositorios, uno por lenguaje.
@@ -29,7 +29,7 @@ código del commit exacto: no se vuelve a ejecutar architecture-context al
 correr los notebooks. Las corridas fallidas o degradadas se conservan en la
 evidencia y se excluyen de los agregados.
 
-## Datos técnicos
+## Entorno y ejecución
 
 ### ArchitectureBoundary v2 doc-driven
 
@@ -156,7 +156,7 @@ Secuencia por repositorio:
    cerrado), atribuye los hallazgos de otros agentes por separado, exporta
    CSV/JSON y muestra la tabla.
 
-## Salidas
+## Resultados
 
 ### ArchitectureBoundary v2 doc-driven
 
