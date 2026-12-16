@@ -1,11 +1,11 @@
-# Verification report — C:\Users\Duck\Desktop\Taller\veraud\appdata\workspace\1373928788-Cesar-Sanchez-sof-Polleria
+# Verification report — Cesar-Sanchez-sof/Polleria
 
 | | |
 |---|---|
-| **Investigación** | `C:\Users\Duck\Desktop\Taller\veraud\appdata\workspace\1373928788-Cesar-Sanchez-sof-Polleria` |
+| **Investigación** | `Cesar-Sanchez-sof/Polleria` |
 | **Commit fuente** | `b516646312b44b24c42b608fa9d379922b34ee08` |
 | **Generada** | 2026-12-14T20:16:12+00:00 |
-| **Suite** | `probe-c--users-duck-desktop-taller-veraud-appd-70d75466` — generador `testability-probe-0.1` |
+| **Suite** | `probe-cesar-sanchez-sof-polleria-70d75466` — generador `testability-probe-0.1` |
 | **Hallazgos recibidos** | 32 |
 | **Verificaciones generadas** | 8 |
 
@@ -69,7 +69,7 @@
 | Escenarios | Import statement analysis of route.ts |
 | Falla si | The test fails because the AST contains an import declaration matching 'from "@/lib/prisma"'. |
 | Pasa si | The test passes because the import from '@/lib/prisma' has been removed, forcing the route to use an abstraction (e.g., service or repository layer). |
-| Prueba | `tests/test_048c42df_1e95_5fe2_a765_5448b9ff03e8_1.test.tsx::test_no_direct_prisma_import_in_route` |
+| Prueba | `tests/test_1-048c42df.test.tsx::test_no_direct_prisma_import_in_route` |
 
 ### Resultado observado en la validación inicial
 
@@ -155,7 +155,7 @@
 | Escenarios | Parse the AST of route.ts to detect any ImportDeclaration targeting '@/lib/prisma'. |
 | Falla si | The assertion fails when the AST walker identifies an ImportDeclaration where the source value matches '@/lib/prisma', confirming the architectural violation persists. |
 | Pasa si | The assertion passes when the walker finds no such import statement, indicating that the route layer is decoupled from the Prisma client. |
-| Prueba | `tests/test_36ef754a_bcfc_566b_ad5c_396ab709fd2e_5.test.tsx::test_route_layer_does_not_import_prisma_2` |
+| Prueba | `tests/test_5-36ef754a.test.tsx::test_route_layer_does_not_import_prisma_2` |
 
 ### Resultado observado en la validación inicial
 
@@ -190,7 +190,7 @@
 | Escenarios | Scan the source code for import declarations matching the prohibited pattern. |
 | Falla si | The check fails because an AST node representing an import from '@/lib/prisma' is found in the target file. |
 | Pasa si | The check passes because no import statement in the target file matches the forbidden '@/lib/prisma' path. |
-| Prueba | `tests/test_68410e01_ab41_5454_a4b6_b8c51fd8067f_6.test.tsx::test_no_prisma_import_in_route` |
+| Prueba | `tests/test_6-68410e01.test.tsx::test_no_prisma_import_in_route` |
 
 ### Resultado observado en la validación inicial
 
@@ -226,7 +226,7 @@
 | Escenarios | Check imports for 'from "@/lib/prisma"' |
 | Falla si | The assertion fails because the AST contains an ImportDeclaration node with source value '@/lib/prisma', confirming direct coupling. |
 | Pasa si | The assertion passes because the direct import from '@/lib/prisma' has been removed, indicating the route now relies on abstraction layers. |
-| Prueba | `tests/test_79153b3d_2b27_5d64_8cbc_3a2b16136b04_7.test.tsx::test_route_no_direct_prisma_import` |
+| Prueba | `tests/test_7-79153b3d.test.tsx::test_route_no_direct_prisma_import` |
 
 ### Resultado observado en la validación inicial
 
@@ -313,7 +313,7 @@
 | Escenarios | Run the check on the current repository state where the prohibited import exists.; Run the check after refactoring the route to use an abstraction layer (e.g., service class) instead of the direct Prisma import. |
 | Falla si | The AST visitor identifies an 'ImportDeclaration' node where 'source.value' is equal to '@/lib/prisma', causing the assertion to fail. |
 | Pasa si | The import statement is removed or replaced with an abstraction, causing the AST visitor to find no prohibited nodes, so the assertion passes. |
-| Prueba | `tests/test_da382520_8739_5a54_95d5_2ace59ade95c_11.test.tsx::test_route_does_not_import_prisma` |
+| Prueba | `tests/test_11-da382520.test.tsx::test_route_does_not_import_prisma` |
 
 ### Resultado observado en la validación inicial
 
@@ -348,7 +348,7 @@
 | Escenarios | Static inspection of todayIsoUtc definition. |
 | Falla si | The oracle parses the AST for todayIsoUtc and asserts that it references 'new Date()' within its scope. The assertion FAILS because the function is directly coupled to the system wall-clock, confirming the lack of a substitution seam. |
 | Pasa si | The assertion PASSES when todayIsoUtc no longer references 'new Date()' and instead relies on an injected argument (or a configurable provider), indicating the dependency has been abstracted. |
-| Prueba | `tests/test_0b28531c_db24_5a38_bd04_0c9c8f2ad2bf_12.test.tsx::test_today_iso_utc_injection_seam` |
+| Prueba | `tests/test_12-0b28531c.test.tsx::test_today_iso_utc_injection_seam` |
 
 ### Resultado observado en la validación inicial
 
@@ -451,7 +451,7 @@
 | Escenarios | Scan the source code for direct 'new Date()' invocations in non-test logic. |
 | Falla si | The static analysis finds an occurrence of 'new Date().getFullYear()' within the 'GET' handler, confirming the uncontrolled dependency persists. |
 | Pasa si | The occurrence is removed or replaced with a call to an injected clock provider or service, ensuring the test can inject a deterministic year. |
-| Prueba | `tests/test_5e52c6b6_7372_53af_9d60_faec9406833b_18.test.tsx::test_uncontrolled_date_instantiation` |
+| Prueba | `tests/test_18-5e52c6b6.test.tsx::test_uncontrolled_date_instantiation` |
 
 ### Resultado observado en la validación inicial
 
@@ -571,7 +571,7 @@
 | Escenarios | Static analysis of the function body for 'new Date()' expressions. |
 | Falla si | The assertion fails because an AST node of type 'NewExpression' targeting the 'Date' global is found inside the 'executeTransformation' block. |
 | Pasa si | The assertion passes because the code has been refactored to accept an optional 'date' argument or a clock provider, and the internal direct call to 'new Date()' has been removed. |
-| Prueba | `tests/test_bdf7c55c_947c_5536_9d43_e047e32a3184_24.test.tsx::test_no_hardcoded_date_in_transformation` |
+| Prueba | `tests/test_24-bdf7c55c.test.tsx::test_no_hardcoded_date_in_transformation` |
 
 ### Resultado observado en la validación inicial
 

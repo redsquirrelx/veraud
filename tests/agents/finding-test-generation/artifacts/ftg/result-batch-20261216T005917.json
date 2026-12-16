@@ -5,7 +5,7 @@
   "suite_id": "audit-1-1a6ab89a",
   "audit_id": 1,
   "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
-  "output_dir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261216T010353315321Z-e80da8e3",
+  "output_dir": "tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261216T010353315321Z-e80da8e3",
   "specs": [
     {
       "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",

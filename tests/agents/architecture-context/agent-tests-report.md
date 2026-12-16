@@ -1,6 +1,6 @@
 # Informe de pruebas del architecture context — Veraud
 
-Generado: 2026-12-16T02:07:30.724Z
+Generado: 2026-12-16T05:05:57.937Z
 
 Agente `architecture_context` (workflow V2) sobre el fixture parceldesk, con modelo real y trazas en LangSmith. Las corridas son acumulativas: solo se muestran las `ok`, con sus m?tricas por corrida y el agregado al final.
 

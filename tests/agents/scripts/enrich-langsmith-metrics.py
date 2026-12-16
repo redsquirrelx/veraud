@@ -159,6 +159,13 @@ def main():
                 continue
             key = Path(str(record.get("output_dir") or "")).name
             trace_id = next((tid for tid, text in root_outputs.items() if key and key in text), None)
+            if trace_id is None and key:
+                # El directorio local puede haberse saneado (clean-artifact-paths.py): casa por el
+                # sufijo <stamp>-<hash>, que se conserva igual en la salida original del trace.
+                suffix = "-".join(key.split("-")[-2:])
+                matches = [tid for tid, text in root_outputs.items() if suffix and suffix in text]
+                if len(matches) == 1:
+                    trace_id = matches[0]
             if trace_id is None:
                 print(f"sin trace para {record.get('run_id')}")
                 continue

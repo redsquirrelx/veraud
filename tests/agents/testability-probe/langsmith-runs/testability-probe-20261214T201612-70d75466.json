@@ -1,10 +1,10 @@
 {
   "ok": true,
   "termination_reason": "artifacts_exported",
-  "output_dir": "tests/agents/testability-probe/artifacts/probe/testability-probe-c_users_duck_desktop_taller_veraud_appdata_works-20261214T201612030147Z-70d75466",
-  "suite_id": "probe-c--users-duck-desktop-taller-veraud-appd-70d75466",
+  "output_dir": "tests/agents/testability-probe/artifacts/probe/testability-probe-20261214T201612030147Z-70d75466",
+  "suite_id": "probe-cesar-sanchez-sof-polleria-70d75466",
   "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
-  "repository_id": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\appdata\\workspace\\1373928788-Cesar-Sanchez-sof-Polleria",
+  "repository_id": "Cesar-Sanchez-sof/Polleria",
   "total_findings": 32,
   "verifications": [
     {

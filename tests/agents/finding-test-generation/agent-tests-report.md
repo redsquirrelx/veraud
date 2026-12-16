@@ -1,6 +1,6 @@
 # Informe de pruebas de Finding Test Generation — Veraud
 
-Generado: 2026-12-16T02:08:18.391Z
+Generado: 2026-12-16T05:06:00.535Z
 
 Agente `finding_test_generation` (`FindingTestGenerationAgent`) sobre el audit export de mantenibilidad de Polleria (32 hallazgos), con modelo real y trazas en LangSmith. Las corridas son acumulativas: solo se muestran las `ok`, con sus métricas por corrida y el agregado al final.
 

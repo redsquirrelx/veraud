@@ -1,4 +1,4 @@
-[architecture_context] {"event": "index_preparation_started", "directory": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\examples\\testisolation\\parceldesk-01\\repository", "commit": "HEAD"}
+[architecture_context] {"event": "index_preparation_started", "directory": "agent-server\\examples\\testisolation\\parceldesk-01\\repository", "commit": "HEAD"}
 [architecture_context] {"event": "index_preparation_finished", "seconds": 0.712, "documents": 12, "processed": 12, "reused": 0, "commit": "5adf513163a39faadf86eb221f4c574d6044c932"}
 [architecture_context] {"event": "model_setup_started", "elapsed_seconds": 0.0, "node": "setup", "round": 0, "agent_config": "architecture_context"}
 [architecture_context] {"event": "model_setup_finished", "elapsed_seconds": 0.341, "node": "setup", "round": 0, "provider": "google", "model": "gemini-3.1-flash-lite", "max_output_tokens": 32000}
@@ -211,9 +211,9 @@
 [architecture_context] {"event": "execution_finished", "elapsed_seconds": 143.136, "node": "validate_and_finalize", "round": 4, "rounds": 4, "stop_reason": null}
 [architecture_context] {"event": "model_cleanup_started", "elapsed_seconds": 143.136, "node": "cleanup", "round": 4}
 [architecture_context] {"event": "model_cleanup_finished", "elapsed_seconds": 143.137, "node": "cleanup", "round": 4}
-Repository: C:\Users\Duck\Desktop\Taller\veraud\agent-server\examples\testisolation\parceldesk-01\repository
+Repository: agent-server\examples\testisolation\parceldesk-01\repository
 Commit: 5adf513163a39faadf86eb221f4c574d6044c932
-Database: C:\Users\Duck\AppData\Local\Temp\architecture-context-tm1lw550\index.sqlite
+Database: %TEMP%\architecture-context-tm1lw550\index.sqlite
 Index preparation: processed 12; reused 0
 Discovery status: ready
 Documents discovered: 12
@@ -277,7 +277,7 @@ Architectural claims: 93; documentary issues: 0
 Coverage assessment: completed; model considers 5/7 sufficient; confirmed 5/7
 Section extraction states: 30 completed, 0 partial, 0 failed
 Finalization: complete (exploration_complete); validation errors: 0
-JSON report: C:\Users\Duck\AppData\Local\Temp\architecture-context-tm1lw550\report.json
+JSON report: %TEMP%\architecture-context-tm1lw550\report.json
 
 Model token usage by phase:
 Phase                        Calls Attempts      Input     Output   Reported  Accounted  Estimated Unknown

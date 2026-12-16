@@ -140,7 +140,7 @@
   ],
   "limitations": 61,
   "errors": [],
-  "output_dir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261216T005110588774Z-b5dac2c7",
+  "output_dir": "tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261216T005110588774Z-b5dac2c7",
   "model": {
     "profile": "dummy",
     "provider": "google",

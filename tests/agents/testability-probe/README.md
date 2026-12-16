@@ -66,5 +66,5 @@ estas corridas. Detalle en [agent-tests-report.md](agent-tests-report.md) y
 
 ## Código y fuentes de los resultados
 
-- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner; lo lanza `run-langsmith.cmd`) y `scripts/build-report.mjs` (genera el informe). El agente y su CLI son código de producción en `agent-server/src/server/agents/testability_probe/`.
+- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner; lo lanza `run-langsmith.cmd`) y `scripts/build-report.mjs` (genera el informe). El agente y su CLI son código de producción en `agent-server/src/server/agents/testability_probe/`. `run-langsmith.cmd` también ejecuta `../scripts/clean-artifact-paths.py`, que sanea rutas personales y nombres largos de los artefactos ya generados.
 - **Fuentes de los resultados:** `langsmith-runs.jsonl` (ledger) → `langsmith-runs/<run_id>.json` (registro), `langsmith-runs/*.png` (capturas de LangSmith) y, por intento, `artifacts/probe/result-batch-*.json` (salida JSON del CLI), `artifacts/probe/attempt-*.log` (stderr), `artifacts/probe/logs/*execution-log.jsonl` (ejecución de cada probe), `artifacts/probe/plans.json` y `candidates.json`; las suites están en `artifacts/probe/testability-probe-*/`.

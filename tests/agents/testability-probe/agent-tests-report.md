@@ -1,6 +1,6 @@
 # Informe de pruebas de Testability Probe — Veraud
 
-Generado: 2026-12-16T02:12:19.240Z
+Generado: 2026-12-16T05:06:02.529Z
 
 Agente `testability_probe` (`TestabilityProbeAgent`) sobre los hallazgos de mantenibilidad de Polleria (32), con modelo real y trazas en LangSmith. Las corridas son acumulativas: solo se muestran las `ok`, con sus métricas por corrida y el agregado al final.
 
@@ -64,7 +64,7 @@ Capturas de Chrome (PrintWindow) de cada prueba `ok`, en el orden en que se toma
 
 ### `testability-probe-20261214T194519-06d6db49` (ok)
 
-verificaciones 35 · validación environment_blocked · latencia 1033.482 s · tokens 767899 · coste $0.21502 · suite probe-c--users-duck-desktop-taller-veraud-appd-06d6db49
+verificaciones 35 · validación environment_blocked · latencia 1033.482 s · tokens 767899 · coste $0.21502 · suite probe-cesar-sanchez-sof-polleria-06d6db49
 
 **lista de traces** — [testability-probe-20261214T194519-06d6db49-traces.png](./langsmith-runs/testability-probe-20261214T194519-06d6db49-traces.png)
 
@@ -72,7 +72,7 @@ verificaciones 35 · validación environment_blocked · latencia 1033.482 s · t
 
 ### `testability-probe-20261214T200154-64dd3cca` (ok)
 
-verificaciones 33 · validación environment_blocked · latencia 992.171 s · tokens 741079 · coste $0.205753 · suite probe-c--users-duck-desktop-taller-veraud-appd-64dd3cca
+verificaciones 33 · validación environment_blocked · latencia 992.171 s · tokens 741079 · coste $0.205753 · suite probe-cesar-sanchez-sof-polleria-64dd3cca
 
 **lista de traces** — [testability-probe-20261214T200154-64dd3cca-traces.png](./langsmith-runs/testability-probe-20261214T200154-64dd3cca-traces.png)
 
@@ -80,7 +80,7 @@ verificaciones 33 · validación environment_blocked · latencia 992.171 s · to
 
 ### `testability-probe-20261214T201612-70d75466` (ok)
 
-verificaciones 35 · validación environment_blocked · latencia 855.282 s · tokens 505412 · coste $0.139843 · suite probe-c--users-duck-desktop-taller-veraud-appd-70d75466
+verificaciones 35 · validación environment_blocked · latencia 855.282 s · tokens 505412 · coste $0.139843 · suite probe-cesar-sanchez-sof-polleria-70d75466
 
 **lista de traces** — [testability-probe-20261214T201612-70d75466-traces.png](./langsmith-runs/testability-probe-20261214T201612-70d75466-traces.png)
 

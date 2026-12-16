@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "generator": "testability-probe",
   "generator_version": "testability-probe-0.1",
-  "audit_id": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\appdata\\workspace\\1373928788-Cesar-Sanchez-sof-Polleria",
+  "audit_id": "Cesar-Sanchez-sof/Polleria",
   "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
-  "suite_id": "probe-c--users-duck-desktop-taller-veraud-appd-64dd3cca",
+  "suite_id": "probe-cesar-sanchez-sof-polleria-64dd3cca",
   "runner": "uv",
   "root_layout": ".tallercito",
   "language": "mixed",
@@ -13,7 +13,7 @@
     {
       "verification_id": "probe-001",
       "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
-      "test_path": "tests/test_048c42df_1e95_5fe2_a765_5448b9ff03e8_1.test.tsx",
+      "test_path": "tests/test_1-048c42df.test.tsx",
       "test_name": "test_no_direct_prisma_import_in_api_route",
       "strategy": "static_ast",
       "covered_property": "Enforces that API route handlers do not directly reference the low-level Prisma client, requiring them to use service or repository abstractions instead.",
@@ -36,7 +36,7 @@
     {
       "verification_id": "probe-002",
       "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
-      "test_path": "tests/test_05d00f01_702a_5471_810f_bfec0a5684e0_2.test.tsx",
+      "test_path": "tests/test_2-05d00f01.test.tsx",
       "test_name": "test_route_does_not_import_prisma",
       "strategy": "static_ast",
       "covered_property": "Architectural boundaries prevent direct database client dependency in the API route layer.",
@@ -60,7 +60,7 @@
     {
       "verification_id": "probe-003",
       "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
-      "test_path": "tests/test_0e9cdece_c5df_5909_a428_9967c3649cbf_3.test.tsx",
+      "test_path": "tests/test_3-0e9cdece.test.tsx",
       "test_name": "test_no_direct_prisma_dependency_in_api_route",
       "strategy": "static_ast",
       "covered_property": "Architectural boundary enforcement requires that the Route layer does not directly consume database access primitives.",
@@ -84,7 +84,7 @@
     {
       "verification_id": "probe-004",
       "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
-      "test_path": "tests/test_30ec4048_ca91_5480_b743_19f3b0e1be59_4.test.tsx",
+      "test_path": "tests/test_4-30ec4048.test.tsx",
       "test_name": "test_route_layer_does_not_import_prisma",
       "strategy": "static_ast",
       "covered_property": "Static analysis of the AST confirms that the route layer does not contain an ImportDeclaration specifying @/lib/prisma as the source.",
@@ -109,7 +109,7 @@
     {
       "verification_id": "probe-005",
       "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
-      "test_path": "tests/test_36ef754a_bcfc_566b_ad5c_396ab709fd2e_5.test.tsx",
+      "test_path": "tests/test_5-36ef754a.test.tsx",
       "test_name": "test_route_does_not_import_prisma_2",
       "strategy": "static_ast",
       "covered_property": "Architectural constraint verification: Route handlers must use service layers for database access, not direct database client imports.",
@@ -132,7 +132,7 @@
     {
       "verification_id": "probe-006",
       "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
-      "test_path": "tests/test_68410e01_ab41_5454_a4b6_b8c51fd8067f_6.test.tsx",
+      "test_path": "tests/test_6-68410e01.test.tsx",
       "test_name": "test_route_layer_does_not_import_prisma_2",
       "strategy": "static_ast",
       "covered_property": "Architectural boundary enforcement by verifying forbidden dependency imports using AST analysis.",
@@ -155,7 +155,7 @@
     {
       "verification_id": "probe-007",
       "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
-      "test_path": "tests/test_79153b3d_2b27_5d64_8cbc_3a2b16136b04_7.test.tsx",
+      "test_path": "tests/test_7-79153b3d.test.tsx",
       "test_name": "test_no_prisma_import_in_api_route",
       "strategy": "static_ast",
       "covered_property": "Enforces architectural boundary by verifying that no import statement in the target file references the forbidden path '@/lib/prisma'.",
@@ -178,7 +178,7 @@
     {
       "verification_id": "probe-008",
       "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
-      "test_path": "tests/test_95f29391_1da6_5d71_a3e1_aaa2bc43bf00_8.test.tsx",
+      "test_path": "tests/test_8-95f29391.test.tsx",
       "test_name": "test_no_prisma_import_in_route",
       "strategy": "static_ast",
       "covered_property": "The Route layer must not import the database client directly, enforcing abstraction boundaries.",
@@ -201,7 +201,7 @@
     {
       "verification_id": "probe-009",
       "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
-      "test_path": "tests/test_aa0c0fd3_cf6f_558c_8489_206f250f1b5e_9.test.tsx",
+      "test_path": "tests/test_9-aa0c0fd3.test.tsx",
       "test_name": "test_no_direct_prisma_import_in_route",
       "strategy": "static_ast",
       "covered_property": "Architectural boundaries require that API routes access the database only through intermediate service layers. Importing the concrete Prisma client directly violates this.",
@@ -224,7 +224,7 @@
     {
       "verification_id": "probe-011",
       "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
-      "test_path": "tests/test_da382520_8739_5a54_95d5_2ace59ade95c_11.test.tsx",
+      "test_path": "tests/test_11-da382520.test.tsx",
       "test_name": "test_route_does_not_import_prisma_3",
       "strategy": "static_ast",
       "covered_property": "Architectural boundaries prohibit direct database access in the API route layer. This check ensures the import statement is absent, forcing the use of a service layer.",
@@ -249,7 +249,7 @@
     {
       "verification_id": "probe-012",
       "finding_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
-      "test_path": "tests/test_0b28531c_db24_5a38_bd04_0c9c8f2ad2bf_12.test.tsx",
+      "test_path": "tests/test_12-0b28531c.test.tsx",
       "test_name": "test_today_is_controllable",
       "strategy": "static_ast",
       "covered_property": "The code under test contains an opaque, hard-coded dependency on the global `Date` object, making the result non-deterministic for testing scenarios that require specific historical or future dates.",
@@ -272,7 +272,7 @@
     {
       "verification_id": "probe-013",
       "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
-      "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_13.test.tsx",
+      "test_path": "tests/test_13-1139f919.test.tsx",
       "test_name": "test_no_direct_date_instantiation",
       "strategy": "static_ast",
       "covered_property": "Detects usage of the global 'Date' constructor in top-level or state-logic functions, which prevents time-mocking.",
@@ -296,7 +296,7 @@
     {
       "verification_id": "probe-014",
       "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
-      "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_14.test.tsx",
+      "test_path": "tests/test_14-1139f919.test.tsx",
       "test_name": "test_the_component_uses_settimeout_in_useeffect_witho_14",
       "strategy": "static_ast",
       "covered_property": "Detects usage of 'setTimeout' which forces asynchronous behavior in tests, leading to flaky test outcomes.",
@@ -320,7 +320,7 @@
     {
       "verification_id": "probe-015",
       "finding_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
-      "test_path": "tests/test_19cb3766_4fa2_5d01_a4d6_5807e52e0412_15.test.tsx",
+      "test_path": "tests/test_15-19cb3766.test.tsx",
       "test_name": "test_no_direct_prisma_import",
       "strategy": "static_ast",
       "covered_property": "A testable architecture should not bind to a global singleton; it should allow passing a database client or interface through a constructor, factory, or helper function.",
@@ -343,7 +343,7 @@
     {
       "verification_id": "probe-016",
       "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
-      "test_path": "tests/test_244fd479_3b73_5f07_861e_d4640c59b771_16.test.tsx",
+      "test_path": "tests/test_16-244fd479.test.tsx",
       "test_name": "test_component_has_no_direct_fetch_dependency",
       "strategy": "static_ast",
       "covered_property": "Presence of concrete 'fetch' calls inside component methods (like handleSaveProduct or loadData) indicates a missing service abstraction layer.",
@@ -367,7 +367,7 @@
     {
       "verification_id": "probe-017",
       "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
-      "test_path": "tests/test_4d2ee017_72a5_57b8_b46c_8127cf3c5f3f_17.test.tsx",
+      "test_path": "tests/test_17-4d2ee017.test.tsx",
       "test_name": "test_no_ambient_clock_usage",
       "strategy": "static_ast",
       "covered_property": "The presence of `new Date()` or `Date.now()` inside the GET handler signifies non-deterministic time dependency, preventing temporal control in tests.",
@@ -391,7 +391,7 @@
     {
       "verification_id": "probe-018",
       "finding_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
-      "test_path": "tests/test_5e52c6b6_7372_53af_9d60_faec9406833b_18.test.tsx",
+      "test_path": "tests/test_18-5e52c6b6.test.tsx",
       "test_name": "test_accounting_periods_no_direct_date_usage",
       "strategy": "static_ast",
       "covered_property": "The code uses the ambient system clock directly instead of a provided temporal dependency, preventing deterministic testing of default year calculations.",
@@ -414,7 +414,7 @@
     {
       "verification_id": "probe-019",
       "finding_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
-      "test_path": "tests/test_5fcf45ff_cd4b_54e8_be35_c4a44f732fb5_19.test.tsx",
+      "test_path": "tests/test_19-5fcf45ff.test.tsx",
       "test_name": "test_schedule_dialogs_has_no_injected_fetcher",
       "strategy": "static_ast",
       "covered_property": "A testable component should accept dependency-injected services (like a fetcher/API client) via props instead of relying on a hard-coded local `send` function that calls global `fetch`.",
@@ -438,7 +438,7 @@
     {
       "verification_id": "probe-020",
       "finding_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
-      "test_path": "tests/test_7dc9e7c2_cd7b_53aa_92ab_37ef8b83296b_20.test.tsx",
+      "test_path": "tests/test_20-7dc9e7c2.test.tsx",
       "test_name": "test_accounting_page_time_dependency",
       "strategy": "static_ast",
       "covered_property": "The presence of 'new Date()' constructor call within the component body outside of a controlled provider or parameter binding.",
@@ -461,7 +461,7 @@
     {
       "verification_id": "probe-021",
       "finding_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
-      "test_path": "tests/test_adc77723_ccde_5cbd_984e_30f8a0b2aaf7_21.py",
+      "test_path": "tests/test_21-adc77723.py",
       "test_name": "test_script_dependencies_are_not_hardcoded",
       "strategy": "static_ast",
       "covered_property": "Checks if the module directly accesses global environment (os.environ) and filesystem (Path.write_text) within the script scope instead of an injectable interface",
@@ -484,7 +484,7 @@
     {
       "verification_id": "probe-022",
       "finding_id": "b645d244-846f-5525-978c-74420ad55905",
-      "test_path": "tests/test_b645d244_846f_5525_978c_74420ad55905_22.test.tsx",
+      "test_path": "tests/test_22-b645d244.test.tsx",
       "test_name": "test_get_preset_range_is_parameterized",
       "strategy": "static_ast",
       "covered_property": "A testable implementation must allow an optional 'now' parameter (Date) to override the internal system clock usage.",
@@ -507,7 +507,7 @@
     {
       "verification_id": "probe-023",
       "finding_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
-      "test_path": "tests/test_bb8e0cc9_6982_5416_8247_2513d915b8af_23.py",
+      "test_path": "tests/test_23-bb8e0cc9.py",
       "test_name": "test_model_state_constructor_injection_seam",
       "strategy": "static_ast",
       "covered_property": "Checks if the constructor accepts an optional lock parameter to support dependency injection for concurrency testing.",
@@ -530,7 +530,7 @@
     {
       "verification_id": "probe-024",
       "finding_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
-      "test_path": "tests/test_bdf7c55c_947c_5536_9d43_e047e32a3184_24.test.tsx",
+      "test_path": "tests/test_24-bdf7c55c.test.tsx",
       "test_name": "test_transformation_date_is_controllable",
       "strategy": "static_ast",
       "covered_property": "A function that generates business records (like Transformations) must accept a date argument to ensure determinism, rather than relying on the system clock via `new Date()`.",
@@ -553,7 +553,7 @@
     {
       "verification_id": "probe-026",
       "finding_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
-      "test_path": "tests/test_def21daa_2f49_5a8b_baf1_942bb6639f67_26.py",
+      "test_path": "tests/test_26-def21daa.py",
       "test_name": "test_gemini_http_client_constructor_hardcodes_dependency",
       "strategy": "static_ast",
       "covered_property": "The constructor of GeminiHttpClient should receive a pre-configured http client or factory to allow full dependency control, preventing internal hardcoded instantiation.",
@@ -576,7 +576,7 @@
     {
       "verification_id": "probe-027",
       "finding_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
-      "test_path": "tests/test_eab17b12_52d6_592e_b4e5_728cd8f89759_27.py",
+      "test_path": "tests/test_27-eab17b12.py",
       "test_name": "test_retry_logic_uses_injectable_sleeper",
       "strategy": "static_ast",
       "covered_property": "The presence of `time.sleep` calls inside the `_post_with_retry` function indicates a lack of dependency injection for timing, forcing real-time delays during tests.",
@@ -599,7 +599,7 @@
     {
       "verification_id": "probe-028",
       "finding_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
-      "test_path": "tests/test_f09adba5_be68_55a3_a575_4d711e2d5092_28.test.tsx",
+      "test_path": "tests/test_28-f09adba5.test.tsx",
       "test_name": "test_no_hardcoded_fetch_in_accounting_periods",
       "strategy": "static_ast",
       "covered_property": "The presence of 'fetch' calls inside the component body prevents dependency injection and modular network substitution.",
@@ -623,7 +623,7 @@
     {
       "verification_id": "probe-029",
       "finding_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
-      "test_path": "tests/test_2dfbfa8c_bbc8_5409_8531_2d196fa01b69_29.py",
+      "test_path": "tests/test_29-2dfbfa8c.py",
       "test_name": "test_post_with_retry_no_hardcoded_sleep",
       "strategy": "static_ast",
       "covered_property": "Static analysis detects the presence of the `time.sleep` call within the retry loop, which prevents test-time injection of a non-blocking or mockable time provider.",
@@ -646,7 +646,7 @@
     {
       "verification_id": "probe-030",
       "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
-      "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_30.py",
+      "test_path": "tests/test_30-b06c9b34.py",
       "test_name": "test_transformers_engine_no_env_mutation",
       "strategy": "static_ast",
       "covered_property": "Detects usage of global environment mutation within the method body using AST analysis.",
@@ -669,7 +669,7 @@
     {
       "verification_id": "probe-031",
       "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
-      "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_31.py",
+      "test_path": "tests/test_31-b06c9b34.py",
       "test_name": "test_the_transformersengine_interacts_with_path_objec_31",
       "strategy": "static_ast",
       "covered_property": "Check for direct instantiation or usage of Path objects inside the load method, indicating lack of an abstraction layer.",
@@ -692,7 +692,7 @@
     {
       "verification_id": "probe-032",
       "finding_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
-      "test_path": "tests/test_da735c1f_0928_5eff_9b0b_94c7876cc593_32.test.tsx",
+      "test_path": "tests/test_32-da735c1f.test.tsx",
       "test_name": "test_no_direct_global_timer_usage",
       "strategy": "static_ast",
       "covered_property": "The presence of direct calls to global timer/clock functions within the ReadableStream constructor scope indicates a failure to inject a time-provider dependency.",
@@ -715,7 +715,7 @@
     {
       "verification_id": "probe-033",
       "finding_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
-      "test_path": "tests/test_e14e7f51_db12_555f_b142_32b2a4f5a24d_33.test.tsx",
+      "test_path": "tests/test_33-e14e7f51.test.tsx",
       "test_name": "test_no_direct_date_instantiation_2",
       "strategy": "static_ast",
       "covered_property": "The presence of 'new Date()' calls within module-level initializer functions proves that the component is locked to system time and lacks a clock injection seam.",
