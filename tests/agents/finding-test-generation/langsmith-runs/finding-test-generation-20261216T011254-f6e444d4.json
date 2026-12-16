@@ -1,0 +1,235 @@
+{
+  "run_id": "finding-test-generation-20261216T011254-f6e444d4",
+  "agent": "finding_test_generation",
+  "status_class": "ok",
+  "llm": "provider",
+  "ok": true,
+  "termination_reason": "artifacts_exported",
+  "suite_id": "audit-1-bcf59618",
+  "validation_status": "environment_blocked",
+  "specs": 32,
+  "verification_results": [
+    {
+      "verification_id": "verification-001",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-002",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-003",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-004",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-005",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-006",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-007",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-008",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-009",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-010",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-011",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-012",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-013",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-014",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-015",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-016",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-017",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-018",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-019",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-020",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-021",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-022",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-023",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-024",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-025",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-026",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-027",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-028",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-029",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-030",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-031",
+      "status": "EXECUTION_ERROR"
+    },
+    {
+      "verification_id": "verification-032",
+      "status": "EXECUTION_ERROR"
+    }
+  ],
+  "limitations": 61,
+  "errors": [],
+  "output_dir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261216T011254031074Z-f6e444d4",
+  "model": {
+    "profile": "dummy",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite"
+  },
+  "exit_code": 0,
+  "result_file": "artifacts/ftg/result-batch-20261216T010958.json",
+  "at": "2026-12-16T01:12:54.070074+00:00",
+  "langsmith": {
+    "totals": {
+      "latency_s": 175.441,
+      "runs": 44,
+      "errors": 0,
+      "llm_runs": 36,
+      "prompt_tokens": 458116,
+      "completion_tokens": 17560,
+      "total_tokens": 475676,
+      "total_cost": 0.140869
+    },
+    "by_name": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "runs": 36,
+        "errors": 0,
+        "total_tokens": 475676,
+        "total_cost": 0.140869
+      },
+      {
+        "name": "LangGraph",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 475676,
+        "total_cost": 0.140869
+      },
+      {
+        "name": "_route_prepared",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0
+      },
+      {
+        "name": "evaluate_results",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0
+      },
+      {
+        "name": "execute_tests",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0
+      },
+      {
+        "name": "generate_tests",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 475676,
+        "total_cost": 0.140869
+      },
+      {
+        "name": "package_suite",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0
+      },
+      {
+        "name": "plan_tests",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0
+      },
+      {
+        "name": "prepare_input",
+        "runs": 1,
+        "errors": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0
+      }
+    ],
+    "ingested_runs": 44
+  },
+  "trace_id": "01a27c66-24db-7042-8901-538cf6bf95de",
+  "trace_url": "https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/a/analyzer-agent/projects/p/01a2dd47-3519-4401-8a31-44b33874562a?peek=01a27c66-24db-7042-8901-538cf6bf95de",
+  "screenshots": [
+    "langsmith-runs/finding-test-generation-20261216T011254-f6e444d4-traces.png"
+  ]
+}

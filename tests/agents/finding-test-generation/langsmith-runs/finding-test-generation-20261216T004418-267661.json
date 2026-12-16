@@ -1,0 +1,23 @@
+{
+  "run_id": "finding-test-generation-20261216T004418-267661",
+  "agent": "finding_test_generation",
+  "status_class": "failed_other",
+  "llm": "provider",
+  "ok": null,
+  "termination_reason": null,
+  "suite_id": null,
+  "validation_status": null,
+  "specs": 0,
+  "verification_results": [],
+  "limitations": 0,
+  "errors": [],
+  "output_dir": null,
+  "model": {
+    "profile": "dummy",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite"
+  },
+  "exit_code": 1,
+  "result_file": "artifacts/ftg/result-batch-20261216T004241.json",
+  "at": "2026-12-16T00:44:18.267908+00:00"
+}

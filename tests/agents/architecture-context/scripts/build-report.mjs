@@ -93,13 +93,51 @@ const budgetsLabel = uniques((attempt) => {
   return value == null ? null : `budgets_enabled=${value}`
 }).join(", ") || "—"
 const commits = uniques((attempt) => recordOf(attempt).commit).join(", ") || "—"
+const mean = (values) => (values.length ? sumOf(values) / values.length : null)
+const stdevOf = (values) => {
+  if (values.length < 2) return null
+  const avg = mean(values)
+  return Math.sqrt(sumOf(values.map((value) => (value - avg) ** 2)) / (values.length - 1))
+}
+const spread = (values, digits = 2) => {
+  if (!values.length) return "—"
+  const avg = mean(values)
+  const sd = stdevOf(values)
+  return `min ${Math.min(...values)} · máx ${Math.max(...values)} · media ${avg.toFixed(digits)}${sd == null ? "" : ` · desvío ${sd.toFixed(digits)}`}`
+}
+const rounds = okAttempts.map((attempt) => recordOf(attempt).summary?.retrieval_rounds).filter((value) => value != null)
+const consulted = okAttempts.map((attempt) => recordOf(attempt).summary?.consulted_documents).filter((value) => value != null)
+// Consistencia entre corridas: solape de claims (Jaccard) leyendo el resultado canónico de cada ok.
+const claimSets = okAttempts.map((attempt) => {
+  const file = path.join(RUNS_DIR, `${attempt.run_id}-context.json`)
+  if (!existsSync(file)) return null
+  const knowledge = JSON.parse(readFileSync(file, "utf8")).knowledge ?? []
+  return new Set(knowledge.map((claim) => String(claim.statement ?? "").trim().toLowerCase()).filter(Boolean))
+}).filter(Boolean)
+const jaccards = []
+for (let i = 0; i < claimSets.length; i++) {
+  for (let j = i + 1; j < claimSets.length; j++) {
+    const a = claimSets[i]
+    const b = claimSets[j]
+    let intersection = 0
+    for (const item of a) if (b.has(item)) intersection++
+    const union = a.size + b.size - intersection
+    if (union) jaccards.push(intersection / union)
+  }
+}
+const categoryFreq = new Map()
+for (const attempt of okAttempts) {
+  for (const category of recordOf(attempt).summary?.covered_categories ?? []) {
+    categoryFreq.set(category, (categoryFreq.get(category) ?? 0) + 1)
+  }
+}
 
 const lines = []
 lines.push("# Informe de pruebas del architecture context — Veraud")
 lines.push("")
 lines.push(`Generado: ${new Date().toISOString()}`)
 lines.push("")
-lines.push("Agente `architecture_context` (workflow V2) sobre el fixture parceldesk, con modelo real y trazas en LangSmith. Las corridas son acumulativas: cada intento queda en el ledger y la tabla final solo incluye los `ok`.")
+lines.push("Agente `architecture_context` (workflow V2) sobre el fixture parceldesk, con modelo real y trazas en LangSmith. Las corridas son acumulativas: solo se muestran las `ok`, con sus m?tricas por corrida y el agregado al final.")
 lines.push("")
 lines.push("Versión imprimible: [agent-tests-report.pdf](./agent-tests-report.pdf). Todos los enlaces apuntan a archivos de esta carpeta.")
 lines.push("")
@@ -109,9 +147,18 @@ lines.push(table(["agente (`agent_type`)", "ejecución", "qué hace"], [
   ["`architecture_context`", "`run_architecture_context.py --workflow v2`", "Explora la documentación versionada de un repositorio y devuelve un `ArchitectureContextResult`: claims con evidencia, cobertura por categoría y categorías pendientes. No audita calidad ni lanza audits."],
 ]))
 lines.push("")
-lines.push("## Resumen")
+lines.push("## Evaluación del cumplimiento")
 lines.push("")
-lines.push(`**${okAttempts.length} ok de ${attempts.length} intentos**${otherSummary ? ` (${otherSummary})` : ""}.`)
+lines.push("Lectura de los criterios de evaluación de agentes contra lo que cubre esta suite con las corridas registradas. Los escenarios multi-repositorio y multi-lenguaje de los investigadores están en [`../validation/`](../validation/README.md).")
+lines.push("")
+lines.push(table(["criterio", "veredicto", "dónde se evalúa"], [
+  ["Proyectos con agentes de IA", "Sí", "Agente `architecture_context` (workflow V2) con el modelo real sobre `parceldesk`."],
+  ["Cumplimiento de objetivos", "Parcial", "El resultado canónico (`ArchitectureContextResult`) se valida por esquema y se registra la cobertura por categoría; no hay oráculo de claims esperados para medir acierto."],
+  ["Ejecución de tareas", "Sí", "Cada intento ejecuta el agente completo y termina `complete` o se clasifica (`partial_other`, …) en el ledger."],
+  ["Uso de herramientas", "Parcial", "Se registran rondas de retrieval y documentos consultados (agregados al final); no hay contador de llamadas a herramientas por registro y LangSmith marca `tool_runs=0`."],
+  ["Consistencia de respuestas", "Parcial", "Repeticiones de la misma entrada: dispersión de claims y solape Jaccard entre los contextos canónicos de las corridas ok (agregados al final); el contexto no es perfectamente estable."],
+  ["Comportamiento ante escenarios", "Parcial", "Un solo fixture (`parceldesk`) y un solo workflow (V2); la variación por repositorio y lenguaje se cubre en `../validation/`."],
+]))
 lines.push("")
 lines.push("## Configuración del modelo y de la prueba")
 lines.push("")
@@ -125,20 +172,7 @@ lines.push(table(["campo", "valor", "fuente"], [
   ["Workflow", "V2 (`--workflow v2`)", "cada registro"],
 ]))
 lines.push("")
-lines.push("## Resultados agregados")
-lines.push("")
-lines.push("Totales de las pruebas `ok` a partir de sus registros; los no-ok se cuentan por clase.")
-lines.push("")
-lines.push(table(["métrica", "valor"], [
-  ["Intentos acumulados", attempts.length],
-  ["Por clase", classSummary],
-  ["Latencia de las ok (s)", `p50 ${percentile(50) ?? "—"} · p95 ${percentile(95) ?? "—"} · máx ${latencies.at(-1) ?? "—"}`],
-  ["Tokens totales de las ok", totalTokens],
-  ["Coste total de las ok ($)", totalCost.toFixed(6)],
-  ["Claims por prueba ok", claims.length ? `${Math.min(...claims)}–${Math.max(...claims)}` : "—"],
-]))
-lines.push("")
-lines.push("## Tabla final (solo ok)")
+lines.push("## Corridas registradas (solo ok con modelo real)")
 lines.push("")
 lines.push(table(
   ["run_id", "latencia (s)", "tokens", "coste ($)", "claims", "rondas", "trace", "capturas"],
@@ -150,23 +184,6 @@ lines.push(table(
       attempt.run_id, totals.latency_s ?? "—", totals.total_tokens ?? "—", totals.total_cost ?? "—",
       record.summary?.knowledge ?? "—", record.summary?.retrieval_rounds ?? "—",
       record.trace_url ? `[trace](${record.trace_url})` : attempt.trace_id ?? "—", shotsCell,
-    ]
-  }),
-))
-lines.push("")
-lines.push(`## Intentos no ok (${nonOkAttempts.length})`)
-lines.push("")
-lines.push("Guardados en el ledger, fuera de la tabla final.")
-lines.push("")
-lines.push(table(
-  ["run_id", "clase", "motivo", "latencia (s)", "tokens", "coste ($)", "registro"],
-  nonOkAttempts.map((attempt) => {
-    const record = recordOf(attempt)
-    const totals = record.langsmith?.totals ?? {}
-    return [
-      attempt.run_id, statusOf(attempt), record.summary?.finalization_reason ?? "—",
-      totals.latency_s ?? "—", totals.total_tokens ?? "—", totals.total_cost ?? "—",
-      `[json](./${attempt.record})`,
     ]
   }),
 ))
@@ -195,6 +212,28 @@ for (const attempt of okAttempts) {
     lines.push("")
   }
 }
+lines.push("## Resultados agregados")
+lines.push("")
+lines.push("Agregado de las corridas `ok` con modelo real (al final del informe; el detalle por corrida est? arriba).")
+lines.push("")
+lines.push(table(["métrica", "valor"], [
+  ["Latencia de las ok (s)", `p50 ${percentile(50) ?? "—"} · p95 ${percentile(95) ?? "—"} · máx ${latencies.at(-1) ?? "—"}`],
+  ["Tokens totales de las ok", totalTokens],
+  ["Coste total de las ok ($)", totalCost.toFixed(6)],
+  ["Claims por prueba ok", claims.length ? `${Math.min(...claims)}–${Math.max(...claims)}` : "—"],
+  ["Dispersión de claims (consistencia)", spread(claims, 1)],
+  ["Solape de claims entre corridas (Jaccard)", jaccards.length ? `media ${mean(jaccards).toFixed(3)} · mín ${Math.min(...jaccards).toFixed(3)} · máx ${Math.max(...jaccards).toFixed(3)} (${jaccards.length} pares)` : "—"],
+  ["Rondas de retrieval", spread(rounds, 1)],
+  ["Documentos consultados por corrida", uniques((attempt) => recordOf(attempt).summary?.consulted_documents).join(", ") || "—"],
+]))
+lines.push("")
+lines.push("Cobertura por categoría en las corridas `ok`:")
+lines.push("")
+lines.push(table(
+  ["categoría", `corridas ok que la cubren (de ${okAttempts.length})`],
+  [...categoryFreq.entries()].sort((a, b) => b[1] - a[1]),
+))
+lines.push("")
 lines.push("## Fuentes")
 lines.push("")
 lines.push(`- Ledger acumulativo: [langsmith-runs.jsonl](./langsmith-runs.jsonl) — ${attempts.length} intentos (${classSummary}).`)

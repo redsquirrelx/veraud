@@ -1,20 +1,19 @@
 # Informe de pruebas del architecture context — Veraud
 
-Generado: 2026-12-14T22:17:50.499Z
+Generado: 2026-12-16T02:07:30.724Z
 
-Agente `architecture_context` (workflow V2) sobre el fixture parceldesk, con modelo real y trazas en LangSmith. Las corridas son acumulativas: cada intento queda en el ledger y la tabla final solo incluye los `ok`.
+Agente `architecture_context` (workflow V2) sobre el fixture parceldesk, con modelo real y trazas en LangSmith. Las corridas son acumulativas: solo se muestran las `ok`, con sus m?tricas por corrida y el agregado al final.
 
 Versión imprimible: [agent-tests-report.pdf](./agent-tests-report.pdf). Todos los enlaces apuntan a archivos de esta carpeta.
 
 ## Índice
 
 - [Agentes bajo prueba](#agentes-bajo-prueba)
-- [Resumen](#resumen)
+- [Evaluación del cumplimiento](#evaluacion-del-cumplimiento)
 - [Configuración del modelo y de la prueba](#configuracion-del-modelo-y-de-la-prueba)
-- [Resultados agregados](#resultados-agregados)
-- [Tabla final (solo ok)](#tabla-final-solo-ok)
-- [Intentos no ok (1)](#intentos-no-ok-1)
+- [Corridas registradas (solo ok con modelo real)](#corridas-registradas-solo-ok-con-modelo-real)
 - [Capturas por prueba](#capturas-por-prueba)
+- [Resultados agregados](#resultados-agregados)
 - [Fuentes](#fuentes)
 
 ## Agentes bajo prueba
@@ -23,9 +22,18 @@ Versión imprimible: [agent-tests-report.pdf](./agent-tests-report.pdf). Todos l
 | --- | --- | --- |
 | `architecture_context` | `run_architecture_context.py --workflow v2` | Explora la documentación versionada de un repositorio y devuelve un `ArchitectureContextResult`: claims con evidencia, cobertura por categoría y categorías pendientes. No audita calidad ni lanza audits. |
 
-## Resumen
+## Evaluación del cumplimiento
 
-**8 ok de 9 intentos** (partial_other: 1).
+Lectura de los criterios de evaluación de agentes contra lo que cubre esta suite con las corridas registradas. Los escenarios multi-repositorio y multi-lenguaje de los investigadores están en [`../validation/`](../validation/README.md).
+
+| criterio | veredicto | dónde se evalúa |
+| --- | --- | --- |
+| Proyectos con agentes de IA | Sí | Agente `architecture_context` (workflow V2) con el modelo real sobre `parceldesk`. |
+| Cumplimiento de objetivos | Parcial | El resultado canónico (`ArchitectureContextResult`) se valida por esquema y se registra la cobertura por categoría; no hay oráculo de claims esperados para medir acierto. |
+| Ejecución de tareas | Sí | Cada intento ejecuta el agente completo y termina `complete` o se clasifica (`partial_other`, …) en el ledger. |
+| Uso de herramientas | Parcial | Se registran rondas de retrieval y documentos consultados (agregados al final); no hay contador de llamadas a herramientas por registro y LangSmith marca `tool_runs=0`. |
+| Consistencia de respuestas | Parcial | Repeticiones de la misma entrada: dispersión de claims y solape Jaccard entre los contextos canónicos de las corridas ok (agregados al final); el contexto no es perfectamente estable. |
+| Comportamiento ante escenarios | Parcial | Un solo fixture (`parceldesk`) y un solo workflow (V2); la variación por repositorio y lenguaje se cubre en `../validation/`. |
 
 ## Configuración del modelo y de la prueba
 
@@ -39,20 +47,7 @@ Versión imprimible: [agent-tests-report.pdf](./agent-tests-report.pdf). Todos l
 | Topes configurados | max_output_tokens_per_call=32000, timeout_seconds=300, max_model_calls_config=96, max_total_tokens_config=300000 | `runner_config` en cada registro |
 | Workflow | V2 (`--workflow v2`) | cada registro |
 
-## Resultados agregados
-
-Totales de las pruebas `ok` a partir de sus registros; los no-ok se cuentan por clase.
-
-| métrica | valor |
-| --- | --- |
-| Intentos acumulados | 9 |
-| Por clase | ok: 8 · partial_other: 1 |
-| Latencia de las ok (s) | p50 164.352 · p95 192.568 · máx 192.568 |
-| Tokens totales de las ok | 960687 |
-| Coste total de las ok ($) | 0.548184 |
-| Claims por prueba ok | 93–127 |
-
-## Tabla final (solo ok)
+## Corridas registradas (solo ok con modelo real)
 
 | run_id | latencia (s) | tokens | coste ($) | claims | rondas | trace | capturas |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -64,14 +59,6 @@ Totales de las pruebas `ok` a partir de sus registros; los no-ok se cuentan por 
 | 20261214T175515-fee7db | 139.993 | 118287 | 0.066362 | 105 | 4 | [trace](https://smith.langchain.com/projects/20ed5464-3fe8-4855-8537-7c536e6e17db/runs/01a275b1-caba-7213-b0fa-91955cf0c131) | [captura](./langsmith-runs/20261214T175515-fee7db-traces.png) |
 | 20261214T175809-644c1b | 164.352 | 118126 | 0.064648 | 100 | 4 | [trace](https://smith.langchain.com/projects/20ed5464-3fe8-4855-8537-7c536e6e17db/runs/01a275b4-71bc-7803-8dd2-1d5ec5e207d5) | [captura](./langsmith-runs/20261214T175809-644c1b-traces.png) |
 | 20261214T180137-db73f0 | 192.568 | 139245 | 0.080209 | 127 | 5 | [trace](https://smith.langchain.com/projects/20ed5464-3fe8-4855-8537-7c536e6e17db/runs/01a275b7-9fcd-7303-8413-32f6f60d228a) | [captura](./langsmith-runs/20261214T180137-db73f0-traces.png) |
-
-## Intentos no ok (1)
-
-Guardados en el ledger, fuera de la tabla final.
-
-| run_id | clase | motivo | latencia (s) | tokens | coste ($) | registro |
-| --- | --- | --- | --- | --- | --- | --- |
-| 20261214T173324-15ccb1 | partial_other | plan_retrieval_failed | 115.78 | 84596 | 0.057072 | [json](./langsmith-runs/20261214T173324-15ccb1.json) |
 
 ## Capturas por prueba
 
@@ -140,6 +127,32 @@ latencia 192.568 s · tokens 139245 · coste $0.080209 · claims 127 · rondas 5
 **lista de traces (Latency/Tokens/Cost)** — [20261214T180137-db73f0-traces.png](./langsmith-runs/20261214T180137-db73f0-traces.png)
 
 ![lista de traces (Latency/Tokens/Cost) — 20261214T180137-db73f0](./langsmith-runs/20261214T180137-db73f0-traces.png)
+
+## Resultados agregados
+
+Agregado de las corridas `ok` con modelo real (al final del informe; el detalle por corrida est? arriba).
+
+| métrica | valor |
+| --- | --- |
+| Latencia de las ok (s) | p50 164.352 · p95 192.568 · máx 192.568 |
+| Tokens totales de las ok | 960687 |
+| Coste total de las ok ($) | 0.548184 |
+| Claims por prueba ok | 93–127 |
+| Dispersión de claims (consistencia) | min 93 · máx 127 · media 107.5 · desvío 10.6 |
+| Solape de claims entre corridas (Jaccard) | media 0.385 · mín 0.216 · máx 0.576 (28 pares) |
+| Rondas de retrieval | min 4 · máx 5 · media 4.3 · desvío 0.5 |
+| Documentos consultados por corrida | 12, 8 |
+
+Cobertura por categoría en las corridas `ok`:
+
+| categoría | corridas ok que la cubren (de 8) |
+| --- | --- |
+| architectural_style | 8 |
+| responsibilities | 8 |
+| relationships | 8 |
+| constraints | 8 |
+| components | 5 |
+| architectural_decisions | 3 |
 
 ## Fuentes
 
