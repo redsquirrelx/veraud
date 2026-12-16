@@ -1,0 +1,763 @@
+{
+  "repository_id": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\appdata\\workspace\\1373928788-Cesar-Sanchez-sof-Polleria",
+  "commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+  "objective": "Verification suite generation for audit 1",
+  "findings": [
+    {
+      "id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "title": "Prohibited Import of @/lib/prisma in Route layer",
+      "description": "The Route layer is prohibited from importing @/lib/prisma, but app/api/journal-entries/route.ts performs this import.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/journal-entries/route.ts"
+      ],
+      "evidence_ids": [
+        "17efc828-5de3-52e7-85ba-228568dafe9a"
+      ],
+      "justification": "The file app/api/journal-entries/route.ts explicitly imports 'prisma' from '@/lib/prisma', which contradicts the documented architectural constraint.",
+      "modularity_impact": "Direct coupling between the API route layer and the persistence layer, bypassing the intended architectural separation.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly importing the Prisma client.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "description": "The file app/api/cash-flow-statement/route.ts imports the prisma client from @/lib/prisma, violating the architectural constraint that prohibits this dependency in the Route layer.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/cash-flow-statement/route.ts",
+        "lib/prisma.ts"
+      ],
+      "evidence_ids": [
+        "727ea5d3-fac4-592d-8d34-822e9ac965eb",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "justification": "The project documentation (specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md) explicitly forbids importing @/lib/prisma in the Route layer. The source code of app/api/cash-flow-statement/route.ts contains 'import { prisma } from \"@/lib/prisma\";', which directly violates this rule.",
+      "modularity_impact": "The direct dependency couples the API route layer to the persistence layer, bypassing the intended architectural separation.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer that abstracts the prisma client.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "title": "Prohibited direct dependency on Prisma in Route layer",
+      "description": "The Route layer (app/api/accounts/route.ts) imports and uses @/lib/prisma, which is explicitly prohibited by project architectural documentation.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/accounts/route.ts",
+        "lib/prisma.ts"
+      ],
+      "evidence_ids": [
+        "89bea767-90fd-5529-afd1-609dc148eacb",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "justification": "The code in app/api/accounts/route.ts performs a direct import of 'prisma' from '@/lib/prisma' and executes database queries, which is explicitly forbidden by the project's architectural specifications.",
+      "modularity_impact": "Direct coupling between the API route layer and the database access layer bypasses intended abstraction boundaries, complicating future architectural refactoring.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer, removing the direct dependency on @/lib/prisma.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "title": "Violation of Route layer import restriction",
+      "description": "The Route layer (app/api/journal-entries/[id]/route.ts) imports @/lib/prisma, which is explicitly prohibited by the project's architectural documentation.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/journal-entries/[id]/route.ts",
+        "lib/prisma.ts"
+      ],
+      "evidence_ids": [
+        "9a3a233a-eb2b-5be4-b4fb-f1b688639070",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "justification": "The documentation (specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md) states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/journal-entries/[id]/route.ts contains 'import { prisma } from \"@/lib/prisma\";'.",
+      "modularity_impact": "Direct coupling between the API route layer and the database client bypasses intended architectural layers, complicating future refactoring or migration efforts.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with a service or domain layer instead of directly accessing the Prisma client.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "description": "The file app/api/accounting-periods/route.ts imports @/lib/prisma, violating the architectural constraint that prohibits the Route layer from accessing the Prisma client directly.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "evidence_ids": [
+        "67317ffb-2b79-52c2-8608-e9726ee8e49b"
+      ],
+      "justification": "The documentation explicitly states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/accounting-periods/route.ts imports this module on line 2.",
+      "modularity_impact": "Direct coupling between the Route layer and the persistence layer (Prisma) bypasses the intended service-oriented architecture, complicating future migrations or testing.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the Route layer to interact with the database exclusively through the defined service layer (e.g., @/lib/services/accounting-period-closing.service) instead of importing @/lib/prisma directly.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "title": "Prohibited Import of @/lib/prisma in Route Layer",
+      "description": "The file 'app/api/journal-entries/accounts/route.ts' imports '@/lib/prisma', violating the architectural constraint that prohibits the Route layer from accessing the Prisma client directly.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/journal-entries/accounts/route.ts"
+      ],
+      "evidence_ids": [
+        "17783266-7bdf-55a9-b2fe-9ac8b22e1348"
+      ],
+      "justification": "The documentation explicitly prohibits importing '@/lib/prisma' in the Route layer. The source code in 'app/api/journal-entries/accounts/route.ts' contains 'import { prisma } from \"@/lib/prisma\";', which is a direct violation.",
+      "modularity_impact": "Direct coupling between the API Route layer and the persistence layer (Prisma), bypassing intended architectural boundaries.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to use an intermediate service or repository layer to access data, removing the direct dependency on '@/lib/prisma'.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "title": "Route layer imports prohibited Prisma client",
+      "description": "The file app/api/leaves/route.ts imports and uses the prisma client, violating the documented restriction.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/leaves/route.ts"
+      ],
+      "evidence_ids": [
+        "716c32a9-6d3f-5a05-be3c-fd0112a64bd5"
+      ],
+      "justification": "The code explicitly imports 'prisma' from '@/lib/prisma' and uses it in the GET handler, which is explicitly forbidden by the project's architectural documentation.",
+      "modularity_impact": "Direct coupling between the API route layer and the database access layer, bypassing the intended abstraction or service layer.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly accessing the Prisma client.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "description": "The file app/api/executive-summary/route.ts imports @/lib/prisma, violating the architectural constraint that prohibits the Route layer from accessing the database client directly.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/executive-summary/route.ts"
+      ],
+      "evidence_ids": [
+        "a52cc37c-95cd-5f2a-9b86-8ceb0c7ebea5"
+      ],
+      "justification": "The documentation explicitly forbids this import in the Route layer, and the source code confirms its presence.",
+      "modularity_impact": "Direct database access from the Route layer bypasses intended abstraction layers, increasing coupling between the API surface and the persistence layer.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer that adheres to the architectural boundaries.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "title": "Unauthorized import of @/lib/prisma in Route layer",
+      "description": "The file app/api/daily-book/route.ts imports the prisma client, violating the architectural restriction against direct database access in the Route layer.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/daily-book/route.ts"
+      ],
+      "evidence_ids": [
+        "f26652d1-803e-5505-9d68-588a7a893c8d"
+      ],
+      "justification": "The code explicitly imports 'prisma' from '@/lib/prisma' in app/api/daily-book/route.ts, which is explicitly prohibited by the project's architectural specifications.",
+      "modularity_impact": "Direct coupling between the API route layer and the database access layer, bypassing intended architectural boundaries.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly importing the prisma client.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "description": "The file app/api/orders/route.ts imports @/lib/prisma, which is explicitly prohibited by the architectural documentation.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/orders/route.ts"
+      ],
+      "evidence_ids": [
+        "641eef16-2225-57b0-a4ea-1c14ff909a91"
+      ],
+      "justification": "The documentation states that the Route layer is prohibited from importing @/lib/prisma. The source code in app/api/orders/route.ts contains 'import { prisma } from \"@/lib/prisma\";'.",
+      "modularity_impact": "Direct coupling between the API route layer and the database client, violating the defined architectural boundary.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with the database through an abstraction layer or service, removing the direct dependency on @/lib/prisma.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "description": "The Route layer (app/api/accounting/dashboard/route.ts) imports @/lib/prisma, violating the architectural constraint that prohibits this dependency.",
+      "criterion_id": "architectural-boundaries",
+      "kind": "violation",
+      "components": [
+        "app/api/accounting/dashboard/route.ts",
+        "lib/prisma.ts"
+      ],
+      "evidence_ids": [
+        "41ed32fc-3cde-50e6-8202-28198761b709",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "justification": "The documentation explicitly states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/accounting/dashboard/route.ts performs this exact import.",
+      "modularity_impact": "Direct coupling between the API route layer and the database access layer, violating the intended separation of concerns.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Refactor the API route to interact with a service or domain layer that encapsulates database access, rather than importing the Prisma client directly.",
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "evidence": [],
+      "validation_status": "unreviewed",
+      "subcharacteristic": "modularity"
+    },
+    {
+      "id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+      "title": "Uncontrollable Date Logic",
+      "description": "The component uses a hard-coded 'new Date()' call in 'todayIsoUtc' to determine the default reporting date, with no parameter to override the clock.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "evidence_ids": [
+        "14d14e8a-4722-5cd8-860b-65108c3be01e"
+      ],
+      "justification": "The 'todayIsoUtc' function is called when the 'hasta' query parameter is missing. Because it instantiates 'new Date()' internally, tests cannot simulate different 'today' dates to verify the balance sheet logic for past or future periods.",
+      "modularity_impact": "Tests are coupled to the wall-clock time of the machine running the test suite.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor 'todayIsoUtc' to accept an optional 'date' parameter or inject a clock provider.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "title": "Uncontrollable ambient clock and timer",
+      "description": "The component uses 'new Date()' and 'setTimeout' internally without any injection seams, making time-dependent logic and asynchronous loading non-deterministic for tests.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "evidence_ids": [
+        "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+        "74f6d5ad-989c-5e6d-88e7-205f98a9a74b"
+      ],
+      "justification": "The component directly instantiates 'new Date()' in its state initializers and uses a hard-coded 'setTimeout' in 'useEffect'. There is no constructor or prop-based injection for a clock or a scheduler, preventing tests from controlling the 'from'/'to' date range or the timing of the 'load' execution.",
+      "modularity_impact": "Tests cannot simulate different report periods or verify the loading state transitions without relying on the actual system clock and real-time execution.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor the component to accept a 'clock' provider or 'initialDate' props, and replace 'setTimeout' with a testable scheduling mechanism or a direct call if the delay is unnecessary.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+      "title": "Hard-coded Database Dependency",
+      "description": "The component directly imports and uses the 'prisma' client instance, preventing the injection of a test database or mock.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "evidence_ids": [
+        "03afde6e-30b1-591d-a639-46233ed357a2"
+      ],
+      "justification": "The 'GET' function performs database queries using the imported 'prisma' object. Since this object is a singleton/module-level instance, it cannot be swapped for a test-specific database or mock during unit testing.",
+      "modularity_impact": "Tests require a live database connection, making them slow, stateful, and difficult to isolate.",
+      "severity": "high",
+      "confidence": 1.0,
+      "recommendation": "Inject the database client into the route handler or use a repository pattern to abstract the data access layer.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "title": "Direct dependency on API-coupled logic",
+      "description": "The component lacks an injectable service layer for product operations, forcing tests to interact with the live API or complex internal state.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/sales/kitchen/products/page.tsx"
+      ],
+      "evidence_ids": [
+        "dd4f7498-0041-5334-a57b-8e0f8dab8210"
+      ],
+      "justification": "The component performs product save operations (handleSaveProduct) without an injected service port. This couples the UI component to the concrete implementation of the product service, making it impossible to mock the network boundary at the component level.",
+      "modularity_impact": "Tests cannot isolate the UI rendering from the backend service, requiring full integration tests or complex global mocking.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "recommendation": "Refactor the component to accept a product service instance via props or a context provider, allowing for the injection of a mock service during testing.",
+      "document_claim_ids": [
+        "claim-107"
+      ],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "title": "Uncontrollable ambient clock usage",
+      "description": "The component uses the global `Date` object to generate stream timestamps, preventing deterministic time-based testing.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/api/realtime/route.ts"
+      ],
+      "evidence_ids": [
+        "4d582b4a-6516-52cb-873b-b54913c18f23"
+      ],
+      "justification": "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps.",
+      "modularity_impact": "Verification of time-sensitive stream data is impossible, as the output depends on the non-deterministic wall clock.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Inject a clock provider or pass the current time as an argument to the stream generation logic.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+      "title": "Uncontrolled system clock dependency",
+      "description": "The component uses 'new Date().getFullYear()' to determine the default year, which cannot be overridden by tests.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "evidence_ids": [
+        "39b48386-9d7e-56ea-948c-4a9e0a6b8e91"
+      ],
+      "justification": "The code reads the ambient system clock directly. Because there is no injected clock or time-provider parameter, tests cannot simulate different years to verify the logic for period boundaries, making the behavior non-deterministic relative to the test environment.",
+      "modularity_impact": "Tests must rely on system-level clock manipulation (e.g., using fake timers or monkeypatching the global Date object) rather than standard dependency injection, which is fragile and non-idiomatic.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Inject a clock service or accept an optional 'year' parameter that defaults to the current year only if not provided, or better, pass the current date as a dependency.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+      "title": "Uncontrolled global fetch dependency",
+      "description": "The component relies on a hard-coded, module-level 'send' function that uses the global 'fetch' API, preventing per-instance injection of a mock transport.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/hr/schedules/ScheduleDialogs.tsx"
+      ],
+      "evidence_ids": [
+        "cce3d21a-3f85-589d-a1ce-36a5bdd22c16",
+        "1d436dc2-ed1e-5a75-89d2-3814f419d271"
+      ],
+      "justification": "The 'send' function is defined locally and calls 'fetch' directly. There is no mechanism to inject a custom fetcher or transport, meaning tests cannot isolate the dialog logic from the network layer without global side effects.",
+      "modularity_impact": "Tests are forced to rely on global environment manipulation (e.g., jest.spyOn(global, 'fetch')) rather than clean dependency injection, making tests brittle and harder to parallelize.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor the dialog components to accept an optional 'fetcher' or 'apiClient' dependency via props, defaulting to the global fetch if not provided.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+      "title": "Uncontrollable Time Dependency",
+      "description": "The component uses 'new Date()' to initialize the fiscal month and year, preventing tests from simulating different time periods.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "evidence_ids": [
+        "e3d31ac6-4149-5104-8cb0-d435a4ec40c4"
+      ],
+      "justification": "The component reads the ambient system clock via 'new Date()' during initialization. There is no parameter or context provider to inject a specific date, making it impossible to test behavior for different fiscal periods deterministically.",
+      "modularity_impact": "Tests are coupled to the execution time, leading to brittle test suites that fail when run at different times of the month or year.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Inject a clock provider or accept the current date as a prop.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+      "title": "Hardcoded Environment and Filesystem Dependencies",
+      "description": "The component directly accesses environment variables for configuration and writes results to the filesystem, with no injection points for these dependencies.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "ai-service/scripts/extract_erp_modules.py"
+      ],
+      "evidence_ids": [
+        "2b03c7c0-dc77-59f3-8c67-3352727eeff8"
+      ],
+      "justification": "The 'main' function reads 'READONLY_DSN_VAR' from 'os.environ' and writes to the path provided in 'sys.argv[1]' using 'Path(out).write_text()'. Because these are hardcoded interactions with the host environment, a test cannot redirect the output to a memory buffer or provide a mock database connection without modifying the global environment or the filesystem.",
+      "modularity_impact": "The script cannot be tested in a CI/CD pipeline or isolated unit test environment without requiring a live database and filesystem access.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor 'main' to accept a database connection object and an output stream/buffer as arguments instead of constructing them internally.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "b645d244-846f-5525-978c-74420ad55905",
+      "title": "Hard-coded dependency on system clock",
+      "description": "The function 'getPresetRange' constructs 'new Date()' internally, preventing the injection of a test-controlled date or clock.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+      ],
+      "evidence_ids": [
+        "77f715a5-339d-5ad8-95d3-ab9218f99888"
+      ],
+      "justification": "The function relies on the ambient system clock by calling 'new Date()' at the start of its execution. Because it does not accept a date parameter or a clock interface, it is impossible to exercise the logic for historical dates in a deterministic way.",
+      "modularity_impact": "Tests for dashboard reports are forced to rely on global state manipulation or are restricted to testing only the current date.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor 'getPresetRange' to accept an optional 'now' parameter (a Date object or timestamp) that defaults to 'new Date()' if not provided.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+      "title": "Hard-coded threading primitives in ModelState",
+      "description": "The ModelState component constructs its own threading.Lock and threading.Thread instances, preventing test-time control over concurrency.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "ai-service/inference_server/app.py"
+      ],
+      "evidence_ids": [
+        "6953746b-80f9-5e70-9bf4-d96ccdf628dc"
+      ],
+      "justification": "The component lacks injection points for its concurrency primitives. The constructor creates a threading.Lock, and the lifespan manager creates a threading.Thread, both of which are private to the instance and not configurable by the test suite.",
+      "modularity_impact": "Tests cannot synchronize with or observe the internal state transitions of the model loader, leading to non-deterministic test outcomes or the need for brittle sleep-based synchronization.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor ModelState to accept an optional lock and a thread factory or executor in its constructor, allowing tests to inject mock or synchronous implementations.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+      "title": "Uncontrollable time dependency via hardcoded new Date()",
+      "description": "The function `executeTransformation` uses `new Date()` to set the transformation date, which cannot be controlled or mocked in tests.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "lib/services/purchases/transformation.ts"
+      ],
+      "evidence_ids": [
+        "5b6ffd0a-4a00-5390-a0b4-5631b1ce53d5"
+      ],
+      "justification": "The `executeTransformation` function performs a direct call to `new Date()` inside a database transaction. Because this is a module-level function without any dependency injection or clock provider parameter, the time of the transaction is fixed to the system clock at the moment of execution, preventing deterministic testing of historical records.",
+      "modularity_impact": "Tests cannot verify logic dependent on specific transaction dates or simulate past/future states without relying on real-time execution or complex database state manipulation.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor `executeTransformation` to accept an optional `date` parameter or inject a clock provider that defaults to `new Date()` but allows overrides in test environments.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+      "title": "Uncontrollable heartbeat timer",
+      "description": "The heartbeat interval is managed by a hard-coded `setInterval` call that cannot be intercepted or advanced by tests.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/api/realtime/route.ts"
+      ],
+      "evidence_ids": [
+        "4d582b4a-6516-52cb-873b-b54913c18f23",
+        "45419c3f-17f4-5f09-8255-be251ee17942"
+      ],
+      "justification": "The component initiates a `setInterval` within the request handler. Because this timer is not injected or managed by a test-aware scheduler, tests cannot trigger heartbeats or observe their timing behavior without waiting for real-time intervals.",
+      "modularity_impact": "Tests are forced to rely on real-time waits, leading to slow, non-deterministic, and flaky test suites.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Inject a scheduler or timer factory that allows tests to control the passage of time and the execution of periodic tasks.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+      "title": "Uninjectable HTTP client",
+      "description": "The GeminiHttpClient constructs its own httpx.Client, limiting the ability to mock network responses.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "evidence_ids": [
+        "87f03087-a1da-5562-8d8c-1277d123a237"
+      ],
+      "justification": "While the constructor accepts a transport, the client itself is instantiated inside the constructor. This limits the ability to easily swap the entire client for a mock or a test-specific instance.",
+      "modularity_impact": "Testing network failure scenarios requires complex transport-level mocking rather than simple client substitution.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "recommendation": "Allow the injection of an httpx.Client instance or a factory for the client in the constructor.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+      "title": "Hard-coded filesystem and environment dependencies",
+      "description": "The engine component directly reads from the local filesystem and modifies global environment variables, preventing test-time substitution.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "evidence_ids": [
+        "97a68797-af94-5ccd-93ad-73e8d5cf60f8"
+      ],
+      "justification": "The 'load' method forces 'HF_HUB_OFFLINE' and 'TRANSFORMERS_OFFLINE' to '1' and reads 'adapter_config.json' from a path derived from 'self._settings.adapter_dir'. There is no mechanism to inject a mock filesystem or override these environment settings, locking the component to the local environment.",
+      "modularity_impact": "Tests cannot exercise failure modes related to missing files, network unavailability, or different model configurations without relying on the actual local filesystem state.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "recommendation": "Introduce an abstraction for the filesystem (e.g., a FileSystem port) and allow configuration of environment-dependent settings through the constructor.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+      "title": "Uncontrollable retry delay",
+      "description": "The retry logic uses a hard-coded time.sleep(RETRY_PAUSE_S) which cannot be bypassed or accelerated in tests.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "evidence_ids": [
+        "87f03087-a1da-5562-8d8c-1277d123a237"
+      ],
+      "justification": "The _post_with_retry function calls time.sleep directly. There is no mechanism to inject a sleeper or scheduler, making tests that exercise retry logic slow and non-deterministic.",
+      "modularity_impact": "Tests for retry behavior are forced to wait for real-time delays, increasing test suite execution time.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Inject a sleeper or clock abstraction into the retry logic to allow tests to advance time or skip delays.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+      "title": "Hard-coded Network Dependency",
+      "description": "The 'fetchPeriods' function is defined internally and performs network operations without an injectable transport or gateway.",
+      "criterion_id": "test-controllability",
+      "kind": "design_observation",
+      "components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "evidence_ids": [
+        "c10e5a82-3d0d-5711-ba46-4d16ea807e7d",
+        "6cd24106-f6e7-5a51-bee8-c7eabd6df5d3"
+      ],
+      "justification": "The component encapsulates its data fetching logic internally. Without an injected service or repository, tests cannot mock the network response or simulate failure conditions (e.g., 500 errors, timeouts).",
+      "modularity_impact": "Requires complex network-level mocking (e.g., MSW) rather than simple unit-level dependency substitution.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Extract the fetch logic into a service or repository and inject it as a dependency.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+      "title": "Direct dependency on httpx and time.sleep",
+      "description": "The component directly uses httpx and time.sleep, which are not injected, preventing per-instance substitution.",
+      "criterion_id": "test-isolation",
+      "kind": "design_observation",
+      "components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "evidence_ids": [
+        "355663ac-02d8-5245-8cd3-c7c91d20e6e1"
+      ],
+      "justification": "The function _post_with_retry uses httpx.Client and time.sleep directly. These are hard-coded dependencies that cannot be substituted per-instance.",
+      "modularity_impact": "Tests must rely on network access or monkeypatching to verify retry logic, making tests slow and brittle.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Inject an HTTP client interface and a clock/sleeper interface into the client classes.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "title": "Hard-coded environment and filesystem dependencies",
+      "description": "The TransformersEngine class directly modifies os.environ and performs blocking filesystem I/O in its load() method, with no mechanism for dependency injection or substitution.",
+      "criterion_id": "test-isolation",
+      "kind": "design_observation",
+      "components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "evidence_ids": [
+        "319d1b04-f455-5355-9c2c-9541a86e5ff8"
+      ],
+      "justification": "The load() method hard-codes environment variable assignments (HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE) and uses Path objects to read local configuration files. These actions are performed directly on the global environment and local disk, preventing test isolation.",
+      "modularity_impact": "Tests cannot run in parallel or in isolation because they share the same global environment and filesystem state, leading to potential race conditions and non-deterministic test outcomes.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor TransformersEngine to accept an environment-provider and a filesystem-gateway interface via the constructor, allowing for in-memory or mock implementations during testing.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+      "title": "Direct use of uncontrolled time and timer dependencies",
+      "description": "The component directly invokes setInterval and Date.now() inside the ReadableStream start method, preventing time-based testing and deterministic heartbeat control.",
+      "criterion_id": "test-isolation",
+      "kind": "design_observation",
+      "components": [
+        "app/api/realtime/route.ts"
+      ],
+      "evidence_ids": [
+        "9df4fdec-2089-5d35-9eb3-b8aa08faaa0a"
+      ],
+      "justification": "The component relies on global browser/Node.js APIs (setInterval, Date.now) for its core heartbeat functionality. Because these are invoked directly within the stream's start method without any abstraction or injection, they cannot be mocked or controlled by a test suite.",
+      "modularity_impact": "Tests for the realtime stream are forced to rely on real-time execution, making them slow, flaky, and unable to verify specific heartbeat logic or timestamp behavior deterministically.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Introduce a timer/clock abstraction (e.g., a Clock interface) that can be injected into the route handler or the hub, allowing tests to provide a virtual clock or a mock timer.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    },
+    {
+      "id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+      "title": "Direct dependency on system clock via new Date()",
+      "description": "The component uses 'new Date()' inside module-level helper functions, which are invoked during state initialization. This makes the component's initial state non-deterministic and impossible to control in a test environment.",
+      "criterion_id": "test-isolation",
+      "kind": "design_observation",
+      "components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "evidence_ids": [
+        "e1ec2e9a-59e3-5e61-8aea-a7a9b3a8db63",
+        "30ac30e9-1a49-5c23-a13e-a5f0370e492b"
+      ],
+      "justification": "The functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' are used as initializers for React state hooks. Since they are hard-coded to call 'new Date()', the component cannot be tested with a fixed or mocked date without global monkeypatching of the Date object.",
+      "modularity_impact": "Tests cannot reliably assert the behavior of the component for specific date ranges because the initial state is coupled to the execution time of the test.",
+      "severity": "medium",
+      "confidence": 1.0,
+      "recommendation": "Refactor the component to accept a clock provider or pass the initial dates as props from a parent component that manages the time context.",
+      "document_claim_ids": [],
+      "evidence": [],
+      "validation_status": "inconclusive",
+      "subcharacteristic": "testability"
+    }
+  ],
+  "hypotheses": [],
+  "missing_information": [],
+  "limitations": [],
+  "termination_reason": "audit_export_import"
+}
