@@ -67,5 +67,5 @@ fallo → `failed_other`.
 
 ## Código y fuentes de los resultados
 
-- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner; lo lanza `run-langsmith.cmd`) y `scripts/build-report.mjs` (genera el informe). El agente y el runner del CLI son código de producción en `agent-server/src/server/agents/architecture_context/` y `agent-server/src/server/run_architecture_context.py`.
+- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner; lo lanza `run-langsmith.cmd`) y `scripts/build-report.mjs` (genera el informe). El agente y el runner del CLI son código de producción en `agent-server/src/server/agents/architecture_context/` y `agent-server/src/server/run_architecture_context.py`. `run-langsmith.cmd` también ejecuta `../scripts/clean-artifact-paths.py`, que sanea rutas personales y nombres largos de los artefactos ya generados.
 - **Fuentes de los resultados:** `langsmith-runs.jsonl` (ledger) → `langsmith-runs/<run_id>.json` (métricas y totales de LangSmith), `langsmith-runs/<run_id>-context.json` (salida canónica), `langsmith-runs/<run_id>.log` (consola), `langsmith-runs/langsmith-traces.json` (índice de traces) y `langsmith-runs/*.png` (capturas).

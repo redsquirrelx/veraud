@@ -1,4 +1,4 @@
-[architecture_context] {"event": "index_preparation_started", "directory": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\examples\\testisolation\\parceldesk-01\\repository", "commit": "HEAD"}
+[architecture_context] {"event": "index_preparation_started", "directory": "agent-server\\examples\\testisolation\\parceldesk-01\\repository", "commit": "HEAD"}
 [architecture_context] {"event": "index_preparation_finished", "seconds": 1.118, "documents": 12, "processed": 12, "reused": 0, "commit": "5adf513163a39faadf86eb221f4c574d6044c932"}
 [architecture_context] {"event": "model_setup_started", "elapsed_seconds": 0.0, "node": "setup", "round": 0, "agent_config": "architecture_context"}
 [architecture_context] {"event": "model_setup_finished", "elapsed_seconds": 0.864, "node": "setup", "round": 0, "provider": "google", "model": "gemini-3.1-flash-lite", "max_output_tokens": 32000}
@@ -123,7 +123,7 @@
 [architecture_context] {"event": "model_call_finished", "elapsed_seconds": 114.324, "node": "plan_retrieval", "round": 3, "call": 20, "stage": "planning", "status": "completed", "seconds": 1.7, "attempts": 1, "input_tokens": 3988, "output_tokens": 167, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 4155, "estimated_tokens": 0}
 [architecture_context] {"event": "node_failed", "elapsed_seconds": 114.327, "node": "plan_retrieval", "round": 3, "seconds": 1.658, "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "node_accounted_tokens": 4155, "node_estimated_tokens": 0}
 [architecture_context] {"event": "exception", "cause_depth": 0, "error_type": "ValueError", "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "traceback": []}
-[architecture_context] {"event": "exception", "cause_depth": 1, "error_type": "ValidationError", "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "traceback": [{"file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\server\\run_architecture_context.py", "line": 399, "function": "run_node"}, {"file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\server\\agents\\architecture_context\\v2\\planning.py", "line": 366, "function": "plan_retrieval"}, {"file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\src\\server\\runtimes\\investigation\\structured.py", "line": 31, "function": "parse_structured"}, {"file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\agent-server\\.venv\\Lib\\site-packages\\pydantic\\main.py", "line": 790, "function": "model_validate"}]}
+[architecture_context] {"event": "exception", "cause_depth": 1, "error_type": "ValidationError", "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "traceback": [{"file": "agent-server\\src\\server\\run_architecture_context.py", "line": 399, "function": "run_node"}, {"file": "agent-server\\src\\server\\agents\\architecture_context\\v2\\planning.py", "line": 366, "function": "plan_retrieval"}, {"file": "agent-server\\src\\server\\runtimes\\investigation\\structured.py", "line": 31, "function": "parse_structured"}, {"file": "agent-server\\.venv\\Lib\\site-packages\\pydantic\\main.py", "line": 790, "function": "model_validate"}]}
 [architecture_context] {"event": "route", "elapsed_seconds": 114.328, "node": "plan_retrieval", "round": 3, "destination": "validate_and_finalize", "reason": "plan_retrieval_failed"}
 [architecture_context] {"event": "route", "elapsed_seconds": 114.33, "node": "plan_retrieval", "round": 2, "destination": "__end__", "reason": "plan_retrieval_failed"}
 [architecture_context] {"event": "node_started", "elapsed_seconds": 114.332, "node": "validate_and_finalize", "round": 2, "documents": 12, "retained_sections": 24}
@@ -131,9 +131,9 @@
 [architecture_context] {"event": "execution_finished", "elapsed_seconds": 114.341, "node": "validate_and_finalize", "round": 2, "rounds": 2, "stop_reason": "plan_retrieval_failed"}
 [architecture_context] {"event": "model_cleanup_started", "elapsed_seconds": 114.341, "node": "cleanup", "round": 2}
 [architecture_context] {"event": "model_cleanup_finished", "elapsed_seconds": 114.342, "node": "cleanup", "round": 2}
-Repository: C:\Users\Duck\Desktop\Taller\veraud\agent-server\examples\testisolation\parceldesk-01\repository
+Repository: agent-server\examples\testisolation\parceldesk-01\repository
 Commit: 5adf513163a39faadf86eb221f4c574d6044c932
-Database: C:\Users\Duck\AppData\Local\Temp\architecture-context-zw1wmuc8\index.sqlite
+Database: %TEMP%\architecture-context-zw1wmuc8\index.sqlite
 Index preparation: processed 12; reused 0
 Discovery status: ready
 Documents discovered: 12
@@ -169,7 +169,7 @@ Coverage assessment: completed; model considers 3/7 sufficient; confirmed 0/7
 Section extraction states: 24 completed, 0 partial, 0 failed
 Context execution stopped: plan_retrieval_failed
 Finalization: partial (plan_retrieval_failed); validation errors: 1
-JSON report: C:\Users\Duck\AppData\Local\Temp\architecture-context-zw1wmuc8\report.json
+JSON report: %TEMP%\architecture-context-zw1wmuc8\report.json
 
 Model token usage by phase:
 Phase                        Calls Attempts      Input     Output   Reported  Accounted  Estimated Unknown

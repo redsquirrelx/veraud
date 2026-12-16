@@ -77,5 +77,5 @@ maintainability/
 
 ## Código y fuentes de los resultados
 
-- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner real; lo lanza `run-langsmith.cmd`), `scripts/build-report.mjs` (genera el informe) y `scripts/capture-window.ps1` / `scripts/capture-langsmith-run.mjs` (capturas); `support/` contiene los helpers del runner (checkout y contexto empaquetado).
+- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner real; lo lanza `run-langsmith.cmd`), `scripts/build-report.mjs` (genera el informe) y `scripts/capture-window.ps1` / `scripts/capture-langsmith-run.mjs` (capturas); `support/` contiene los helpers del runner (checkout y contexto empaquetado). `run-langsmith.cmd` también ejecuta `../scripts/clean-artifact-paths.py`, que sanea rutas personales y nombres largos de los artefactos ya generados.
 - **Fuentes de los resultados:** `langsmith-runs.jsonl` (ledger) → `langsmith-runs/<run_id>.json` (resumen del manager, clasificación y totales de LangSmith), `langsmith-runs/*.png` (capturas) y el proyecto `maintainability-agent-tests` en LangSmith (enlace `trace` de cada registro). El fixture y su contexto salen de `fixtures/`.

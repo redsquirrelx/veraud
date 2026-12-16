@@ -1,6 +1,6 @@
 # Informe de pruebas de Maintainability V2 — Veraud
 
-Generado: 2026-12-16T02:13:06.747Z
+Generado: 2026-12-16T05:05:54.154Z
 
 Jerarquía Maintainability V2 ejecutada con el modelo real y trazada en LangSmith. Las corridas son acumulativas: solo se muestran las `ok`, con sus métricas por corrida y el agregado al final.
 

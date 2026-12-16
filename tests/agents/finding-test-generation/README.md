@@ -69,5 +69,5 @@ Detalle en [agent-tests-report.md](agent-tests-report.md) y [.pdf](agent-tests-r
 
 ## Código y fuentes de los resultados
 
-- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner; lo lanza `run-langsmith.cmd`) y `scripts/build-report.mjs` (genera el informe). El agente y su CLI son código de producción en `agent-server/src/server/agents/finding_test_generation/`.
+- **Código que genera estas pruebas:** `scripts/run-langsmith-metrics.py` (runner; lo lanza `run-langsmith.cmd`) y `scripts/build-report.mjs` (genera el informe). El agente y su CLI son código de producción en `agent-server/src/server/agents/finding_test_generation/`. `run-langsmith.cmd` también ejecuta `../scripts/clean-artifact-paths.py`, que sanea rutas personales y nombres largos de los artefactos ya generados.
 - **Fuentes de los resultados:** `langsmith-runs.jsonl` (ledger) → `langsmith-runs/<run_id>.json` (registro), `langsmith-runs/*.png` (capturas de LangSmith) y, por intento, `artifacts/ftg/result-batch-*.json` (salida JSON del CLI), `artifacts/ftg/attempt-*.log` (stderr) y `artifacts/ftg/logs/*generation-log.jsonl`; las suites generadas están en `artifacts/ftg/finding-test-*/`.

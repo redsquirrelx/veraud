@@ -1,11 +1,11 @@
-# Verification report — C:\Users\Duck\Desktop\Taller\veraud\appdata\workspace\1373928788-Cesar-Sanchez-sof-Polleria
+# Verification report — Cesar-Sanchez-sof/Polleria
 
 | | |
 |---|---|
-| **Investigación** | `C:\Users\Duck\Desktop\Taller\veraud\appdata\workspace\1373928788-Cesar-Sanchez-sof-Polleria` |
+| **Investigación** | `Cesar-Sanchez-sof/Polleria` |
 | **Commit fuente** | `b516646312b44b24c42b608fa9d379922b34ee08` |
 | **Generada** | 2026-12-14T19:45:19+00:00 |
-| **Suite** | `probe-c--users-duck-desktop-taller-veraud-appd-06d6db49` — generador `testability-probe-0.1` |
+| **Suite** | `probe-cesar-sanchez-sof-polleria-06d6db49` — generador `testability-probe-0.1` |
 | **Hallazgos recibidos** | 32 |
 | **Verificaciones generadas** | 32 |
 
@@ -69,7 +69,7 @@
 | Escenarios | Parse the AST of the route file to detect imports originating from '@/lib/prisma'. |
 | Falla si | The check fails because the import statement 'import { prisma } from "@/lib/prisma";' is present in the source code of the route file. |
 | Pasa si | The check passes because the direct import from '@/lib/prisma' has been removed, and the route relies on injected service calls instead. |
-| Prueba | `tests/test_048c42df_1e95_5fe2_a765_5448b9ff03e8_1.test.tsx::test_route_does_not_import_prisma` |
+| Prueba | `tests/test_1-048c42df.test.tsx::test_route_does_not_import_prisma` |
 
 ### Resultado observado en la validación inicial
 
@@ -104,7 +104,7 @@
 | Escenarios | Check that no import statement in app/api/cash-flow-statement/route.ts uses the '@/lib/prisma' module specifier. |
 | Falla si | The test fails because it finds 'import { prisma } from "@/lib/prisma"' in the route file, confirming the direct dependency. |
 | Pasa si | The test passes because the import statement is removed or refactored to use an abstraction layer, verifying the architectural constraint is met. |
-| Prueba | `tests/test_05d00f01_702a_5471_810f_bfec0a5684e0_2.test.tsx::test_route_does_not_import_prisma_2` |
+| Prueba | `tests/test_2-05d00f01.test.tsx::test_route_does_not_import_prisma_2` |
 
 ### Resultado observado en la validación inicial
 
@@ -140,7 +140,7 @@
 | Escenarios | Read app/api/accounts/route.ts and inspect imports for prisma dependency. |
 | Falla si | The test fails because the AST contains an import declaration matching '@/lib/prisma', indicating a violation of the architectural boundary. |
 | Pasa si | The test passes because the import statement is absent or replaced by an interface/service layer call that does not refer to the prisma client directly. |
-| Prueba | `tests/test_0e9cdece_c5df_5909_a428_9967c3649cbf_3.test.tsx::test_route_layer_does_not_import_prisma` |
+| Prueba | `tests/test_3-0e9cdece.test.tsx::test_route_layer_does_not_import_prisma` |
 
 ### Resultado observado en la validación inicial
 
@@ -175,7 +175,7 @@
 | Escenarios | Analyze the source file for import statements. |
 | Falla si | The assertion fails because an import statement for '@/lib/prisma' is detected in the source code, confirming the forbidden direct coupling. |
 | Pasa si | The assertion passes because the direct import is removed, reflecting that the route now interacts with an abstraction or service layer instead. |
-| Prueba | `tests/test_30ec4048_ca91_5480_b743_19f3b0e1be59_4.test.tsx::test_no_prisma_import_in_route` |
+| Prueba | `tests/test_4-30ec4048.test.tsx::test_no_prisma_import_in_route` |
 
 ### Resultado observado en la validación inicial
 
@@ -210,7 +210,7 @@
 | Escenarios | Read the source file content and perform AST traversal for ImportDeclaration nodes. |
 | Falla si | The check fails because an import path matching '@/lib/prisma' is detected within the AST of app/api/accounting-periods/route.ts. |
 | Pasa si | The check passes because the import declaration for '@/lib/prisma' has been removed, and the file exclusively uses authorized service layer modules. |
-| Prueba | `tests/test_36ef754a_bcfc_566b_ad5c_396ab709fd2e_5.test.tsx::test_route_does_not_import_prisma_3` |
+| Prueba | `tests/test_5-36ef754a.test.tsx::test_route_does_not_import_prisma_3` |
 
 ### Resultado observado en la validación inicial
 
@@ -245,7 +245,7 @@
 | Escenarios | Check route file for forbidden import string |
 | Falla si | The test fails because the file contains 'import { prisma } from "@/lib/prisma"', confirming the direct dependency persists. |
 | Pasa si | The test passes because the import line is removed or refactored to consume a permitted interface, signaling the constraint is satisfied. |
-| Prueba | `tests/test_68410e01_ab41_5454_a4b6_b8c51fd8067f_6.test.tsx::test_route_layer_no_prisma_import` |
+| Prueba | `tests/test_6-68410e01.test.tsx::test_route_layer_no_prisma_import` |
 
 ### Resultado observado en la validación inicial
 
@@ -280,7 +280,7 @@
 | Escenarios | Check that no 'import { prisma } from "@/lib/prisma"' exists in the file. |
 | Falla si | The test fails because the AST contains a node representing an import from '@/lib/prisma', confirming the prohibited direct coupling persists. |
 | Pasa si | The test passes because the import statement is absent, indicating the routing layer no longer directly interacts with the database driver. |
-| Prueba | `tests/test_79153b3d_2b27_5d64_8cbc_3a2b16136b04_7.test.tsx::test_api_route_no_prisma_import` |
+| Prueba | `tests/test_7-79153b3d.test.tsx::test_api_route_no_prisma_import` |
 
 ### Resultado observado en la validación inicial
 
@@ -315,7 +315,7 @@
 | Escenarios | Scan the imports of app/api/executive-summary/route.ts for patterns matching '@/lib/prisma'. |
 | Falla si | The check fails because an import statement matching '@/lib/prisma' is detected in the abstract syntax tree (AST) of the route file. |
 | Pasa si | The check passes when the import statement is removed or replaced with an import from an approved service/repository layer. |
-| Prueba | `tests/test_95f29391_1da6_5d71_a3e1_aaa2bc43bf00_8.test.tsx::test_no_direct_prisma_import_in_route` |
+| Prueba | `tests/test_8-95f29391.test.tsx::test_no_direct_prisma_import_in_route` |
 
 ### Resultado observado en la validación inicial
 
@@ -350,7 +350,7 @@
 | Escenarios | Check imports in the route file via AST analysis |
 | Falla si | The check fails because an explicit import declaration from '@prisma/client' or '@/lib/prisma' is detected in the abstract syntax tree, confirming direct coupling. |
 | Pasa si | The check passes because the source file no longer contains import statements targeting the database layer, indicating a successful decoupling via a service or repository pattern. |
-| Prueba | `tests/test_aa0c0fd3_cf6f_558c_8489_206f250f1b5e_9.test.tsx::test_route_layer_no_prisma_import_2` |
+| Prueba | `tests/test_9-aa0c0fd3.test.tsx::test_route_layer_no_prisma_import_2` |
 
 ### Resultado observado en la validación inicial
 
@@ -385,7 +385,7 @@
 | Escenarios | Scan the AST of the target file to identify import declarations targeting the prohibited module. |
 | Falla si | Assertion fails when the AST walker identifies an 'ImportDeclaration' whose 'source.value' is exactly '@/lib/prisma'. |
 | Pasa si | Assertion passes when no 'ImportDeclaration' in the file matches the prohibited string '@/lib/prisma', ensuring the dependency is removed or abstracted. |
-| Prueba | `tests/test_d2329243_7ead_5b6c_a710_f7afdc9a54a7_10.test.tsx::test_no_direct_prisma_import_in_route_2` |
+| Prueba | `tests/test_10-d2329243.test.tsx::test_no_direct_prisma_import_in_route_2` |
 
 ### Resultado observado en la validación inicial
 
@@ -420,7 +420,7 @@
 | Escenarios | Scanning the AST of app/api/accounting/dashboard/route.ts for any ImportDeclaration that references '@/lib/prisma'. |
 | Falla si | The static analysis identifies an import statement: 'import { prisma } from "@/lib/prisma";' or similar imports from that path, causing the test to fail. |
 | Pasa si | The test passes because the import declaration is removed, indicating the Route layer no longer has a direct coupling to the database access layer. |
-| Prueba | `tests/test_da382520_8739_5a54_95d5_2ace59ade95c_11.test.tsx::test_route_no_direct_prisma_import` |
+| Prueba | `tests/test_11-da382520.test.tsx::test_route_no_direct_prisma_import` |
 
 ### Resultado observado en la validación inicial
 
@@ -455,7 +455,7 @@
 | Escenarios | Static inspection of the function signature in route.ts. |
 | Falla si | The check FAILS because `todayIsoUtc` accepts zero arguments, confirming that the function cannot be injected with a mock date and remains hardcoded to the execution-time wall clock. |
 | Pasa si | The check PASSES because `todayIsoUtc` now accepts an optional parameter (e.g., `date: Date`), allowing callers or test suites to pass a specific date instead of relying on `new Date()`. |
-| Prueba | `tests/test_0b28531c_db24_5a38_bd04_0c9c8f2ad2bf_12.test.tsx::test_today_iso_utc_is_controllable` |
+| Prueba | `tests/test_12-0b28531c.test.tsx::test_today_iso_utc_is_controllable` |
 
 ### Resultado observado en la validación inicial
 
@@ -490,7 +490,7 @@
 | Escenarios | Search for 'new Date()' instantiation in component top-level or state initializers. |
 | Falla si | AST inspection reveals 'new Date()' within the component module, proving the component cannot have its baseline date controlled by tests. |
 | Pasa si | The component relies on an injected clock or props for date initialization, making 'new Date()' absent from the component's internal state logic. |
-| Prueba | `tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_13.test.tsx::test_uncontrolled_date_instantiation` |
+| Prueba | `tests/test_13-1139f919.test.tsx::test_uncontrolled_date_instantiation` |
 
 ### Resultado observado en la validación inicial
 
@@ -512,7 +512,7 @@
 | Escenarios | Search for 'setTimeout' within useEffect hooks. |
 | Falla si | AST inspection identifies 'setTimeout' in the 'useEffect' block, meaning tests cannot bypass or advance the schedule deterministically. |
 | Pasa si | The effect either avoids internal scheduling or uses a mockable scheduling interface/provider, rendering 'setTimeout' absent from the component logic. |
-| Prueba | `tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_14.test.tsx::test_uncontrolled_set_timeout` |
+| Prueba | `tests/test_14-1139f919.test.tsx::test_uncontrolled_set_timeout` |
 
 ### Resultado observado en la validación inicial
 
@@ -547,7 +547,7 @@
 | Escenarios | Scanning the route file for an 'import { prisma }' statement. |
 | Falla si | The test fails because the AST scan finds an import statement from '@/lib/prisma', confirming the hard-coded dependency exists. |
 | Pasa si | The test passes because the import from '@/lib/prisma' has been removed, indicating that the dependency is no longer coupled to the global singleton. |
-| Prueba | `tests/test_19cb3766_4fa2_5d01_a4d6_5807e52e0412_15.test.tsx::test_no_prisma_singleton_import` |
+| Prueba | `tests/test_15-19cb3766.test.tsx::test_no_prisma_singleton_import` |
 
 ### Resultado observado en la validación inicial
 
@@ -582,7 +582,7 @@
 | Escenarios | Analyze the source code of ProductsCatalogPage to verify that 'handleSaveProduct', 'loadData', and 'handleToggleProductStatus' utilize global 'fetch' rather than an interface-based service. |
 | Falla si | The static analysis finds 'fetch' calls directly within the component's event handlers, confirming the absence of an abstraction layer and the persistence of the dependency on the global network boundary. |
 | Pasa si | The component signature or context consumption logic has changed to allow an optional service prop; the direct 'fetch' references are removed in favor of calling methods on an injected interface, allowing the check to pass. |
-| Prueba | `tests/test_244fd479_3b73_5f07_861e_d4640c59b771_16.test.tsx::test_component_lacks_service_injection` |
+| Prueba | `tests/test_16-244fd479.test.tsx::test_component_lacks_service_injection` |
 
 ### Resultado observado en la validación inicial
 
@@ -618,7 +618,7 @@
 | Escenarios | Static analysis of the GET function body looking for 'new Date()' calls in the start method |
 | Falla si | The test fails because the AST contains a 'NewExpression' targeting 'Date' inside the 'start' method of the ReadableStream configuration, confirming ambient clock dependency. |
 | Pasa si | The test passes because the code has been refactored to accept a time provider (e.g., an injected function or parameter) instead of calling the global 'Date' constructor directly. |
-| Prueba | `tests/test_4d2ee017_72a5_57b8_b46c_8127cf3c5f3f_17.test.tsx::test_no_ambient_date_in_sse_start` |
+| Prueba | `tests/test_17-4d2ee017.test.tsx::test_no_ambient_date_in_sse_start` |
 
 ### Resultado observado en la validación inicial
 
@@ -640,7 +640,7 @@
 | Escenarios | Static analysis of the heartbeat interval function body searching for 'Date.now()' |
 | Falla si | The test fails because the AST finds a 'CallExpression' for 'Date.now()' within the 'setInterval' callback, indicating hardcoded dependency on system time. |
 | Pasa si | The test passes because the heartbeat logic now uses a provided clock or a fixed/injected timestamp function that allows for deterministic verification. |
-| Prueba | `tests/test_4d2ee017_72a5_57b8_b46c_8127cf3c5f3f_18.test.tsx::test_no_ambient_date_now_in_heartbeat` |
+| Prueba | `tests/test_18-4d2ee017.test.tsx::test_no_ambient_date_now_in_heartbeat` |
 
 ### Resultado observado en la validación inicial
 
@@ -692,7 +692,7 @@
 | Escenarios | Analyze the module source for the existence of the 'send' function and its direct invocation of 'fetch'. |
 | Falla si | The assertion fails because 'send' is defined as a standalone function in the module scope and uses 'fetch' internally, making it impossible to pass a mock without spying on the global 'fetch' object. |
 | Pasa si | The assertion passes if the 'send' function is removed from the top-level scope and the components are updated to accept an injected API client or fetcher via props, which can then be mocked in isolation. |
-| Prueba | `tests/test_5fcf45ff_cd4b_54e8_be35_c4a44f732fb5_20.test.tsx::test_schedule_dialogs_has_no_global_send_function` |
+| Prueba | `tests/test_20-5fcf45ff.test.tsx::test_schedule_dialogs_has_no_global_send_function` |
 
 ### Resultado observado en la validación inicial
 
@@ -727,7 +727,7 @@
 | Escenarios | Component initialization logic during render |
 | Falla si | AST analysis reveals an unparameterized 'new Date()' constructor call within the component function, confirming the temporal dependency is hardcoded. |
 | Pasa si | The component consumes a clock provider or a 'date' prop, and 'new Date()' is absent from the render body, allowing the component to be tested with deterministic time. |
-| Prueba | `tests/test_7dc9e7c2_cd7b_53aa_92ab_37ef8b83296b_21.test.tsx::test_accounting_periods_no_direct_date_instantiation` |
+| Prueba | `tests/test_21-7dc9e7c2.test.tsx::test_accounting_periods_no_direct_date_instantiation` |
 
 ### Resultado observado en la validación inicial
 
@@ -762,7 +762,7 @@
 | Escenarios | Analyze the abstract syntax tree of 'extract_erp_modules.py' to detect 'os.environ' access or 'Path' instantiation within the 'main' function or equivalent script entry point. |
 | Falla si | The assertion FAILS if the AST search detects 'os.environ.get' calls or 'Path(...).write_text()' inside the 'main' function, confirming the hardcoded dependency on global environment state. |
 | Pasa si | The assertion PASSES if the 'main' function signatures are refactored to accept an environment-dictionary-like object and a file-like output object, removing the direct calls to host global state. |
-| Prueba | `tests/test_adc77723_ccde_5cbd_984e_30f8a0b2aaf7_22.py::test_script_dependencies_decoupled` |
+| Prueba | `tests/test_22-adc77723.py::test_script_dependencies_decoupled` |
 
 ### Resultado observado en la validación inicial
 
@@ -797,7 +797,7 @@
 | Escenarios | Analyze the function signature of 'getPresetRange' for a parameter of type Date or number. |
 | Falla si | The check fails because the function signature only accepts the 'preset' argument, and the AST scan reveals an internal instantiation of 'new Date()'. |
 | Pasa si | The check passes because the function signature now accepts an optional 'now' parameter (Date\|number), and the internal logic uses this parameter if provided instead of relying solely on a hardcoded 'new Date()'. |
-| Prueba | `tests/test_b645d244_846f_5525_978c_74420ad55905_23.test.tsx::test_get_preset_range_dependency_injection` |
+| Prueba | `tests/test_23-b645d244.test.tsx::test_get_preset_range_dependency_injection` |
 
 ### Resultado observado en la validación inicial
 
@@ -832,7 +832,7 @@
 | Escenarios | Verify that the class constructor signature contains no arguments for passing external lock or thread-execution strategies. |
 | Falla si | The check fails because the constructor `__init__` contains only a `warmup` parameter and internally instantiates `threading.Lock()`, preventing any external control over concurrency during tests. |
 | Pasa si | The check passes when the constructor `__init__` is updated to accept optional dependencies (e.g., `lock_factory: Callable[[], Any] = threading.Lock`) that allow the test suite to pass in a `MagicMock` or a dummy lock implementation. |
-| Prueba | `tests/test_bb8e0cc9_6982_5416_8247_2513d915b8af_24.py::test_model_state_constructor_injection_seam` |
+| Prueba | `tests/test_24-bb8e0cc9.py::test_model_state_constructor_injection_seam` |
 
 ### Resultado observado en la validación inicial
 
@@ -867,7 +867,7 @@
 | Escenarios | Verify signature of `executeTransformation`; Verify signature of `registerTransformation` |
 | Falla si | The assertion fails because `executeTransformation` takes only `productId`, `quantity`, `notes`, and `employeeId`, forcing the use of the system's `new Date()`. |
 | Pasa si | The assertion passes when the functions are updated to accept an optional `date` parameter (e.g., `date?: Date`) which is used instead of `new Date()` if provided. |
-| Prueba | `tests/test_bdf7c55c_947c_5536_9d43_e047e32a3184_25.test.tsx::test_time_seam_exists` |
+| Prueba | `tests/test_25-bdf7c55c.test.tsx::test_time_seam_exists` |
 
 ### Resultado observado en la validación inicial
 
@@ -902,7 +902,7 @@
 | Escenarios | Scan the module's AST for `setInterval` invocations in the `start` method of the `ReadableStream`. |
 | Falla si | The assertion fails because an AST node representing a `setInterval` call is found within the component, confirming reliance on the global runtime timer. |
 | Pasa si | The assertion passes because the component now consumes an injected scheduler or timer interface, and the hard-coded `setInterval` call has been removed from the source. |
-| Prueba | `tests/test_cea55745_41c9_5f06_8eff_3338bf4eced1_26.test.tsx::test_no_hardcoded_set_interval` |
+| Prueba | `tests/test_26-cea55745.test.tsx::test_no_hardcoded_set_interval` |
 
 ### Resultado observado en la validación inicial
 
@@ -937,7 +937,7 @@
 | Escenarios | Initialize GeminiHttpClient with a custom client mock. |
 | Falla si | The constructor contains a direct call to 'httpx.Client()'. An assertion checking for the absence of 'httpx.Client' calls inside the constructor will fail because the client is locally constructed. |
 | Pasa si | The constructor accepts an optional 'client' argument (or uses a factory) and uses it directly, thus the constructor's AST no longer contains a direct 'httpx.Client()' instantiation, and the assertion passes. |
-| Prueba | `tests/test_def21daa_2f49_5a8b_baf1_942bb6639f67_27.py::test_gemini_client_injection_seam` |
+| Prueba | `tests/test_27-def21daa.py::test_gemini_client_injection_seam` |
 
 ### Resultado observado en la validación inicial
 
@@ -973,7 +973,7 @@
 | Escenarios | Check for os.environ assignments within TransformersEngine |
 | Falla si | The test fails if any statement assigns values to os.environ keys, indicating global environment side-effects are present. |
 | Pasa si | The test passes if environment settings are retrieved from a configuration object injected during initialization rather than being forced via direct assignment. |
-| Prueba | `tests/test_e8a17931_ab81_5fda_9165_af9176f5f40b_29.py::test_engine_avoids_global_environment_mutation` |
+| Prueba | `tests/test_29-e8a17931.py::test_engine_avoids_global_environment_mutation` |
 
 ### Resultado observado en la validación inicial
 
@@ -1025,7 +1025,7 @@
 | Escenarios | Static analysis of the source code for direct 'fetch' invocations within the scope of AccountingPeriodsPage |
 | Falla si | The test fails if the abstract syntax tree contains a 'fetch(' call, indicating that the network dependency is tightly coupled to the component. |
 | Pasa si | The test passes if the 'fetch' call is removed or replaced by a call to an external, potentially mockable, API service interface. |
-| Prueba | `tests/test_f09adba5_be68_55a3_a575_4d711e2d5092_30.test.tsx::test_component_does_not_use_direct_fetch` |
+| Prueba | `tests/test_30-f09adba5.test.tsx::test_component_does_not_use_direct_fetch` |
 
 ### Resultado observado en la validación inicial
 
@@ -1060,7 +1060,7 @@
 | Escenarios | Static inspection of _post_with_retry function body |
 | Falla si | The test fails because the AST contains a call node to time.sleep, indicating the retry logic is coupled to the system clock. |
 | Pasa si | The test passes because the code uses an injected clock or a controlled sleeper, and the call to time.sleep is absent. |
-| Prueba | `tests/test_2dfbfa8c_bbc8_5409_8531_2d196fa01b69_31.py::test_no_direct_time_sleep_usage` |
+| Prueba | `tests/test_31-2dfbfa8c.py::test_no_direct_time_sleep_usage` |
 
 ### Resultado observado en la validación inicial
 
@@ -1095,7 +1095,7 @@
 | Escenarios | Code analysis of the load method in TransformersEngine |
 | Falla si | The assertion fails because Path objects or direct filesystem I/O calls exist within the logic flow of load(). |
 | Pasa si | The assertion passes because the dependency is satisfied via an injected gateway/provider interface instead of direct Path usage. |
-| Prueba | `tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_33.py::test_transformers_engine_no_direct_filesystem_io` |
+| Prueba | `tests/test_33-b06c9b34.py::test_transformers_engine_no_direct_filesystem_io` |
 
 ### Resultado observado en la validación inicial
 
@@ -1130,7 +1130,7 @@
 | Escenarios | Analyze the AST of the GET handler in the route file to ensure no calls to setInterval or Date.now are made directly. |
 | Falla si | The oracle fails because the AST search identifies calls to global.setInterval and Date.now within the ReadableStream start() callback, confirming the component is coupled to the system clock. |
 | Pasa si | The oracle passes because the component has been refactored to consume a timer/clock dependency (e.g., via a context or parameter), rendering direct global timer usage absent. |
-| Prueba | `tests/test_da735c1f_0928_5eff_9b0b_94c7876cc593_34.test.tsx::test_realtime_stream_avoids_global_timers` |
+| Prueba | `tests/test_34-da735c1f.test.tsx::test_realtime_stream_avoids_global_timers` |
 
 ### Resultado observado en la validación inicial
 
@@ -1165,7 +1165,7 @@
 | Escenarios | Check source code for direct 'new Date()' instantiations inside functions exported or defined at the module level in page files. |
 | Falla si | The assertion fails because 'new Date()' is detected as a direct call in 'todayIso', 'startOfYearIso', or 'startOfMonthIso', confirming that the initialization logic is coupled to system time. |
 | Pasa si | The assertion passes because the functions have been refactored to accept a date/time dependency or have been moved, eliminating direct instantiation of the system clock within the module scope. |
-| Prueba | `tests/test_e14e7f51_db12_555f_b142_32b2a4f5a24d_35.test.tsx::test_no_module_level_date_instantiation` |
+| Prueba | `tests/test_35-e14e7f51.test.tsx::test_no_module_level_date_instantiation` |
 
 ### Resultado observado en la validación inicial
 

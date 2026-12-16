@@ -17,7 +17,7 @@
     "limits": [
       "Only checks the existence of the import statement, not whether the imported symbols are used."
     ],
-    "test_path": "tests/test_048c42df_1e95_5fe2_a765_5448b9ff03e8_1.test.tsx",
+    "test_path": "tests/test_1-048c42df.test.tsx",
     "test_name": "test_no_direct_prisma_import_in_route",
     "evidence_refs": [
       "17efc828-5de3-52e7-85ba-228568dafe9a"
@@ -43,7 +43,7 @@
     "limits": [
       "Only checks for this specific import path. Renaming the module or alias would bypass this static check."
     ],
-    "test_path": "tests/test_05d00f01_702a_5471_810f_bfec0a5684e0_2.test.tsx",
+    "test_path": "tests/test_2-05d00f01.test.tsx",
     "test_name": "test_route_layer_does_not_import_prisma",
     "evidence_refs": [
       "727ea5d3-fac4-592d-8d34-822e9ac965eb",
@@ -70,7 +70,7 @@
     "limits": [
       "Only checks for static imports; does not account for dynamic imports if used to circumvent this rule."
     ],
-    "test_path": "tests/test_0e9cdece_c5df_5909_a428_9967c3649cbf_3.test.tsx",
+    "test_path": "tests/test_3-0e9cdece.test.tsx",
     "test_name": "test_api_route_no_direct_prisma_dependency",
     "evidence_refs": [
       "89bea767-90fd-5529-afd1-609dc148eacb",
@@ -98,7 +98,7 @@
       "Only checks for this specific route; does not enforce the restriction globally across all route files.",
       "Does not detect dynamic imports or indirect access through other modules."
     ],
-    "test_path": "tests/test_30ec4048_ca91_5480_b743_19f3b0e1be59_4.test.tsx",
+    "test_path": "tests/test_4-30ec4048.test.tsx",
     "test_name": "test_route_layer_no_prisma_import",
     "evidence_refs": [
       "9a3a233a-eb2b-5be4-b4fb-f1b688639070",
@@ -125,7 +125,7 @@
     "limits": [
       "Does not check transitive imports; only detects the specific direct import declared in the finding."
     ],
-    "test_path": "tests/test_36ef754a_bcfc_566b_ad5c_396ab709fd2e_5.test.tsx",
+    "test_path": "tests/test_5-36ef754a.test.tsx",
     "test_name": "test_route_layer_does_not_import_prisma_2",
     "evidence_refs": [
       "67317ffb-2b79-52c2-8608-e9726ee8e49b"
@@ -152,7 +152,7 @@
       "Does not account for dynamic imports (require or import() expressions) if used to bypass static analysis.",
       "Restricted to the specific file listed in the finding."
     ],
-    "test_path": "tests/test_68410e01_ab41_5454_a4b6_b8c51fd8067f_6.test.tsx",
+    "test_path": "tests/test_6-68410e01.test.tsx",
     "test_name": "test_no_prisma_import_in_route",
     "evidence_refs": [
       "17783266-7bdf-55a9-b2fe-9ac8b22e1348"
@@ -179,7 +179,7 @@
       "Requires access to the file system to parse the source code via AST.",
       "Only verifies the existence of the import statement, not usage of other indirect database access patterns."
     ],
-    "test_path": "tests/test_79153b3d_2b27_5d64_8cbc_3a2b16136b04_7.test.tsx",
+    "test_path": "tests/test_7-79153b3d.test.tsx",
     "test_name": "test_route_no_direct_prisma_import",
     "evidence_refs": [
       "716c32a9-6d3f-5a05-be3c-fd0112a64bd5"
@@ -205,7 +205,7 @@
     "limits": [
       "Only checks for explicit imports in the specific route file; does not analyze transitive dependencies or dynamic requires."
     ],
-    "test_path": "tests/test_95f29391_1da6_5d71_a3e1_aaa2bc43bf00_8.test.tsx",
+    "test_path": "tests/test_8-95f29391.test.tsx",
     "test_name": "test_no_prisma_import_in_route_2",
     "evidence_refs": [
       "a52cc37c-95cd-5f2a-9b86-8ceb0c7ebea5"
@@ -232,7 +232,7 @@
       "This check enforces an import boundary and cannot verify if the replacement logic is correctly implemented (e.g., if a service was added).",
       "It only checks the specified path."
     ],
-    "test_path": "tests/test_aa0c0fd3_cf6f_558c_8489_206f250f1b5e_9.test.tsx",
+    "test_path": "tests/test_9-aa0c0fd3.test.tsx",
     "test_name": "test_route_layer_no_prisma_import_2",
     "evidence_refs": [
       "f26652d1-803e-5505-9d68-588a7a893c8d"
@@ -258,7 +258,7 @@
     "limits": [
       "This check only enforces the specific prohibited import. It cannot verify that a *valid* abstraction layer is used in its place."
     ],
-    "test_path": "tests/test_d2329243_7ead_5b6c_a710_f7afdc9a54a7_10.test.tsx",
+    "test_path": "tests/test_10-d2329243.test.tsx",
     "test_name": "test_no_prisma_import_in_route_3",
     "evidence_refs": [
       "641eef16-2225-57b0-a4ea-1c14ff909a91"
@@ -285,7 +285,7 @@
     "limits": [
       "This check only detects direct imports via the 'import' syntax. It does not detect dynamic imports or indirect access if the Prisma client were exposed through another path."
     ],
-    "test_path": "tests/test_da382520_8739_5a54_95d5_2ace59ade95c_11.test.tsx",
+    "test_path": "tests/test_11-da382520.test.tsx",
     "test_name": "test_route_does_not_import_prisma",
     "evidence_refs": [
       "41ed32fc-3cde-50e6-8202-28198761b709",
@@ -312,7 +312,7 @@
     "limits": [
       "Static analysis only flags the presence of the global constructor; it does not verify the architectural quality of the replacement."
     ],
-    "test_path": "tests/test_0b28531c_db24_5a38_bd04_0c9c8f2ad2bf_12.test.tsx",
+    "test_path": "tests/test_12-0b28531c.test.tsx",
     "test_name": "test_today_iso_utc_injection_seam",
     "evidence_refs": [
       "14d14e8a-4722-5cd8-860b-65108c3be01e"
@@ -338,7 +338,7 @@
     "limits": [
       "Static analysis cannot detect if `Date` is shadowed by an import, though unlikely in this context."
     ],
-    "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_13.test.tsx",
+    "test_path": "tests/test_13-1139f919.test.tsx",
     "test_name": "test_no_direct_date_instantiation",
     "evidence_refs": [
       "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
@@ -365,7 +365,7 @@
     "limits": [
       "Does not verify if a replacement scheduler is actually injectable, only that the hard-coded mechanism is gone."
     ],
-    "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_14.test.tsx",
+    "test_path": "tests/test_14-1139f919.test.tsx",
     "test_name": "test_the_component_uses_settimeout_inside_useeffect_w_14",
     "evidence_refs": [
       "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
@@ -392,7 +392,7 @@
     "limits": [
       "This check enforces an architectural style but does not verify the effectiveness of the chosen injection mechanism."
     ],
-    "test_path": "tests/test_19cb3766_4fa2_5d01_a4d6_5807e52e0412_15.test.tsx",
+    "test_path": "tests/test_15-19cb3766.test.tsx",
     "test_name": "test_no_direct_prisma_singleton_import",
     "evidence_refs": [
       "03afde6e-30b1-591d-a639-46233ed357a2"
@@ -418,7 +418,7 @@
     "limits": [
       "Cannot verify the runtime implementation of the injected service, only its presence as a dependency injection mechanism in the component signature."
     ],
-    "test_path": "tests/test_244fd479_3b73_5f07_861e_d4640c59b771_16.test.tsx",
+    "test_path": "tests/test_16-244fd479.test.tsx",
     "test_name": "test_component_lacks_direct_fetch_usage",
     "evidence_refs": [
       "dd4f7498-0041-5334-a57b-8e0f8dab8210"
@@ -444,7 +444,7 @@
     "limits": [
       "Static analysis may trigger false positives if Date is used for non-temporal purposes; however, in this context, all Date usage is suspect."
     ],
-    "test_path": "tests/test_4d2ee017_72a5_57b8_b46c_8127cf3c5f3f_17.test.tsx",
+    "test_path": "tests/test_17-4d2ee017.test.tsx",
     "test_name": "test_no_ambient_date_in_realtime_stream",
     "evidence_refs": [
       "4d582b4a-6516-52cb-873b-b54913c18f23"
@@ -470,7 +470,7 @@
     "limits": [
       "This is a static check; it does not prove the absence of global-scope date usage in other modules."
     ],
-    "test_path": "tests/test_5e52c6b6_7372_53af_9d60_faec9406833b_18.test.tsx",
+    "test_path": "tests/test_18-5e52c6b6.test.tsx",
     "test_name": "test_uncontrolled_date_instantiation",
     "evidence_refs": [
       "39b48386-9d7e-56ea-948c-4a9e0a6b8e91"
@@ -497,7 +497,7 @@
       "Static analysis cannot verify the behavior at runtime, only the architectural presence of the dependency.",
       "Detection depends on the absence of prop-based injection patterns."
     ],
-    "test_path": "tests/test_5fcf45ff_cd4b_54e8_be35_c4a44f732fb5_19.test.tsx",
+    "test_path": "tests/test_19-5fcf45ff.test.tsx",
     "test_name": "test_uncontrolled_fetch_dependency_presence",
     "evidence_refs": [
       "cce3d21a-3f85-589d-a1ce-36a5bdd22c16",
@@ -524,7 +524,7 @@
     "limits": [
       "This static analysis cannot detect if a wrapper is used; it only confirms the direct usage of the global constructor."
     ],
-    "test_path": "tests/test_7dc9e7c2_cd7b_53aa_92ab_37ef8b83296b_20.test.tsx",
+    "test_path": "tests/test_20-7dc9e7c2.test.tsx",
     "test_name": "test_no_direct_new_date_usage",
     "evidence_refs": [
       "e3d31ac6-4149-5104-8cb0-d435a4ec40c4"
@@ -551,7 +551,7 @@
       "Static analysis cannot guarantee runtime behavior perfectly, only identify hardcoded usage patterns.",
       "Requires access to the script source code file."
     ],
-    "test_path": "tests/test_adc77723_ccde_5cbd_984e_30f8a0b2aaf7_21.py",
+    "test_path": "tests/test_21-adc77723.py",
     "test_name": "test_script_dependencies_isolated",
     "evidence_refs": [
       "2b03c7c0-dc77-59f3-8c67-3352727eeff8"
@@ -577,7 +577,7 @@
     "limits": [
       "Static analysis checks function signature; it cannot guarantee that the function uses the injected 'now' parameter correctly, only that the injection point exists."
     ],
-    "test_path": "tests/test_b645d244_846f_5525_978c_74420ad55905_22.test.tsx",
+    "test_path": "tests/test_22-b645d244.test.tsx",
     "test_name": "test_get_preset_range_signature_has_injected_time",
     "evidence_refs": [
       "77f715a5-339d-5ad8-95d3-ab9218f99888"
@@ -603,7 +603,7 @@
     "limits": [
       "This check relies on source code analysis and assumes that any injected primitive would be passed as an argument rather than instantiated internally."
     ],
-    "test_path": "tests/test_bb8e0cc9_6982_5416_8247_2513d915b8af_23.py",
+    "test_path": "tests/test_23-bb8e0cc9.py",
     "test_name": "test_model_state_concurrency_injection_seam",
     "evidence_refs": [
       "6953746b-80f9-5e70-9bf4-d96ccdf628dc"
@@ -629,7 +629,7 @@
     "limits": [
       "Static analysis does not guarantee the injected clock behaves correctly at runtime, only that the direct dependency is broken."
     ],
-    "test_path": "tests/test_bdf7c55c_947c_5536_9d43_e047e32a3184_24.test.tsx",
+    "test_path": "tests/test_24-bdf7c55c.test.tsx",
     "test_name": "test_no_hardcoded_date_in_transformation",
     "evidence_refs": [
       "5b6ffd0a-4a00-5390-a0b4-5631b1ce53d5"
@@ -682,7 +682,7 @@
     "limits": [
       "Only checks for hardcoded client instantiation; does not verify if transport injection is sufficient for all mocking needs."
     ],
-    "test_path": "tests/test_def21daa_2f49_5a8b_baf1_942bb6639f67_26.py",
+    "test_path": "tests/test_26-def21daa.py",
     "test_name": "test_gemini_http_client_constructor_is_decoupled",
     "evidence_refs": [
       "87f03087-a1da-5562-8d8c-1277d123a237"
@@ -786,7 +786,7 @@
     "limits": [
       "Static analysis may flag other legit fetch calls; ensure it specifically scopes to the component's internal methods like `fetchPeriods` or `handleCreate`."
     ],
-    "test_path": "tests/test_f09adba5_be68_55a3_a575_4d711e2d5092_30.test.tsx",
+    "test_path": "tests/test_30-f09adba5.test.tsx",
     "test_name": "test_accounting_page_no_direct_fetch",
     "evidence_refs": [
       "c10e5a82-3d0d-5711-ba46-4d16ea807e7d",
@@ -813,7 +813,7 @@
     "limits": [
       "Only checks for existence of call, assumes removal implies abstraction injection."
     ],
-    "test_path": "tests/test_2dfbfa8c_bbc8_5409_8531_2d196fa01b69_31.py",
+    "test_path": "tests/test_31-2dfbfa8c.py",
     "test_name": "test_no_direct_time_sleep_usage",
     "evidence_refs": [
       "355663ac-02d8-5245-8cd3-c7c91d20e6e1"
@@ -865,7 +865,7 @@
     "limits": [
       "Detects only the direct usage of pathlib.Path; does not verify if the injected gateway itself does I/O."
     ],
-    "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_33.py",
+    "test_path": "tests/test_33-b06c9b34.py",
     "test_name": "test_no_direct_filesystem_io",
     "evidence_refs": [
       "319d1b04-f455-5355-9c2c-9541a86e5ff8"
@@ -891,7 +891,7 @@
     "limits": [
       "Detects presence of globals but does not validate the quality of the replacement abstraction."
     ],
-    "test_path": "tests/test_da735c1f_0928_5eff_9b0b_94c7876cc593_34.test.tsx",
+    "test_path": "tests/test_34-da735c1f.test.tsx",
     "test_name": "test_no_global_time_usage",
     "evidence_refs": [
       "9df4fdec-2089-5d35-9eb3-b8aa08faaa0a"
@@ -917,7 +917,7 @@
     "limits": [
       "This check is limited to explicit 'new Date()' usage; it does not track if 'new Date()' is imported/aliased, but covers the reported problematic functions."
     ],
-    "test_path": "tests/test_e14e7f51_db12_555f_b142_32b2a4f5a24d_35.test.tsx",
+    "test_path": "tests/test_35-e14e7f51.test.tsx",
     "test_name": "test_component_has_no_module_level_clock_dependency",
     "evidence_refs": [
       "e1ec2e9a-59e3-5e61-8aea-a7a9b3a8db63",
