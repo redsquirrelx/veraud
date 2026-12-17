@@ -158,8 +158,10 @@ Write-Host "Captura real de Windows Terminal -> tests/units/$Only/"
 foreach ($app in $apps) {
     if ($Only -and $app.Name -ne $Only) { continue }
 
-    $tag = "VERAUD-CAPTURE-$($app.Name)-$stamp"
+    $tagStamp = if ($app.Name -eq "backend") { [guid]::NewGuid().ToString("N").Substring(0, 8) } else { $stamp }
+    $tag = "VERAUD-CAPTURE-$($app.Name)-$tagStamp"
     $directory = Join-Path $SNAP_ROOT $app.Name
+    if ($app.Name -eq "backend") { $directory = Join-Path $directory "artifacts" }
     New-Item -ItemType Directory -Force -Path $directory | Out-Null
     $sentinel = Join-Path $TEMP "wt-sentinel-$($app.Name)-$stamp.txt"
     $batch = Join-Path $TEMP "wt-run-$($app.Name)-$stamp.cmd"
@@ -208,16 +210,19 @@ foreach ($app in $apps) {
     $images = Save-Capture $handle $directory $app.Name
     [WtCaptureNative]::Close($handle)
 
-    $metadata = [pscustomobject]@{
+    $metadata = [ordered]@{
         app = $app.Name
-        tag = $tag
         command = $app.Command
         cwd = $app.Cwd
-        startedAt = $started.ToString("o")
-        capturedAt = (Get-Date).ToString("o")
         exitCode = $exitCode
         captureMethod = "Windows Terminal window -> PrintWindow(PW_RENDERFULLCONTENT), sin enfocar"
         images = $images
+    }
+    if ($app.Name -ne "backend") {
+        # Sin rastro de fecha en los artefactos de backend (la fecha la da el commit).
+        $metadata.tag = $tag
+        $metadata.startedAt = $started.ToString("o")
+        $metadata.capturedAt = (Get-Date).ToString("o")
     }
     $metadata | ConvertTo-Json -Depth 6 | Set-Content -Path (Join-Path $directory "$($app.Name)-metadata.json") -Encoding UTF8
     Write-Host "[$($app.Name)] captura final: $directory\$($app.Name)-screenshot.png (exit=$exitCode)"

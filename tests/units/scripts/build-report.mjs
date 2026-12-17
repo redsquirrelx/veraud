@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Genera el informe de UNA suite a partir de tests/units/<app>/<app>.json:
- *   - tests/units/<app>/unit-tests-report.md
- *   - tests/units/<app>/unit-tests-report.pdf (Chromium de Playwright, sin dependencias nuevas)
+ * Genera el informe de UNA suite a partir de <app>/artifacts/<app>.json:
+ *   - unit-tests-report.md y .pdf en <app>/artifacts/
+ *   - PDF con Chromium de Playwright, sin dependencias nuevas
  * Uso: node tests/units/scripts/build-report.mjs --only=<backend|frontend|agent-server>  (--only es obligatorio)
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
@@ -22,6 +22,7 @@ if (!["backend", "frontend", "agent-server"].includes(ONLY)) {
 }
 const APPS = [ONLY]
 const APP_DIR = path.join(REPORTS, ONLY)
+const ARTIFACTS_DIR = path.join(APP_DIR, "artifacts")
 
 function escapeHtml(value) {
   return String(value)
@@ -70,7 +71,6 @@ function displayFile(rawFile) {
 function appendInventory(lines, reports) {
   lines.push("## Inventario de tests")
   lines.push("")
-  lines.push(`Fecha: ${reports[0]?.generatedAt ?? new Date().toISOString()}`)
   lines.push("")
   lines.push(`Resultados: \`{passed: ${totals.passed}, failed: ${totals.failed}, skipped: ${totals.skipped}, total: ${totals.total}}\``)
   lines.push("")
@@ -85,7 +85,7 @@ function appendInventory(lines, reports) {
   const sourceReport = reports[0]
   if (sourceReport) {
     const rawName = String(sourceReport.raw ?? "").split(/[\\/]/).pop() || "resultado-crudo"
-    const rawPath = path.join(APP_DIR, rawName)
+    const rawPath = path.join(ARTIFACTS_DIR, rawName)
     let rawCount = null
     if (existsSync(rawPath)) {
       const rawText = readFileSync(rawPath, "utf8")
@@ -95,10 +95,9 @@ function appendInventory(lines, reports) {
     }
     lines.push("### Fuentes de los tests")
     lines.push("")
-    lines.push(`- Resultados por test: [${sourceReport.app}.json](./${sourceReport.app}.json) — ${sourceReport.summary.total} tests, generado el ${sourceReport.generatedAt}.`)
+    lines.push(`- Resultados por test: [${sourceReport.app}.json](./${sourceReport.app}.json) — ${sourceReport.summary.total} tests.`)
     lines.push(`- Captura de terminal: [${sourceReport.app}.log](./${sourceReport.app}.log)`)
     lines.push(`- Resultado crudo del runner: [${rawName}](./${rawName})${rawCount !== null ? ` — ${rawCount} casos` : ""}.`)
-    lines.push(`- Captura real de Windows Terminal: [${sourceReport.app}-screenshot.png](./${sourceReport.app}-screenshot.png) · [${sourceReport.app}-metadata.json](./${sourceReport.app}-metadata.json)`)
     lines.push("")
   }
   for (const report of reports) {
@@ -159,7 +158,7 @@ function table(headers, rows) {
 
 const reports = []
 for (const app of APPS) {
-  const file = path.join(APP_DIR, `${app}.json`)
+  const file = path.join(ARTIFACTS_DIR, `${app}.json`)
   if (!existsSync(file)) {
     process.stderr.write(`Falta ${file}. Ejecuta primero run-unit-tests.mjs --only=${app}\n`)
     process.exitCode = 1
@@ -171,8 +170,6 @@ for (const r of reports) r.command = relativizeCommand(r.command)
 
 const lines = []
 lines.push("# Informe de tests unitarios — Veraud")
-lines.push("")
-lines.push(`Generado: ${new Date().toISOString()}`)
 lines.push("")
 lines.push(`Ejecución de la suite unitaria \`${ONLY}\` desde \`tests/units/${ONLY}/\`, con el resultado de cada test.`)
 lines.push("")
@@ -196,22 +193,6 @@ lines.push(table(
     ((r.durationMs ?? 0) / 1000).toFixed(1),
     `[${r.app}.log](./${r.app}.log)`,
     `[${r.app}.json](./${r.app}.json)`,
-  ]),
-))
-lines.push("")
-
-lines.push("### Captura de la corrida")
-lines.push("")
-lines.push("Captura final de la corrida ejecutada dentro de `wt.exe` (PrintWindow, sin enfocar la ventana):")
-lines.push("")
-lines.push(`![Captura de la corrida en Windows Terminal](./${ONLY}-screenshot.png)`)
-lines.push("")
-lines.push(table(
-  ["app", "captura final", "metadatos"],
-  APPS.map((app) => [
-    app,
-    `[${app}-screenshot.png](./${app}-screenshot.png)`,
-    `[${app}-metadata.json](./${app}-metadata.json)`,
   ]),
 ))
 lines.push("")
@@ -277,13 +258,12 @@ appendInventory(lines, reports)
       "",
       `La suite se ejecuta con \`tests/units/${r.app}/run.cmd\`, que puede lanzarse desde cualquier carpeta:`,
       "",
-      `\`${r.app}/run.cmd → runner/bootstrap.ps1 → run-and-report.mjs → run-unit-tests.mjs → ${r.app}.json → build-report.mjs (este informe)\`; en paralelo, \`capture-wt-runs.ps1\` vuelve a correr la suite dentro de Windows Terminal para capturarla.`,
+      `\`${r.app}/run.cmd → runner/bootstrap.ps1 → run-and-report.mjs → run-unit-tests.mjs → ${r.app}.json → build-report.mjs (este informe)\`.`,
       "",
       `1) **Arranque.** \`runner/bootstrap.ps1\` comprueba que Node (\`v26.12.1\`), uv (\`0.13.5\`) y git (\`2.56.0\`) del sistema sean las versiones fijadas; si alguna difiere, usa la copia portable correspondiente en \`tests/black-box/.runtime/tools/\`. A partir de ahí trabaja desde la raíz del repo.`,
-      `2) **Ejecución.** \`run-unit-tests.mjs\` corre el comando \`${shortCommand}\` desde el directorio de la app, con la salida visible en terminal. El resultado queda en tres archivos: \`${r.app}.log\` (salida), \`${rawName}\` (crudo) y \`${r.app}.json\` (un registro por test con estado, duración, error, categoría y descripción catalogada cuando existe). Antes de sobrescribir, la corrida anterior se archiva en \`history/\`.`,
+      `2) **Ejecución.** \`run-unit-tests.mjs\` corre el comando \`${shortCommand}\` desde el directorio de la app, con la salida visible en terminal. El resultado queda en tres archivos: \`${r.app}.log\` (salida), \`${rawName}\` (crudo) y \`${r.app}.json\` (un registro por test con estado, duración, error, categoría y descripción catalogada cuando existe). Antes de sobrescribir, la corrida anterior se archiva en \`artifacts/history/\`.`,
       `3) **Informe.** \`build-report.mjs\` lee \`${r.app}.json\` y genera este documento en Markdown y PDF (Chromium).`,
-      `4) **Captura en Windows Terminal.** \`capture-wt-runs.ps1\` abre una ventana real de \`wt.exe\`, ejecuta allí el mismo comando y, al terminar, captura la ventana con \`PrintWindow\` sin enfocarla ni minimizarla. Guarda \`${r.app}-screenshot.png\` y su \`${r.app}-metadata.json\` (con el código de salida de la captura), y cierra la ventana.`,
-      `5) **Verificación y cierre.** Se comprueban enlaces, conteos contra el crudo y limpieza de artefactos. El código de salida del \`run.cmd\` refleja la orquestación; en esta corrida la suite terminó con código ${r.exitCode}.`,
+      `4) **Verificación y cierre.** Se comprueban enlaces, conteos contra el crudo y limpieza de artefactos. El código de salida del \`run.cmd\` refleja la orquestación; en esta corrida la suite terminó con código ${r.exitCode}.`,
       "",
     ]
     const at = lines.indexOf("## Resultado de la corrida")
@@ -306,7 +286,7 @@ appendInventory(lines, reports)
 }
 
 const markdown = `${lines.join("\n")}\n`
-const mdPath = path.join(APP_DIR, "unit-tests-report.md")
+const mdPath = path.join(ARTIFACTS_DIR, "unit-tests-report.md")
 writeFileSync(mdPath, markdown, "utf8")
 console.log(`Markdown: ${path.relative(ROOT, mdPath).replace(/\\/g, "/")}`)
 
@@ -376,7 +356,7 @@ if (!existsSync(entry)) {
 } else {
   let html = markdownToHtml(markdown)
   html = html.replace(/src="(\.\/[^"]+\.png)"/g, (_match, relative) => {
-    const file = path.join(APP_DIR, relative)
+    const file = path.join(ARTIFACTS_DIR, relative)
     if (!existsSync(file)) return 'src=""'
     return `src="data:image/png;base64,${readFileSync(file).toString("base64")}"`
   })
@@ -384,8 +364,14 @@ if (!existsSync(entry)) {
   const browser = await chromium.launch({ headless: true })
   const page = await browser.newPage()
   await page.setContent(html, { waitUntil: "load" })
-  const pdfPath = path.join(APP_DIR, "unit-tests-report.pdf")
+  const pdfPath = path.join(ARTIFACTS_DIR, "unit-tests-report.pdf")
   await page.pdf({ path: pdfPath, format: "A4", printBackground: true, margin: { top: "12mm", bottom: "12mm", left: "10mm", right: "10mm" } })
+  // Sin rastro de fecha: Chromium incrusta CreationDate/ModDate. Se eliminan
+  // ambas entradas rellenando con espacios la misma longitud para no alterar
+  // los offsets del xref.
+  const latin1 = Buffer.from(readFileSync(pdfPath)).toString("latin1")
+  const normalized = latin1.replace(/\/CreationDate\s*\(D:[^)]*\)|\/ModDate\s*\(D:[^)]*\)/g, (match) => " ".repeat(match.length))
+  if (normalized !== latin1) writeFileSync(pdfPath, Buffer.from(normalized, "latin1"))
   await browser.close()
   console.log(`PDF: ${path.relative(ROOT, pdfPath).replace(/\\/g, "/")}`)
 }

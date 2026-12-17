@@ -59,8 +59,8 @@ try {
 
   Push-Location $RepoRoot
   try {
-    Write-Status "Ejecutando suite (--only obligatorio), informe, verificación y captura real de Windows Terminal..."
-    & $node "tests/units/scripts/run-and-report.mjs" @RunnerArguments "--verify" "--with-captures"
+    Write-Status "Ejecutando suite (--only obligatorio), informe y verificación..."
+    & $node "tests/units/scripts/run-and-report.mjs" @RunnerArguments "--verify"
     if ($LASTEXITCODE -ne 0) { throw "run-and-report.mjs terminó con código $LASTEXITCODE" }
   } finally {
     Pop-Location

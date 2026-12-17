@@ -2,9 +2,8 @@
 /**
  * Ejecuta UNA suite unitaria (--only es obligatorio), regenera su informe
  * en tests/units/<app>/ y expone el resultado final.
- *   tests\units\backend\run.cmd        # entrada de cada app (incluye capturas WT)
+ *   tests\units\backend\run.cmd        # entrada de cada app
  *   node tests/units/scripts/run-and-report.mjs --only=backend --verify
- *   node tests/units/scripts/run-and-report.mjs --only=backend --with-captures
  */
 import { spawnSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
@@ -22,6 +21,8 @@ if (!["backend", "frontend", "agent-server"].includes(ONLY)) {
   process.exit(2)
 }
 const APP_DIR = path.join(UNITS, ONLY)
+// Los artefactos generados viven en <app>/artifacts/ (fuentes y descriptions.json en la raíz).
+const ARTIFACTS_DIR = path.join(APP_DIR, "artifacts")
 
 function run(command, commandArgs) {
   const result = spawnSync(command, commandArgs, { cwd: ROOT, stdio: "inherit" })
@@ -33,12 +34,12 @@ function verify() {
   const check = (label, target) => {
     if (/^(https?:|data:|#|mailto:)/.test(target)) return
     const clean = target.replace(/^\.\//, "").split("#")[0]
-    if (clean && !existsSync(path.resolve(APP_DIR, clean))) problems.push(`${label}: ${target}`)
+    if (clean && !existsSync(path.resolve(ARTIFACTS_DIR, clean))) problems.push(`${label}: ${target}`)
   }
-  const markdown = readFileSync(path.join(APP_DIR, "unit-tests-report.md"), "utf8")
+  const markdown = readFileSync(path.join(ARTIFACTS_DIR, "unit-tests-report.md"), "utf8")
   for (const match of markdown.matchAll(/\]\(([^)]+)\)/g)) check("md", match[1])
   for (const app of [ONLY]) {
-    const report = JSON.parse(readFileSync(path.join(APP_DIR, `${app}.json`), "utf8"))
+    const report = JSON.parse(readFileSync(path.join(ARTIFACTS_DIR, `${app}.json`), "utf8"))
     for (const key of ["log", "raw"]) {
       if (!existsSync(path.resolve(ROOT, report[key]))) problems.push(`${app}.${key}: ${report[key]}`)
     }
@@ -105,14 +106,18 @@ function verify() {
         }
       }
     }
-    if (args.includes("--with-captures")) {
-      for (const suffix of ["-screenshot.png", "-metadata.json"]) {
-        const file = path.join(APP_DIR, `${app}${suffix}`)
-        if (!existsSync(file)) problems.push(`falta captura WT: ${file}`)
-      }
-    }
   }
   if (existsSync(path.join(UNITS, "reports"))) problems.push("artefacto obsoleto: reports/")
+  {
+    // Los generados deben vivir solo en artifacts/: nada plano en la raíz de la app.
+    const flat = [`${ONLY}.json`, `${ONLY}.log`, "run.log",
+      "unit-tests-report.md", "unit-tests-report.pdf", "history",
+      `${ONLY}-screenshot.png`, `${ONLY}-metadata.json`,
+      ONLY === "frontend" ? "frontend-results.json" : `${ONLY}.junit.xml`]
+    for (const name of flat) {
+      if (existsSync(path.join(APP_DIR, name))) problems.push(`artefacto plano fuera de artifacts/: ${name}`)
+    }
+  }
   const obsoleteRoot = [
     "run.cmd", "summary-all.png", "run.log", "unit-tests-report.md", "unit-tests-report.pdf",
     "backend.json", "backend.log", "backend.junit.xml", "backend-screenshot.png", "backend-metadata.json",
@@ -136,10 +141,7 @@ function verify() {
   }
 }
 
-run("node", ["tests/units/scripts/run-unit-tests.mjs", ...args.filter((a) => !a.startsWith("--with") && a !== "--verify")])
+run("node", ["tests/units/scripts/run-unit-tests.mjs", ...args.filter((a) => a !== "--verify")])
 run("node", ["tests/units/scripts/build-report.mjs", `--only=${ONLY}`])
-if (args.includes("--with-captures")) {
-  run("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tests\\units\\scripts\\capture-wt-runs.ps1", "-Only", ONLY])
-}
 if (args.includes("--verify")) verify()
-console.log(`Informe final: ${path.relative(ROOT, path.join(APP_DIR, "unit-tests-report.md")).replace(/\\/g, "/")}`)
+console.log(`Informe final: ${path.relative(ROOT, path.join(ARTIFACTS_DIR, "unit-tests-report.md")).replace(/\\/g, "/")}`)

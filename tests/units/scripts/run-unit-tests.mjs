@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Ejecuta UNA suite unitaria y deja evidencia en tests/units/<app>/:
- *   - salida en terminal (en vivo) y captura limpia en tests/units/<app>/<app>.log
- *   - resultado por test en tests/units/<app>/<app>.json
+ * Ejecuta UNA suite unitaria y deja evidencia en tests/units/<app>/artifacts/:
+ *   - salida en terminal (en vivo) y captura limpia en tests/units/<app>/artifacts/<app>.log
+ *   - resultado por test en tests/units/<app>/artifacts/<app>.json
  *
  * Uso (--only es obligatorio; cada app se ejecuta con su propio run.cmd):
  *   node tests/units/scripts/run-unit-tests.mjs --only=backend
@@ -27,9 +27,12 @@ const ROOT = path.resolve(HERE, "..", "..", "..")
 const UNITS = path.join(ROOT, "tests", "units")
 const MANIFEST_PATH = path.join(UNITS, "categories.json")
 const appDir = (app) => path.join(UNITS, app)
-const appJsonPath = (app) => path.join(appDir(app), `${app}.json`)
-const appLogPath = (app) => path.join(appDir(app), `${app}.log`)
-const appRawPath = (app) => path.join(appDir(app), app === "frontend" ? "frontend-results.json" : `${app}.junit.xml`)
+// Los artefactos generados viven en <app>/artifacts/ y sin fechas (la fecha ya
+// la da el commit). Las fuentes y descriptions.json quedan en la raíz de la app.
+const artifactsDir = (app) => path.join(appDir(app), "artifacts")
+const appJsonPath = (app) => path.join(artifactsDir(app), `${app}.json`)
+const appLogPath = (app) => path.join(artifactsDir(app), `${app}.log`)
+const appRawPath = (app) => path.join(artifactsDir(app), app === "frontend" ? "frontend-results.json" : `${app}.junit.xml`)
 
 const args = process.argv.slice(2)
 const argValue = (name, fallback) => {
@@ -175,9 +178,11 @@ function stripAnsi(text) {
     .replace(/\u001B\][^\u0007]*(?:\u0007|\u001B\\)/g, "")
 }
 
-function runCommand({ command, args: cmdArgs, cwd, logPath, label, extraEnv = {} }) {
+function runCommand({ command, args: cmdArgs, cwd, logPath, label, extraEnv = {}, stripTimestamps = false }) {
   const started = Date.now()
-  const header = `[${new Date().toISOString()}] RUN ${label}\n  cwd: ${cwd}\n  command: ${command} ${cmdArgs.join(" ")}\n\n`
+  const header = stripTimestamps
+    ? `RUN ${label}\n  cwd: ${cwd}\n  command: ${command} ${cmdArgs.join(" ")}\n\n`
+    : `[${new Date().toISOString()}] RUN ${label}\n  cwd: ${cwd}\n  command: ${command} ${cmdArgs.join(" ")}\n\n`
   console.log(`\n=== ${label} ===`)
   console.log(`$ ${command} ${cmdArgs.join(" ")}`)
 
@@ -201,7 +206,9 @@ function runCommand({ command, args: cmdArgs, cwd, logPath, label, extraEnv = {}
     })
     child.on("close", (code) => {
       const durationMs = Date.now() - started
-      const footer = `\n[${new Date().toISOString()}] EXIT ${label} | code=${code} | duration=${durationMs}ms\n`
+      const footer = stripTimestamps
+        ? `\nEXIT ${label} | code=${code} | duration=${durationMs}ms\n`
+        : `\n[${new Date().toISOString()}] EXIT ${label} | code=${code} | duration=${durationMs}ms\n`
       mkdirSync(path.dirname(logPath), { recursive: true })
       writeFileSync(logPath, header + stripAnsi(raw) + footer, "utf8")
       console.log(footer.trim())
@@ -308,29 +315,32 @@ function summarize(tests) {
 
 const apps = ["backend", "frontend", "agent-server"].filter((app) => !ONLY || ONLY === app)
 const runResults = []
+mkdirSync(artifactsDir(ONLY), { recursive: true })
 
 // Guarda un resumen compacto de la corrida anterior antes de sobrescribirla.
 // El historial no duplica JSON, crudos ni capturas: solo summary + logs gz.
 function snapshotPreviousRuns() {
-  // Historial propio de cada app: tests/units/<app>/history/<timestamp>/
+  // Historial propio de cada app: <app>/artifacts/history/<nnn>/ (sin fechas)
   for (const app of apps) {
     const reportPath = appJsonPath(app)
     if (!existsSync(reportPath)) continue
     const report = JSON.parse(readFileSync(reportPath, "utf8"))
     const previous = [{
       app,
-      generatedAt: report.generatedAt,
       summary: report.summary,
       failures: (report.tests ?? []).filter((t) => t.status === "failed").length,
     }]
-    const historyRoot = path.join(appDir(app), "history")
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-")
+    const historyRoot = path.join(artifactsDir(app), "history")
+    const nums = existsSync(historyRoot)
+      ? readdirSync(historyRoot, { withFileTypes: true }).filter((e) => e.isDirectory() && /^\d+$/.test(e.name)).map((e) => Number(e.name))
+      : []
+    const stamp = String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0")
     const snapshot = path.join(historyRoot, stamp)
     mkdirSync(snapshot, { recursive: true })
     writeFileSync(path.join(snapshot, "summary.json"), JSON.stringify(previous, null, 2) + "\n", "utf8")
     const logPath = appLogPath(app)
     if (existsSync(logPath)) {
-      writeFileSync(path.join(snapshot, `${app}.log.gz`), gzipSync(readFileSync(logPath)))
+      writeFileSync(path.join(snapshot, `${app}.log.gz`), gzipSync(readFileSync(logPath), { mtime: 0 }))
     }
     const keep = Math.max(0, Number(argValue("keep", "5")) || 0)
     const dirs = readdirSync(historyRoot, { withFileTypes: true })
@@ -393,10 +403,15 @@ for (const app of apps) {
     const previous = existsSync(previousPath) ? JSON.parse(readFileSync(previousPath, "utf8")) : {}
     execution = { code: previous.exitCode ?? 0, durationMs: previous.durationMs ?? 0, output: "" }
   } else {
-    execution = await runCommand({ command, args: cmdArgs, cwd, logPath, label: app, extraEnv })
+    execution = await runCommand({ command, args: cmdArgs, cwd, logPath, label: app, extraEnv, stripTimestamps: true })
   }
 
   if (existsSync(rawPath)) {
+    // Sin rastro de fecha en artefactos: el reporter JUnit escribe timestamp en
+    // cada <testsuite>; se elimina el atributo (las duraciones quedan).
+    const rawText = readFileSync(rawPath, "utf8")
+    const cleaned = rawText.replace(/\s+timestamp="[^"]*"/g, "")
+    if (cleaned !== rawText) writeFileSync(rawPath, cleaned, "utf8")
     const raw = readFileSync(rawPath, "utf8")
     tests = app === "frontend" ? parseVitest(JSON.parse(raw)) : parseJunit(raw)
   } else {
@@ -426,7 +441,6 @@ for (const app of apps) {
 
   const report = {
     app,
-    generatedAt: new Date().toISOString(),
     command: `${command} ${cmdArgs.map(relativizeArg).join(" ")}`,
     exitCode: execution.code,
     durationMs: execution.durationMs,
@@ -449,8 +463,8 @@ for (const r of runResults) {
       + pad(r.summary.failed, 8) + pad(r.summary.skipped, 8) + r.log,
   )
 }
-const appendLog = path.join(appDir(apps[0]), "run.log")
-const entry = `[${new Date().toISOString()}] apps=${apps.join(",")}\n`
+const appendLog = path.join(artifactsDir(apps[0]), "run.log")
+const entry = `apps=${apps.join(",")}\n`
 writeFileSync(appendLog, (existsSync(appendLog) ? readFileSync(appendLog, "utf8") : "") + entry, "utf8")
 
 if (runResults.some((r) => r.summary.total === 0)) process.exitCode = 1
