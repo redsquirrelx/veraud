@@ -51,7 +51,8 @@ const context = await chromium.launchPersistentContext(PROFILE_DIR, {
 })
 const page = context.pages()[0] ?? (await context.newPage())
 
-const projectUrl = traceUrl.split("/runs/")[0]
+// Acepta las formas /runs/<id> y /r/<id> (la que devuelve Run.url del SDK).
+const projectUrl = traceUrl.replace(/\/(?:runs|r)\/[^/?#]+.*$/, "")
 
 async function waitForTrace(timeoutMs) {
   const deadline = Date.now() + timeoutMs

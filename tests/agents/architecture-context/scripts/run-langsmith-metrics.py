@@ -537,10 +537,8 @@ def main(argv=None):
             record["langsmith"] = aggregate(runs)
             record["langsmith"]["ingested_runs"] = len(runs)
             root = next((run for run in runs if str(run.id) == str(record["trace_id"])), None)
-            if root is not None and getattr(root, "session_id", None):
-                record["trace_url"] = (
-                    f"https://smith.langchain.com/projects/{root.session_id}/runs/{record['trace_id']}"
-                )
+            if root is not None and getattr(root, "url", None):
+                record["trace_url"] = root.url
         except Exception as exc:  # noqa: BLE001
             record["langsmith_error"] = f"{type(exc).__name__}: {exc}"[:1000]
 
