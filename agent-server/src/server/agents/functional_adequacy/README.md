@@ -10,6 +10,13 @@ separate LLM step. Preserve retrieval top-k, deterministic ordering, the explici
 hint, CPU offloading with `asyncio.to_thread`, and the insufficient-evidence fallback. A
 similarity score does not itself establish functional compliance.
 
+`FunctionalAdequacyConfig.verifier="deterministic"` replaces the LLM step with the explicit
+rules in `deterministic_verifier.py` (acceptance terms as whole words outside test files, or
+SBERT similarity thresholds). SBERT runs on CPU with a pinned revision, similarities are
+rounded before ranking and ties break by fragment position, so the same input yields the same
+bytes. The reproducible delivery command lives in `scripts/functional_adequacy/` (see the root
+README).
+
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
 Focused tests: `tests/test_functional_adequacy.py`,

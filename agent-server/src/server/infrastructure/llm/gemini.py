@@ -22,6 +22,9 @@ class GeminiModel(Model):
         chat = self.client.aio.chats.create(model=self.settings.name, config=types.GenerateContentConfig(
             temperature=self.settings.temperature,
             max_output_tokens=self.settings.max_tokens,
+            # Con temperatura 0 se fija también la semilla para reducir la
+            # variación entre llamadas; Gemini no garantiza salidas idénticas.
+            seed=0 if self.settings.temperature == 0 else None,
         ))
         response = await quota_generate(self, message, lambda: chat.send_message(message))
         logger.info("generate done: response_chars=%d", len(response.text or ""))
