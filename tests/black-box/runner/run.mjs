@@ -7,11 +7,10 @@ import { chromium } from "@playwright/test"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const repoRoot = resolve(root, "..", "..")
-const runId = new Date().toISOString().replaceAll(":", "-").replaceAll(".", "-")
 const runtimeRoot = join(root, ".runtime")
 const staging = join(runtimeRoot, "current")
 const appdata = join(runtimeRoot, "appdata")
-const resultsRoot = join(root, "results")
+const resultsRoot = join(root, "artifacts")
 const screenshotResults = join(resultsRoot, "screenshots")
 const logResults = join(resultsRoot, "logs")
 const traceResults = join(resultsRoot, "traces")
@@ -65,10 +64,9 @@ process.on("exit", () => {
 rmSync(staging, { recursive: true, force: true })
 mkdirSync(playwrightArtifacts, { recursive: true })
 mkdirSync(appdata, { recursive: true })
-const startedAt = new Date()
 const runLogPath = join(staging, "execution.log")
 const runLog = createWriteStream(runLogPath, { flags: "a" })
-runLog.write(`Veraud black-box test run\nID: ${runId}\nStarted: ${startedAt.toISOString()}\n\n`)
+runLog.write("Veraud black-box test run\n\n")
 
 let browserVersion = "Unavailable"
 try {
@@ -96,7 +94,7 @@ const command = `pnpm ${args.join(" ")}`
 const environmentPath = join(staging, "environment.json")
 const executionPath = join(staging, "execution.json")
 writeFileSync(environmentPath, `${JSON.stringify(environment, null, 2)}\n`)
-writeFileSync(executionPath, `${JSON.stringify({ runId, command, startedAt: startedAt.toISOString(), selectedFeature: selectedFeature ?? null, retries: 0 }, null, 2)}\n`)
+writeFileSync(executionPath, `${JSON.stringify({ command, selectedFeature: selectedFeature ?? null, retries: 0 }, null, 2)}\n`)
 
 const childEnvironment = {
   ...process.env,
@@ -105,7 +103,6 @@ const childEnvironment = {
   VERAUD_E2E_ARTIFACTS_DIR: playwrightArtifacts,
 }
 runLog.write(`Command: ${command}\n`)
-console.log(`[black-box] Run: ${runId}`)
 console.log(`[black-box] Command: ${command}`)
 console.log(`[black-box] Runtime log: ${runLogPath}`)
 
@@ -116,8 +113,7 @@ const exitCode = await new Promise((resolveExit, reject) => {
   child.once("error", reject)
   child.once("close", (code) => resolveExit(code ?? 1))
 })
-const finishedAt = new Date()
-runLog.write(`\nExit code: ${exitCode}\nFinished: ${finishedAt.toISOString()}\n`)
+runLog.write(`\nExit code: ${exitCode}\n`)
 await new Promise((resolveEnd) => runLog.end(resolveEnd))
 
 if (!existsSync(reportPath)) {
@@ -127,11 +123,19 @@ if (!existsSync(reportPath)) {
   const report = JSON.parse(readFileSync(reportPath, "utf8"))
   const stagedLogs = join(staging, "logs")
   mkdirSync(stagedLogs, { recursive: true })
-  const availableLogs = readdirSync(appdata).filter((name) => name.endsWith(".log"))
-  for (const name of availableLogs) copyFileSync(join(appdata, name), join(stagedLogs, name))
-  copyFileSync(runLogPath, join(stagedLogs, "execution.log"))
+  // Runtime service logs stay in .runtime/appdata: they carry timestamps that
+  // would break artifact determinism. Only the normalized execution log and
+  // the per-condition logs are published.
+  writeFileSync(join(stagedLogs, "execution.log"), normalizeExecutionLog(readFileSync(runLogPath, "utf8")))
 
   const conditions = flattenSpecs(report.suites ?? [])
+  if (conditions.length === 0) {
+    // A failed setup still leaves an empty Playwright report behind; never let
+    // it replace the last published evidence (see README: previous report is kept).
+    console.error("Playwright produced no test results. Existing published results were preserved.")
+    rmSync(staging, { recursive: true, force: true })
+    process.exit(exitCode || 1)
+  }
   const conditionNumbers = new Map()
   const featureRows = new Map()
   const featureArtifacts = new Map()
@@ -162,7 +166,7 @@ if (!existsSync(reportPath)) {
       }
       const status = result.status ?? test.status ?? "unknown"
       const logFilename = `${prefix}.log`
-      const log = [`Test: ${title}`, `Feature: ${feature}`, `Condition: ${conditionNumber}`, `Status: ${status}`, `Duration: ${result.duration ?? 0} ms`, `Started: ${result.startTime ?? "not reported"}`]
+      const log = [`Test: ${title}`, `Feature: ${feature}`, `Condition: ${conditionNumber}`, `Status: ${status}`]
       if (result.error?.message) log.push(`Error: ${result.error.message}`)
       if (result.error?.stack) log.push("", result.error.stack)
       writeFileSync(join(stagedLogs, logFilename), `${log.join("\n")}\n`)
@@ -177,6 +181,7 @@ if (!existsSync(reportPath)) {
   }
 
   stripInlineEvidenceBodies(report)
+  normalizeReport(report)
   writeFileSync(join(staging, "playwright-results.json"), `${JSON.stringify(report, null, 2)}\n`)
   const manifestPath = join(resultsRoot, "execution.json")
   const previousManifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : {}
@@ -185,7 +190,6 @@ if (!existsSync(reportPath)) {
   for (const feature of replaceFeatures) {
     const rows = featureRows.get(feature) ?? []
     featureRuns[feature] = {
-      runId,
       status: summarizeStatuses(rows),
       conditionCount: rows.length,
       artifacts: featureArtifacts.get(feature) ?? { screenshots: [], logs: [], traces: [] },
@@ -212,24 +216,17 @@ if (!existsSync(reportPath)) {
     if (!existsSync(source)) continue
     for (const filename of readdirSync(source)) copyFileSync(join(source, filename), join(destination, filename))
   }
-  for (const filename of availableLogs) {
-    const source = join(stagedLogs, filename)
-    if (existsSync(source)) copyFileSync(source, join(logResults, filename))
-  }
   copyFileSync(join(stagedLogs, "execution.log"), join(logResults, "execution.log"))
 
   const finishedManifest = {
-    runId,
     command,
-    startedAt: startedAt.toISOString(),
-    finishedAt: finishedAt.toISOString(),
     selectedFeature: selectedFeature ?? null,
     retries: 0,
     exitCode,
     environment,
     featureRuns,
   }
-  writeFileSync(join(resultsRoot, "results.md"), executionSummary({ ...finishedManifest, startedAt, finishedAt, featureRows }))
+  writeFileSync(join(resultsRoot, "results.md"), executionSummary({ ...finishedManifest, featureRows }))
   writeFileSync(join(resultsRoot, "execution.json"), `${JSON.stringify(finishedManifest, null, 2)}\n`)
   writeFileSync(join(resultsRoot, "environment.json"), `${JSON.stringify(environment, null, 2)}\n`)
   copyFileSync(join(staging, "playwright-results.json"), join(resultsRoot, "playwright-results.json"))
@@ -287,11 +284,11 @@ function executionSummary(metadata) {
   const statuses = ["passed", "failed", "skipped", "timedOut", "interrupted", "unknown"]
   const count = Object.fromEntries(statuses.map((status) => [status, rows.filter((row) => row.status === status).length]))
   const lines = [
-    `# Execution ${metadata.runId}`, "", `- Started: ${metadata.startedAt.toISOString()}`, `- Finished: ${metadata.finishedAt.toISOString()}`,
+    "# Execution", "",
     `- Command: \`${metadata.command}\``, `- Scope: ${metadata.selectedFeature ?? "full functional suite (live tests excluded)"}`,
     `- Exit code: ${metadata.exitCode}`, `- Environment: ${metadata.environment.os}; Node ${metadata.environment.node}; pnpm ${metadata.environment.pnpm}; Playwright ${metadata.environment.playwright}; ${metadata.environment.browser}.`,
     "", "## Summary", "", `Tests: ${rows.length}; passed: ${count.passed}; failed: ${count.failed}; skipped: ${count.skipped}; timed out: ${count.timedOut}; interrupted: ${count.interrupted}.`,
-    "", "## Test results", "", "| Test | Status | Duration | Evidence |", "|---|---:|---:|---|",
+    "", "## Test results", "", "| Test | Status | Evidence |", "|---|---:|---|",
   ]
   for (const row of rows) {
     const artifacts = [
@@ -299,7 +296,7 @@ function executionSummary(metadata) {
       ...row.evidenceFiles.logs.map((filename) => `[${filename}](logs/${filename})`),
       ...row.evidenceFiles.traces.map((filename) => `[${filename}](traces/${filename})`),
     ]
-    lines.push(`| ${escapeMarkdown(`${row.feature} / ${row.title}`)} | ${row.status} | ${row.duration} ms | ${artifacts.join(" · ") || "—"} |`)
+    lines.push(`| ${escapeMarkdown(`${row.feature} / ${row.title}`)} | ${row.status} | ${artifacts.join(" · ") || "—"} |`)
   }
   lines.push("", "## Result files", "", "- Execution log and per-condition logs: `logs/`.", "- Screenshots: `screenshots/`.", "- Failure traces: `traces/`.", "- Execution manifest: `execution.json`.", "- Environment: `environment.json`.", "- Playwright report: `playwright-results.json`.", "- Runtime databases, workspace, credentials, and temporary browser artifacts are excluded.", "")
   return lines.join("\n")
@@ -325,4 +322,32 @@ function stripInlineEvidenceBodies(report) {
       }
     }
   }
+}
+
+// Artifacts must be reproducible: remove wall-clock data from the raw report.
+function normalizeReport(report) {
+  if (report.stats) {
+    delete report.stats.startTime
+    delete report.stats.duration
+  }
+  for (const spec of flattenSpecs(report.suites ?? [])) {
+    for (const test of spec.tests ?? []) {
+      for (const result of test.results ?? []) {
+        delete result.startTime
+        delete result.duration
+        delete result.workerIndex
+        delete result.parallelIndex
+      }
+    }
+  }
+}
+
+// The Playwright list reporter prints per-test durations and a final summary
+// duration; both change on every run.
+function normalizeExecutionLog(text) {
+  return text
+    .replace(/\x1b\[[0-9;]*m/g, "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+\(\d+(?:\.\d+)?(?:ms|s|m)\)\s*$/, ""))
+    .join("\n")
 }

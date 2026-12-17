@@ -1,30 +1,34 @@
 #!/usr/bin/env python3
-"""Build the black-box test appendix directly as a PDF from existing artifacts.
+"""Build the black-box test appendix directly as PDF or DOCX from existing artifacts.
 
-This script uses only the Python standard library. It reads the flat results
-directory, functional test specifications, and screenshots under results/screenshots.
+This script uses only the Python standard library. It reads the flat artifacts
+directory, functional test specifications, and screenshots under artifacts/screenshots.
 It never runs Playwright, starts a
 service, or writes into the test-artifact directories.
+The output format is selected with --format (default: pdf).
 """
 
 from __future__ import annotations
 
 import argparse
+import binascii
 import json
 import re
 import struct
 import unicodedata
+import zipfile
 import zlib
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape as xml_escape
 
 from content.scenarios import Scenario, SCENARIOS
 
 
 REPORTING_DIR = Path(__file__).resolve().parent
 ROOT = REPORTING_DIR.parents[1]
-DEFAULT_RESULTS = ROOT / "results"
-DEFAULT_OUTPUT = ROOT / "Black_Box_Test_Report.pdf"
+DEFAULT_RESULTS = ROOT / "artifacts"
+DEFAULT_OUTPUT = ROOT / "artifacts" / "Black_Box_Test_Report.pdf"
 PAGE_W, PAGE_H = 612.0, 792.0  # US Letter
 LEFT, RIGHT, TOP, BOTTOM = 50.0, 50.0, 48.0, 46.0
 TEXT_W = PAGE_W - LEFT - RIGHT
@@ -326,6 +330,282 @@ def write_pdf(path: Path, objects: list[bytes | None], root_id: int, title: str)
     path.write_bytes(out)
 
 
+def _docx_hex(rgb: tuple[float, float, float]) -> str:
+    return "".join(f"{round(channel * 255):02X}" for channel in rgb)
+
+
+def _zip_entry(name: str) -> zipfile.ZipInfo:
+    """ZIP entry with fixed metadata so the DOCX bytes do not depend on the clock."""
+    entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+    entry.compress_type = zipfile.ZIP_DEFLATED
+    return entry
+
+
+def _encode_png(width: int, height: int, rgb: bytes) -> bytes:
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        crc = binascii.crc32(kind + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", crc)
+
+    stride = width * 3
+    raw = bytearray()
+    for row in range(height):
+        raw.append(0)
+        raw.extend(rgb[row * stride : (row + 1) * stride])
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+        + chunk(b"IEND", b"")
+    )
+
+
+def _docx_image(path: Path, crop: tuple[int, int, int, int] | None) -> tuple[int, int, bytes]:
+    if not crop:
+        data = path.read_bytes()
+        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError(f"Invalid PNG file: {path}")
+        width, height = struct.unpack(">II", data[16:24])
+        return width, height, data
+    width, height, pixels = png_rgb(path)
+    x, y, crop_w, crop_h = crop
+    if x < 0 or y < 0 or crop_w <= 0 or crop_h <= 0 or x + crop_w > width or y + crop_h > height:
+        raise ValueError(f"Image crop is out of bounds for {path}: {crop} against {width}x{height}")
+    cropped = bytearray(crop_w * crop_h * 3)
+    for row in range(crop_h):
+        src = ((y + row) * width + x) * 3
+        dst = row * crop_w * 3
+        cropped[dst : dst + crop_w * 3] = pixels[src : src + crop_w * 3]
+    return crop_w, crop_h, _encode_png(crop_w, crop_h, bytes(cropped))
+
+
+class DirectDOCX:
+    """Minimal standard-library DOCX writer mirroring the DirectPDF interface."""
+
+    def __init__(self, output: Path):
+        self.output = output
+        self.body: list[str] = []
+        self.media: list[bytes] = []
+        self.y = 0.0  # compatibility with compose layout tweaks (no-op here)
+
+    def _run(
+        self,
+        text: str,
+        *,
+        bold: bool = False,
+        italic: bool = False,
+        size: float | None = None,
+        color: tuple[float, float, float] | None = None,
+    ) -> str:
+        props: list[str] = []
+        if bold:
+            props.append("<w:b/>")
+        if italic:
+            props.append("<w:i/>")
+        if color is not None:
+            props.append(f'<w:color w:val="{_docx_hex(color)}"/>')
+        if size is not None:
+            half = round(size * 2)
+            props.append(f'<w:sz w:val="{half}"/><w:szCs w:val="{half}"/>')
+        rpr = f"<w:rPr>{''.join(props)}</w:rPr>" if props else ""
+        return f'<w:r>{rpr}<w:t xml:space="preserve">{xml_escape(text)}</w:t></w:r>'
+
+    def _para(
+        self,
+        runs: str,
+        *,
+        style: str | None = None,
+        jc: str | None = None,
+        after_twips: int | None = None,
+        keep_next: bool = False,
+        ind_left: int | None = None,
+        hanging: int | None = None,
+    ) -> str:
+        props: list[str] = []
+        if style:
+            props.append(f'<w:pStyle w:val="{style}"/>')
+        if keep_next:
+            props.append("<w:keepNext/>")
+        if after_twips is not None:
+            props.append(f'<w:spacing w:after="{after_twips}"/>')
+        if jc:
+            props.append(f'<w:jc w:val="{jc}"/>')
+        if ind_left is not None:
+            hang = f' w:hanging="{hanging}"' if hanging else ""
+            props.append(f'<w:ind w:left="{ind_left}"{hang}/>')
+        ppr = f"<w:pPr>{''.join(props)}</w:pPr>" if props else ""
+        return f"<w:p>{ppr}{runs}</w:p>"
+
+    def paragraph(
+        self,
+        text: str,
+        *,
+        size: float = 9.5,
+        font: str = "F1",
+        color: tuple[float, float, float] = BLACK,
+        indent: float = 0.0,
+        after: float = 5.0,
+        leading: float | None = None,
+        centered: bool = False,
+        keep_next: bool = False,
+    ) -> None:
+        runs = self._run(text, bold=font == "F2", italic=font == "F3", size=size, color=color)
+        self.body.append(
+            self._para(
+                runs,
+                jc="center" if centered else None,
+                after_twips=round(after * 20),
+                keep_next=keep_next,
+                ind_left=round(indent * 20) if indent else None,
+                hanging=round(indent * 20) if indent else None,
+            )
+        )
+
+    def heading(self, text: str, level: int = 1) -> None:
+        if level == 1:
+            runs = self._run(text, bold=True, size=14.2, color=NAVY)
+            self.body.append(self._para(runs, style="Heading1", after_twips=160, keep_next=True))
+        else:
+            runs = self._run(text, bold=True, size=11.3, color=BLUE)
+            self.body.append(self._para(runs, style="Heading2", after_twips=100, keep_next=True))
+
+    def label(self, label: str, text: str, *, after: float = 5.0) -> None:
+        self.paragraph(label, size=9.5, font="F2", color=BLACK, after=1.2, keep_next=True)
+        self.paragraph(text, size=9.5, font="F1", color=BLACK, after=after)
+
+    def list_item(
+        self,
+        marker: str,
+        text: str,
+        *,
+        size: float = 9.5,
+        after: float = 5.0,
+        leading: float | None = None,
+    ) -> None:
+        runs = self._run(marker + "  ", bold=True, size=size) + self._run(text, size=size)
+        self.body.append(self._para(runs, after_twips=round(after * 20), ind_left=420, hanging=240))
+
+    def bullet(self, text: str) -> None:
+        self.list_item("•", text, size=9.2, after=3.2)
+
+    def image(self, path: Path, caption: str, crop: tuple[int, int, int, int] | None = None) -> None:
+        width, height, data = _docx_image(path, crop)
+        scale = min(TEXT_W / width, 300.0 / height)
+        cx = round(width * scale * 12700)
+        cy = round(height * scale * 12700)
+        self.media.append(data)
+        number = len(self.media)
+        rid = f"rId{number + 2}"
+        name = f"image{number}.png"
+        drawing = (
+            '<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+            f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>'
+            f'<wp:docPr id="{number}" name="Picture {number}"/><wp:cNvGraphicFramePr/>'
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            f'<pic:nvPicPr><pic:cNvPr id="0" name="{name}"/><pic:cNvPicPr/></pic:nvPicPr>'
+            f'<pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+            '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+            '</a:graphicData></a:graphic></wp:inline></w:drawing>'
+        )
+        self.body.append(self._para(f"<w:r>{drawing}</w:r>", jc="center", after_twips=200))
+        self.paragraph(caption, size=8.2, font="F2", color=GRAY, centered=True, after=12)
+
+    def finish(self) -> None:
+        ns_w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+        sect = (
+            '<w:sectPr><w:footerReference w:type="default" r:id="rId2"/>'
+            '<w:pgSz w:w="12240" w:h="15840"/>'
+            '<w:pgMar w:top="960" w:right="1000" w:bottom="920" w:left="1000" w:header="720" w:footer="720" w:gutter="0"/>'
+            '</w:sectPr>'
+        )
+        document = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            f'<w:document xmlns:w="{ns_w}" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+            'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
+            f"<w:body>{''.join(self.body)}{sect}</w:body></w:document>"
+        )
+        styles = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            f'<w:styles xmlns:w="{ns_w}">'
+            '<w:docDefaults><w:rPrDefault><w:rPr>'
+            '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="19"/><w:szCs w:val="19"/>'
+            '</w:rPr></w:rPrDefault></w:docDefaults>'
+            '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
+            '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/>'
+            f'<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="160"/></w:pPr><w:rPr><w:b/><w:color w:val="{_docx_hex(NAVY)}"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>'
+            '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/>'
+            f'<w:pPr><w:keepNext/><w:spacing w:before="200" w:after="100"/></w:pPr><w:rPr><w:b/><w:color w:val="{_docx_hex(BLUE)}"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr></w:style>'
+            '</w:styles>'
+        )
+        footer = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            f'<w:ftr xmlns:w="{ns_w}"><w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
+            '<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            '<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
+            '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+            '<w:r><w:t>1</w:t></w:r>'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+            '</w:p></w:ftr>'
+        )
+        rels = [
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>',
+        ]
+        for index in range(len(self.media)):
+            rels.append(
+                f'<Relationship Id="rId{index + 3}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image{index + 1}.png"/>'
+            )
+        document_rels = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            + "".join(rels)
+            + "</Relationships>"
+        )
+        core = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/">'
+            '<dc:title>Documento de Pruebas de Caja Negra</dc:title><dc:creator>generate_pdf.py</dc:creator>'
+            '</cp:coreProperties>'
+        )
+        content_types = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Default Extension="png" ContentType="image/png"/>'
+            '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+            '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'
+            '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+            '</Types>'
+        )
+        root_rels = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+            '</Relationships>'
+        )
+        with zipfile.ZipFile(self.output, "w", zipfile.ZIP_DEFLATED) as package:
+            for name, data in (
+                ("[Content_Types].xml", content_types),
+                ("_rels/.rels", root_rels),
+                ("docProps/core.xml", core),
+                ("word/document.xml", document),
+                ("word/styles.xml", styles),
+                ("word/footer1.xml", footer),
+                ("word/_rels/document.xml.rels", document_rels),
+            ):
+                package.writestr(_zip_entry(name), data)
+            for index, data in enumerate(self.media):
+                package.writestr(_zip_entry(f"word/media/image{index + 1}.png"), data)
+
+
 def load_report_index(report: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
     index: dict[tuple[str, str], dict[str, Any]] = {}
 
@@ -349,8 +629,8 @@ def load_report_index(report: dict[str, Any]) -> dict[tuple[str, str], dict[str,
     return index
 
 
-def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tuple[str, str], dict[str, Any]], execution: dict[str, Any], environment: dict[str, Any], summary: str) -> tuple[int, int]:
-    pdf = DirectPDF(output)
+def compose_report(output: Path, scenarios: list[Scenario], report_index: dict[tuple[str, str], dict[str, Any]], execution: dict[str, Any], environment: dict[str, Any], summary: str, fmt: str = "pdf") -> tuple[int, int]:
+    pdf = DirectPDF(output) if fmt == "pdf" else DirectDOCX(output)
     image_count = 0
     pdf.heading("Documento de Pruebas de Caja Negra", 1)
     pdf.heading("Descripción del Caso de Prueba:", 2)
@@ -368,7 +648,7 @@ def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tupl
             for evidence in c.evidence:
                 attachment_name = Path(evidence["file"]).stem
                 filename = f"{scenario.feature}-{c.number:02d}-{safe_artifact_name(attachment_name)}.png"
-                path = ROOT / "results" / "screenshots" / filename
+                path = ROOT / "artifacts" / "screenshots" / filename
                 if not path.is_file():
                     if c.result["status"] != "passed":
                         continue
@@ -422,7 +702,7 @@ def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tupl
             pdf.image(img["path"], f"Ilustración {scenario_number}({img['letter']}). Condición {c.number}: {img['caption']}", img.get("crop"))
             image_count += 1
         if scenario_images:
-            pdf.paragraph("Fuente: Capturas originales de la ejecución automatizada de Veraud con Playwright y Chromium; se insertaron recortes solo dentro del PDF cuando ayudaban a leer la evidencia.", size=8, font="F3", color=GRAY, after=8, leading=10.2)
+            pdf.paragraph("Fuente: Capturas originales de la ejecución automatizada de Veraud con Playwright y Chromium; se insertaron recortes solo dentro del documento cuando ayudaban a leer la evidencia.", size=8, font="F3", color=GRAY, after=8, leading=10.2)
 
         pdf.heading("Requisitos de configuración para hacer la prueba:", 2)
         pdf.label("Método de Prueba:", scenario.method)
@@ -439,7 +719,6 @@ def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tupl
     skipped = int(re.search(r"skipped: (\d+);", summary).group(1))
     timed_out = int(re.search(r"timed out: (\d+);", summary).group(1))
     interrupted = int(re.search(r"interrupted: (\d+)", summary).group(1))
-    execution_id = execution.get("runId", "sin identificador")
 
     pdf.heading("Listado técnico:", 1)
     pdf.heading("Archivos Involucrados:", 2)
@@ -487,9 +766,9 @@ def compose_pdf(output: Path, scenarios: list[Scenario], report_index: dict[tupl
 
     pdf.heading("Errores:", 2)
     if failed == 0 and timed_out == 0 and interrupted == 0:
-        pdf.paragraph(f"La ejecución documentada ({execution_id}) registró {total} pruebas aprobadas, ninguna fallida y {skipped} omitidas. En el alcance ejercitado no se detectaron incumplimientos de los resultados esperados. Esto no permite afirmar que el software esté libre de defectos. La URL inválida y la auditoría con estado Failed eran condiciones deliberadas; sus respuestas visibles se comprobaron según las expectativas de las pruebas.", after=8)
+        pdf.paragraph(f"La ejecución documentada registró {total} pruebas aprobadas, ninguna fallida y {skipped} omitidas. En el alcance ejercitado no se detectaron incumplimientos de los resultados esperados. Esto no permite afirmar que el software esté libre de defectos. La URL inválida y la auditoría con estado Failed eran condiciones deliberadas; sus respuestas visibles se comprobaron según las expectativas de las pruebas.", after=8)
     else:
-        pdf.paragraph(f"La ejecución documentada ({execution_id}) registró {failed} fallidas, {timed_out} agotadas por tiempo, {interrupted} interrumpidas y {skipped} omitidas, de {total} pruebas. Los artefactos disponibles no bastan por sí solos para atribuir cada fallo a un defecto funcional.", after=8)
+        pdf.paragraph(f"La ejecución documentada registró {failed} fallidas, {timed_out} agotadas por tiempo, {interrupted} interrumpidas y {skipped} omitidas, de {total} pruebas. Los artefactos disponibles no bastan por sí solos para atribuir cada fallo a un defecto funcional.", after=8)
 
     pdf.heading("Notas:", 2)
     scope_note = "Los datos de proyecto, Git, proveedores, auditorías, ejecuciones y contexto parcial fueron sintéticos y preparados por la fixture de la suite. El contexto parcial se leyó desde un artefacto existente; no se generó con un agente durante esta ejecución. La presencia de Sync y Analyze no demuestra el funcionamiento de esas operaciones. La configuración se consultó sin guardar modelos ni credenciales. Las capturas muestran estados finales e intermedios de Chromium; no se registró modelo de dispositivo ni requisitos mínimos compatibles."
@@ -514,8 +793,9 @@ def safe_artifact_name(text: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the Spanish PDF directly from existing black-box test artifacts; does not run tests.")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output PDF path.")
+    parser = argparse.ArgumentParser(description="Build the Spanish PDF or DOCX directly from existing black-box test artifacts; does not run tests.")
+    parser.add_argument("--format", choices=("pdf", "docx"), default="pdf", help="Output format (default: pdf).")
+    parser.add_argument("--output", type=Path, default=None, help="Output path (default depends on --format).")
     parser.add_argument("--results", type=Path, default=DEFAULT_RESULTS, help="Execution artifact directory.")
     parser.add_argument("--feature", choices=[scenario.feature for scenario in SCENARIOS], help="Build a feature-only report rather than the full-suite report.")
     args = parser.parse_args()
@@ -526,7 +806,7 @@ def main() -> None:
     results_text = (results_dir / "results.md").read_text(encoding="utf-8")
     summary_match = re.search(r"^Tests: .*?$", results_text, re.MULTILINE)
     if not summary_match:
-        raise ValueError("No verifiable test summary was found in results/results.md")
+        raise ValueError("No verifiable test summary was found in artifacts/results.md")
     summary = summary_match.group(0)
     report = json.loads((results_dir / "playwright-results.json").read_text(encoding="utf-8"))
     execution = json.loads((results_dir / "execution.json").read_text(encoding="utf-8"))
@@ -543,10 +823,10 @@ def main() -> None:
                 raise ValueError(f"No report result exists for condition {item.number}: {key}")
             if index[key]["status"] not in {"passed", "failed", "skipped", "timedOut", "interrupted"}:
                 raise ValueError(f"Unrecognized test status for {item.title}: {index[key]['status']}")
-    output = args.output.resolve()
+    output = args.output.resolve() if args.output else DEFAULT_OUTPUT.with_suffix(f".{args.format}")
     output.parent.mkdir(parents=True, exist_ok=True)
-    total, images = compose_pdf(output, scenarios, index, execution, environment, summary)
-    print(f"PDF generated from existing execution artifacts: {output}")
+    total, images = compose_report(output, scenarios, index, execution, environment, summary, args.format)
+    print(f"{args.format.upper()} generated from existing execution artifacts: {output}")
     print(f"Scenarios: {len(scenarios)}; traced conditions: {total}; embedded images: {images}.")
 
 

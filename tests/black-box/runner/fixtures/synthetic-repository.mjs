@@ -54,6 +54,8 @@ export function buildSyntheticRepo(root) {
   writeFileSync(join(workspaceRepoDir, "src", "index.ts"), SOURCE)
 
   git(workspaceRepoDir, ["init", "-b", "main"], "2026-11-10T10:00:00Z")
+  // Keep the checkout byte-stable: no CRLF warnings or conversions between runs.
+  git(workspaceRepoDir, ["config", "core.autocrlf", "false"], "2026-11-10T10:00:00Z")
   git(workspaceRepoDir, ["add", "."], "2026-11-10T10:00:00Z")
   git(workspaceRepoDir, ["commit", "-m", "Synthetic sandbox: initial import"], "2026-11-10T10:00:00Z")
   const mainCommit = git(workspaceRepoDir, ["rev-parse", "HEAD"], "2026-11-10T10:00:00Z")

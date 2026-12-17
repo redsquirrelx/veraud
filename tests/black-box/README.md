@@ -1,6 +1,48 @@
-# Veraud Black-Box Tests
+# Tests de caja negra
 
 Suite automatizada de caja negra de la interfaz web de Veraud, ejecutada con Playwright sobre Chromium. Cada funcionalidad agrupa sus **condiciones** (casos de prueba) en un spec; la ejecución de referencia cubre 34.
+
+## Escenario
+
+- Suite de caja negra de la interfaz web: 34 condiciones en 9 funcionalidades.
+- Escenario de pruebas: Playwright sobre Chromium ejercita la interfaz real del frontend contra un backend y un agent-server locales, con una fixture aislada (SQLite migrada y sembrada, workspace y repositorio Git sintéticos) bajo `.runtime/appdata`; sin proveedores externos ni datos reales.
+- Deja su evidencia en `tests/black-box/artifacts/`.
+- `run.cmd` es la entrada de la suite; `runner/bootstrap.ps1` prepara el entorno fijado y `runner/run.mjs` orquesta la ejecución y publica la evidencia.
+
+## Datos técnicos
+
+### Estructura
+
+```
+black-box/
+├── README.md
+├── run.cmd
+├── playwright.config.ts
+├── tests/                       # specs por funcionalidad, con un README por funcionalidad
+├── runner/                      # bootstrap, fixtures, servicios, evidencia e informe
+└── artifacts/                   # solo salidas generadas
+    ├── results.md
+    ├── execution.json
+    ├── environment.json
+    ├── playwright-results.json
+    ├── screenshots/<feature>-<nn>-<checkpoint>.png
+    ├── logs/<feature>-<nn>.log + execution.log
+    ├── traces/                  # solo fallos
+    └── Black_Box_Test_Report.pdf
+```
+
+`node_modules/` y `.runtime/` (toolchain, cachés, entorno Python, appdata y staging) son locales y están ignorados por Git.
+
+### Entorno y convenciones
+
+| Dato | Valor |
+|---|---|
+| Entorno | Windows_NT 10.0.19044 (x64) · Node v26.12.1 · pnpm 12.15.0 · Playwright 1.65.1 · Chromium 159.0.8154.6 |
+| Servicios locales | frontend `127.0.0.1:7600` · backend `127.0.0.1:7601` · agent-server `127.0.0.1:7602` |
+| Fixture | SQLite, workspace y repositorio Git sintéticos bajo `.runtime/appdata`; no se usan datos reales |
+| Proveedores externos | Ninguno; la clave de la fixture es offline y las pruebas `live` quedan excluidas |
+| Orden | Un solo worker ejecuta las condiciones en el orden del spec; algunas comparten estado modificado por pruebas anteriores |
+| Determinismo | Artefactos sin fechas ni duraciones: reloj del navegador fijo, fechas del seed fijas, animaciones desactivadas y elementos `<time>` enmascarados en las capturas. El resultado medido está en *Salidas* |
 
 ## Ejecución
 
@@ -22,54 +64,33 @@ Qué ocurre al ejecutar:
 3. `global-setup` reconstruye la fixture en `.runtime/appdata`: repositorio Git sintético, SQLite migrada (`prisma migrate deploy`) y seed.
 4. Se levantan frontend (:7600), backend (:7601) y agent-server (:7602), y se espera a que los tres servicios respondan antes del primer test.
 5. Playwright ejecuta las condiciones en un solo worker, sin reintentos y en el orden del spec (ver el comportamiento de estado compartido en *Datos técnicos*).
-6. Al terminar, publica la evidencia en `results/` y genera el PDF (ver *Salidas*).
+6. Al terminar, publica la evidencia en `artifacts/` y genera el PDF (ver *Salidas*).
 
-> No uses `playwright test` directamente como vía principal: asume las dependencias ya preparadas y no publica en `results/` ni genera el PDF.
-
-## Cobertura
-
-Nueve funcionalidades — [`home`](tests/home/README.md), [`project-overview`](tests/project-overview/README.md), [`project-navigation`](tests/project-navigation/README.md), [`architecture-context`](tests/architecture-context/README.md), [`audit-history`](tests/audit-history/README.md), [`audit-cancellation`](tests/audit-cancellation/README.md), [`execution-explorer`](tests/execution-explorer/README.md), [`settings`](tests/settings/README.md) y [`user-manual`](tests/user-manual/README.md) —; cada una documenta su escenario en su propio `README.md`.
-
-## Datos técnicos
-
-| Dato | Valor |
-|---|---|
-| Ejecución de referencia | `2026-12-04T19-30-17-703Z` |
-| Entorno | Windows_NT 10.0.19044 (x64) · Node v26.12.1 · pnpm 12.15.0 · Playwright 1.65.1 · Chromium 159.0.8154.6 |
-| Fixture | SQLite, workspace y repositorio Git sintéticos bajo `.runtime/appdata`; no se usan datos reales |
-| Servicios locales | frontend `127.0.0.1:7600` · backend `127.0.0.1:7601` · agent-server `127.0.0.1:7602` |
-| Proveedores externos | Ninguno; la clave de la fixture es offline |
-| Dependencias | El lanzador prepara el toolchain y las dependencias bloqueadas, instala Chromium si falta y genera el PDF (ver *Ejecución*) |
-| Orden | Un solo worker ejecuta las condiciones en el orden del spec; algunas comparten estado modificado por pruebas anteriores |
-
-## Estructura
-
-- `tests/`: specs de Playwright agrupados por funcionalidad, con un `README.md` por funcionalidad.
-- `runner/`: bootstrap, fixtures, arranque de servicios, captura de evidencia y publicación de resultados.
-- `runner/reporting/`: generador del PDF, fuentes con nombres en inglés, contenido editorial en español y análisis por funcionalidad.
-- `results/`: resultados publicados de la última ejecución.
-- `.runtime/`: herramientas, cachés, entorno Python aislado, datos de base y workspace, trazas y staging; ignorado por Git.
+> No uses `playwright test` directamente como vía principal: asume las dependencias ya preparadas y no publica en `artifacts/` ni genera el PDF.
 
 ## Salidas
 
-Resultado de la ejecución de referencia: **34 de 34 condiciones aprobadas**, 0 fallidas, 0 omitidas, 0 interrumpidas; código de salida 0.
+Última ejecución registrada (2026-12-16), ejecutando `run.cmd`:
+**34 condiciones · 34 passed · 0 failed · 0 skipped · exit code 0**.
 
 | Salida | Ubicación |
 |---|---|
-| Resumen consolidado | [`results/results.md`](results/results.md) |
-| Capturas por funcionalidad y condición | [`results/screenshots/`](results/screenshots/) |
-| Logs y trazas | `results/logs/` y `results/traces/` (solo cuando la ejecución los publica) |
-| Manifiesto de ejecución | [`results/execution.json`](results/execution.json) |
-| Entorno de ejecución | [`results/environment.json`](results/environment.json) |
-| Reporte de Playwright | [`results/playwright-results.json`](results/playwright-results.json) |
-| Informe final | [`Black_Box_Test_Report.pdf`](Black_Box_Test_Report.pdf) |
-| Reporte por funcionalidad | `results/partial-<feature>-report.pdf`, cuando se ejecuta una sola funcionalidad; no reemplaza al informe completo |
+| Resumen consolidado | [`artifacts/results.md`](artifacts/results.md) |
+| Capturas por funcionalidad y condición | [`artifacts/screenshots/`](artifacts/screenshots/) |
+| Logs por condición y de ejecución | [`artifacts/logs/`](artifacts/logs/) |
+| Trazas de fallos | `artifacts/traces/` (solo cuando la ejecución las publica) |
+| Manifiesto de ejecución | [`artifacts/execution.json`](artifacts/execution.json) |
+| Entorno de ejecución | [`artifacts/environment.json`](artifacts/environment.json) |
+| Reporte de Playwright | [`artifacts/playwright-results.json`](artifacts/playwright-results.json) |
+| Informe final | [`artifacts/Black_Box_Test_Report.pdf`](artifacts/Black_Box_Test_Report.pdf) |
+| Reporte por funcionalidad | `artifacts/partial-<feature>-report.pdf`, cuando se ejecuta una sola funcionalidad; no reemplaza al informe completo |
 
-## Comportamiento y evidencia
+Comportamiento y evidencia:
 
-- El runner prepara la invocación en `.runtime/` y publica en `results/` al terminar.
+- El runner prepara la invocación en `.runtime/` y publica en `artifacts/` al terminar.
 - Si el arranque falla, se conserva el último informe publicado.
 - Una ejecución completa reemplaza toda la evidencia; una por funcionalidad actualiza solo sus archivos y escribe un PDF parcial.
 - Los nombres de archivo comparten la funcionalidad y el número de condición, así que la evidencia se puede emparejar sin carpetas anidadas.
 - Las capturas exitosas se toman cuando las animaciones finitas relevantes terminan; los checkpoints preservan estados intermedios significativos.
 - Una captura muestra el estado visible: no demuestra aserciones que la prueba no ejecutó. Revisa logs y trazas antes de compartirlos externamente.
+- Determinismo medido: dos corridas consecutivas producen `results.md`, `execution.json`, `environment.json`, `playwright-results.json` y logs idénticos byte a byte. De las 52 capturas, entre 43 y 47 coinciden; el resto puede variar en unos pocos píxeles por el rasterizado de Chromium, y el PDF, que incrusta las capturas, hereda esa variación.

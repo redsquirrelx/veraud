@@ -24,7 +24,10 @@ if (!databaseUrl || !mainCommit || !featureCommit || !statePath) {
 }
 
 const db = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: databaseUrl }) })
-const minutes = (n) => new Date(Date.now() - n * 60 * 1000)
+// Fixed reference instant: seeded timestamps must not depend on the wall clock
+// or the screenshots would change on every run.
+const BASE_TIME = new Date("2026-12-04T19:30:00.000Z")
+const minutes = (n) => new Date(BASE_TIME.getTime() - n * 60 * 1000)
 const receipt = (partial) => ({
   parent_invocation_id: null,
   run_id: null,
@@ -208,6 +211,7 @@ async function main() {
     schemaVersion: architectureContextResult.schema_version,
     executionStatus: architectureContextResult.execution_status,
     result: architectureContext.result,
+    createdAt: minutes(89),
   } })
 
   // Dedicated running audit for the cancellation flow: the cancel test

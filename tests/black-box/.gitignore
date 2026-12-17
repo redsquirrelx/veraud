@@ -9,3 +9,5 @@ __pycache__/
 **/*.sqlite
 **/.secrets/
 **/credentials/
+Black_Box_Test_Report.docx
+artifacts/partial-*-report.docx

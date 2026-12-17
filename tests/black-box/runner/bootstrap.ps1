@@ -134,14 +134,14 @@ try {
   & $Node $Runner @RunnerArguments
   $RunnerExit = $LASTEXITCODE
 
-  $Results = Join-Path $Root "results"
+  $Results = Join-Path $Root "artifacts"
   $Report = Join-Path $Results "playwright-results.json"
   $ExecutionManifest = Join-Path $Results "execution.json"
   $HasCurrentReport = $false
   if ((Test-Path $Report) -and (Test-Path $ExecutionManifest)) {
-    $PublishedExecution = Get-Content -LiteralPath $ExecutionManifest -Raw | ConvertFrom-Json
-    $PublishedStart = [DateTime]::Parse($PublishedExecution.startedAt).ToUniversalTime()
-    $HasCurrentReport = $PublishedStart -ge $InvocationStartedAt.AddSeconds(-2)
+    # Artifacts carry no dates: freshness is read from the manifest file time.
+    $PublishedWrite = (Get-Item -LiteralPath $ExecutionManifest).LastWriteTimeUtc
+    $HasCurrentReport = $PublishedWrite -ge $InvocationStartedAt.AddSeconds(-2)
   }
   if ($HasCurrentReport -and -not ($RunnerArguments -contains "--test")) {
     Write-Status "Generating Spanish PDF report from this execution's artifacts."
