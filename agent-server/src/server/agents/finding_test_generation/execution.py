@@ -100,6 +100,24 @@ class FindingTestGenerationExecution:
         if log is not None:
             log.record(kind, **fields)
 
+    def _template_content(self, state: FindingTestGenerationState, spec: VerificationSpec,
+                          limitations: list[str]) -> str | None:
+        """Contenido de la plantilla determinista, o None si no hay renderer.
+
+        Una spec TS sin `rule_kind` (la que solo el LLM puede resolver) no tiene
+        plantilla. Se excluye de la suite en vez de abortar la corrida completa.
+        """
+        try:
+            return render_test_file(spec)[1]
+        except ValueError as error:
+            limitations.append(
+                f"{spec.verification_id}: no deterministic template can render this "
+                f"verification ({error}); it is excluded from the exported suite."
+            )
+            self._log(state, "generate_template_failed", verification_id=spec.verification_id,
+                      error=str(error))
+            return None
+
     def _charge_tool_call(self, state: FindingTestGenerationState, candidate: dict | None = None) -> None:
         used = state.get("tool_calls", 0) + 1
         state["tool_calls"] = used
@@ -183,11 +201,13 @@ class FindingTestGenerationExecution:
                                       f" ({error})")
                     self._log(state, "generate_test_failed", verification_id=working_spec.verification_id,
                               error=type(error).__name__, message=str(error))
-                    content = render_test_file(working_spec)[1]
+                    content = self._template_content(state, working_spec, limitations)
                     if llm_limit_note:
                         limitations.append(f"{working_spec.verification_id}: {llm_limit_note}")
             else:
-                content = render_test_file(working_spec)[1]
+                content = self._template_content(state, working_spec, limitations)
+            if content is None:
+                continue
             candidate = self._candidate(working_spec, content)
             candidate["generated_by"] = "llm" if llm_write_used else "template"
             try:
@@ -199,6 +219,10 @@ class FindingTestGenerationExecution:
                 candidate["suspicion"] = flags
                 self._log(state, "suspicion", verification_id=working_spec.verification_id, flags=flags)
             candidates.append(candidate)
+        # Las specs sin contenido no se empaquetan: packaging volvería a
+        # invocar el renderer que ya falló.
+        planned = {candidate["verification_id"] for candidate in candidates}
+        specs = [spec for spec in specs if spec.verification_id in planned]
         records = [ValidationRecord(
             verification_id=spec.verification_id,
             status=("generated" if next((c for c in candidates if c["verification_id"] == spec.verification_id), {}).get("content") else "invalid"),

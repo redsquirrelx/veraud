@@ -15,29 +15,19 @@ BEST_AUDIT = AGENTS_ROOT / "fixtures" / "polleria-best-audit"
 AUDIT_EXPORT = BEST_AUDIT / "audit-export.json"
 
 
-GENERIC_TS_TEST = """import { expect, it } from 'vitest'
-
-it('fixture verification', () => {
-  expect(true).toBe(true)
-})
-"""
-
-
 class TemplateScriptedClient(ScriptedLLMClient):
     """Cliente simulado que escribe con las plantillas deterministas.
 
     Ejercita el camino del LLM (selección y autoría) sin proveedor: la
     selección se controla con ``selections`` y la autoría usa la plantilla
     que corresponde a cada spec. Para specs sin renderer (TS sin rule_kind)
-    devuelve un módulo TS mínimo válido, porque el pipeline los procesa igual.
+    la plantilla lanza ValueError, igual que en producción, para que la suite
+    verifique la degradación sin abortar.
     """
 
     async def generate_test(self, spec, context):
         self.calls.append({"node": "generate_test", "verification_id": spec.verification_id})
-        try:
-            return render_test_file(spec)[1]
-        except ValueError:
-            return GENERIC_TS_TEST
+        return render_test_file(spec)[1]
 
 
 def run_agent(output_dir: Path, *, client=None, config: FindingTestConfig | None = None, repo=None):

@@ -36,6 +36,11 @@ Cada intento queda registrado sin sobrescribir anteriores; solo se muestran las 
 | finding-test-generation-20261216T005110-b5dac2c7 | 32 | environment_blocked | 215.235 | 474902 | 0.132351 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/a/analyzer-agent/projects/p/01a2dd47-3519-4401-8a31-44b33874562a?peek=01a27c51-a5e5-7f63-add8-2702b21e3277) |
 | finding-test-generation-20261216T010353-e80da8e3 | 32 | environment_blocked | 275.188 | 474816 | 0.13682 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/a/analyzer-agent/projects/p/01a2dd47-3519-4401-8a31-44b33874562a?peek=01a27c5c-5f11-77d3-8fa7-1699a8b7994c) |
 | finding-test-generation-20261216T011254-f6e444d4 | 32 | environment_blocked | 175.441 | 475676 | 0.140869 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/a/analyzer-agent/projects/p/01a2dd47-3519-4401-8a31-44b33874562a?peek=01a27c66-24db-7042-8901-538cf6bf95de) |
+| 20261217T164025-2886c5 | 9 | environment_blocked | 121.519 | 516775 | 0.134063 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a284e0-6113-7ce1-8a14-a5d348cf8359?trace_id=01a284e0-6113-7ce1-8a14-a5d348cf8359&start_time=2026-12-17T16:40:27.155093) |
+| 20261217T164529-f4da36 | 9 | environment_blocked | 203.546 | 519291 | 0.135244 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a284e5-0bc7-75a0-a156-9accc484845c?trace_id=01a284e5-0bc7-75a0-a156-9accc484845c&start_time=2026-12-17T16:45:32.999282) |
+| 20261217T164947-9ba179 | 10 | environment_blocked | 252.479 | 512353 | 0.132926 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a284e8-f5b9-7613-952c-bd724f432e28?trace_id=01a284e8-f5b9-7613-952c-bd724f432e28&start_time=2026-12-17T16:49:49.497853) |
+| 20261217T165432-979851 | 10 | environment_blocked | 132.77 | 520466 | 0.135429 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a284ed-4d9e-79b2-bec8-1f5fa4a943a0?trace_id=01a284ed-4d9e-79b2-bec8-1f5fa4a943a0&start_time=2026-12-17T16:54:34.142461) |
+| 20261217T165720-764237 | 10 | environment_blocked | 137.053 | 516721 | 0.105756 | [trace](https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a284ef-dd54-7780-b25f-1480ba972d5f?trace_id=01a284ef-dd54-7780-b25f-1480ba972d5f&start_time=2026-12-17T16:57:22.004252) |
 
 ## Resultados agregados
 
@@ -43,12 +48,12 @@ Agregado de las corridas `ok` con modelo real.
 
 | métrica | valor |
 | --- | --- |
-| Corridas ok con modelo real | 4 de 37 intentos |
-| Latencia de las ok (s) | p50 215.235 · p95 275.188 · máx 275.188 |
-| Tokens totales de las ok | 1900611 |
-| Coste total de las ok ($) | 0.550220 |
-| Specs por prueba ok | 32–32 |
-| Dispersión de specs (consistencia) | min 32 · máx 32 · media 32.00 · desvío 0.00 |
+| Corridas ok con modelo real | 9 de 43 intentos |
+| Latencia de las ok (s) | p50 190.938 · p95 275.188 · máx 275.188 |
+| Tokens totales de las ok | 4486217 |
+| Coste total de las ok ($) | 1.193638 |
+| Specs por prueba ok | 9–32 |
+| Dispersión de specs (consistencia) | min 9 · máx 32 · media 19.56 · desvío 11.81 |
 
 Estado de las verificaciones empaquetadas por corrida (`verification_results` de cada registro):
 
@@ -58,10 +63,15 @@ Estado de las verificaciones empaquetadas por corrida (`verification_results` de
 | finding-test-generation-20261216T005110-b5dac2c7 | 32 |
 | finding-test-generation-20261216T010353-e80da8e3 | 32 |
 | finding-test-generation-20261216T011254-f6e444d4 | 32 |
+| 20261217T164025-2886c5 | 9 |
+| 20261217T164529-f4da36 | 9 |
+| 20261217T164947-9ba179 | 10 |
+| 20261217T165432-979851 | 10 |
+| 20261217T165720-764237 | 10 |
 
 ## Fuentes
 
-- Ledger acumulativo: [langsmith-runs.jsonl](./langsmith-runs.jsonl) — 37 intentos registrados (comparable_excluded: 1 · failed_other: 32 · ok: 4); 33 no-ok quedan fuera de este informe pero permanecen en el ledger y su JSON.
+- Ledger acumulativo: [langsmith-runs.jsonl](./langsmith-runs.jsonl) — 43 intentos registrados (comparable_excluded: 1 · failed_other: 33 · ok: 9); 34 no-ok quedan fuera de este informe pero permanecen en el ledger y su JSON.
 - Registro por prueba: `langsmith-runs/<run_id>.json` (resumen del resultado, clasificación y totales de LangSmith: latencia del trace raíz; tokens y coste solo de spans LLM). Re-extraíble sin re-ejecutar con `--reextract-run-id`.
 - Trazas en la nube: proyecto `analyzer-agent` de LangSmith (enlace `trace` por fila).
 - Runner: [run-langsmith.cmd](../run-langsmith.cmd) → [scripts/run-langsmith-metrics.py](../scripts/run-langsmith-metrics.py).

@@ -53,13 +53,14 @@ Opciones del runner real: `--findings`, `--output`, `--llm {provider,none}`,
 
 ## Resultados
 
-**Bloqueado por cuota del proveedor**: la cuota diaria gratuita de Google (500
-requests/día por proyecto y modelo) se agotó durante la tanda del 2026-12-17 y
-reinicia en ~17 h. Se intentaron las 6 claves de `.env` (la activa y 5
-comentadas) y todas comparten el mismo proyecto. Los intentos fallidos quedan en
-el ledger como `failed_other` (el agente aborta cuando la selección LLM no
-aplica una regla a una spec TS: `No TS rule renderer for None`). El ledger
-conserva 4 corridas `ok` históricas con modelo real. Detalle en
+Últimos resultados registrados: **5 corridas `ok` nuevas con modelo real**
+(2026-12-17), con 9–10 specs por corrida (p50 137,1 s; 2.585.606 tokens;
+$0,643418 en total), todas `environment_blocked` por ejecución local
+deshabilitada. La cuota diaria gratuita de Google (500 requests/día por proyecto
+y modelo) estaba agotada: se probaron las 6 claves de `.env` (la activa y 5
+comentadas, todas del mismo proyecto) y las specs que solo el LLM podía resolver
+se excluyeron de la suite, quedando como limitaciones en cada registro. El
+ledger conserva además 4 corridas `ok` históricas con 32 specs. Detalle en
 [artifacts/agent-tests-report.md](artifacts/agent-tests-report.md) y
 [reports.pdf](reports.pdf).
 

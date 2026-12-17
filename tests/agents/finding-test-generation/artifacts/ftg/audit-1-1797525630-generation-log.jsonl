@@ -1,0 +1,85 @@
+{"ts": "2026-12-17T16:40:30", "kind": "prepare_input", "ok": true, "findings": 32}
+{"ts": "2026-12-17T16:40:30", "kind": "plan_tests", "planned": 32}
+{"ts": "2026-12-17T16:40:30", "kind": "rule_selection", "verification_id": "verification-001", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:40:36", "kind": "rule_selection", "verification_id": "verification-002", "applied": true, "rule_id": "layer_import", "confidence": "high", "reason": "The finding specifically identifies a prohibited architectural dependency between the Route layer and the Persistence (Prisma) layer."}
+{"ts": "2026-12-17T16:40:45", "kind": "rule_selection", "verification_id": "verification-003", "applied": true, "rule_id": "layer_import", "confidence": "high", "reason": "The finding specifically addresses a violation of architectural layer boundaries by restricting imports from @/lib/prisma within the route layer."}
+{"ts": "2026-12-17T16:40:54", "kind": "rule_selection", "verification_id": "verification-004", "applied": true, "rule_id": "layer_import", "confidence": "high", "reason": "The finding specifically identifies a forbidden cross-layer dependency between the Route layer and the lib/prisma infrastructure module."}
+{"ts": "2026-12-17T16:41:00", "kind": "rule_selection", "verification_id": "verification-005", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:41:34", "kind": "rule_selection", "verification_id": "verification-006", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:41:45", "kind": "rule_selection", "verification_id": "verification-007", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:41:52", "kind": "rule_selection", "verification_id": "verification-008", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:19", "kind": "generate_test_failed", "verification_id": "verification-008", "error": "GoogleAPIError", "message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"}
+{"ts": "2026-12-17T16:42:19", "kind": "generate_template_failed", "verification_id": "verification-008", "error": "No TS rule renderer for None (verification verification-008)."}
+{"ts": "2026-12-17T16:42:19", "kind": "rule_selection", "verification_id": "verification-009", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-010", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-010", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_template_failed", "verification_id": "verification-010", "error": "No TS rule renderer for None (verification verification-010)."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-011", "applied": false, "rule_id": null, "confidence": "low", "reason": "selection call failed: Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-011", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-012", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-012", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_template_failed", "verification_id": "verification-012", "error": "No TS rule renderer for None (verification verification-012)."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-013", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-013", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_template_failed", "verification_id": "verification-013", "error": "No TS rule renderer for None (verification verification-013)."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-014", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-014", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_template_failed", "verification_id": "verification-014", "error": "No TS rule renderer for None (verification verification-014)."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-015", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-015", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_template_failed", "verification_id": "verification-015", "error": "No TS rule renderer for None (verification verification-015)."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-016", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_test_failed", "verification_id": "verification-016", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:25", "kind": "generate_template_failed", "verification_id": "verification-016", "error": "No TS rule renderer for None (verification verification-016)."}
+{"ts": "2026-12-17T16:42:25", "kind": "rule_selection", "verification_id": "verification-017", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-017", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-017", "error": "No TS rule renderer for None (verification verification-017)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-018", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-018", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-018", "error": "No TS rule renderer for None (verification verification-018)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-019", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-019", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-019", "error": "No TS rule renderer for None (verification verification-019)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-020", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-020", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-020", "error": "No rule renderer for None (verification verification-020)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-021", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-021", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-021", "error": "No TS rule renderer for None (verification verification-021)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-022", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-022", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-022", "error": "No rule renderer for None (verification verification-022)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-023", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-023", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-023", "error": "No TS rule renderer for None (verification verification-023)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-024", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-024", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-024", "error": "No TS rule renderer for None (verification verification-024)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-025", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-025", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-025", "error": "No rule renderer for None (verification verification-025)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-026", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_test_failed", "verification_id": "verification-026", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:26", "kind": "generate_template_failed", "verification_id": "verification-026", "error": "No rule renderer for None (verification verification-026)."}
+{"ts": "2026-12-17T16:42:26", "kind": "rule_selection", "verification_id": "verification-027", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_test_failed", "verification_id": "verification-027", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_template_failed", "verification_id": "verification-027", "error": "No rule renderer for None (verification verification-027)."}
+{"ts": "2026-12-17T16:42:27", "kind": "rule_selection", "verification_id": "verification-028", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_test_failed", "verification_id": "verification-028", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_template_failed", "verification_id": "verification-028", "error": "No TS rule renderer for None (verification verification-028)."}
+{"ts": "2026-12-17T16:42:27", "kind": "rule_selection", "verification_id": "verification-029", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_test_failed", "verification_id": "verification-029", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_template_failed", "verification_id": "verification-029", "error": "No rule renderer for None (verification verification-029)."}
+{"ts": "2026-12-17T16:42:27", "kind": "rule_selection", "verification_id": "verification-030", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_test_failed", "verification_id": "verification-030", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_template_failed", "verification_id": "verification-030", "error": "No rule renderer for None (verification verification-030)."}
+{"ts": "2026-12-17T16:42:27", "kind": "rule_selection", "verification_id": "verification-031", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_test_failed", "verification_id": "verification-031", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_template_failed", "verification_id": "verification-031", "error": "No TS rule renderer for None (verification verification-031)."}
+{"ts": "2026-12-17T16:42:27", "kind": "rule_selection", "verification_id": "verification-032", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_test_failed", "verification_id": "verification-032", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516775."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_template_failed", "verification_id": "verification-032", "error": "No TS rule renderer for None (verification verification-032)."}
+{"ts": "2026-12-17T16:42:27", "kind": "generate_tests", "candidates": 9, "llm_calls": 40, "used_tokens": 516775}
+{"ts": "2026-12-17T16:42:27", "kind": "execute_tests", "blocked": 9}
+{"ts": "2026-12-17T16:42:27", "kind": "evaluate_results", "decision": "finalize", "validation_status": "environment_blocked", "outcomes": {"verification-001": "environment_blocked", "verification-002": "environment_blocked", "verification-003": "environment_blocked", "verification-004": "environment_blocked", "verification-005": "environment_blocked", "verification-006": "environment_blocked", "verification-007": "environment_blocked", "verification-009": "environment_blocked", "verification-011": "environment_blocked"}}
+{"ts": "2026-12-17T16:42:27", "kind": "package_suite", "output_dir": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261217T164227591686Z-9c331a1a"}
