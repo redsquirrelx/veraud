@@ -101,6 +101,7 @@ Cada caso está en `datasets/functional_adequacy/<caso>/`, con tres archivos:
 | `fastapi-0.143.0` | [fastapi/fastapi](https://github.com/fastapi/fastapi) 0.143.0 | `f5c6e9b4f9cadc1bf0f9a1fd672e621206b63007` | Protocolo experimental, REP-001 | ~3,5 min |
 | `itsdangerous-2.2.0` | [pallets/itsdangerous](https://github.com/pallets/itsdangerous) 2.2.0 | `096c8d42545d3b68ea21a4f890fb2b2d8979c0bd` | Repositorio Python pequeño (REP-003) | ~10 s |
 | `django-5.1.4` | [django/django](https://github.com/django/django) 5.1.4 | `2d4add11fd57b05f7ea48e8b3e89e743c9871aa3` | Repositorio Python grande | ~4,5 min |
+| `requests-2.32.3` | [psf/requests](https://github.com/psf/requests) v2.32.3 | `0e322af87745eff34caffe4df68456ebc20d9068` | Repositorio Python pequeño | ~25 s |
 
 En FastAPI, `case.json` sube `max_fragments` a 3000 porque, con el límite por
 defecto de 500, los archivos de `docs_src/` (que van antes en orden alfabético)
@@ -120,10 +121,10 @@ uv run --project agent-server python scripts/functional_adequacy/run_all_cases.p
 # equivalente: make fa-run-all
 ```
 
-Ejecuta los 4 casos, compara cada uno con `expected/`, genera
+Ejecuta los 5 casos, compara cada uno con `expected/`, genera
 `results/summary_metrics.json`, lo compara con `expected/summary_metrics.json` y
 termina con `RESULTADO: TODOS LOS CASOS COINCIDEN con expected/` (código 0).
-Tarda unos 8-9 minutos en CPU (495 s en la ejecución de referencia).
+Tarda unos 9 minutos en CPU (538 s en la ejecución de referencia).
 
 Para un solo caso:
 
@@ -159,7 +160,7 @@ Por caso, en `results/<caso>_metrics.json`:
   sus macro-promedios, métricas por clase, matriz de confusión y detalle por requisito.
 
 Agregadas, en `results/summary_metrics.json` (`make fa-summary`): métricas de cada
-caso y, sobre los 36 requisitos juntos, la matriz de confusión combinada, accuracy,
+caso y, sobre los 45 requisitos juntos, la matriz de confusión combinada, accuracy,
 P/R/F1 micro (con una etiqueta por requisito coinciden con la accuracy), macro por
 clase y de la clase `implementado`, la media de cada métrica entre casos, la
 trazabilidad y los hallazgos por severidad sumados.
@@ -173,7 +174,8 @@ ejecución de referencia (copiados de `expected/`):
 | `fastapi-0.143.0` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.9913 | 2 / 46 / 1817 / 4999 |
 | `flask-3.1.0` | 0.8889 | 1.0 / 0.8333 / 0.9091 | 0.8586 | 0.9659 | 2 / 11 / 276 / 855 |
 | `itsdangerous-2.2.0` | 0.8889 | 1.0 / 1.0 / 1.0 | 0.7778 | 0.9839 | 1 / 9 / 45 / 131 |
-| **Agregado (36 req.)** | 0.9444 | 1.0 / 0.9583 / 0.9787 | 0.904 | 0.9685 | 7 / 71 / 2421 / 6169 |
+| `requests-2.32.3` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.9692 | 2 / 15 / 63 / 115 |
+| **Agregado (45 req.)** | 0.9556 | 1.0 / 0.9667 / 0.9831 | 0.9213 | 0.9685 | 9 / 86 / 2484 / 6284 |
 
 Hay dos errores, los dos en requisitos difíciles conservados a propósito:
 `REQ-FL-009` (Flask) no declara términos de aceptación y se clasifica solo por
@@ -211,14 +213,16 @@ expected/flask-3.1.0/flask-3.1.0.json                7cf8d93362a65c9792eb07c9cf9
 expected/flask-3.1.0/flask-3.1.0_metrics.json        c3c70d6d9c03298ecfa068323d6f5b496f13728b045e9e1f65bd89bb460ecba2
 expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  249f76fc0f5493f0efcb52ce523aea6a53597000d6b41aac6ba8e0a00c6f227d
 expected/itsdangerous-2.2.0/itsdangerous-2.2.0_metrics.json 6eae06b7d192c27e32066049d917649a06850379ae6e3c101add2bca765c1a0e
-expected/summary_metrics.json                        ee50e008ec08098e93653dcb025b76a13ab8f2b80fc01a7167c3833fc681a879
+expected/requests-2.32.3/requests-2.32.3.json        427ba94efd6443ffe63f5f687fae2c8f328e907d23e856fd61e595ee4381f287
+expected/requests-2.32.3/requests-2.32.3_metrics.json c64297916a3727cdbb68b5298ff6c8968baaca57bb41befc8d95036a04d53f36
+expected/summary_metrics.json                        1123f97b4c3e62f6e3fca7bd0e68fd68e79f29d00b450f5906d0d95239e8bda0
 ```
 
 ### 7. Verificar el determinismo
 
 ```bash
 uv run --project agent-server python scripts/functional_adequacy/verify_determinism.py --case <caso> --runs 3 --against-expected
-# equivalente: make fa-verify CASE=<caso>, o make fa-verify-all para los 4 casos
+# equivalente: make fa-verify CASE=<caso>, o make fa-verify-all para los 5 casos
 ```
 
 Ejecuta el caso 3 veces en procesos independientes, cada uno con un

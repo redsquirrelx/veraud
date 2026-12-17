@@ -1,0 +1,41 @@
+{
+  "description": "Etiquetas manuales fijadas antes de ejecutar el agente (protocolo EP-004, §7). implementado: existe en el código del paquete; parcial: solo una parte del requisito existe; no_implementado: no existe en el paquete. La evidencia cita archivo:línea del commit fijado.",
+  "labels": {
+    "REQ-RQ-001": {
+      "label": "implementado",
+      "evidence": "src/requests/sessions.py:356 (class Session), :444 (self.cookies = cookiejar_from_dict), :448 (mount de HTTPAdapter); src/requests/cookies.py:176 (class RequestsCookieJar); src/requests/adapters.py:167 (class HTTPAdapter)"
+    },
+    "REQ-RQ-002": {
+      "label": "implementado",
+      "evidence": "src/requests/auth.py:76 (class HTTPBasicAuth), :107 (class HTTPDigestAuth)"
+    },
+    "REQ-RQ-003": {
+      "label": "implementado",
+      "evidence": "src/requests/sessions.py:159 (resolve_redirects), :190-192 (if len(resp.history) >= self.max_redirects: raise TooManyRedirects), :434 (max_redirects = DEFAULT_REDIRECT_LIMIT)"
+    },
+    "REQ-RQ-004": {
+      "label": "implementado",
+      "evidence": "src/requests/adapters.py:204 (pool_connections=DEFAULT_POOLSIZE), :206 (max_retries=DEFAULT_RETRIES), :210-212 (Retry(0, read=False) / Retry.from_int(max_retries))"
+    },
+    "REQ-RQ-005": {
+      "label": "implementado",
+      "evidence": "src/requests/adapters.py:304 (cert_verify), :82 (extract_zipped_paths(DEFAULT_CA_BUNDLE_PATH)); src/requests/utils.py:63 (DEFAULT_CA_BUNDLE_PATH = certs.where())"
+    },
+    "REQ-RQ-006": {
+      "label": "implementado",
+      "evidence": "src/requests/utils.py:765 (should_bypass_proxies), :826 (get_environ_proxies); src/requests/sessions.py:750 (merge_environment_settings)"
+    },
+    "REQ-RQ-007": {
+      "label": "no_implementado",
+      "evidence": "Ningún archivo .py fuera de pruebas contiene async def, await ni asyncio; la API es síncrona (src/requests/api.py)"
+    },
+    "REQ-RQ-008": {
+      "label": "no_implementado",
+      "evidence": "Ningún archivo .py fuera de pruebas contiene HTTP/2, h2 ni http2; el transporte es urllib3 HTTP/1.1 (src/requests/adapters.py:167 HTTPAdapter)"
+    },
+    "REQ-RQ-009": {
+      "label": "parcial",
+      "evidence": "Streaming chunked sí: src/requests/models.py:517 (is_stream), :551 (Transfer-Encoding: chunked); src/requests/adapters.py:650 (chunked). Progreso no: src/requests/hooks.py:12 (HOOKS = [\"response\"]) y src/requests/ no contiene ningún callback de progreso"
+    }
+  }
+}

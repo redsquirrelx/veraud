@@ -1,94 +1,94 @@
 {
   "aggregate": {
-    "accuracy": 0.9444,
+    "accuracy": 0.9556,
     "confusion_matrix": {
       "columns": "predicho",
       "rows": "real",
       "values": {
         "implementado": {
-          "implementado": 23,
+          "implementado": 29,
           "no_implementado": 0,
           "parcial": 1
         },
         "no_implementado": {
           "implementado": 0,
-          "no_implementado": 7,
+          "no_implementado": 9,
           "parcial": 1
         },
         "parcial": {
           "implementado": 0,
           "no_implementado": 0,
-          "parcial": 4
+          "parcial": 5
         }
       }
     },
-    "evaluated_requirements": 36,
+    "evaluated_requirements": 45,
     "findings_by_severity": {
-      "alta": 7,
-      "baja": 2421,
-      "informativa": 6169,
-      "media": 71
+      "alta": 9,
+      "baja": 2484,
+      "informativa": 6284,
+      "media": 86
     },
-    "findings_total": 8668,
+    "findings_total": 8863,
     "macro_by_class": {
-      "f1": 0.904,
-      "precision": 0.8889,
-      "recall": 0.9444
+      "f1": 0.9213,
+      "precision": 0.9048,
+      "recall": 0.9556
     },
     "mean_over_cases": {
-      "accuracy": 0.9445,
-      "f1": 0.9773,
-      "macro_f1": 0.9091,
-      "macro_precision": 0.9166,
-      "macro_recall": 0.9444,
+      "accuracy": 0.9556,
+      "f1": 0.9818,
+      "macro_f1": 0.9273,
+      "macro_precision": 0.9333,
+      "macro_recall": 0.9555,
       "precision": 1.0,
-      "recall": 0.9583
+      "recall": 0.9667
     },
     "micro": {
-      "f1": 0.9444,
-      "precision": 0.9444,
-      "recall": 0.9444
+      "f1": 0.9556,
+      "precision": 0.9556,
+      "recall": 0.9556
     },
     "per_class": {
       "implementado": {
-        "f1": 0.9787,
+        "f1": 0.9831,
         "precision": 1.0,
-        "recall": 0.9583,
-        "support": 24
+        "recall": 0.9667,
+        "support": 30
       },
       "no_implementado": {
-        "f1": 0.9333,
+        "f1": 0.9474,
         "precision": 1.0,
-        "recall": 0.875,
-        "support": 8
+        "recall": 0.9,
+        "support": 10
       },
       "parcial": {
-        "f1": 0.8,
-        "precision": 0.6667,
+        "f1": 0.8333,
+        "precision": 0.7143,
         "recall": 1.0,
-        "support": 4
+        "support": 5
       }
     },
     "positive_class": {
       "class": "implementado",
-      "f1": 0.9787,
+      "f1": 0.9831,
       "precision": 1.0,
-      "recall": 0.9583
+      "recall": 0.9667
     },
     "requirements_coverage": {
-      "implementado": 23,
-      "no_implementado": 7,
-      "parcial": 6,
+      "implementado": 29,
+      "no_implementado": 9,
+      "parcial": 7,
       "ratios": {
-        "implementado": 0.6389,
-        "no_implementado": 0.1944,
-        "parcial": 0.1667
+        "implementado": 0.6444,
+        "no_implementado": 0.2,
+        "parcial": 0.1556
       },
-      "total": 36
+      "total": 45
     },
     "traceability": {
-      "findings_total": 8668,
-      "findings_with_file_line_evidence": 8395,
+      "findings_total": 8863,
+      "findings_with_file_line_evidence": 8584,
       "ratio": 0.9685
     }
   },
@@ -96,7 +96,8 @@
     "django-5.1.4",
     "fastapi-0.143.0",
     "flask-3.1.0",
-    "itsdangerous-2.2.0"
+    "itsdangerous-2.2.0",
+    "requests-2.32.3"
   ],
   "definitions": {
     "macro_by_class": "media de P/R/F1 por clase (clases con soporte) sobre la matriz combinada",
@@ -237,6 +238,39 @@
       },
       "result_sha256": "249f76fc0f5493f0efcb52ce523aea6a53597000d6b41aac6ba8e0a00c6f227d",
       "traceability_ratio": 0.9839
+    },
+    "requests-2.32.3": {
+      "findings_by_severity": {
+        "alta": 2,
+        "baja": 63,
+        "informativa": 115,
+        "media": 15
+      },
+      "ground_truth": {
+        "accuracy": 1.0,
+        "evaluated_requirements": 9,
+        "f1": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "input_sha256": "2ba6c9622d280d34f931cf02450c6eb9f9cb415963daf4113965d6f6bc61df20",
+      "metrics_sha256": "c64297916a3727cdbb68b5298ff6c8968baaca57bb41befc8d95036a04d53f36",
+      "requirements_coverage": {
+        "implementado": 6,
+        "no_implementado": 2,
+        "parcial": 1,
+        "ratios": {
+          "implementado": 0.6667,
+          "no_implementado": 0.2222,
+          "parcial": 0.1111
+        },
+        "total": 9
+      },
+      "result_sha256": "427ba94efd6443ffe63f5f687fae2c8f328e907d23e856fd61e595ee4381f287",
+      "traceability_ratio": 0.9692
     }
   }
 }

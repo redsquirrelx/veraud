@@ -1,7 +1,7 @@
 # Atajos de la entrega reproducible de Adecuación Funcional.
 # Equivalen a los comandos `uv run ...` documentados en el README.
 CASE ?= flask-3.1.0
-CASES = django-5.1.4 fastapi-0.143.0 flask-3.1.0 itsdangerous-2.2.0
+CASES = django-5.1.4 fastapi-0.143.0 flask-3.1.0 itsdangerous-2.2.0 requests-2.32.3
 FA = uv run --project agent-server python scripts/functional_adequacy
 
 .PHONY: fa-install fa-run fa-compare fa-verify fa-update-expected fa-run-all fa-summary fa-verify-all

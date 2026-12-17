@@ -1,0 +1,82 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-RQ-001",
+      "description": "La biblioteca debe ofrecer sesiones que conserven las cookies entre peticiones y reutilicen las conexiones.",
+      "acceptance_terms": [
+        "Session",
+        "RequestsCookieJar",
+        "HTTPAdapter"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-002",
+      "description": "La biblioteca debe soportar autenticación HTTP Basic y Digest.",
+      "acceptance_terms": [
+        "HTTPBasicAuth",
+        "HTTPDigestAuth"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-003",
+      "description": "La biblioteca debe seguir redirecciones automáticamente y fallar al superar un número máximo de redirecciones.",
+      "acceptance_terms": [
+        "resolve_redirects",
+        "max_redirects",
+        "TooManyRedirects"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-004",
+      "description": "La biblioteca debe permitir configurar reintentos de conexión y el tamaño del pool de conexiones.",
+      "acceptance_terms": [
+        "max_retries",
+        "Retry",
+        "pool_connections"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-005",
+      "description": "La biblioteca debe verificar los certificados TLS usando un paquete de autoridades certificadoras por defecto.",
+      "acceptance_terms": [
+        "cert_verify",
+        "DEFAULT_CA_BUNDLE_PATH"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-006",
+      "description": "La biblioteca debe usar los proxies definidos en las variables de entorno y respetar las exclusiones de no_proxy.",
+      "acceptance_terms": [
+        "get_environ_proxies",
+        "should_bypass_proxies"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-007",
+      "description": "La biblioteca debe ofrecer una API asíncrona nativa basada en async/await.",
+      "acceptance_terms": [
+        "async def",
+        "await",
+        "asyncio"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-008",
+      "description": "La biblioteca debe comunicarse mediante el protocolo HTTP/2.",
+      "acceptance_terms": [
+        "HTTP/2",
+        "h2",
+        "http2"
+      ]
+    },
+    {
+      "requirement_id": "REQ-RQ-009",
+      "description": "La biblioteca debe enviar cuerpos de petición en streaming con codificación chunked e informar del progreso de la subida mediante un callback.",
+      "acceptance_terms": [
+        "Transfer-Encoding",
+        "chunked",
+        "progress_callback"
+      ]
+    }
+  ]
+}

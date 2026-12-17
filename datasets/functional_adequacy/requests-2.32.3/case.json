@@ -1,0 +1,20 @@
+{
+  "case_id": "requests-2.32.3",
+  "description": "requests 2.32.3 (psf/requests), commit fijo de la etiqueta v2.32.3. Repositorio Python pequeño (131 archivos): límite de fragmentos por defecto y sin exclusiones.",
+  "repository": {
+    "url": "https://github.com/psf/requests",
+    "commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+    "tag": "v2.32.3"
+  },
+  "requirements_file": "requirements.json",
+  "ground_truth_file": "ground_truth.json",
+  "agent": {
+    "verifier": "deterministic",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_device": "cpu",
+    "retrieval_top_k": 5,
+    "similarity_decimals": 4,
+    "include_exploratory": true
+  }
+}
