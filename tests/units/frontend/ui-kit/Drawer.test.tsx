@@ -48,11 +48,13 @@ describe("Drawer", () => {
       await user.keyboard("{Escape}")
       expect(screen.getByRole("dialog").parentElement).toHaveAttribute("data-state", "closed")
       expect(document.body.style.overflow).toBe("hidden")
-      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-      expect(container).not.toHaveAttribute("inert")
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).toBeNull()
+        expect(container).not.toHaveAttribute("inert")
+        expect(document.body.style.overflow).toBe("auto")
+        expect(document.activeElement).toBe(opener)
+      })
       expect(alreadyInert).toHaveAttribute("inert")
-      expect(document.body.style.overflow).toBe("auto")
-      expect(document.activeElement).toBe(opener)
     } finally {
       alreadyInert.remove()
       document.body.style.overflow = previousOverflow

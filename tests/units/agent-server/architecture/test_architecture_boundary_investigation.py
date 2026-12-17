@@ -475,4 +475,6 @@ def test_blackboard_publishes_evidence_not_provisional_candidates_as_findings(tm
     assert not board.query_findings(identity.run_id)
     evidence = board.query_evidence(identity.run_id)
     assert len(evidence) == len(result.evidence)
-    assert evidence[0].details["investigation"]["investigation_results"] == [item.model_dump() for item in result.investigation_results]
+    published = [item for item in evidence if "investigation" in item.details]
+    assert len(published) == 1
+    assert published[0].details["investigation"]["investigation_results"] == [item.model_dump() for item in result.investigation_results]
