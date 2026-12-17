@@ -37,38 +37,37 @@ function Test-SupportedToolVersion([string]$Name, [string]$VersionOutput) {
   }
 }
 
-function Ensure-Tool([string]$Name, [string]$RelativeExecutable, [string]$ArchiveUrl, [string]$ArchiveName, [string]$ExtractFolder) {
-  $Available = Get-Command $Name -ErrorAction SilentlyContinue
+# Node: usa el del sistema si coincide con la versión fijada; si no, lo instala
+# con fnm (el toolchain lo prepara scripts/setup_env.ps1).
+function Resolve-Node {
+  $Available = Get-Command node -ErrorAction SilentlyContinue
   if ($Available) {
-    $VersionOutput = & $Name --version 2>$null
-    if (Test-SupportedToolVersion $Name ([string]$VersionOutput)) { return }
-    Write-Status "$Name does not match the pinned tool version; selecting the local runtime."
+    $VersionOutput = & node --version 2>$null
+    if (Test-SupportedToolVersion "node" ([string]$VersionOutput)) { return }
+    Write-Status "node ($VersionOutput) does not match the pinned tool version; installing it with fnm."
   }
-  $InstallRoot = Join-Path $Tools $Name
-  $Executable = Join-Path $InstallRoot $RelativeExecutable
-  if (-not (Test-Path $Executable)) {
-    New-Item -ItemType Directory -Force -Path $InstallRoot | Out-Null
-    $Archive = Join-Path $Runtime $ArchiveName
-    Write-Status "Downloading local $Name runtime. Internet access may be required on first run."
-    Invoke-WebRequest -Uri $ArchiveUrl -OutFile $Archive
-    if ($ArchiveName.EndsWith(".zip")) {
-      $ExtractRoot = Join-Path $Runtime "extract-$Name"
-      if (Test-Path $ExtractRoot) { Remove-Item -LiteralPath $ExtractRoot -Recurse -Force }
-      Expand-Archive -LiteralPath $Archive -DestinationPath $ExtractRoot -Force
-      $Source = if ($ExtractFolder) { Join-Path $ExtractRoot $ExtractFolder } else { $ExtractRoot }
-      Copy-Item -Path (Join-Path $Source "*") -Destination $InstallRoot -Recurse -Force
-      Remove-Item -LiteralPath $ExtractRoot -Recurse -Force
-      Remove-Item -LiteralPath $Archive -Force
-    } else {
-      Move-Item -LiteralPath $Archive -Destination $Executable -Force
-    }
+  if (-not (Get-Command fnm -ErrorAction SilentlyContinue)) {
+    throw "Node v26.12.1 is required and fnm is not available. Run scripts/setup_env.ps1 first."
   }
-  if (-not (Test-Path $Executable)) { throw "Local $Name installation is incomplete: $Executable" }
-  $LocalVersion = & $Executable --version 2>$null
-  if (-not (Test-SupportedToolVersion $Name ([string]$LocalVersion))) { throw "The local $Name runtime has an unsupported version: $LocalVersion" }
-  $env:PATH = "$(Split-Path -Parent $Executable);$env:PATH"
-  if ($Name -eq "git") {
-    $env:PATH = "$(Join-Path $InstallRoot 'mingw64\bin');$(Join-Path $InstallRoot 'usr\bin');$env:PATH"
+  & fnm install 26.12.1
+  if ($LASTEXITCODE -ne 0) { throw "fnm install 26.12.1 failed with exit code $LASTEXITCODE." }
+  $FnmDir = if ($env:FNM_DIR) { $env:FNM_DIR } else { Join-Path $env:APPDATA "fnm" }
+  $NodeExe = @(
+    Get-ChildItem (Join-Path $FnmDir "node-versions") -Directory -Filter "v26.12.1" -ErrorAction SilentlyContinue |
+      ForEach-Object { Join-Path $_.FullName "installation\node.exe" } |
+      Where-Object { Test-Path $_ }
+  )[0]
+  if (-not $NodeExe) { throw "fnm installed Node but v26.12.1 was not found under $FnmDir." }
+  $env:PATH = "$(Split-Path -Parent $NodeExe);$env:PATH"
+}
+
+# uv y Git los instala el setup del repositorio; aquí solo se valida su versión.
+function Ensure-SystemTool([string]$Name, [string]$Pinned) {
+  $Available = Get-Command $Name -ErrorAction SilentlyContinue
+  if (-not $Available) { throw "$Name is not available. Run scripts/setup_env.ps1 first." }
+  $VersionOutput = & $Name --version 2>$null
+  if (-not (Test-SupportedToolVersion $Name ([string]$VersionOutput))) {
+    throw "$Name ($VersionOutput) does not match the pinned version ($Pinned). Run scripts/setup_env.ps1 first."
   }
 }
 
