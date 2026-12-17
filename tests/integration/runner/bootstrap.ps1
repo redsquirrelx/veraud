@@ -59,13 +59,13 @@ try {
 
   Push-Location $RepoRoot
   try {
-    Write-Status "Ejecutando suite (--only obligatorio), informe, verificación y captura real de Windows Terminal..."
-    & $node "tests/integration/scripts/run-and-report.mjs" @RunnerArguments "--verify" "--with-captures"
+    Write-Status "Ejecutando suite (--only obligatorio), informe y verificación..."
+    & $node "tests/integration/scripts/run-and-report.mjs" @RunnerArguments "--verify"
     if ($LASTEXITCODE -ne 0) { throw "run-and-report.mjs terminó con código $LASTEXITCODE" }
   } finally {
     Pop-Location
   }
-  Write-Status "Informe final e artefactos en la carpeta de la app ejecutada (tests/integration/<app>/)."
+  Write-Status "Informe final y artefactos en tests/integration/<app>/artifacts/."
   exit 0
 } catch {
   Write-Error $_

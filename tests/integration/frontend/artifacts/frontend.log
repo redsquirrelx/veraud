@@ -1,0 +1,179 @@
+RUN frontend
+  cwd: C:\Users\Duck\Desktop\Taller\veraud\frontend
+  command: npx vitest run --dir ../tests/integration/frontend --no-file-parallelism --sequence.shuffle.files --sequence.seed=1 --reporter=verbose --reporter=json --outputFile.json=C:\Users\Duck\Desktop\Taller\veraud\tests\integration\frontend\artifacts\frontend-results.json
+
+
+ RUN  v5.0.3 C:/Users/Duck/Desktop/Taller/veraud/frontend
+      Running tests with seed "1"
+
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > listAiProviders > returns the provider details
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > listAiProviders > throws an ApiError when the backend fails
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > listAiProviders > uses the fixed GET error without parsing a failed response body
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > createAiModel > posts the name and returns the model
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > createAiModel > reports duplicates with the backend message
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > createAiModel > uses the endpoint fallback when an error response has no message
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > createAiModel > preserves JSON parsing errors for malformed mutation responses
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > keeps the registration request timeout signal
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > deleteAiModel > resolves on 204 without a body
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > deleteAiModel > reports missing models
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > createAiCredential > posts the name and key returning only the preview
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > deleteAiCredential > resolves on 204 without a body
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > deleteAiCredential > reports in-use credentials
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > requestProjectArchitecture > posts the selected version and returns all three runs
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > requestProjectArchitecture > reports a missing stage configuration with the backend message
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > getAgentExecution > returns the execution by id
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > getAgentExecution > throws an ApiError when the execution is unknown
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > listVersions > returns the analyzed versions
+ ✓ ../tests/integration/frontend/infrastructure/httpClient.test.ts > listVersions > throws an ApiError for unknown projects
+ ✓ ../tests/integration/frontend/features/qualityAuditApi.test.ts > requests only the selected page and forwards cancellation
+ ✓ ../tests/integration/frontend/features/qualityAuditApi.test.ts > retains the requirements-based API contract although its UI is hidden
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > replaces history with the chosen revalidation details and returns to the previous branch state
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > localizes details and uses the selected node rather than a fixed revalidation
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > opens the shared modal for the chosen revalidation and enables its mock form after selecting a target
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > opens a localized form from another branch and closes via the Modal close button
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > provides a clearly marked mockup with multiple branches and nested revalidations
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > starts with only the actual initial audit, without invented revalidations
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > places icons and numbered markers outside the cards along connected branch rails
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > preserves parent branches and supports revalidations of revalidations at multiple levels
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > collapses only the chosen branch and preserves nested collapse state when it is reopened
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > can toggle the entire tree from Initial Audit using the keyboard
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > marks every branch tip as Latest rather than only the globally newest revalidation
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > shows each commit and primary/secondary mockup actions on every revalidation
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > sorts siblings chronologically and numbers globally without mutating history
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > uses the creation date when the initial audit has no start date
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > does not render an invalid date
+ ✓ ../tests/integration/frontend/features/AuditValidationHistory.test.tsx > AuditValidationHistory > localizes the section title while keeping the requested item names
+ ✓ ../tests/integration/frontend/pages/AppNavigation.test.tsx > settings navigation > opens settings without navigating and closes only with the X
+ ✓ ../tests/integration/frontend/pages/AppNavigation.test.tsx > executions navigation > opens the global Execution Explorer without navigating
+ ✓ ../tests/integration/frontend/pages/AppNavigation.test.tsx > executions navigation > shows the active-execution counter only when executions are live
+ ✓ ../tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx > reuse configuration action > loads the catalog only after an explicit history reuse action
+ ✓ ../tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx > reuse configuration action > preserves the form on failure and translates the error
+ ✓ ../tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx > reuse configuration action > aborts requests on unmount so a late response cannot alter a different form
+ ✓ ../tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx > maintainability configuration > discovers investigators from catalog relationships and toggles them independently
+ ✓ ../tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx > maintainability configuration > deselects a subcharacteristic when its last investigator is disabled and restores defaults when reselected
+ ✓ ../tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx > maintainability configuration > selects only registered, available subcharacteristics by default and hides unimplemented ones
+ ✓ ../tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx > maintainability configuration > renders testability as available with its registered investigators once registered
+ ✓ ../tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx > maintainability configuration > does not assume availability while loading or after a failure and allows retrying
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > keeps the descendant commit list visible and selecting one targets execution
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > shows no execution metrics for a created-only suite and keeps execution distinct
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > counts real outcomes separately and exposes full diagnostics only in expanded detail
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > opens only supplied relative file references through the existing baseline source reader
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > keeps running disabled without an available artifact
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > exposes dynamic group scope tabs from the unified suite and forwards scope changes
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > renders a group badge per row in the results table
+ ✓ ../tests/integration/frontend/features/VerificationWorkspace.test.tsx > keeps technical identifiers collapsed and paginates large result lists
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx > shows the reason button only for project-scoped partial or failed audits
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx > opens a modal listing the recorded reasons per agent
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx > reports an empty outcome when no actionable incidents exist
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx > shows a retry action when the report cannot be loaded
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx > does not load reports before opening and aborts the request when closed
+ ✓ ../tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx > leaves the loading state after 15 seconds even if the request never settles
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > requests a verification suite with the default create action
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > forwards green control, target commit and group for an execute
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > surfaces the server error body when requesting the suite fails
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > falls back to the client message when the error body carries no message
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > reads verification suite state with the action in the query string and supports the group filter
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > forwards pagination parameters for the verification commits listing
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > downloads the verification suite ZIP and triggers the browser download
+ ✓ ../tests/integration/frontend/features/qualityAuditVerification.test.ts > throws an ApiError instead of saving an empty artifact when the suite download fails
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > adds Incidents after Evidence, deduplicates inherited causes, sorts chronologically and opens individual details
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > loads only on opening, caches tab revisits and reloads on Refresh
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > offers retry after a safe loading error and works for unfinished audits without a report
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > does not manufacture incidents from failed states or cancellation without a recorded error
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > shows recorded root and child errors even when cancellation is confirmed
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > rejects a mismatched execution and ignores responses for a previously selected audit
+ ✓ ../tests/integration/frontend/features/AuditIncidentsTab.test.tsx > synchronizes top and bottom pagination with 5, 10 and 20 items without refetching
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > executes the selected commit without changing baseline creation or prior result identity
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not mix a previous execution with a newly generated suite
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > can rerun an existing ZIP after a completed execution without recreating it
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > can rerun an existing ZIP after a failed execution without recreating it
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not enable execution when a summary has no ZIP
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > places suite creation and download in the audit header while keeping execution in verification
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > opens the verification tab directly from the URL
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > resumes an existing recovery on page entry without starting a new suite
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > keeps polling through recovery and displays the result without a second generation request
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > refreshes active audit metadata automatically and stops after completion
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > shows the explicit empty result while retaining metadata and the zero-count summary
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not present unfinished Waiting audit artifacts as final results
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not present unfinished Running audit artifacts as final results
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > reveals results after refreshing an audit that has finished, keeping the selected tab
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > retries metadata errors from the findings tab without navigating away
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > paginates cached findings by severity without downloading another report or section
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > defaults to General Overview and shows findings directly in their own tab, sharing the section cache
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > supports keyboard tab navigation and retries findings independently
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not expose finding revalidation and falls back to the overview for its URL
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not request findings when the audit has no report
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > loads grouped findings only when quality results are expanded and keeps the original details available
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > summarizes original findings by attribute and severity without fetching another section
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > shows zero for absent counter categories and preserves other attributes and undetermined severity
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not invent zero counts when a historical report has no finding statistics
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > shows the stored revision, partial report and traceability, and downloads the same audit
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > shows failed audits even when no report was produced
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > uses the available historical execution date when the start date was not recorded
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not present the creation date as execution when no execution timestamp exists
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > does not fetch a report for an audit outside this project
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > allows retrying a failed request
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > shows metadata while sections load independently, caches them, and renders long lists in batches
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > retries a failed section without reloading metadata or the complete report
+ ✓ ../tests/integration/frontend/features/QualityAuditResults.test.tsx > dedicated audit results > cancels an unfinished section when it is collapsed and ignores its late response
+ ✓ ../tests/integration/frontend/pages/layout.test.tsx > route layouts > switches headers while retaining shared services, notifications and Dock
+ ✓ ../tests/integration/frontend/pages/layout.test.tsx > route layouts > opens project detail directly with shared status and one common container
+ ✓ ../tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx > shows inherited output and persists an override or restores inheritance (initial null)
+ ✓ ../tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx > shows inherited output and persists an override or restores inheritance (initial 8000)
+ ✓ ../tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx > shows the agent runtime output default when no category override is saved
+ ✓ ../tests/integration/frontend/infrastructure/auditCancellation.test.ts > posts to the project-scoped endpoint and deduplicates in-flight requests
+ ✓ ../tests/integration/frontend/infrastructure/auditCancellation.test.ts > allows retrying after a failed request and rejects another audit's response
+ ✓ ../tests/integration/frontend/infrastructure/auditCancellation.test.ts > never sends requests for DEMO or invalid project identifiers
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings > configures shared verification-suite generation from the audit tab without fake budget controls
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings > renders discovered types including unconfigured agents and shows saved configuration
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings > shows catalog failures and reloads on retry
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings > edits and saves drawer selections and generation parameters, retaining values on failure
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings > cancels requests when leaving the agents section
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings Spanish > translates headings, statuses and the drawer to Spanish
+ ✓ ../tests/integration/frontend/pages/AgentsSettings.test.tsx > AgentsSettings Spanish > translates catalog failures to Spanish keeping backend details
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > renders nothing when closed
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > opens through the provider, closes with the cross and restores focus to the trigger
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > closes on Escape
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > preselects the audit requested by the provider
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > lists audits and architecture context runs, never other evaluation types
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > narrows the list to audits or standalone agents with the type filter
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > renders the cancel action only for running quality audits
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > shows standalone agents without a hierarchy and with their own detail
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > expands the verification suite's generator receipts with their token usage
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > shows joint audits as a single grouped row with both attributes
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > filters audits by status, keeping the completed ones under their tab
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > filters audits by free text and reports an empty result
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > selects an audit in the list and renders its agent hierarchy
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > collapses and expands the audit tree branches
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > shows joint audits with one root per attribute
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > reserves events, traces and results as disabled tabs
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > switches between list and detail panes for the small-screen navigation
+ ✓ ../tests/integration/frontend/features/ExecutionExplorerModal.test.tsx > ExecutionExplorerModal > localizes the chrome in Spanish
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > sends the current clone preference (false) when registering
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > sends the current clone preference (true) when registering
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > persists the shallow clone preference and restores it when reopening the page
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > migrates the previous full-clone preference (false)
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > migrates the previous full-clone preference (true)
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > shows the registration use case
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > shows Wait on the button while submitting
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > toasts success in the dock after registering
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > toasts the backend error in the dock
+ ✓ ../tests/integration/frontend/pages/HomePage.test.tsx > HomePage > does not show the settings demo button
+ ✓ ../tests/integration/frontend/pages/AgentSettingsCard.test.tsx > AgentSettingsCard > allows applying unchanged root access to a mixed category through the bulk endpoint
+ ✓ ../tests/integration/frontend/pages/AgentSettingsCard.test.tsx > AgentSettingsCard > verifies shared access through its effective owner and omits controls for deterministic agents
+ ✓ ../tests/integration/frontend/pages/AgentSettingsCard.test.tsx > AgentSettingsCard > filters credentials, clears them on provider changes, retains them for same-provider models and saves
+ ✓ ../tests/integration/frontend/pages/AgentSettingsCard.test.tsx > AgentSettingsCard > keeps selections on failure and disables controls while saving
+ ✓ ../tests/integration/frontend/pages/AgentSettingsCard.test.tsx > AgentSettingsCard Spanish > translates status, selectors and actions to Spanish
+
+ Test Files  18 passed (18)
+      Tests  158 passed (158)
+
+   Duration N s
+
+Environment  jsdom was created 18 times · N s total, N% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/artifacts/frontend-results.json
+
+EXIT frontend | code=0

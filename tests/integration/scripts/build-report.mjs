@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Genera el informe de UNA suite a partir de tests/integration/<app>/<app>.json:
- *   - tests/integration/<app>/integration-tests-report.md
- *   - tests/integration/<app>/integration-tests-report.pdf (Chromium de Playwright de tests/black-box, sin dependencias nuevas)
+ * Genera el informe de UNA suite a partir de tests/integration/<app>/artifacts/<app>.json:
+ *   - tests/integration/<app>/artifacts/integration-tests-report.md
+ *   - tests/integration/<app>/artifacts/integration-tests-report.pdf (Chromium de Playwright de tests/black-box, sin dependencias nuevas)
  * Uso: node tests/integration/scripts/build-report.mjs --only=<backend|frontend|agent-server>  (--only es obligatorio)
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
@@ -22,6 +22,8 @@ if (!["backend", "frontend", "agent-server"].includes(ONLY)) {
 }
 const APPS = [ONLY]
 const APP_DIR = path.join(REPORTS, ONLY)
+// Los artefactos generados viven en <app>/artifacts/ (fuentes y descriptions.json en la raíz).
+const ARTIFACTS_DIR = path.join(APP_DIR, "artifacts")
 
 function escapeHtml(value) {
   return String(value)
@@ -70,8 +72,6 @@ function displayFile(rawFile) {
 function appendInventory(lines, reports) {
   lines.push("## Inventario de tests")
   lines.push("")
-  lines.push(`Fecha: ${reports[0]?.generatedAt ?? new Date().toISOString()}`)
-  lines.push("")
   lines.push(`Resultados: \`{passed: ${totals.passed}, failed: ${totals.failed}, skipped: ${totals.skipped}, total: ${totals.total}}\``)
   lines.push("")
   const catalogCount = reports.reduce(
@@ -80,12 +80,12 @@ function appendInventory(lines, reports) {
     lines.push(`Descripciones catalogadas: ${catalogCount}/${totals.total}`)
     lines.push("")
   }
-  lines.push("Una tabla por archivo con estado, test, duración y descripción. Los no-passed incluyen el último mensaje de error en la misma celda.")
+  lines.push("Una tabla por archivo con estado, test y descripción. Los no-passed incluyen el último mensaje de error en la misma celda.")
   lines.push("")
   const sourceReport = reports[0]
   if (sourceReport) {
     const rawName = String(sourceReport.raw ?? "").split(/[\\/]/).pop() || "resultado-crudo"
-    const rawPath = path.join(APP_DIR, rawName)
+    const rawPath = path.join(ARTIFACTS_DIR, rawName)
     let rawCount = null
     if (existsSync(rawPath)) {
       const rawText = readFileSync(rawPath, "utf8")
@@ -95,10 +95,9 @@ function appendInventory(lines, reports) {
     }
     lines.push("### Fuentes de los tests")
     lines.push("")
-    lines.push(`- Resultados por test: [${sourceReport.app}.json](./${sourceReport.app}.json) — ${sourceReport.summary.total} tests, generado el ${sourceReport.generatedAt}.`)
+    lines.push(`- Resultados por test: [${sourceReport.app}.json](./${sourceReport.app}.json) — ${sourceReport.summary.total} tests.`)
     lines.push(`- Captura de terminal: [${sourceReport.app}.log](./${sourceReport.app}.log)`)
     lines.push(`- Resultado crudo del runner: [${rawName}](./${rawName})${rawCount !== null ? ` — ${rawCount} casos` : ""}.`)
-    lines.push(`- Captura real de Windows Terminal: [${sourceReport.app}-screenshot.png](./${sourceReport.app}-screenshot.png) · [${sourceReport.app}-metadata.json](./${sourceReport.app}-metadata.json)`)
     if (sourceReport.tolerated) {
       lines.push(`- Tests tolerados preexistentes: ${sourceReport.tolerated.summary.total} tests en ${sourceReport.tolerated.files.join(", ")} (incluidos en el crudo; no cuentan en el resumen).`)
     }
@@ -126,7 +125,7 @@ function appendInventory(lines, reports) {
         lines.push(`##### ${file}`)
         lines.push("")
         lines.push(table(
-          ["estado", "test", "duración (ms)", "descripción"],
+          ["estado", "test", "descripción"],
           tests.map((test) => {
             const description = test.descriptionSource === "catalog" && test.description
               ? test.description
@@ -138,7 +137,7 @@ function appendInventory(lines, reports) {
                 : (test.status === "skipped" ? "sin motivo registrado" : "sin mensaje")
               cell = `${description} Error: ${String(message).slice(0, 240)}`
             }
-            return [`**${test.status}**`, test.name, test.durationMs, cell]
+            return [`**${test.status}**`, test.name, cell]
           }),
         ))
         lines.push("")
@@ -162,7 +161,7 @@ function table(headers, rows) {
 
 const reports = []
 for (const app of APPS) {
-  const file = path.join(APP_DIR, `${app}.json`)
+  const file = path.join(ARTIFACTS_DIR, `${app}.json`)
   if (!existsSync(file)) {
     process.stderr.write(`Falta ${file}. Ejecuta primero run-integration-tests.mjs --only=${app}\n`)
     process.exitCode = 1
@@ -174,8 +173,6 @@ for (const r of reports) r.command = relativizeCommand(r.command)
 
 const lines = []
 lines.push("# Informe de tests de integración — Veraud")
-lines.push("")
-lines.push(`Generado: ${new Date().toISOString()}`)
 lines.push("")
 lines.push(`Ejecución de la suite de integración \`${ONLY}\` desde \`tests/integration/${ONLY}/\`, con el resultado de cada test.`)
 lines.push("")
@@ -193,28 +190,11 @@ lines.push("Los fallos se detallan por aplicación. Versión imprimible: [integr
 lines.push("")
 
 lines.push(table(
-  ["app", "total", "passed", "failed", "skipped", "duración (s)", "log", "json"],
+  ["app", "total", "passed", "failed", "skipped", "log", "json"],
   reports.map((r) => [
     r.app, r.summary.total, r.summary.passed, r.summary.failed, r.summary.skipped,
-    ((r.durationMs ?? 0) / 1000).toFixed(1),
     `[${r.app}.log](./${r.app}.log)`,
     `[${r.app}.json](./${r.app}.json)`,
-  ]),
-))
-lines.push("")
-
-lines.push("### Captura de la corrida")
-lines.push("")
-lines.push("Captura final de la corrida ejecutada dentro de `wt.exe` (PrintWindow, sin enfocar la ventana):")
-lines.push("")
-lines.push(`![Captura de la corrida en Windows Terminal](./${ONLY}-screenshot.png)`)
-lines.push("")
-lines.push(table(
-  ["app", "captura final", "metadatos"],
-  APPS.map((app) => [
-    app,
-    `[${app}-screenshot.png](./${app}-screenshot.png)`,
-    `[${app}-metadata.json](./${app}-metadata.json)`,
   ]),
 ))
 lines.push("")
@@ -252,11 +232,10 @@ for (const r of reports) {
   if (failed.length === 0) lines.push("Sin fallos.")
   else {
     lines.push(table(
-      ["test", "categoría", "duración (ms)", "error"],
+      ["test", "categoría", "error"],
       failed.slice(0, 80).map((t) => [
         t.name,
         t.category,
-        t.durationMs,
         stripAnsi((t.error ?? "").split(/\r?\n/).filter(Boolean).slice(-1)[0] ?? "").slice(0, 220) || "sin mensaje",
       ]),
     ))
@@ -287,13 +266,12 @@ appendInventory(lines, reports)
       "",
       `La suite se ejecuta con \`tests/integration/${r.app}/run.cmd\`, que puede lanzarse desde cualquier carpeta:`,
       "",
-      `\`${r.app}/run.cmd → runner/bootstrap.ps1 → run-and-report.mjs → run-integration-tests.mjs → ${r.app}.json → build-report.mjs (este informe)\`; en paralelo, \`capture-wt-runs.ps1\` vuelve a correr la suite dentro de Windows Terminal para capturarla.`,
+      `\`${r.app}/run.cmd → runner/bootstrap.ps1 → run-and-report.mjs → run-integration-tests.mjs → ${r.app}.json → build-report.mjs (este informe)\``,
       "",
       `1) **Arranque.** \`runner/bootstrap.ps1\` comprueba que Node (\`v26.12.1\`), uv (\`0.13.5\`) y git (\`2.56.0\`) del sistema sean las versiones fijadas; si alguna difiere, usa la copia portable correspondiente en \`tests/black-box/.runtime/tools/\`. A partir de ahí trabaja desde la raíz del repo.`,
-      `2) **Ejecución.** \`run-integration-tests.mjs\` corre el comando \`${shortCommand}\` desde el directorio de la app, con la salida visible en terminal. El resultado queda en tres archivos: \`${r.app}.log\` (salida), \`${rawName}\` (crudo) y \`${r.app}.json\` (un registro por test con estado, duración, error, categoría y descripción catalogada cuando existe). Antes de sobrescribir, la corrida anterior se archiva en \`history/\`.${r.tolerated ? " Los tests de los archivos tolerados se reportan aparte y no cuentan en el resumen." : ""}`,
+      `2) **Ejecución.** \`run-integration-tests.mjs\` corre el comando \`${shortCommand}\` desde el directorio de la app, con la salida visible en terminal. El resultado queda en tres archivos: \`${r.app}.log\` (salida), \`${rawName}\` (crudo) y \`${r.app}.json\` (un registro por test con estado, error, categoría y descripción catalogada cuando existe). Antes de sobrescribir, la corrida anterior se archiva en \`artifacts/history/\`.${r.tolerated ? " Los tests de los archivos tolerados se reportan aparte y no cuentan en el resumen." : ""}`,
       `3) **Informe.** \`build-report.mjs\` lee \`${r.app}.json\` y genera este documento en Markdown y PDF (Chromium).`,
-      `4) **Captura en Windows Terminal.** \`capture-wt-runs.ps1\` abre una ventana real de \`wt.exe\`, ejecuta allí el mismo comando y, al terminar, captura la ventana con \`PrintWindow\` sin enfocarla ni minimizarla. Guarda \`${r.app}-screenshot.png\` y su \`${r.app}-metadata.json\` (con el código de salida de la captura), y cierra la ventana.`,
-      `5) **Verificación y cierre.** Se comprueban enlaces, conteos contra el crudo y limpieza de artefactos. El código de salida del \`run.cmd\` refleja la orquestación; en esta corrida la suite terminó con código ${r.exitCode}.`,
+      `4) **Verificación y cierre.** Se comprueban enlaces, conteos contra el crudo y limpieza de artefactos. El código de salida del \`run.cmd\` refleja la orquestación; en esta corrida la suite terminó con código ${r.exitCode}.`,
       "",
     ]
     const at = lines.indexOf("## Resultado de la corrida")
@@ -316,7 +294,7 @@ appendInventory(lines, reports)
 }
 
 const markdown = `${lines.join("\n")}\n`
-const mdPath = path.join(APP_DIR, "integration-tests-report.md")
+const mdPath = path.join(ARTIFACTS_DIR, "integration-tests-report.md")
 writeFileSync(mdPath, markdown, "utf8")
 console.log(`Markdown: ${path.relative(ROOT, mdPath).replace(/\\/g, "/")}`)
 
@@ -374,8 +352,7 @@ function markdownToHtml(md) {
     table.inventory { table-layout: fixed; }
     table.inventory th:nth-child(1), table.inventory td:nth-child(1) { width: 8%; }
     table.inventory th:nth-child(2), table.inventory td:nth-child(2) { width: 34%; }
-    table.inventory th:nth-child(3), table.inventory td:nth-child(3) { width: 8%; }
-    table.inventory th:nth-child(4), table.inventory td:nth-child(4) { width: 50%; }
+    table.inventory th:nth-child(3), table.inventory td:nth-child(3) { width: 58%; }
   </style></head><body>${out.join("\n")}</body></html>`
 }
 
@@ -386,7 +363,7 @@ if (!existsSync(entry)) {
 } else {
   let html = markdownToHtml(markdown)
   html = html.replace(/src="(\.\/[^"]+\.png)"/g, (_match, relative) => {
-    const file = path.join(APP_DIR, relative)
+    const file = path.join(ARTIFACTS_DIR, relative)
     if (!existsSync(file)) return 'src=""'
     return `src="data:image/png;base64,${readFileSync(file).toString("base64")}"`
   })
@@ -394,8 +371,13 @@ if (!existsSync(entry)) {
   const browser = await chromium.launch({ headless: true })
   const page = await browser.newPage()
   await page.setContent(html, { waitUntil: "load" })
-  const pdfPath = path.join(APP_DIR, "integration-tests-report.pdf")
+  const pdfPath = path.join(ARTIFACTS_DIR, "integration-tests-report.pdf")
   await page.pdf({ path: pdfPath, format: "A4", printBackground: true, margin: { top: "12mm", bottom: "12mm", left: "10mm", right: "10mm" } })
   await browser.close()
+  // Sin rastro de fecha: Chromium incrusta CreationDate/ModDate en el PDF. Se
+  // reemplazan por espacios para conservar el tamaño y el xref.
+  const latin1 = Buffer.from(readFileSync(pdfPath)).toString("latin1")
+  const normalized = latin1.replace(/\/CreationDate\s*\(D:[^)]*\)|\/ModDate\s*\(D:[^)]*\)/g, (match) => " ".repeat(match.length))
+  if (normalized !== latin1) writeFileSync(pdfPath, Buffer.from(normalized, "latin1"))
   console.log(`PDF: ${path.relative(ROOT, pdfPath).replace(/\\/g, "/")}`)
 }

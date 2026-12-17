@@ -1,13 +1,13 @@
-[2026-12-13T13:34:23.271Z] RUN agent-server
+RUN agent-server
   cwd: C:\Users\Duck\Desktop\Taller\veraud
-  command: uv run --directory agent-server python -m pytest ..\tests\integration\agent-server --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\integration\agent-server\agent-server.junit.xml -q
+  command: uv run --directory agent-server python -m pytest ..\tests\integration\agent-server --junitxml=C:\Users\Duck\Desktop\Taller\veraud\tests\integration\agent-server\artifacts\agent-server.junit.xml -q
 
 .........................................................s.............. [ 75%]
 ......................F.                                                 [100%]
 ================================== FAILURES ===================================
 ___________________ test_verification_suite_http_lifecycle ____________________
 
-suite_env = namespace(repo=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-486/test_verification_suite_http_l0.../Temp/pytest-of-Duck/pytest-486/test_verification_suite_http_l0/artifacts'), run_id='dddddddddddddddddddddddddddddddd')
+suite_env = namespace(repo=WindowsPath('C:/Users/Duck/AppData/Local/Temp/pytest-of-Duck/pytest-N/test_verification_suite_http_l0.../Temp/pytest-of-Duck/pytest-N/test_verification_suite_http_l0/artifacts'), run_id='dddddddddddddddddddddddddddddddd')
 
     def test_verification_suite_http_lifecycle(suite_env):
         with TestClient(app) as client:
@@ -23,6 +23,6 @@ E            +  where 500 = <Response [500 Internal Server Error]>.status_code
 ..\tests\integration\agent-server\verification_suite\test_verification_suite_http.py:98: AssertionError
 =========================== short test summary info ===========================
 FAILED ..\tests\integration\agent-server\verification_suite\test_verification_suite_http.py::test_verification_suite_http_lifecycle
-1 failed, 94 passed, 1 skipped in 46.55s
+1 failed, 94 passed, 1 skipped in N s
 
-[2026-12-13T13:35:12.005Z] EXIT agent-server | code=1 | duration=48734ms
+EXIT agent-server | code=1

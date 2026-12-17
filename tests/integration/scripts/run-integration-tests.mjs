@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Ejecuta UNA suite de integración y deja evidencia en tests/integration/<app>/:
- *   - salida en terminal (en vivo) y captura limpia en tests/integration/<app>/<app>.log
- *   - resultado por test en tests/integration/<app>/<app>.json
+ * Ejecuta UNA suite de integración y deja evidencia en tests/integration/<app>/artifacts/:
+ *   - salida en terminal (en vivo) y captura limpia en tests/integration/<app>/artifacts/<app>.log
+ *   - resultado por test en tests/integration/<app>/artifacts/<app>.json
  *
  * Los 3 fallos preexistentes tolerados de backend (ver categories.json) se ejecutan
  * igual, pero se reportan aparte en report.tolerated y no cuentan en el resumen.
@@ -30,9 +30,12 @@ const ROOT = path.resolve(HERE, "..", "..", "..")
 const INTEGRATION = path.join(ROOT, "tests", "integration")
 const MANIFEST_PATH = path.join(INTEGRATION, "categories.json")
 const appDir = (app) => path.join(INTEGRATION, app)
-const appJsonPath = (app) => path.join(appDir(app), `${app}.json`)
-const appLogPath = (app) => path.join(appDir(app), `${app}.log`)
-const appRawPath = (app) => path.join(appDir(app), app === "frontend" ? "frontend-results.json" : `${app}.junit.xml`)
+// Los artefactos generados viven en <app>/artifacts/ y sin fechas (la fecha ya
+// la da el commit). Las fuentes y descriptions.json quedan en la raíz de la app.
+const artifactsDir = (app) => path.join(appDir(app), "artifacts")
+const appJsonPath = (app) => path.join(artifactsDir(app), `${app}.json`)
+const appLogPath = (app) => path.join(artifactsDir(app), `${app}.log`)
+const appRawPath = (app) => path.join(artifactsDir(app), app === "frontend" ? "frontend-results.json" : `${app}.junit.xml`)
 
 const args = process.argv.slice(2)
 const argValue = (name, fallback) => {
@@ -186,8 +189,7 @@ function stripAnsi(text) {
 }
 
 function runCommand({ command, args: cmdArgs, cwd, logPath, label, extraEnv = {} }) {
-  const started = Date.now()
-  const header = `[${new Date().toISOString()}] RUN ${label}\n  cwd: ${cwd}\n  command: ${command} ${cmdArgs.join(" ")}\n\n`
+  const header = `RUN ${label}\n  cwd: ${cwd}\n  command: ${command} ${cmdArgs.join(" ")}\n\n`
   console.log(`\n=== ${label} ===`)
   console.log(`$ ${command} ${cmdArgs.join(" ")}`)
 
@@ -210,14 +212,48 @@ function runCommand({ command, args: cmdArgs, cwd, logPath, label, extraEnv = {}
       process.stderr.write(`error: ${error.message}\n`)
     })
     child.on("close", (code) => {
-      const durationMs = Date.now() - started
-      const footer = `\n[${new Date().toISOString()}] EXIT ${label} | code=${code} | duration=${durationMs}ms\n`
+      const footer = `\nEXIT ${label} | code=${code}\n`
       mkdirSync(path.dirname(logPath), { recursive: true })
-      writeFileSync(logPath, header + stripAnsi(raw) + footer, "utf8")
+      writeFileSync(logPath, header + normalizeLog(raw) + footer, "utf8")
       console.log(footer.trim())
-      resolve({ code, durationMs, logPath, output: raw })
+      resolve({ code, logPath, output: raw })
     })
   })
+}
+
+// Sin rastro de fecha ni duración en los artefactos: el reloj y los tiempos
+// cambian en cada corrida y romperían la reproducibilidad.
+function normalizeVolatileText(text) {
+  return String(text)
+    // pytest crea un directorio temporal con contador incremental por corrida.
+    .replace(/(pytest-of-[^\\/\s]+[\\/])pytest-\d+/g, "$1pytest-N")
+    // Timestamps ISO-8601 emitidos en tiempo de ejecución (logs, diffs de tests).
+    .replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\b/g, "<timestamp>")
+    // Comentario final del reporter JUnit de node:test y líneas equivalentes.
+    .replace(/duration_ms\s+\d+(?:\.\d+)?/g, "duration_ms N")
+}
+
+function normalizeLog(text) {
+  return normalizeVolatileText(stripAnsi(text))
+    .split(/\r?\n/)
+    .map((line) => {
+      let out = line
+      // node:test spec: "✔ test (123.4567ms)" / "✖ test (123ms)".
+      out = out.replace(/^(\s*[✔✖√×]\s+.*?)\s+\(\d+(?:\.\d+)?ms\)$/, "$1")
+      // node:test resumen: "ℹ duration_ms 150627.52".
+      out = out.replace(/^(\s*ℹ\s+duration_ms)\s+.*$/, "$1 N")
+      // vitest: "Duration  30.10s" / "Duration  24.86s (tests 42%, ...)".
+      out = out.replace(/^(\s*Duration)\s+\d+(?:\.\d+)?\s*s(?:\s*\([^)]*\))?$/, "$1 N s")
+      out = out.replace(/^\s*Start at\s+.*$/, "")
+      // vitest: "V ../file.test.tsx (8 tests) 3481ms".
+      out = out.replace(/^(\s*[Vv×✓✗√]\s+.*?)\s+\d+ms$/, "$1")
+      // vitest: pista de rendimiento del entorno ("→ 69.25s total, 38% of tracked time").
+      out = out.replace(/(\d+(?:\.\d+)?)s total/, "N s total").replace(/\d+% of tracked time/, "N% of tracked time")
+      // pytest: "1 failed, 94 passed, 1 skipped in 46.55s".
+      out = out.replace(/(\bin\s+)\d+(?:\.\d+)?s(?=\s*=|\s*$)/, "$1N s")
+      return out
+    })
+    .join("\n")
 }
 
 function decodeXml(value) {
@@ -258,7 +294,6 @@ function parseJunit(xml) {
         name: name || "(sin nombre)",
         file: a.file ?? "",
         status,
-        durationMs: Math.round(Number(a.time ?? 0) * 1000),
         error,
       })
     }
@@ -286,7 +321,6 @@ function parseJunit(xml) {
       name: `${prefix}${a.name ?? "(sin nombre)"}`,
       file: a.file ?? "",
       status,
-      durationMs: Math.round(Number(a.time ?? 0) * 1000),
       error,
     })
   }
@@ -302,7 +336,6 @@ function parseVitest(json) {
         name: a.fullName || a.title || "(sin nombre)",
         file: suite.name ?? "",
         status: ["passed", "failed", "skipped", "pending"].includes(status) ? status : "skipped",
-        durationMs: Math.round(Number(a.duration ?? 0)),
         error: a.failureMessages?.length ? String(a.failureMessages.join("\n")).slice(0, 4000) : null,
       })
     }
@@ -316,31 +349,58 @@ function summarize(tests) {
   return summary
 }
 
+function normalizeRawArtifact(app, rawPath) {
+  const rawText = readFileSync(rawPath, "utf8")
+  let cleaned
+  if (app === "frontend") {
+    const data = JSON.parse(rawText)
+    delete data.startTime
+    // El reporter JSON emite los archivos en orden de ejecución: se fija un
+    // orden estable para que el crudo no dependa del secuenciador.
+    data.testResults = [...(data.testResults ?? [])].sort((a, b) => String(a.name).localeCompare(String(b.name)))
+    for (const suite of data.testResults) {
+      delete suite.startTime
+      delete suite.endTime
+      for (const assertion of suite.assertionResults ?? []) delete assertion.duration
+    }
+    cleaned = JSON.stringify(data, null, 2) + "\n"
+  } else {
+    cleaned = rawText
+      .replace(/\s+timestamp="[^"]*"/g, "")
+      .replace(/\s+time="[^"]*"/g, "")
+  }
+  cleaned = normalizeVolatileText(cleaned)
+  if (cleaned !== rawText) writeFileSync(rawPath, cleaned, "utf8")
+}
+
 const apps = ["backend", "frontend", "agent-server"].filter((app) => !ONLY || ONLY === app)
 const runResults = []
+mkdirSync(artifactsDir(ONLY), { recursive: true })
 
 // Guarda un resumen compacto de la corrida anterior antes de sobrescribirla.
 // El historial no duplica JSON, crudos ni capturas: solo summary + logs gz.
 function snapshotPreviousRuns() {
-  // Historial propio de cada app: tests/integration/<app>/history/<timestamp>/
+  // Historial propio de cada app: tests/integration/<app>/artifacts/history/<nnn>/ (sin fechas)
   for (const app of apps) {
     const reportPath = appJsonPath(app)
     if (!existsSync(reportPath)) continue
     const report = JSON.parse(readFileSync(reportPath, "utf8"))
     const previous = [{
       app,
-      generatedAt: report.generatedAt,
       summary: report.summary,
       failures: (report.tests ?? []).filter((t) => t.status === "failed").length,
     }]
-    const historyRoot = path.join(appDir(app), "history")
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-")
+    const historyRoot = path.join(artifactsDir(app), "history")
+    const nums = existsSync(historyRoot)
+      ? readdirSync(historyRoot, { withFileTypes: true }).filter((e) => e.isDirectory() && /^\d+$/.test(e.name)).map((e) => Number(e.name))
+      : []
+    const stamp = String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0")
     const snapshot = path.join(historyRoot, stamp)
     mkdirSync(snapshot, { recursive: true })
     writeFileSync(path.join(snapshot, "summary.json"), JSON.stringify(previous, null, 2) + "\n", "utf8")
     const logPath = appLogPath(app)
     if (existsSync(logPath)) {
-      writeFileSync(path.join(snapshot, `${app}.log.gz`), gzipSync(readFileSync(logPath)))
+      writeFileSync(path.join(snapshot, `${app}.log.gz`), gzipSync(readFileSync(logPath), { mtime: 0 }))
     }
     const keep = Math.max(0, Number(argValue("keep", "5")) || 0)
     const dirs = readdirSync(historyRoot, { withFileTypes: true })
@@ -378,7 +438,11 @@ for (const app of apps) {
     cmdArgs = [
       "vitest", "run",
       "--dir", "../tests/integration/frontend",
-      "--reporter=default", "--reporter=json",
+      // Un archivo a la vez y un orden barajado con semilla fija: la salida
+      // concurrente y el orden por duraciones cacheadas hacían variar el log.
+      "--no-file-parallelism",
+      "--sequence.shuffle.files", "--sequence.seed=1",
+      "--reporter=verbose", "--reporter=json",
       `--outputFile.json=${rawPath}`,
     ]
     cwd = path.join(ROOT, "frontend")
@@ -400,12 +464,15 @@ for (const app of apps) {
     // Sin ejecutar nada: se reutiliza el log y el crudo ya generados.
     const previousPath = appJsonPath(app)
     const previous = existsSync(previousPath) ? JSON.parse(readFileSync(previousPath, "utf8")) : {}
-    execution = { code: previous.exitCode ?? 0, durationMs: previous.durationMs ?? 0, output: "" }
+    execution = { code: previous.exitCode ?? 0, output: "" }
   } else {
     execution = await runCommand({ command, args: cmdArgs, cwd, logPath, label: app, extraEnv })
   }
 
   if (existsSync(rawPath)) {
+    // Sin rastro de fecha ni duración en el crudo: JUnit trae timestamp/time por
+    // suite y caso, y el JSON de vitest trae startTime/endTime/duration.
+    normalizeRawArtifact(app, rawPath)
     const raw = readFileSync(rawPath, "utf8")
     tests = app === "frontend" ? parseVitest(JSON.parse(raw)) : parseJunit(raw)
   } else {
@@ -454,10 +521,8 @@ for (const app of apps) {
 
   const report = {
     app,
-    generatedAt: new Date().toISOString(),
     command: `${command} ${cmdArgs.map(relativizeArg).join(" ")}`,
     exitCode: execution.code,
-    durationMs: execution.durationMs,
     log: path.relative(ROOT, logPath).replace(/\\/g, "/"),
     raw: path.relative(ROOT, rawPath).replace(/\\/g, "/"),
     summary: summarize(countedTests),
@@ -478,8 +543,8 @@ for (const r of runResults) {
       + pad(r.summary.failed, 8) + pad(r.summary.skipped, 8) + r.log,
   )
 }
-const appendLog = path.join(appDir(apps[0]), "run.log")
-const entry = `[${new Date().toISOString()}] apps=${apps.join(",")}\n`
+const appendLog = path.join(artifactsDir(apps[0]), "run.log")
+const entry = `apps=${apps.join(",")}\n`
 writeFileSync(appendLog, (existsSync(appendLog) ? readFileSync(appendLog, "utf8") : "") + entry, "utf8")
 
 if (runResults.some((r) => r.summary.total === 0)) process.exitCode = 1
