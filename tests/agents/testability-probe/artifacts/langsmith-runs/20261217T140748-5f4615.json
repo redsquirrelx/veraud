@@ -1,0 +1,279 @@
+{
+  "run_id": "20261217T140748-5f4615",
+  "started_at": "2026-12-17T14:07:48.197882+00:00",
+  "fixture": "polleria-best-audit",
+  "project": "analyzer-agent",
+  "status_class": "ok",
+  "error": null,
+  "trace_id": "01a28454-a477-7d41-b52c-50a93f674dac",
+  "trace_url": "https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a28454-a477-7d41-b52c-50a93f674dac?trace_id=01a28454-a477-7d41-b52c-50a93f674dac&start_time=2026-12-17T14:07:49.367718",
+  "model": {
+    "profile": "dummy",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite"
+  },
+  "summary": {
+    "ok": true,
+    "termination_reason": "artifacts_exported",
+    "suite_id": "probe-cesar-sanchez-sof-polleria-d1bec08e",
+    "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+    "repository_id": "Cesar-Sanchez-sof/Polleria",
+    "total_findings": 32,
+    "verifications": 1,
+    "outcomes": {
+      "not_verifiable": 1
+    },
+    "validation_status": "environment_blocked",
+    "validation_records": {
+      "not_generated": 1
+    },
+    "metrics": {
+      "findings": 32,
+      "planned_verifications": 1,
+      "shipped_verifications": 0,
+      "generated_tests": 0,
+      "executed_tests": 0,
+      "repairs": 0,
+      "llm_calls": 1,
+      "llm_tokens": 8345,
+      "tool_calls": 0,
+      "violation_present": 0,
+      "not_observed_within_scope": 0,
+      "execution_error": 0,
+      "inconclusive": 0,
+      "invalid_test": 0,
+      "green_validated": 0
+    },
+    "limitations": 67,
+    "warnings": 0,
+    "errors": [],
+    "limitations_tail": [
+      "da735c1f-0928-5eff-9b0b-94c7876cc593: planning failed (GoogleRateLimitError: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17h49m6.474883789s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '64146s'}]}}); no verification planned for this finding.",
+      "e14e7f51-db12-555f-b142-32b2a4f5a24d: planning failed (GoogleRateLimitError: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17h49m1.040787083s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '64141s'}]}}); no verification planned for this finding.",
+      "048c42df-1e95-5fe2-a765-5448b9ff03e8: investigation failed (GoogleRateLimitError: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17h48m56.153958404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '64136s'}]}}); generation relies on preloaded evidence.",
+      "probe-001: generation failed (GoogleRateLimitError: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17h48m49.880872689s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '64129s'}]}}).",
+      "Not shipped (not discriminating the condition or never generated): probe-001"
+    ]
+  },
+  "langsmith": {
+    "totals": {
+      "latency_s": 201.29,
+      "runs": 45,
+      "errors": 33,
+      "llm_runs": 34,
+      "tool_runs": 0,
+      "prompt_tokens": 8043,
+      "completion_tokens": 302,
+      "total_tokens": 8345,
+      "total_cost": 0.002464
+    },
+    "by_name": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "is_agent": false,
+        "runs": 34,
+        "errors": 33,
+        "prompt_tokens": 8043,
+        "completion_tokens": 302,
+        "total_tokens": 8345,
+        "total_cost": 0.002464,
+        "types": {
+          "llm": 34
+        },
+        "latency_mean_s": 1.376,
+        "latency_p50_s": 1.02,
+        "latency_p95_s": 1.236,
+        "latency_max_s": 19.275
+      },
+      {
+        "name": "LangGraph",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 8043,
+        "completion_tokens": 302,
+        "total_tokens": 8345,
+        "total_cost": 0.002464,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 198.325,
+        "latency_p50_s": 198.325,
+        "latency_p95_s": 198.325,
+        "latency_max_s": 198.325
+      },
+      {
+        "name": "_route_evaluated",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.001,
+        "latency_p50_s": 0.001,
+        "latency_p95_s": 0.001,
+        "latency_max_s": 0.001
+      },
+      {
+        "name": "_route_prepared",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.002
+      },
+      {
+        "name": "evaluate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.003,
+        "latency_p50_s": 0.003,
+        "latency_p95_s": 0.003,
+        "latency_max_s": 0.003
+      },
+      {
+        "name": "execute_tests",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.001,
+        "latency_p50_s": 0.001,
+        "latency_p95_s": 0.001,
+        "latency_max_s": 0.001
+      },
+      {
+        "name": "finalize",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.007,
+        "latency_p50_s": 0.007,
+        "latency_p95_s": 0.007,
+        "latency_max_s": 0.007
+      },
+      {
+        "name": "generate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 6.267,
+        "latency_p50_s": 6.267,
+        "latency_p95_s": 6.267,
+        "latency_max_s": 6.267
+      },
+      {
+        "name": "investigate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 4.886,
+        "latency_p50_s": 4.886,
+        "latency_p95_s": 4.886,
+        "latency_max_s": 4.886
+      },
+      {
+        "name": "plan_verifications",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 8043,
+        "completion_tokens": 302,
+        "total_tokens": 8345,
+        "total_cost": 0.002464,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 186.099,
+        "latency_p50_s": 186.099,
+        "latency_p95_s": 186.099,
+        "latency_max_s": 186.099
+      },
+      {
+        "name": "prepare_input",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.949,
+        "latency_p50_s": 0.949,
+        "latency_p95_s": 0.949,
+        "latency_max_s": 0.949
+      },
+      {
+        "name": "testability-probe-metrics:20261217T140748-5f4615",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 8043,
+        "completion_tokens": 302,
+        "total_tokens": 8345,
+        "total_cost": 0.002464,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 201.29,
+        "latency_p50_s": 201.29,
+        "latency_p95_s": 201.29,
+        "latency_max_s": 201.29
+      }
+    ],
+    "ingested_runs": 45
+  },
+  "finished_at": "2026-12-17T14:11:10.659658+00:00"
+}

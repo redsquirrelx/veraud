@@ -1,0 +1,40 @@
+{
+  "repository_id": "synthetic-repo",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "snapshot_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "objective": "Investigate test controllability",
+  "findings": [
+    {
+      "id": "barrier:clock-1",
+      "title": "Direct dependency on the system clock",
+      "description": "mod.tag reads the wall clock directly; tests cannot control time.",
+      "criterion_id": "test-controllability",
+      "kind": "violation",
+      "components": ["src/syntheticproj/mod.py"],
+      "evidence_ids": ["retrieval:000000000000000000000001"],
+      "justification": "tag() calls datetime.datetime.now() internally; there is no way to inject a clock.",
+      "modularity_impact": "Tests of time-dependent behaviour cannot be made independent of the host clock.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "recommendation": "Accept a clock/time provider via the constructor.",
+      "document_claim_ids": [],
+      "evidence": [
+        {
+          "id": "retrieval:000000000000000000000001",
+          "kind": "source",
+          "path": "src/syntheticproj/mod.py",
+          "start_line": 7,
+          "end_line": 8,
+          "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "snapshot_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "validation_status": "insufficient_evidence"
+    }
+  ],
+  "hypotheses": [],
+  "missing_information": [],
+  "limitations": [],
+  "termination_reason": "investigations_completed"
+}

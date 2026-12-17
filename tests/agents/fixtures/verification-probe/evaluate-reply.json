@@ -1,0 +1,1 @@
+{"verdict": "violation_present", "reason": "AssertionError on the oracle confirms the direct wall-clock reference."}

@@ -1,0 +1,12 @@
+{"ts": "2026-12-17T13:38:39", "kind": "prepare_input", "ok": true, "findings": 32}
+{"ts": "2026-12-17T13:38:39", "kind": "plan_tests", "planned": 32}
+{"ts": "2026-12-17T13:38:39", "kind": "rule_selection", "verification_id": "verification-001", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T13:38:44", "kind": "rule_selection", "verification_id": "verification-002", "applied": true, "rule_id": "layer_import", "confidence": "high", "reason": "The finding specifically identifies a prohibited import between architectural layers, which is the exact use case for the layer_import rule."}
+{"ts": "2026-12-17T13:38:54", "kind": "rule_selection", "verification_id": "verification-003", "applied": true, "rule_id": "layer_import", "confidence": "high", "reason": "The finding describes a prohibited import dependency between an API route and the data access layer, which is directly addressed by the layer_import rule."}
+{"ts": "2026-12-17T13:39:03", "kind": "rule_selection", "verification_id": "verification-004", "applied": true, "rule_id": "layer_import", "confidence": "high", "reason": "The finding specifically identifies a prohibited cross-layer dependency between the Route layer and the Prisma lib, which is best enforced by the layer_import rule."}
+{"ts": "2026-12-17T13:39:09", "kind": "rule_selection", "verification_id": "verification-005", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T13:39:43", "kind": "rule_selection", "verification_id": "verification-006", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T13:39:51", "kind": "rule_selection", "verification_id": "verification-007", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T13:40:00", "kind": "rule_selection", "verification_id": "verification-008", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T13:40:10", "kind": "rule_selection", "verification_id": "verification-009", "applied": false, "rule_id": null, "confidence": "low", "reason": "no applicable rules"}
+{"ts": "2026-12-17T13:40:10", "kind": "generate_test_failed", "verification_id": "verification-009", "error": "LLMBudgetExhausted", "message": "Token cap (500000) reached; accounted 516644."}

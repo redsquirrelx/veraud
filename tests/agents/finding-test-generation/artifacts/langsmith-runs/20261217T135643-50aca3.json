@@ -1,0 +1,152 @@
+{
+  "run_id": "20261217T135643-50aca3",
+  "started_at": "2026-12-17T13:56:43.173002+00:00",
+  "fixture": "polleria-best-audit",
+  "project": "analyzer-agent",
+  "status_class": "failed_other",
+  "error": "ValueError: No TS rule renderer for None (verification verification-005).",
+  "trace_id": "01a2844a-7f44-7d41-b0ff-bd2bf3b98e8a",
+  "trace_url": "https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a2844a-7f44-7d41-b0ff-bd2bf3b98e8a?trace_id=01a2844a-7f44-7d41-b0ff-bd2bf3b98e8a&start_time=2026-12-17T13:56:44.484000",
+  "model": {
+    "profile": "dummy",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite"
+  },
+  "summary": null,
+  "langsmith": {
+    "totals": {
+      "latency_s": 37.679,
+      "runs": 14,
+      "errors": 10,
+      "llm_runs": 8,
+      "tool_runs": 0,
+      "prompt_tokens": 66076,
+      "completion_tokens": 447,
+      "total_tokens": 66523,
+      "total_cost": 0.017189
+    },
+    "by_name": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "is_agent": false,
+        "runs": 8,
+        "errors": 7,
+        "prompt_tokens": 66076,
+        "completion_tokens": 447,
+        "total_tokens": 66523,
+        "total_cost": 0.017189,
+        "types": {
+          "llm": 8
+        },
+        "latency_mean_s": 1.173,
+        "latency_p50_s": 0.454,
+        "latency_p95_s": 6.165,
+        "latency_max_s": 6.165
+      },
+      {
+        "name": "LangGraph",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 1,
+        "prompt_tokens": 66076,
+        "completion_tokens": 447,
+        "total_tokens": 66523,
+        "total_cost": 0.017189,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 34.239,
+        "latency_p50_s": 34.239,
+        "latency_p95_s": 34.239,
+        "latency_max_s": 34.239
+      },
+      {
+        "name": "_route_prepared",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.002
+      },
+      {
+        "name": "finding-test-generation-metrics:20261217T135643-50aca3",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 1,
+        "prompt_tokens": 66076,
+        "completion_tokens": 447,
+        "total_tokens": 66523,
+        "total_cost": 0.017189,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 37.679,
+        "latency_p50_s": 37.679,
+        "latency_p95_s": 37.679,
+        "latency_max_s": 37.679
+      },
+      {
+        "name": "generate_tests",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 1,
+        "prompt_tokens": 66076,
+        "completion_tokens": 447,
+        "total_tokens": 66523,
+        "total_cost": 0.017189,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 33.949,
+        "latency_p50_s": 33.949,
+        "latency_p95_s": 33.949,
+        "latency_max_s": 33.949
+      },
+      {
+        "name": "plan_tests",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.007,
+        "latency_p50_s": 0.007,
+        "latency_p95_s": 0.007,
+        "latency_max_s": 0.007
+      },
+      {
+        "name": "prepare_input",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.056,
+        "latency_p50_s": 0.056,
+        "latency_p95_s": 0.056,
+        "latency_max_s": 0.056
+      }
+    ],
+    "ingested_runs": 14
+  },
+  "finished_at": "2026-12-17T13:57:22.165181+00:00"
+}

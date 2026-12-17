@@ -1,0 +1,10 @@
+# Perfil de modelo propio de esta suite: no depende de agent-server/config/dev-agents.yaml.
+# Mismo perfil `dummy` con el que se produjeron los últimos resultados registrados.
+agents:
+  dummy:
+    model:
+      provider: google
+      name: gemini-3.1-flash-lite
+      temperature: 1.0
+      max_tokens: 4000
+    timeout_seconds: 30
