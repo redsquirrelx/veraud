@@ -100,10 +100,18 @@ Cada caso está en `datasets/functional_adequacy/<caso>/`, con tres archivos:
 | `flask-3.1.0` | [pallets/flask](https://github.com/pallets/flask) 3.1.0 | `ab8149664182b662453a563161aa89013c806dc9` | Protocolo experimental, REP-002 | ~40 s |
 | `fastapi-0.143.0` | [fastapi/fastapi](https://github.com/fastapi/fastapi) 0.143.0 | `f5c6e9b4f9cadc1bf0f9a1fd672e621206b63007` | Protocolo experimental, REP-001 | ~3,5 min |
 | `itsdangerous-2.2.0` | [pallets/itsdangerous](https://github.com/pallets/itsdangerous) 2.2.0 | `096c8d42545d3b68ea21a4f890fb2b2d8979c0bd` | Repositorio Python pequeño (REP-003) | ~10 s |
+| `django-5.1.4` | [django/django](https://github.com/django/django) 5.1.4 | `2d4add11fd57b05f7ea48e8b3e89e743c9871aa3` | Repositorio Python grande | ~4,5 min |
 
 En FastAPI, `case.json` sube `max_fragments` a 3000 porque, con el límite por
 defecto de 500, los archivos de `docs_src/` (que van antes en orden alfabético)
 lo llenaban antes de llegar al paquete `fastapi/`.
+
+Django es el caso más grande (6827 archivos versionados). Su `case.json` declara
+`repository.exclude_paths: ["docs/", "tests/"]`: esos directorios se sacan del árbol
+de trabajo con `git sparse-checkout`, así que no se analizan ni entran en el hash
+del árbol (se analizan 3701 archivos). Además sube `max_fragments` a 4000 (genera
+2417 fragmentos). Ambos ajustes solo afectan a este caso; los otros tres no
+declaran exclusiones y su salida no cambia.
 
 ### 4. Ejecutar todos los casos (un solo comando)
 
@@ -112,10 +120,10 @@ uv run --project agent-server python scripts/functional_adequacy/run_all_cases.p
 # equivalente: make fa-run-all
 ```
 
-Ejecuta los 3 casos, compara cada uno con `expected/`, genera
+Ejecuta los 4 casos, compara cada uno con `expected/`, genera
 `results/summary_metrics.json`, lo compara con `expected/summary_metrics.json` y
 termina con `RESULTADO: TODOS LOS CASOS COINCIDEN con expected/` (código 0).
-Tarda unos 5 minutos.
+Tarda unos 8-9 minutos en CPU (495 s en la ejecución de referencia).
 
 Para un solo caso:
 
@@ -151,7 +159,7 @@ Por caso, en `results/<caso>_metrics.json`:
   sus macro-promedios, métricas por clase, matriz de confusión y detalle por requisito.
 
 Agregadas, en `results/summary_metrics.json` (`make fa-summary`): métricas de cada
-caso y, sobre los 27 requisitos juntos, la matriz de confusión combinada, accuracy,
+caso y, sobre los 36 requisitos juntos, la matriz de confusión combinada, accuracy,
 P/R/F1 micro (con una etiqueta por requisito coinciden con la accuracy), macro por
 clase y de la clase `implementado`, la media de cada métrica entre casos, la
 trazabilidad y los hallazgos por severidad sumados.
@@ -161,16 +169,21 @@ ejecución de referencia (copiados de `expected/`):
 
 | Caso | Accuracy | P / R / F1 (`implementado`) | Macro-F1 | Trazabilidad | Hallazgos alta / media / baja / informativa |
 |---|---|---|---|---|---|
+| `django-5.1.4` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.6392 | 2 / 5 / 283 / 184 |
 | `fastapi-0.143.0` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.9913 | 2 / 46 / 1817 / 4999 |
 | `flask-3.1.0` | 0.8889 | 1.0 / 0.8333 / 0.9091 | 0.8586 | 0.9659 | 2 / 11 / 276 / 855 |
 | `itsdangerous-2.2.0` | 0.8889 | 1.0 / 1.0 / 1.0 | 0.7778 | 0.9839 | 1 / 9 / 45 / 131 |
-| **Agregado (27 req.)** | 0.9259 | 1.0 / 0.9444 / 0.9714 | 0.8768 | 0.9876 | 5 / 66 / 2138 / 5985 |
+| **Agregado (36 req.)** | 0.9444 | 1.0 / 0.9583 / 0.9787 | 0.904 | 0.9685 | 7 / 71 / 2421 / 6169 |
 
 Hay dos errores, los dos en requisitos difíciles conservados a propósito:
 `REQ-FL-009` (Flask) no declara términos de aceptación y se clasifica solo por
 similitud (implementado ⇒ parcial), y `REQ-ITS-009` (itsdangerous) encuentra la
 excepción residual `BadHeader` de la antigua JWS, eliminada en 2.1.0
 (no implementado ⇒ parcial).
+
+La trazabilidad de Django es menor porque 57 de sus capacidades exploratorias son
+puntos de entrada de paquete o módulo (`public_api`, `application`, `cli`) que el
+analizador registra solo con el archivo, sin línea: 171 de sus 474 hallazgos.
 
 ### 6. Comparar con los resultados entregados
 
@@ -190,20 +203,22 @@ No depende de la carpeta `tests/`.
 SHA256 de referencia:
 
 ```text
+expected/django-5.1.4/django-5.1.4.json              bae841983afe4ce92979401e9393c543bdb949a8da485a8a18505706a8fcc01b
+expected/django-5.1.4/django-5.1.4_metrics.json      ddadbacbc9b688b3ca1382eb6b4aaa2c33ccf41104bf366b8e765db4ee22d3a4
 expected/fastapi-0.143.0/fastapi-0.143.0.json        cba3b21a00030b7094214cc3a191c7e826fbdf64a1616134adaf2124dbfe1228
 expected/fastapi-0.143.0/fastapi-0.143.0_metrics.json 84fbbcb76445690edc1a1fa350fa546ebd5751865a417c67f825e0132c2dcb38
 expected/flask-3.1.0/flask-3.1.0.json                7cf8d93362a65c9792eb07c9cf9bc3d689af13c439b832bdf6d46fbff546f314
 expected/flask-3.1.0/flask-3.1.0_metrics.json        c3c70d6d9c03298ecfa068323d6f5b496f13728b045e9e1f65bd89bb460ecba2
 expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  249f76fc0f5493f0efcb52ce523aea6a53597000d6b41aac6ba8e0a00c6f227d
 expected/itsdangerous-2.2.0/itsdangerous-2.2.0_metrics.json 6eae06b7d192c27e32066049d917649a06850379ae6e3c101add2bca765c1a0e
-expected/summary_metrics.json                        3d930071522d01a3546bd34eabcb2507b89a4ffceb9fc318f884b311bd83847e
+expected/summary_metrics.json                        ee50e008ec08098e93653dcb025b76a13ab8f2b80fc01a7167c3833fc681a879
 ```
 
 ### 7. Verificar el determinismo
 
 ```bash
 uv run --project agent-server python scripts/functional_adequacy/verify_determinism.py --case <caso> --runs 3 --against-expected
-# equivalente: make fa-verify CASE=<caso>, o make fa-verify-all para los 3 casos
+# equivalente: make fa-verify CASE=<caso>, o make fa-verify-all para los 4 casos
 ```
 
 Ejecuta el caso 3 veces en procesos independientes, cada uno con un

@@ -1,0 +1,25 @@
+{
+  "case_id": "django-5.1.4",
+  "description": "Django 5.1.4 (django/django), commit fijo de la etiqueta 5.1.4. Repositorio grande: se excluyen docs/ y tests/ del análisis (sparse checkout) y max_fragments sube a 4000 para que entre todo el paquete django/.",
+  "repository": {
+    "url": "https://github.com/django/django",
+    "commit": "2d4add11fd57b05f7ea48e8b3e89e743c9871aa3",
+    "tag": "5.1.4",
+    "exclude_paths": [
+      "docs/",
+      "tests/"
+    ]
+  },
+  "requirements_file": "requirements.json",
+  "ground_truth_file": "ground_truth.json",
+  "agent": {
+    "verifier": "deterministic",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_device": "cpu",
+    "retrieval_top_k": 5,
+    "similarity_decimals": 4,
+    "include_exploratory": true,
+    "max_fragments": 4000
+  }
+}

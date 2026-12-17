@@ -1,0 +1,171 @@
+{
+  "case_id": "django-5.1.4",
+  "definitions": {
+    "coverage": {
+      "cumple": "implementado",
+      "evidencia_insuficiente": "parcial",
+      "no_cumple": "no_implementado"
+    },
+    "exploratory_finding_severity": {
+      "confirmado": "informativa",
+      "no_verificado": "media",
+      "probable": "baja"
+    },
+    "requirement_finding_severity": {
+      "evidencia_insuficiente": "media",
+      "no_cumple": "alta"
+    },
+    "rounding_decimals": 4,
+    "traceable": "al menos una evidencia con file_path y start_line"
+  },
+  "findings": {
+    "by_severity": {
+      "alta": 2,
+      "baja": 283,
+      "informativa": 184,
+      "media": 5
+    },
+    "by_source": {
+      "exploratory": {
+        "by_severity": {
+          "alta": 0,
+          "baja": 283,
+          "informativa": 184,
+          "media": 4
+        },
+        "total": 471
+      },
+      "requirements_based": {
+        "by_severity": {
+          "alta": 2,
+          "baja": 0,
+          "informativa": 0,
+          "media": 1
+        },
+        "total": 3
+      }
+    },
+    "total": 474
+  },
+  "ground_truth": {
+    "accuracy": 1.0,
+    "confusion_matrix": {
+      "columns": "predicho",
+      "rows": "real",
+      "values": {
+        "implementado": {
+          "implementado": 6,
+          "no_implementado": 0,
+          "parcial": 0
+        },
+        "no_implementado": {
+          "implementado": 0,
+          "no_implementado": 2,
+          "parcial": 0
+        },
+        "parcial": {
+          "implementado": 0,
+          "no_implementado": 0,
+          "parcial": 1
+        }
+      }
+    },
+    "evaluated_requirements": 9,
+    "f1": 1.0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "missing_predictions": [],
+    "per_class": {
+      "implementado": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      },
+      "no_implementado": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2
+      },
+      "parcial": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "per_requirement": {
+      "REQ-DJ-001": {
+        "expected": "implementado",
+        "match": true,
+        "predicted": "implementado"
+      },
+      "REQ-DJ-002": {
+        "expected": "implementado",
+        "match": true,
+        "predicted": "implementado"
+      },
+      "REQ-DJ-003": {
+        "expected": "implementado",
+        "match": true,
+        "predicted": "implementado"
+      },
+      "REQ-DJ-004": {
+        "expected": "implementado",
+        "match": true,
+        "predicted": "implementado"
+      },
+      "REQ-DJ-005": {
+        "expected": "implementado",
+        "match": true,
+        "predicted": "implementado"
+      },
+      "REQ-DJ-006": {
+        "expected": "implementado",
+        "match": true,
+        "predicted": "implementado"
+      },
+      "REQ-DJ-007": {
+        "expected": "no_implementado",
+        "match": true,
+        "predicted": "no_implementado"
+      },
+      "REQ-DJ-008": {
+        "expected": "no_implementado",
+        "match": true,
+        "predicted": "no_implementado"
+      },
+      "REQ-DJ-009": {
+        "expected": "parcial",
+        "match": true,
+        "predicted": "parcial"
+      }
+    },
+    "positive_class": "implementado",
+    "precision": 1.0,
+    "recall": 1.0,
+    "unlabeled_predictions": []
+  },
+  "input_sha256": "767073f9118aaf52ed865c8305e884cc3915d7054267ef85077f13405107a9b5",
+  "requirements_coverage": {
+    "implementado": 6,
+    "no_implementado": 2,
+    "parcial": 1,
+    "ratios": {
+      "implementado": 0.6667,
+      "no_implementado": 0.2222,
+      "parcial": 0.1111
+    },
+    "total": 9
+  },
+  "traceability": {
+    "findings_total": 474,
+    "findings_with_file_line_evidence": 303,
+    "ratio": 0.6392,
+    "requirement_results_ratio": 1.0,
+    "requirement_results_total": 9,
+    "requirement_results_with_file_line_evidence": 9
+  }
+}

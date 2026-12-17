@@ -1,98 +1,99 @@
 {
   "aggregate": {
-    "accuracy": 0.9259,
+    "accuracy": 0.9444,
     "confusion_matrix": {
       "columns": "predicho",
       "rows": "real",
       "values": {
         "implementado": {
-          "implementado": 17,
+          "implementado": 23,
           "no_implementado": 0,
           "parcial": 1
         },
         "no_implementado": {
           "implementado": 0,
-          "no_implementado": 5,
+          "no_implementado": 7,
           "parcial": 1
         },
         "parcial": {
           "implementado": 0,
           "no_implementado": 0,
-          "parcial": 3
+          "parcial": 4
         }
       }
     },
-    "evaluated_requirements": 27,
+    "evaluated_requirements": 36,
     "findings_by_severity": {
-      "alta": 5,
-      "baja": 2138,
-      "informativa": 5985,
-      "media": 66
+      "alta": 7,
+      "baja": 2421,
+      "informativa": 6169,
+      "media": 71
     },
-    "findings_total": 8194,
+    "findings_total": 8668,
     "macro_by_class": {
-      "f1": 0.8768,
-      "precision": 0.8667,
-      "recall": 0.9259
-    },
-    "mean_over_cases": {
-      "accuracy": 0.9259,
-      "f1": 0.9697,
-      "macro_f1": 0.8788,
-      "macro_precision": 0.8889,
-      "macro_recall": 0.9259,
-      "precision": 1.0,
+      "f1": 0.904,
+      "precision": 0.8889,
       "recall": 0.9444
     },
+    "mean_over_cases": {
+      "accuracy": 0.9445,
+      "f1": 0.9773,
+      "macro_f1": 0.9091,
+      "macro_precision": 0.9166,
+      "macro_recall": 0.9444,
+      "precision": 1.0,
+      "recall": 0.9583
+    },
     "micro": {
-      "f1": 0.9259,
-      "precision": 0.9259,
-      "recall": 0.9259
+      "f1": 0.9444,
+      "precision": 0.9444,
+      "recall": 0.9444
     },
     "per_class": {
       "implementado": {
-        "f1": 0.9714,
+        "f1": 0.9787,
         "precision": 1.0,
-        "recall": 0.9444,
-        "support": 18
+        "recall": 0.9583,
+        "support": 24
       },
       "no_implementado": {
-        "f1": 0.9091,
+        "f1": 0.9333,
         "precision": 1.0,
-        "recall": 0.8333,
-        "support": 6
+        "recall": 0.875,
+        "support": 8
       },
       "parcial": {
-        "f1": 0.75,
-        "precision": 0.6,
+        "f1": 0.8,
+        "precision": 0.6667,
         "recall": 1.0,
-        "support": 3
+        "support": 4
       }
     },
     "positive_class": {
       "class": "implementado",
-      "f1": 0.9714,
+      "f1": 0.9787,
       "precision": 1.0,
-      "recall": 0.9444
+      "recall": 0.9583
     },
     "requirements_coverage": {
-      "implementado": 17,
-      "no_implementado": 5,
-      "parcial": 5,
+      "implementado": 23,
+      "no_implementado": 7,
+      "parcial": 6,
       "ratios": {
-        "implementado": 0.6296,
-        "no_implementado": 0.1852,
-        "parcial": 0.1852
+        "implementado": 0.6389,
+        "no_implementado": 0.1944,
+        "parcial": 0.1667
       },
-      "total": 27
+      "total": 36
     },
     "traceability": {
-      "findings_total": 8194,
-      "findings_with_file_line_evidence": 8092,
-      "ratio": 0.9876
+      "findings_total": 8668,
+      "findings_with_file_line_evidence": 8395,
+      "ratio": 0.9685
     }
   },
   "cases": [
+    "django-5.1.4",
     "fastapi-0.143.0",
     "flask-3.1.0",
     "itsdangerous-2.2.0"
@@ -105,6 +106,39 @@
     "rounding_decimals": 4
   },
   "per_case": {
+    "django-5.1.4": {
+      "findings_by_severity": {
+        "alta": 2,
+        "baja": 283,
+        "informativa": 184,
+        "media": 5
+      },
+      "ground_truth": {
+        "accuracy": 1.0,
+        "evaluated_requirements": 9,
+        "f1": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "input_sha256": "767073f9118aaf52ed865c8305e884cc3915d7054267ef85077f13405107a9b5",
+      "metrics_sha256": "ddadbacbc9b688b3ca1382eb6b4aaa2c33ccf41104bf366b8e765db4ee22d3a4",
+      "requirements_coverage": {
+        "implementado": 6,
+        "no_implementado": 2,
+        "parcial": 1,
+        "ratios": {
+          "implementado": 0.6667,
+          "no_implementado": 0.2222,
+          "parcial": 0.1111
+        },
+        "total": 9
+      },
+      "result_sha256": "bae841983afe4ce92979401e9393c543bdb949a8da485a8a18505706a8fcc01b",
+      "traceability_ratio": 0.6392
+    },
     "fastapi-0.143.0": {
       "findings_by_severity": {
         "alta": 2,

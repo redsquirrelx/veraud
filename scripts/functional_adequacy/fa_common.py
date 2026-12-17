@@ -93,7 +93,27 @@ def _git(*args: str, cwd: Path | None = None) -> str:
     return completed.stdout.strip()
 
 
-def fetch_repository(url: str, commit: str, destination: Path, log=print) -> Path:
+def _exclude_from_worktree(destination: Path, exclude_paths: list[str], log) -> None:
+    """Saca directorios del árbol de trabajo con sparse checkout (siguen versionados).
+
+    El analizador recorre el sistema de archivos, así que lo que no está en el
+    árbol de trabajo no se analiza ni entra en el hash del árbol analizado.
+    """
+    for path in exclude_paths:
+        if not path.endswith("/") or path.startswith("/") or ".." in path:
+            raise SystemExit(f"exclude_paths admite directorios relativos terminados en '/': {path!r}")
+    patterns = ["/*", *(f"!/{path}" for path in sorted(exclude_paths))]
+    _git("sparse-checkout", "set", "--no-cone", *patterns, cwd=destination)
+    log(f"Excluidos del análisis (sparse checkout): {', '.join(sorted(exclude_paths))}")
+
+
+def fetch_repository(
+    url: str,
+    commit: str,
+    destination: Path,
+    log=print,
+    exclude_paths: list[str] | None = None,
+) -> Path:
     """Obtiene exactamente ``commit`` en ``destination`` y deja el árbol limpio."""
     if (destination / ".git").is_dir():
         try:
@@ -105,6 +125,8 @@ def fetch_repository(url: str, commit: str, destination: Path, log=print) -> Pat
             _git("checkout", "--force", commit, cwd=destination)
             _git("clean", "-fdxq", cwd=destination)
             log(f"Repositorio en caché reutilizado: commit {commit}")
+            if exclude_paths:
+                _exclude_from_worktree(destination, exclude_paths, log)
             return destination
     destination.mkdir(parents=True, exist_ok=True)
     if not (destination / ".git").is_dir():
@@ -116,11 +138,21 @@ def fetch_repository(url: str, commit: str, destination: Path, log=print) -> Pat
     head = _git("rev-parse", "HEAD", cwd=destination)
     if head != commit:
         raise SystemExit(f"El checkout quedó en {head}, se esperaba {commit}")
+    if exclude_paths:
+        _exclude_from_worktree(destination, exclude_paths, log)
     return destination
 
 
+def versioned_file_count(repository: Path) -> int:
+    return len([path for path in _git("ls-files", "-z", cwd=repository).split("\0") if path])
+
+
 def repository_tree_hash(repository: Path) -> tuple[str, int]:
-    """SHA256 de un manifiesto ordenado "<sha256>  <ruta>" de los archivos versionados."""
+    """SHA256 de un manifiesto ordenado "<sha256>  <ruta>" de los archivos versionados.
+
+    Solo cuenta los presentes en el árbol de trabajo: con exclude_paths, el hash
+    identifica exactamente lo analizado.
+    """
     paths = sorted(_git("ls-files", "-z", cwd=repository).split("\0"))
     lines = [
         f"{sha256_file(repository / path)}  {path}\n"

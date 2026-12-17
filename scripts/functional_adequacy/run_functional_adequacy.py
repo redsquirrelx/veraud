@@ -39,6 +39,7 @@ from fa_common import (
     sha256_bytes,
     sha256_canonical,
     veraud_revision,
+    versioned_file_count,
     write_canonical,
 )
 from fa_metrics import compute_metrics
@@ -228,6 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     repository = fetch_repository(
         repository_spec["url"], repository_spec["commit"],
         args.cache_dir.resolve() / "repos" / case["case_id"], log=logger.info,
+        exclude_paths=repository_spec.get("exclude_paths"),
     )
     tree_hash, file_count = repository_tree_hash(repository)
     requirements_payload = read_json(case_dir(args.case) / case["requirements_file"])
@@ -243,6 +245,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     logger.info("Repositorio: %s @ %s (%d archivos versionados)",
                 repository_spec["url"], repository_spec["commit"], file_count)
+    if repository_spec.get("exclude_paths"):
+        total = versioned_file_count(repository)
+        logger.info("Exclusiones %s: se analizan %d de %d archivos versionados (%d excluidos)",
+                    repository_spec["exclude_paths"], file_count, total, total - file_count)
     for key in sorted(input_hashes):
         logger.info("SHA256 entrada [%s]: %s", key, input_hashes[key])
 
