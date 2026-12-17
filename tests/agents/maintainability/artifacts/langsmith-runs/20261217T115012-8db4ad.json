@@ -1,6 +1,6 @@
 {
-  "run_id": "20261214T030134-677ba1",
-  "started_at": "2026-12-14T03:01:34.525893+00:00",
+  "run_id": "20261217T115012-8db4ad",
+  "started_at": "2026-12-17T11:50:12.699353+00:00",
   "fixture": "parceldesk",
   "project": "maintainability-agent-tests",
   "budgets": {
@@ -8,7 +8,7 @@
   },
   "status_class": "ok",
   "error": null,
-  "trace_id": "01a2727f-a2e4-7631-b4e6-f733b646b5bd",
+  "trace_id": "01a283d6-c219-7a02-a6be-9a8f4c10807b",
   "model": {
     "provider": "google",
     "name": "gemini-3.1-flash-lite"
@@ -16,14 +16,14 @@
   "summary": {
     "status": "completed",
     "termination_reason": "audit_completed",
-    "snapshot_hash": "a167b58b83cf777cb21bfdf1528206ceee780c53a52c05755ea755540046dbc3",
-    "commit": "b679119465958e107d543e72dbb796da17908558",
-    "findings": 34,
-    "evidence": 538,
+    "snapshot_hash": "b7990307605da1e110af07c510215f5e4a3ce0fc485d593aba4611d0634f7c06",
+    "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+    "findings": 33,
+    "evidence": 579,
     "consumption": {
-      "model_calls": 97,
-      "tool_calls": 197,
-      "accounted_tokens": 789895,
+      "model_calls": 91,
+      "tool_calls": 207,
+      "accounted_tokens": 617081,
       "estimated_tokens": 0,
       "model_calls_estimated": false
     },
@@ -37,25 +37,25 @@
             "status": "completed",
             "termination_reason": "investigations_completed",
             "tool_calls": 4,
-            "model_calls": 3,
+            "model_calls": 4,
             "findings": 0,
             "limitations_tail": [
-              "plan_investigation: response_schema attempt 1/2: ValidationError (response: planning_requirements_compound)",
-              "Planning menu diagnostics: shown=1, selected=1, discarded=0.",
-              "Obligation-derived evidence requirements (replacing generic baselines): 2 across 1 selected candidate(s)."
+              "Document claim claim-101: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "investigate: response_schema attempt 1/2: ValidationError (response: evidence_requirements_unresolved)",
+              "investigate: response_schema attempt 2/2: ValidationError (response: documentary_no_finding_requires_resolution)"
             ]
           },
           {
             "investigator_id": "reuse_parametrization_doc_driven",
             "status": "completed",
             "termination_reason": "investigations_completed",
-            "tool_calls": 24,
-            "model_calls": 19,
+            "tool_calls": 27,
+            "model_calls": 23,
             "findings": 0,
             "limitations_tail": [
-              "investigate: response_schema attempt 2/2: ValidationError (response: investigation_validation)",
-              "investigate: response_schema attempt 2/2: ValidationError (response: evidence_requirement_source_required)",
-              "investigate: response_schema attempt 2/2: ValidationError (response: evidence_requirements_unresolved)"
+              "Document claim claim-52: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-44: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-96: Documentary repository/commit provenance is incompatible with this snapshot."
             ]
           }
         ]
@@ -68,12 +68,12 @@
             "investigator_id": "architecture_boundary",
             "status": "completed",
             "termination_reason": "investigations_completed",
-            "tool_calls": 25,
-            "model_calls": 17,
-            "findings": 7,
+            "tool_calls": 23,
+            "model_calls": 11,
+            "findings": 0,
             "limitations_tail": [
-              "verification:document_claim_998d458e3389358310c8ed5dadd4587f4b34a7415df71eb8b33c9a73a6c34366:claim_is_not_an_explicit_prohibition",
-              "verification:document_claim_6bef5f5c8e7f1dd5fec079080be003e2710ca087d2d49e5e722a1d533e6fad26:no_exact_prohibited_import_with_inspected_consumer_and_import_site",
+              "The codebase lacks formal definitions or infrastructure for HTTP integrations, making it impossible to identify what constitutes a 'code-supported interface' versus a bypass.",
+              "The destination host 'hooks.parceldesk.example' is not managed within the observed repository scope.",
               "Coverage is bounded; absence of findings does not establish architectural compliance."
             ]
           },
@@ -82,12 +82,12 @@
             "status": "completed",
             "termination_reason": "investigations_completed",
             "tool_calls": 48,
-            "model_calls": 23,
-            "findings": 3,
+            "model_calls": 17,
+            "findings": 9,
             "limitations_tail": [
-              "investigate: response_schema attempt 1/2: ValidationError (response: claim_assessment_requires_source)",
-              "investigate: response_schema attempt 2/2: ValidationError (response: candidate_document_claim_mismatch)",
-              "Documentary synthesis assessment_scope_without_source: Local assessment retained but excluded from effective coverage."
+              "Document claim claim-74: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-20: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Documentary synthesis assessment_without_claim_delivery: Local assessment retained but excluded from effective coverage."
             ]
           }
         ]
@@ -101,84 +101,84 @@
             "status": "completed",
             "termination_reason": "investigations_completed",
             "tool_calls": 60,
-            "model_calls": 18,
+            "model_calls": 16,
             "findings": 14,
             "limitations_tail": [
-              "investigate: response_schema attempt 1/2: ValidationError (response: unknown_or_undelivered_evidence)",
-              "investigate: response_schema attempt 1/2: ValidationError (response: claim_assessment_requires_source)",
-              "Documentary synthesis assessment_scope_without_source: Local assessment retained but excluded from effective coverage."
+              "Document claim claim-25: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-26: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-27: Documentary repository/commit provenance is incompatible with this snapshot."
             ]
           },
           {
             "investigator_id": "test_isolation",
             "status": "completed",
             "termination_reason": "investigations_completed",
-            "tool_calls": 36,
-            "model_calls": 13,
+            "tool_calls": 45,
+            "model_calls": 16,
             "findings": 10,
             "limitations_tail": [
-              "Documentation diagnostics: 27 capability-affinity binding(s) (188 dropped by per-candidate cap 6); 31 explicit claim(s) unanchored without an indexable owner: claim-12, claim-16, claim-17, claim-18, claim-31, claim-32, claim-33, claim-35.",
-              "Planning menu diagnostics: shown=15, selected=12, discarded=3.",
-              "Documentary synthesis assessment_scope_without_source: Local assessment retained but excluded from effective coverage."
+              "Document claim claim-25: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-26: Documentary repository/commit provenance is incompatible with this snapshot.",
+              "Document claim claim-27: Documentary repository/commit provenance is incompatible with this snapshot."
             ]
           }
         ]
       }
     ],
     "limitations_tail": [
-      "coordinator-assignment-8b9b6576f300f09bbb0e/testability: Documentary synthesis assessment_scope_without_source: Local assessment retained but excluded from effective coverage.",
-      "coordinator-assignment-8b9b6576f300f09bbb0e/testability: A plan proposes questions only; it never establishes an isolation defect or a finding.",
-      "coordinator-assignment-8b9b6576f300f09bbb0e/testability: Planning menu diagnostics: shown=15, selected=12, discarded=3.",
-      "coordinator-assignment-8b9b6576f300f09bbb0e/testability: La ejecución terminada no prueba cobertura exhaustiva ni conformidad global del repositorio.",
+      "coordinator-assignment-af923c9ddd07faa45909/testability: Document claim claim-26: Documentary repository/commit provenance is incompatible with this snapshot.",
+      "coordinator-assignment-af923c9ddd07faa45909/testability: Document claim claim-27: Documentary repository/commit provenance is incompatible with this snapshot.",
+      "coordinator-assignment-af923c9ddd07faa45909/testability: A plan proposes questions only; it never establishes an isolation defect or a finding.",
+      "coordinator-assignment-af923c9ddd07faa45909/testability: La ejecución terminada no prueba cobertura exhaustiva ni conformidad global del repositorio.",
       "No se infiere conformidad global por ausencia de hallazgos."
     ]
   },
   "langsmith": {
     "totals": {
-      "latency_s": 404.923,
-      "runs": 1357,
+      "latency_s": 384.06,
+      "runs": 1308,
       "errors": 0,
-      "llm_runs": 97,
+      "llm_runs": 91,
       "tool_runs": 0,
-      "prompt_tokens": 704692,
-      "completion_tokens": 85203,
-      "total_tokens": 789895,
-      "total_cost": 0.244657
+      "prompt_tokens": 560109,
+      "completion_tokens": 56972,
+      "total_tokens": 617081,
+      "total_cost": 0.177464
     },
     "by_name": [
       {
         "name": "ChatGoogleGenerativeAI",
         "is_agent": false,
-        "runs": 97,
+        "runs": 91,
         "errors": 0,
-        "prompt_tokens": 704692,
-        "completion_tokens": 85203,
-        "total_tokens": 789895,
-        "total_cost": 0.244657,
+        "prompt_tokens": 560109,
+        "completion_tokens": 56972,
+        "total_tokens": 617081,
+        "total_cost": 0.177464,
         "types": {
-          "llm": 97
+          "llm": 91
         },
-        "latency_mean_s": 4.563,
-        "latency_p50_s": 3.764,
-        "latency_p95_s": 9.067,
-        "latency_max_s": 18.59
+        "latency_mean_s": 3.023,
+        "latency_p50_s": 2.64,
+        "latency_p95_s": 4.895,
+        "latency_max_s": 8.982
       },
       {
         "name": "JsonOutputParser",
         "is_agent": false,
-        "runs": 97,
+        "runs": 91,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "parser": 97
+          "parser": 91
         },
         "latency_mean_s": 0.002,
         "latency_p50_s": 0.001,
-        "latency_p95_s": 0.002,
-        "latency_max_s": 0.022
+        "latency_p95_s": 0.003,
+        "latency_max_s": 0.034
       },
       {
         "name": "LangGraph",
@@ -192,112 +192,112 @@
         "types": {
           "chain": 10
         },
-        "latency_mean_s": 331.705,
-        "latency_p50_s": 369.351,
-        "latency_p95_s": 402.837,
-        "latency_max_s": 402.837
+        "latency_mean_s": 293.706,
+        "latency_p50_s": 326.195,
+        "latency_p95_s": 378.457,
+        "latency_max_s": 378.457
       },
       {
         "name": "RunnableAssign<parsed,parsing_error>",
         "is_agent": false,
-        "runs": 97,
+        "runs": 91,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 97
+          "chain": 91
         },
-        "latency_mean_s": 0.008,
-        "latency_p50_s": 0.006,
-        "latency_p95_s": 0.02,
-        "latency_max_s": 0.06
+        "latency_mean_s": 0.013,
+        "latency_p50_s": 0.009,
+        "latency_p95_s": 0.044,
+        "latency_max_s": 0.054
       },
       {
         "name": "RunnableLambda",
         "is_agent": false,
-        "runs": 194,
+        "runs": 182,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 194
+          "chain": 182
         },
-        "latency_mean_s": 0.003,
-        "latency_p50_s": 0.002,
-        "latency_p95_s": 0.004,
-        "latency_max_s": 0.032
+        "latency_mean_s": 0.004,
+        "latency_p50_s": 0.003,
+        "latency_p95_s": 0.008,
+        "latency_max_s": 0.037
       },
       {
         "name": "RunnableParallel<parsed,parsing_error>",
         "is_agent": false,
-        "runs": 97,
+        "runs": 91,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 97
+          "chain": 91
         },
-        "latency_mean_s": 0.007,
-        "latency_p50_s": 0.005,
-        "latency_p95_s": 0.019,
-        "latency_max_s": 0.058
+        "latency_mean_s": 0.011,
+        "latency_p50_s": 0.008,
+        "latency_p95_s": 0.031,
+        "latency_max_s": 0.053
       },
       {
         "name": "RunnableParallel<raw>",
         "is_agent": false,
-        "runs": 97,
+        "runs": 91,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 97
+          "chain": 91
         },
-        "latency_mean_s": 4.566,
-        "latency_p50_s": 3.766,
-        "latency_p95_s": 9.076,
-        "latency_max_s": 18.592
+        "latency_mean_s": 3.028,
+        "latency_p50_s": 2.643,
+        "latency_p95_s": 4.907,
+        "latency_max_s": 8.984
       },
       {
         "name": "RunnableSequence",
         "is_agent": false,
-        "runs": 194,
+        "runs": 182,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 194
+          "chain": 182
         },
-        "latency_mean_s": 2.292,
-        "latency_p50_s": 0.047,
-        "latency_p95_s": 7.655,
-        "latency_max_s": 18.6
+        "latency_mean_s": 1.529,
+        "latency_p50_s": 0.051,
+        "latency_p95_s": 4.106,
+        "latency_max_s": 8.996
       },
       {
         "name": "RunnableWithFallbacks",
         "is_agent": false,
-        "runs": 97,
+        "runs": 91,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 97
+          "chain": 91
         },
-        "latency_mean_s": 0.009,
-        "latency_p50_s": 0.007,
-        "latency_p95_s": 0.021,
-        "latency_max_s": 0.061
+        "latency_mean_s": 0.015,
+        "latency_p50_s": 0.01,
+        "latency_p95_s": 0.052,
+        "latency_max_s": 0.063
       },
       {
         "name": "collect_assessments",
@@ -311,10 +311,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 0.136,
-        "latency_p50_s": 0.136,
-        "latency_p95_s": 0.136,
-        "latency_max_s": 0.136
+        "latency_mean_s": 0.138,
+        "latency_p50_s": 0.138,
+        "latency_p95_s": 0.138,
+        "latency_max_s": 0.138
       },
       {
         "name": "collect_findings",
@@ -328,10 +328,10 @@
         "types": {
           "chain": 3
         },
-        "latency_mean_s": 0.008,
-        "latency_p50_s": 0.008,
-        "latency_p95_s": 0.009,
-        "latency_max_s": 0.009
+        "latency_mean_s": 0.011,
+        "latency_p50_s": 0.012,
+        "latency_p95_s": 0.015,
+        "latency_max_s": 0.015
       },
       {
         "name": "delegate_coordinator",
@@ -345,10 +345,10 @@
         "types": {
           "chain": 3
         },
-        "latency_mean_s": 382.85,
-        "latency_p50_s": 380.03,
-        "latency_p95_s": 399.035,
-        "latency_max_s": 399.035
+        "latency_mean_s": 344.578,
+        "latency_p50_s": 330.514,
+        "latency_p95_s": 374.796,
+        "latency_max_s": 374.796
       },
       {
         "name": "delegate_coordinators",
@@ -362,10 +362,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 399.157,
-        "latency_p50_s": 399.157,
-        "latency_p95_s": 399.157,
-        "latency_max_s": 399.157
+        "latency_mean_s": 375.046,
+        "latency_p50_s": 375.046,
+        "latency_p95_s": 375.046,
+        "latency_max_s": 375.046
       },
       {
         "name": "delegate_investigations",
@@ -379,10 +379,10 @@
         "types": {
           "chain": 3
         },
-        "latency_mean_s": 379.769,
-        "latency_p50_s": 377.099,
-        "latency_p95_s": 396.022,
-        "latency_max_s": 396.022
+        "latency_mean_s": 341.699,
+        "latency_p50_s": 327.306,
+        "latency_p95_s": 372.583,
+        "latency_max_s": 372.583
       },
       {
         "name": "finalize",
@@ -396,10 +396,10 @@
         "types": {
           "chain": 6
         },
-        "latency_mean_s": 0.006,
-        "latency_p50_s": 0.005,
-        "latency_p95_s": 0.014,
-        "latency_max_s": 0.014
+        "latency_mean_s": 0.008,
+        "latency_p50_s": 0.009,
+        "latency_p95_s": 0.013,
+        "latency_max_s": 0.013
       },
       {
         "name": "finalize_assessment",
@@ -413,10 +413,10 @@
         "types": {
           "chain": 3
         },
-        "latency_mean_s": 0.015,
-        "latency_p50_s": 0.018,
-        "latency_p95_s": 0.018,
-        "latency_max_s": 0.018
+        "latency_mean_s": 0.023,
+        "latency_p50_s": 0.021,
+        "latency_p95_s": 0.037,
+        "latency_max_s": 0.037
       },
       {
         "name": "finalize_audit",
@@ -430,30 +430,30 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 0.051,
-        "latency_p50_s": 0.051,
-        "latency_p95_s": 0.051,
-        "latency_max_s": 0.051
+        "latency_mean_s": 0.062,
+        "latency_p50_s": 0.062,
+        "latency_p95_s": 0.062,
+        "latency_max_s": 0.062
       },
       {
         "name": "investigate",
         "is_agent": false,
-        "runs": 130,
+        "runs": 134,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 130
+          "chain": 134
         },
-        "latency_mean_s": 12.777,
-        "latency_p50_s": 2.057,
-        "latency_p95_s": 58.397,
-        "latency_max_s": 112.528
+        "latency_mean_s": 10.38,
+        "latency_p50_s": 2.217,
+        "latency_p95_s": 46.495,
+        "latency_max_s": 63.435
       },
       {
-        "name": "maintainability-agent-metrics:20261214T030134-677ba1",
+        "name": "maintainability-agent-metrics:20261217T115012-8db4ad",
         "is_agent": false,
         "runs": 1,
         "errors": 0,
@@ -464,10 +464,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 404.923,
-        "latency_p50_s": 404.923,
-        "latency_p95_s": 404.923,
-        "latency_max_s": 404.923
+        "latency_mean_s": 384.06,
+        "latency_p50_s": 384.06,
+        "latency_p95_s": 384.06,
+        "latency_max_s": 384.06
       },
       {
         "name": "maintainability-v2-manager",
@@ -481,10 +481,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 402.933,
-        "latency_p50_s": 402.933,
-        "latency_p95_s": 402.933,
-        "latency_max_s": 402.933
+        "latency_mean_s": 378.581,
+        "latency_p50_s": 378.581,
+        "latency_p95_s": 378.581,
+        "latency_max_s": 378.581
       },
       {
         "name": "modularity-v2-coordinator",
@@ -498,10 +498,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 379.944,
-        "latency_p50_s": 379.944,
-        "latency_p95_s": 379.944,
-        "latency_max_s": 379.944
+        "latency_mean_s": 330.338,
+        "latency_p50_s": 330.338,
+        "latency_p95_s": 330.338,
+        "latency_max_s": 330.338
       },
       {
         "name": "modularity-v2-coordinator-investigation",
@@ -515,10 +515,10 @@
         "types": {
           "chain": 2
         },
-        "latency_mean_s": 369.05,
-        "latency_p50_s": 361.063,
-        "latency_p95_s": 377.038,
-        "latency_max_s": 377.038
+        "latency_mean_s": 256.104,
+        "latency_p50_s": 185.243,
+        "latency_p95_s": 326.965,
+        "latency_max_s": 326.965
       },
       {
         "name": "plan_assessment",
@@ -532,10 +532,10 @@
         "types": {
           "chain": 3
         },
-        "latency_mean_s": 2.869,
-        "latency_p50_s": 2.902,
-        "latency_p95_s": 3.093,
-        "latency_max_s": 3.093
+        "latency_mean_s": 2.517,
+        "latency_p50_s": 2.745,
+        "latency_p95_s": 2.819,
+        "latency_max_s": 2.819
       },
       {
         "name": "plan_audit",
@@ -549,10 +549,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 3.094,
-        "latency_p50_s": 3.094,
-        "latency_p95_s": 3.094,
-        "latency_max_s": 3.094
+        "latency_mean_s": 2.649,
+        "latency_p50_s": 2.649,
+        "latency_p95_s": 2.649,
+        "latency_max_s": 2.649
       },
       {
         "name": "plan_investigation",
@@ -566,10 +566,10 @@
         "types": {
           "chain": 6
         },
-        "latency_mean_s": 17.284,
-        "latency_p50_s": 5.073,
-        "latency_p95_s": 75.477,
-        "latency_max_s": 75.477
+        "latency_mean_s": 22.081,
+        "latency_p50_s": 6.322,
+        "latency_p95_s": 63.647,
+        "latency_max_s": 63.647
       },
       {
         "name": "reusability-v2-coordinator",
@@ -583,10 +583,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 399.002,
-        "latency_p50_s": 399.002,
-        "latency_p95_s": 399.002,
-        "latency_max_s": 399.002
+        "latency_mean_s": 374.698,
+        "latency_p50_s": 374.698,
+        "latency_p95_s": 374.698,
+        "latency_max_s": 374.698
       },
       {
         "name": "reusability-v2-coordinator-investigation",
@@ -600,10 +600,10 @@
         "types": {
           "chain": 2
         },
-        "latency_mean_s": 201.36,
-        "latency_p50_s": 6.756,
-        "latency_p95_s": 395.963,
-        "latency_max_s": 395.963
+        "latency_mean_s": 218.226,
+        "latency_p50_s": 64.12,
+        "latency_p95_s": 372.332,
+        "latency_max_s": 372.332
       },
       {
         "name": "route_after_plan",
@@ -617,27 +617,27 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 0.001,
-        "latency_p50_s": 0.001,
-        "latency_p95_s": 0.001,
-        "latency_max_s": 0.001
+        "latency_mean_s": 0.003,
+        "latency_p50_s": 0.003,
+        "latency_p95_s": 0.003,
+        "latency_max_s": 0.003
       },
       {
         "name": "route_investigation",
         "is_agent": false,
-        "runs": 130,
+        "runs": 134,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 130
+          "chain": 134
         },
-        "latency_mean_s": 0.004,
-        "latency_p50_s": 0.003,
-        "latency_p95_s": 0.007,
-        "latency_max_s": 0.015
+        "latency_mean_s": 0.007,
+        "latency_p50_s": 0.004,
+        "latency_p95_s": 0.015,
+        "latency_max_s": 0.12
       },
       {
         "name": "synthesis",
@@ -651,10 +651,10 @@
         "types": {
           "chain": 5
         },
-        "latency_mean_s": 0.006,
-        "latency_p50_s": 0.006,
-        "latency_p95_s": 0.008,
-        "latency_max_s": 0.008
+        "latency_mean_s": 0.01,
+        "latency_p50_s": 0.012,
+        "latency_p95_s": 0.018,
+        "latency_max_s": 0.018
       },
       {
         "name": "synthesize",
@@ -668,10 +668,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 0.001,
-        "latency_p50_s": 0.001,
-        "latency_p95_s": 0.001,
-        "latency_max_s": 0.001
+        "latency_mean_s": 0.003,
+        "latency_p50_s": 0.003,
+        "latency_p95_s": 0.003,
+        "latency_max_s": 0.003
       },
       {
         "name": "synthesize_assessments",
@@ -685,10 +685,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 0.051,
-        "latency_p50_s": 0.051,
-        "latency_p95_s": 0.051,
-        "latency_max_s": 0.051
+        "latency_mean_s": 0.053,
+        "latency_p50_s": 0.053,
+        "latency_p95_s": 0.053,
+        "latency_max_s": 0.053
       },
       {
         "name": "testability-v2-coordinator",
@@ -702,10 +702,10 @@
         "types": {
           "chain": 1
         },
-        "latency_mean_s": 369.401,
-        "latency_p50_s": 369.401,
-        "latency_p95_s": 369.401,
-        "latency_max_s": 369.401
+        "latency_mean_s": 328.312,
+        "latency_p50_s": 328.312,
+        "latency_p95_s": 328.312,
+        "latency_max_s": 328.312
       },
       {
         "name": "testability-v2-coordinator-investigation",
@@ -719,45 +719,40 @@
         "types": {
           "chain": 2
         },
-        "latency_mean_s": 312.811,
-        "latency_p50_s": 259.508,
-        "latency_p95_s": 366.115,
-        "latency_max_s": 366.115
+        "latency_mean_s": 289.633,
+        "latency_p50_s": 254.468,
+        "latency_p95_s": 324.798,
+        "latency_max_s": 324.798
       },
       {
         "name": "tools",
         "is_agent": false,
-        "runs": 67,
+        "runs": 70,
         "errors": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
         "total_cost": 0.0,
         "types": {
-          "chain": 67
+          "chain": 70
         },
-        "latency_mean_s": 0.006,
-        "latency_p50_s": 0.006,
-        "latency_p95_s": 0.01,
-        "latency_max_s": 0.013
+        "latency_mean_s": 0.012,
+        "latency_p50_s": 0.011,
+        "latency_p95_s": 0.02,
+        "latency_max_s": 0.034
       }
     ],
-    "ingested_runs": 1357
+    "ingested_runs": 1308
   },
-  "finished_at": "2026-12-14T03:08:22.144560+00:00",
-  "trace_url": "https://smith.langchain.com/projects/84e9fb59-2e04-4d5f-9d8f-ecd409672fa8/runs/01a2727f-a2e4-7631-b4e6-f733b646b5bd",
-  "snapshot_hash": "a167b58b83cf777cb21bfdf1528206ceee780c53a52c05755ea755540046dbc3",
-  "commit": "b679119465958e107d543e72dbb796da17908558",
+  "finished_at": "2026-12-17T11:56:43.602836+00:00",
+  "trace_url": "https://smith.langchain.com/projects/84e9fb59-2e04-4d5f-9d8f-ecd409672fa8/runs/01a283d6-c219-7a02-a6be-9a8f4c10807b",
+  "snapshot_hash": "b7990307605da1e110af07c510215f5e4a3ce0fc485d593aba4611d0634f7c06",
+  "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
   "budgets_enabled": false,
   "runner_config": {
     "max_output_tokens_per_call": 32000,
     "max_total_tokens_config": 100000,
     "timeout_seconds_config": 300,
     "max_output_tokens_config": 32000
-  },
-  "screenshots": [
-    "langsmith-runs/20261214T030134-677ba1-traces.png",
-    "langsmith-runs/20261214T030134-677ba1-run.png",
-    "langsmith-runs/20261214T030134-677ba1-investigator.png"
-  ]
+  }
 }

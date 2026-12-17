@@ -5,4 +5,7 @@ set "REPO_ROOT=%SUITE_ROOT%..\..\..\"
 uv run --directory "%REPO_ROOT%agent-server" python "%SUITE_ROOT%scripts\run-langsmith-metrics.py" %*
 set "CODE=%ERRORLEVEL%"
 uv run --directory "%REPO_ROOT%agent-server" python "%REPO_ROOT%tests\agents\scripts\clean-artifact-paths.py"
-exit /b %CODE%
+node "%SUITE_ROOT%scripts\build-report.mjs"
+set "REPORT_CODE=%ERRORLEVEL%"
+if not "%CODE%"=="0" exit /b %CODE%
+exit /b %REPORT_CODE%

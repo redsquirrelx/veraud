@@ -33,10 +33,12 @@ from server.agents.maintainability.v2.modularity.coordinator.config import (
 )
 from server.runtimes.repository.context import RepositoryContext
 
-# Fixture empaquetado parceldesk (ver fixtures/PROVENANCE.md): repo JS de
-# 408 líneas con puertos/adaptadores, relojes y reglas documentales propias.
-FIXTURE_ROOT = Path(__file__).resolve().parent.parent / "fixtures" / "parceldesk"
-PACKAGED_CONTEXT_PATH = FIXTURE_ROOT.parent / "parceldesk-architecture-context.json"
+# Fixture empaquetado parceldesk compartido con architecture-context (ver
+# tests/agents/fixtures/PROVENANCE-parceldesk.md): repo JS de 408 líneas con
+# puertos/adaptadores, relojes y reglas documentales propias.
+AGENTS_ROOT = Path(__file__).resolve().parent.parent.parent
+FIXTURE_ROOT = AGENTS_ROOT / "fixtures" / "parceldesk"
+PACKAGED_CONTEXT_PATH = AGENTS_ROOT / "fixtures" / "parceldesk-architecture-context.json"
 
 
 def packaged_documentary_context(tools):

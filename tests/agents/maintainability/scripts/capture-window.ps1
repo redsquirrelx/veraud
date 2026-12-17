@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory = $true)][string]$Output,
     [string]$Url,
     [string]$Click,
-    [string]$Keys
+    [string]$Keys,
+    [int]$WaitSeconds = 12
 )
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
@@ -65,11 +66,13 @@ if ($handle -eq [IntPtr]::Zero) { throw "Ventana no encontrada: $Title" }
 Start-Sleep -Seconds 1
 
 if ($Url) {
+    # Pegar desde el portapapeles es más fiable que teclear la URL completa.
+    Set-Clipboard -Value $Url
     [System.Windows.Forms.SendKeys]::SendWait("^l")
     Start-Sleep -Milliseconds 300
-    [System.Windows.Forms.SendKeys]::SendWait($Url)
+    [System.Windows.Forms.SendKeys]::SendWait("^v")
     [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
-    Start-Sleep -Seconds 8
+    Start-Sleep -Seconds $WaitSeconds
 }
 
 $rect = [WindowCaptureNative]::Rect($handle)

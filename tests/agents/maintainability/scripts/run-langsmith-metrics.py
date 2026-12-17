@@ -4,9 +4,10 @@
 A diferencia de la suite determinista (47 tests, LLM simulado), esta corrida
 usa el proveedor configurado en produccion y graba el arbol completo en
 LangSmith. Es acumulativa: cada intento crea su propio archivo en
-``langsmith-runs/<run_id>.json`` y agrega una linea a ``langsmith-runs.jsonl``;
-ninguna corrida sobrescribe a otra, ni siquiera las que mueren por rate limit
-o por limites de tokens (quedan clasificadas para saber como re-correrlas).
+``artifacts/langsmith-runs/<run_id>.json`` y agrega una linea a
+``artifacts/langsmith-runs.jsonl``; ninguna corrida sobrescribe a otra. Los
+intentos cortados por limites del proveedor (``rate_limit``,
+``limit_exceeded``, ``token_limit``) se descartan sin escribir artefactos.
 
 Configuracion en paridad con los runners historicos de test-agents: la
 politica de presupuestos sale de ``agent-server/launch.json`` (con budgets
@@ -21,6 +22,7 @@ import argparse
 import asyncio
 import json
 import os
+import shutil
 import statistics
 import sys
 import tempfile
@@ -32,9 +34,13 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 SUITE = HERE.parent
 REPO_ROOT = SUITE.parents[2]
-RUNS_DIR = SUITE / "langsmith-runs"
-LEDGER = SUITE / "langsmith-runs.jsonl"
+ARTIFACTS = SUITE / "artifacts"
+RUNS_DIR = ARTIFACTS / "langsmith-runs"
+LEDGER = ARTIFACTS / "langsmith-runs.jsonl"
 PROJECT = "maintainability-agent-tests"
+# Ruta fija: el checkout se hashea en ids y no debe variar entre corridas.
+WORK_DIR = Path(tempfile.gettempdir()) / "veraud-maintainability"
+AGENTS_CONFIG = SUITE / "config" / "agents.yaml"
 
 # Debe ir antes de importar el servidor: el proyecto/tags se fijan por entorno.
 os.environ["LANGSMITH_PROJECT"] = PROJECT
@@ -77,6 +83,8 @@ LIMIT_MARKERS = (
     "call_limit",
     "tool_limit",
 )
+# Límites del proveedor: el intento se descarta sin escribir ningún artefacto.
+DISCARDED_CLASSES = {"rate_limit", "limit_exceeded", "token_limit"}
 
 
 def classify(text, manager_status=None):
@@ -217,6 +225,45 @@ def poll_runs(client, trace_id, timeout_s=240):
     return runs
 
 
+def force_rmtree(path):
+    """Borra en Windows aunque ``.git`` deje archivos read-only."""
+
+    def onexc(func, target, _error):
+        try:
+            os.chmod(target, 0o777)
+            func(target)
+        except OSError:
+            pass
+
+    shutil.rmtree(path, onexc=onexc)
+
+
+def sanitize_paths(text):
+    """Quita rutas locales del registro para que el artefacto no dependa de la máquina."""
+    replacements = []
+    for path, label in (
+        (REPO_ROOT, ""),
+        (Path(tempfile.gettempdir()), "%TEMP%"),
+        (Path.home(), "~"),
+    ):
+        raw = str(path)
+        for variant in (raw, raw.replace("\\", "/"), raw.replace("\\", "\\\\")):
+            replacements.append((variant, label))
+    for old, new in sorted(replacements, key=lambda item: len(item[0]), reverse=True):
+        text = text.replace(old, new)
+    return text
+
+
+def sanitize_value(value):
+    if isinstance(value, str):
+        return sanitize_paths(value)
+    if isinstance(value, dict):
+        return {key: sanitize_value(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [sanitize_value(item) for item in value]
+    return value
+
+
 def result_summary(result):
     coordinators = []
     for record in result.coordinator_results or []:
@@ -336,8 +383,11 @@ async def run_hierarchy(args, run_id, holder):
         if tree is not None:
             holder["trace_id"] = str(tree.id)
             holder["trace_url"] = tree.url() if hasattr(tree, "url") else None
-        with tempfile.TemporaryDirectory(prefix="maintainability-metrics-") as tmp:
-            tools = checkout(Path(tmp))
+        if WORK_DIR.exists():
+            force_rmtree(WORK_DIR)
+        WORK_DIR.mkdir(parents=True)
+        try:
+            tools = checkout(WORK_DIR)
             tools.context = RepositoryContext(
                 tools.context.snapshot,
                 tools.context.input.model_copy(
@@ -368,6 +418,11 @@ async def run_hierarchy(args, run_id, holder):
             )
             with using_token_budget_policy(token_policy):
                 return await manager.run(tools, request)
+        finally:
+            try:
+                force_rmtree(WORK_DIR)
+            except OSError:
+                pass
 
     return await execute()
 
@@ -382,6 +437,13 @@ def main():
     )
     args = parser.parse_args()
 
+    from server.config import dev_agents_config
+
+    # El perfil de modelo vive en la suite, no en el dev-agents.yaml local.
+    if not AGENTS_CONFIG.is_file():
+        raise SystemExit(f"Falta la configuración de modelos de la suite: {AGENTS_CONFIG}")
+    dev_agents_config.CONFIG_PATH = AGENTS_CONFIG
+
     if args.reextract_run_id:
         per_run = RUNS_DIR / f"{args.reextract_run_id}.json"
         record = json.loads(per_run.read_text(encoding="utf-8"))
@@ -392,18 +454,16 @@ def main():
         record["langsmith"]["ingested_runs"] = len(runs)
         record.pop("langsmith_error", None)
         root = next((r for r in runs if str(r.id) == str(record["trace_id"])), None)
-        if root is not None and getattr(root, "session_id", None):
-            record["trace_url"] = (
-                f"https://smith.langchain.com/projects/{root.session_id}/runs/{record['trace_id']}"
-            )
+        if root is not None and getattr(root, "url", None):
+            record["trace_url"] = root.url
         record["status_class"] = classify(
             json.dumps(record.get("summary") or {}, ensure_ascii=False),
             (record.get("summary") or {}).get("status"),
         )
         per_run.write_text(
-            json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
+            json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n"
         )
-        with LEDGER.open("a", encoding="utf-8") as handle:
+        with LEDGER.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(
                 json.dumps(
                     {
@@ -422,7 +482,6 @@ def main():
         print(f"trace_url={record.get('trace_url')}")
         return 0
 
-    RUNS_DIR.mkdir(parents=True, exist_ok=True)
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%S}-{uuid4().hex[:6]}"
     started = datetime.now(UTC)
     holder = {}
@@ -483,6 +542,12 @@ def main():
         record["runner_config"] = holder.get("runner_config")
         record["finished_at"] = datetime.now(UTC).isoformat()
 
+    # Un límite del proveedor no deja rastro local: ni registro ni línea en el
+    # ledger (y no se consulta LangSmith para un intento descartado).
+    if record["status_class"] in DISCARDED_CLASSES:
+        print(f"run_id={run_id} class={record['status_class']} descartado: no se escriben artefactos")
+        return exit_code
+
     if record["trace_id"]:
         try:
             runs = poll_runs(
@@ -491,18 +556,18 @@ def main():
             record["langsmith"] = aggregate(runs)
             record["langsmith"]["ingested_runs"] = len(runs)
             root = next((r for r in runs if str(r.id) == str(record["trace_id"])), None)
-            if root is not None and getattr(root, "session_id", None):
-                record["trace_url"] = (
-                    f"https://smith.langchain.com/projects/{root.session_id}/runs/{record['trace_id']}"
-                )
+            if root is not None and getattr(root, "url", None):
+                record["trace_url"] = root.url
         except Exception as exc:  # noqa: BLE001
             record["langsmith_error"] = f"{type(exc).__name__}: {exc}"[:1000]
 
     per_run = RUNS_DIR / f"{run_id}.json"
+    record = sanitize_value(record)
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
     per_run.write_text(
-        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n"
     )
-    with LEDGER.open("a", encoding="utf-8") as handle:
+    with LEDGER.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(
             json.dumps(
                 {

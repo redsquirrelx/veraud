@@ -7,6 +7,7 @@ tenga su propio contexto y pueda ejecutarse de forma autocontenida.
 """
 
 import json
+import os
 import subprocess
 from pathlib import Path
 from typing import get_args
@@ -27,27 +28,39 @@ from server.services.repository_analysis import RepositoryAnalysisService
 
 
 def verified_tools(tmp_path, contents):
-    """Checkout con git real y snapshot de solo lectura para los agentes V2."""
+    """Checkout con git real y snapshot de solo lectura para los agentes V2.
+
+    Determinista entre máquinas: escribe con LF, fija identidad y fechas del
+    commit y desactiva la conversión de fin de línea de git.
+    """
     root = tmp_path / "repo"
     root.mkdir()
     for path, text in contents.items():
         target = root / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
+        target.write_text(text, encoding="utf-8", newline="\n")
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Tests",
+        "GIT_AUTHOR_EMAIL": "tests@example.invalid",
+        "GIT_COMMITTER_NAME": "Tests",
+        "GIT_COMMITTER_EMAIL": "tests@example.invalid",
+        "GIT_AUTHOR_DATE": "2000-01-01T00:00:00 +0000",
+        "GIT_COMMITTER_DATE": "2000-01-01T00:00:00 +0000",
+    }
     for args in (
         ["init", "-q"],
+        ["config", "core.autocrlf", "false"],
+        ["config", "core.fileMode", "false"],
         ["add", "."],
-        [
-            "-c",
-            "user.name=Tests",
-            "-c",
-            "user.email=tests@example.invalid",
-            "commit",
-            "-qm",
-            "fixture",
-        ],
+        ["commit", "-qm", "fixture"],
     ):
-        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+        subprocess.run(
+            ["git", "-C", str(root), *args],
+            check=True,
+            capture_output=True,
+            env=env,
+        )
     snapshot = RepositoryAnalysisService().analyze_sync(root)
     return RepositoryToolset(
         RepositoryContext(
@@ -187,7 +200,8 @@ def context(tools, claims, **updates):
     snapshot = tools.accessible_snapshot
     index = IndexReference(
         index_id="index",
-        repository_id=identifier(str(Path(snapshot.repository.root_path).resolve())),
+        # Identidad por contenido, no por la ruta absoluta del checkout.
+        repository_id=identifier(snapshot.repository.name, snapshot.repository.snapshot_hash),
         commit=snapshot.repository.commit,
     )
     return ArchitectureContextResult.model_validate(
@@ -219,11 +233,13 @@ def context(tools, claims, **updates):
 def context_from_packaged(tools, raw, extra_claims=()):
     """Contexto empaquetado (archivo de la suite) rebindeado al snapshot temporal.
 
-    Los section_id del JSON son hashes de contenido+ruta y se conservan; solo
-    cambian repository_id/commit del document_index, igual que en los
-    notebooks de validación, que verifican el contexto contra el commit exacto.
+    Los section_id del JSON son hashes de contenido+ruta y se conservan; el
+    repository_id se deriva del contenido del snapshot (no de la ruta) y el
+    commit corresponde al checkout temporal, igual que en los notebooks de
+    validación, que verifican el contexto contra el commit exacto.
     """
     root = Path(tools.accessible_snapshot.repository.root_path).resolve()
+    snapshot = tools.accessible_snapshot
     claims = [KnowledgeClaim.model_validate(item) for item in raw["knowledge"]]
     claims.extend(extra_claims)
     section_paths = {
@@ -233,10 +249,10 @@ def context_from_packaged(tools, raw, extra_claims=()):
     }
     # Las claims extra de soporte usan la sección sintética s1 de claim().
     section_paths.setdefault("s1", "docs/architecture/03-rules.md")
-    snapshot = tools.accessible_snapshot
     index = IndexReference(
         index_id="index",
-        repository_id=identifier(str(root)),
+        # Identidad por contenido, no por la ruta absoluta del checkout.
+        repository_id=identifier(snapshot.repository.name, snapshot.repository.snapshot_hash),
         commit=snapshot.repository.commit,
     )
     consulted = [
