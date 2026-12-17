@@ -65,6 +65,8 @@ tests\units\agent-server\run.cmd
 tests\units\backend\run.cmd --reparse
 ```
 
+Requisitos en Windows: Node v26.12.1 exacto (el bootstrap rechaza otra versión), uv 0.13.5, Git 2.56.0, pnpm y PowerShell. `.\scripts\setup_env.ps1` instala las dependencias de backend, frontend, agent-server y `e2e/`; las de `e2e/` son necesarias para generar el PDF del informe.
+
 Equivalente manual con el motor compartido (`--only` es obligatorio):
 
 ```sh
@@ -82,8 +84,11 @@ Cada suite se ejecuta con su runner nativo (node:test/JUnit, vitest/JSON, pytest
 
 ## Salidas
 
-Última ejecución registrada (2026-12-16), ejecutando cada `run.cmd` por separado:
-**2819 tests · 2775 passed (98,4 %) · 42 failed · 2 skipped**.
+Última ejecución registrada (2026-12-17), ejecutando cada `run.cmd` por separado:
+**2819 tests · 2776 passed (98,5 %) · 41 failed · 2 skipped**.
+
+Verificado en un clon limpio (2026-12-17): tras `setup_env.ps1`, las tres suites producen
+exactamente el mismo conjunto test → estado que los artefactos registrados (0 diferencias).
 
 | App | Total | Passed | Failed | Skipped | Duración (s) | Log | JSON | Informe |
 |---|---:|---:|---:|---:|---:|---|---|---|
