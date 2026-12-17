@@ -58,8 +58,8 @@ def load_case(case_id: str) -> dict[str, Any]:
     directory = case_dir(case_id)
     path = directory / "case.json"
     if not path.is_file():
-        available = sorted(p.name for p in DATASETS_DIR.iterdir() if (p / "case.json").is_file())
-        raise SystemExit(f"Caso desconocido '{case_id}'. Casos disponibles: {', '.join(available) or 'ninguno'}")
+        available = ", ".join(available_cases()) or "ninguno"
+        raise SystemExit(f"Caso desconocido '{case_id}'. Casos disponibles: {available}")
     case = read_json(path)
     if case.get("case_id") != case_id:
         raise SystemExit(f"{path}: case_id debe ser '{case_id}'")
@@ -72,6 +72,18 @@ def result_paths(output_dir: Path, case_id: str) -> dict[str, Path]:
         "metrics": output_dir / "results" / f"{case_id}_metrics.json",
         "log": output_dir / "logs" / f"run_{case_id}.log",
     }
+
+
+def expected_paths(case_id: str, expected_dir: Path = EXPECTED_DIR) -> dict[str, Path]:
+    """Referencia entregada de un caso: expected/<caso>/<caso>.json y _metrics.json."""
+    return {
+        "result": expected_dir / case_id / f"{case_id}.json",
+        "metrics": expected_dir / case_id / f"{case_id}_metrics.json",
+    }
+
+
+def available_cases() -> list[str]:
+    return sorted(p.name for p in DATASETS_DIR.iterdir() if (p / "case.json").is_file())
 
 
 def _git(*args: str, cwd: Path | None = None) -> str:

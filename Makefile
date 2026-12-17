@@ -1,9 +1,10 @@
 # Atajos de la entrega reproducible de Adecuación Funcional.
 # Equivalen a los comandos `uv run ...` documentados en el README.
 CASE ?= flask-3.1.0
+CASES = fastapi-0.143.0 flask-3.1.0 itsdangerous-2.2.0
 FA = uv run --project agent-server python scripts/functional_adequacy
 
-.PHONY: fa-install fa-run fa-compare fa-verify fa-update-expected
+.PHONY: fa-install fa-run fa-compare fa-verify fa-update-expected fa-run-all fa-summary fa-verify-all
 
 fa-install:
 	uv sync --project agent-server
@@ -19,3 +20,13 @@ fa-verify:
 
 fa-update-expected:
 	$(FA)/compare_expected.py --case $(CASE) --update
+
+# Todos los casos: ejecuta, compara con expected/ y genera results/summary_metrics.json.
+fa-run-all:
+	$(FA)/run_all_cases.py
+
+fa-summary:
+	$(FA)/summarize_cases.py
+
+fa-verify-all:
+	set -e; for case in $(CASES); do $(FA)/verify_determinism.py --case $$case --runs 3 --against-expected; done

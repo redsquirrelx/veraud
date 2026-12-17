@@ -91,15 +91,8 @@ def _traceability(findings: list[dict[str, Any]], results: list[dict[str, Any]])
     }
 
 
-def _ground_truth_metrics(results: list[dict[str, Any]], labels: dict[str, Any]) -> dict[str, Any]:
-    predicted = {item["requirement_id"]: STATUS_TO_COVERAGE[item["status"]] for item in results}
-    expected = {key: value["label"] for key, value in labels.items()}
-    common = sorted(set(predicted) & set(expected))
-    confusion = {
-        truth: {guess: sum(1 for key in common if expected[key] == truth and predicted[key] == guess)
-                for guess in COVERAGE_CLASSES}
-        for truth in COVERAGE_CLASSES
-    }
+def confusion_scores(confusion: dict[str, dict[str, int]]) -> dict[str, Any]:
+    """Accuracy, P/R/F1 por clase, macro y de la clase positiva a partir de una matriz real x predicho."""
     per_class = {}
     for name in COVERAGE_CLASSES:
         tp = confusion[name][name]
@@ -118,12 +111,10 @@ def _ground_truth_metrics(results: list[dict[str, Any]], labels: dict[str, Any])
         values = [per_class[name][key] or 0.0 for name in present]
         return round(sum(values) / len(values), DECIMALS) if values else None
 
+    total = sum(sum(row.values()) for row in confusion.values())
     correct = sum(confusion[name][name] for name in COVERAGE_CLASSES)
     return {
-        "evaluated_requirements": len(common),
-        "missing_predictions": sorted(set(expected) - set(predicted)),
-        "unlabeled_predictions": sorted(set(predicted) - set(expected)),
-        "accuracy": _ratio(correct, len(common)),
+        "accuracy": _ratio(correct, total),
         # Clase positiva "implementado": precisión/recall/F1 binarios.
         "positive_class": "implementado",
         "precision": per_class["implementado"]["precision"],
@@ -133,6 +124,23 @@ def _ground_truth_metrics(results: list[dict[str, Any]], labels: dict[str, Any])
         "macro_recall": macro("recall"),
         "macro_f1": macro("f1"),
         "per_class": per_class,
+    }
+
+
+def _ground_truth_metrics(results: list[dict[str, Any]], labels: dict[str, Any]) -> dict[str, Any]:
+    predicted = {item["requirement_id"]: STATUS_TO_COVERAGE[item["status"]] for item in results}
+    expected = {key: value["label"] for key, value in labels.items()}
+    common = sorted(set(predicted) & set(expected))
+    confusion = {
+        truth: {guess: sum(1 for key in common if expected[key] == truth and predicted[key] == guess)
+                for guess in COVERAGE_CLASSES}
+        for truth in COVERAGE_CLASSES
+    }
+    return {
+        "evaluated_requirements": len(common),
+        "missing_predictions": sorted(set(expected) - set(predicted)),
+        "unlabeled_predictions": sorted(set(predicted) - set(expected)),
+        **confusion_scores(confusion),
         "confusion_matrix": {"rows": "real", "columns": "predicho", "values": confusion},
         "per_requirement": {
             key: {"expected": expected[key], "predicted": predicted[key], "match": expected[key] == predicted[key]}

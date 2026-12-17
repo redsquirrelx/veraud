@@ -1,0 +1,80 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-FA-001",
+      "description": "El framework debe validar los parámetros de la petición y responder con el código 422 y el detalle de los errores cuando no sean válidos.",
+      "acceptance_terms": [
+        "RequestValidationError",
+        "request_validation_exception_handler",
+        "422"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-002",
+      "description": "El framework debe ofrecer inyección de dependencias declarativa en las funciones de las rutas.",
+      "acceptance_terms": [
+        "Depends",
+        "solve_dependencies"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-003",
+      "description": "El framework debe generar automáticamente el esquema OpenAPI de la aplicación y servir una interfaz Swagger UI para explorarlo.",
+      "acceptance_terms": [
+        "get_openapi",
+        "openapi_url",
+        "get_swagger_ui_html"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-004",
+      "description": "El framework debe proporcionar seguridad OAuth2 con token Bearer y responder con la cabecera WWW-Authenticate cuando falten credenciales.",
+      "acceptance_terms": [
+        "OAuth2PasswordBearer",
+        "WWW-Authenticate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-005",
+      "description": "El framework debe permitir programar tareas en segundo plano que se ejecuten después de enviar la respuesta.",
+      "acceptance_terms": [
+        "BackgroundTasks",
+        "add_task"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-006",
+      "description": "El framework debe permitir declarar endpoints WebSocket.",
+      "acceptance_terms": [
+        "add_api_websocket_route",
+        "WebSocket"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-007",
+      "description": "El framework debe limitar el número de peticiones por cliente (rate limiting) de forma integrada.",
+      "acceptance_terms": [
+        "rate_limit",
+        "RateLimiter",
+        "throttle"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-008",
+      "description": "El framework debe incluir un ORM integrado con migraciones automáticas del esquema de base de datos.",
+      "acceptance_terms": [
+        "ORM",
+        "migration",
+        "alembic"
+      ]
+    },
+    {
+      "requirement_id": "REQ-FA-009",
+      "description": "El framework debe comprimir las respuestas tanto con GZip como con Brotli.",
+      "acceptance_terms": [
+        "GZipMiddleware",
+        "brotli"
+      ]
+    }
+  ]
+}

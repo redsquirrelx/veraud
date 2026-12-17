@@ -66,7 +66,7 @@ la verificación es **determinista** (misma entrada ⇒ mismos bytes de salida).
 | git | 2.53 | Para descargar el repositorio de prueba en su commit fijo |
 | make | opcional | Solo atajos; todos los pasos tienen su comando `uv` equivalente |
 
-Se necesita acceso a internet la primera vez: GitHub (repositorio de prueba) y
+Se necesita acceso a internet la primera vez: GitHub (repositorios de prueba) y
 Hugging Face (modelo `sentence-transformers/all-MiniLM-L6-v2`, ~90 MB, revisión
 fijada). Las ejecuciones siguientes reutilizan ambas cachés.
 
@@ -83,37 +83,63 @@ Desde la raíz del repositorio:
 uv sync --project agent-server        # equivalente: make fa-install
 ```
 
-### 3. Caso de prueba fijado
+### 3. Casos de prueba fijados
 
-`datasets/functional_adequacy/flask-3.1.0/`:
+Cada caso está en `datasets/functional_adequacy/<caso>/`, con tres archivos:
 
-- `case.json`: repositorio público [pallets/flask](https://github.com/pallets/flask),
-  etiqueta 3.1.0, **commit `ab8149664182b662453a563161aa89013c806dc9`**, y los
-  parámetros del agente (verificador determinista, modelo y revisión SBERT, CPU,
-  top-k 5, similitudes redondeadas a 4 decimales).
+- `case.json`: repositorio público, tag y **commit exacto**, más los parámetros del
+  agente (verificador determinista, modelo y revisión SBERT, CPU, top-k 5,
+  similitudes redondeadas a 4 decimales).
 - `requirements.json`: 9 requisitos funcionales con sus términos de aceptación.
 - `ground_truth.json`: etiqueta manual de cada requisito (implementado / parcial /
-  no implementado) con la evidencia que la justifica.
+  no implementado), justificada con `archivo:línea` del repositorio. Las etiquetas
+  se fijaron antes de ejecutar el agente y no se modificaron después.
 
-### 4. Ejecutar
+| Caso | Repositorio | Commit | Origen | Duración aprox. (CPU) |
+|---|---|---|---|---|
+| `flask-3.1.0` | [pallets/flask](https://github.com/pallets/flask) 3.1.0 | `ab8149664182b662453a563161aa89013c806dc9` | Protocolo experimental, REP-002 | ~40 s |
+| `fastapi-0.143.0` | [fastapi/fastapi](https://github.com/fastapi/fastapi) 0.143.0 | `f5c6e9b4f9cadc1bf0f9a1fd672e621206b63007` | Protocolo experimental, REP-001 | ~3,5 min |
+| `itsdangerous-2.2.0` | [pallets/itsdangerous](https://github.com/pallets/itsdangerous) 2.2.0 | `096c8d42545d3b68ea21a4f890fb2b2d8979c0bd` | Repositorio Python pequeño (REP-003) | ~10 s |
+
+En FastAPI, `case.json` sube `max_fragments` a 3000 porque, con el límite por
+defecto de 500, los archivos de `docs_src/` (que van antes en orden alfabético)
+lo llenaban antes de llegar al paquete `fastapi/`.
+
+### 4. Ejecutar todos los casos (un solo comando)
 
 ```bash
-uv run --project agent-server python scripts/functional_adequacy/run_functional_adequacy.py --case flask-3.1.0
-# equivalente: make fa-run
+uv run --project agent-server python scripts/functional_adequacy/run_all_cases.py
+# equivalente: make fa-run-all
 ```
 
-Tarda ~40 s en CPU (más la descarga inicial). Genera:
+Ejecuta los 3 casos, compara cada uno con `expected/`, genera
+`results/summary_metrics.json`, lo compara con `expected/summary_metrics.json` y
+termina con `RESULTADO: TODOS LOS CASOS COINCIDEN con expected/` (código 0).
+Tarda unos 5 minutos.
+
+Para un solo caso:
+
+```bash
+uv run --project agent-server python scripts/functional_adequacy/run_functional_adequacy.py --case <caso>
+# equivalente: make fa-run CASE=<caso>
+```
+
+Cada ejecución genera:
 
 | Archivo | Contenido |
 |---|---|
-| `logs/run_flask-3.1.0.log` | Log completo (INFO): parámetros, commit de VERAUD, versiones de Python y paquetes, SHA256 de la entrada (árbol del repositorio, requisitos, caso) y de la salida, clasificación de cada requisito y métricas |
-| `results/flask-3.1.0.json` | Resultado completo, claves ordenadas: modo basado en requisitos y modo exploratorio |
-| `results/flask-3.1.0_metrics.json` | Métricas, claves ordenadas |
+| `logs/run_<caso>.log` | Log completo (INFO): parámetros, commit de VERAUD, versiones de Python y paquetes, SHA256 de la entrada (árbol del repositorio, requisitos, caso) y de la salida, clasificación de cada requisito y métricas |
+| `results/<caso>.json` | Resultado completo, claves ordenadas: modo basado en requisitos y modo exploratorio |
+| `results/<caso>_metrics.json` | Métricas del caso, claves ordenadas |
 
 El log incluye marcas de tiempo y duraciones, por lo que **no** se compara byte
-a byte. Los archivos de `results/` sí son deterministas.
+a byte. Los archivos de `results/` sí son deterministas. Los logs de las
+ejecuciones de referencia están versionados en `logs/` (solo informativos: una
+ejecución nueva los sobrescribe y `git diff logs/` muestra las diferencias).
 
-### 5. Métricas (`results/<caso>_metrics.json`)
+### 5. Métricas
+
+Por caso, en `results/<caso>_metrics.json`:
 
 - `requirements_coverage`: requisitos implementados (`cumple`), parciales
   (`evidencia_insuficiente`) y no implementados (`no_cumple`), con sus proporciones.
@@ -124,18 +150,37 @@ a byte. Los archivos de `results/` sí son deterministas.
 - `ground_truth`: accuracy, precision, recall y F1 (clase positiva `implementado`),
   sus macro-promedios, métricas por clase, matriz de confusión y detalle por requisito.
 
-Las reglas exactas están en el propio archivo, bajo `definitions`.
+Agregadas, en `results/summary_metrics.json` (`make fa-summary`): métricas de cada
+caso y, sobre los 27 requisitos juntos, la matriz de confusión combinada, accuracy,
+P/R/F1 micro (con una etiqueta por requisito coinciden con la accuracy), macro por
+clase y de la clase `implementado`, la media de cada métrica entre casos, la
+trazabilidad y los hallazgos por severidad sumados.
+
+Las reglas exactas están en cada archivo, bajo `definitions`. Resultados de la
+ejecución de referencia (copiados de `expected/`):
+
+| Caso | Accuracy | P / R / F1 (`implementado`) | Macro-F1 | Trazabilidad | Hallazgos alta / media / baja / informativa |
+|---|---|---|---|---|---|
+| `fastapi-0.143.0` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.9913 | 2 / 46 / 1817 / 4999 |
+| `flask-3.1.0` | 0.8889 | 1.0 / 0.8333 / 0.9091 | 0.8586 | 0.9659 | 2 / 11 / 276 / 855 |
+| `itsdangerous-2.2.0` | 0.8889 | 1.0 / 1.0 / 1.0 | 0.7778 | 0.9839 | 1 / 9 / 45 / 131 |
+| **Agregado (27 req.)** | 0.9259 | 1.0 / 0.9444 / 0.9714 | 0.8768 | 0.9876 | 5 / 66 / 2138 / 5985 |
+
+Hay dos errores, los dos en requisitos difíciles conservados a propósito:
+`REQ-FL-009` (Flask) no declara términos de aceptación y se clasifica solo por
+similitud (implementado ⇒ parcial), y `REQ-ITS-009` (itsdangerous) encuentra la
+excepción residual `BadHeader` de la antigua JWS, eliminada en 2.1.0
+(no implementado ⇒ parcial).
 
 ### 6. Comparar con los resultados entregados
 
-`expected/` contiene los resultados de referencia (`flask-3.1.0.json`,
-`flask-3.1.0_metrics.json`). El log de la ejecución de referencia está versionado
-en `logs/run_flask-3.1.0.log` (solo informativo; su ejecución lo sobrescribe y
-`git diff logs/` muestra las diferencias). Después del paso 4:
+`expected/<caso>/` contiene la referencia de cada caso (`<caso>.json` y
+`<caso>_metrics.json`) y `expected/summary_metrics.json` la del resumen. El
+paso 4 ya compara todo; para comparar un solo caso después de ejecutarlo:
 
 ```bash
-uv run --project agent-server python scripts/functional_adequacy/compare_expected.py --case flask-3.1.0
-# equivalente: make fa-compare
+uv run --project agent-server python scripts/functional_adequacy/compare_expected.py --case <caso>
+# equivalente: make fa-compare CASE=<caso>
 ```
 
 Muestra el SHA256 de cada archivo y termina con `RESULTADO: COINCIDE con expected/`
@@ -145,20 +190,25 @@ No depende de la carpeta `tests/`.
 SHA256 de referencia:
 
 ```text
-expected/flask-3.1.0.json          7cf8d93362a65c9792eb07c9cf9bc3d689af13c439b832bdf6d46fbff546f314
-expected/flask-3.1.0_metrics.json  c3c70d6d9c03298ecfa068323d6f5b496f13728b045e9e1f65bd89bb460ecba2
+expected/fastapi-0.143.0/fastapi-0.143.0.json        cba3b21a00030b7094214cc3a191c7e826fbdf64a1616134adaf2124dbfe1228
+expected/fastapi-0.143.0/fastapi-0.143.0_metrics.json 84fbbcb76445690edc1a1fa350fa546ebd5751865a417c67f825e0132c2dcb38
+expected/flask-3.1.0/flask-3.1.0.json                7cf8d93362a65c9792eb07c9cf9bc3d689af13c439b832bdf6d46fbff546f314
+expected/flask-3.1.0/flask-3.1.0_metrics.json        c3c70d6d9c03298ecfa068323d6f5b496f13728b045e9e1f65bd89bb460ecba2
+expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  249f76fc0f5493f0efcb52ce523aea6a53597000d6b41aac6ba8e0a00c6f227d
+expected/itsdangerous-2.2.0/itsdangerous-2.2.0_metrics.json 6eae06b7d192c27e32066049d917649a06850379ae6e3c101add2bca765c1a0e
+expected/summary_metrics.json                        3d930071522d01a3546bd34eabcb2507b89a4ffceb9fc318f884b311bd83847e
 ```
 
 ### 7. Verificar el determinismo
 
 ```bash
-uv run --project agent-server python scripts/functional_adequacy/verify_determinism.py --case flask-3.1.0 --runs 3 --against-expected
-# equivalente: make fa-verify
+uv run --project agent-server python scripts/functional_adequacy/verify_determinism.py --case <caso> --runs 3 --against-expected
+# equivalente: make fa-verify CASE=<caso>, o make fa-verify-all para los 3 casos
 ```
 
 Ejecuta el caso 3 veces en procesos independientes, cada uno con un
 `PYTHONHASHSEED` distinto, compara los SHA256 entre sí y contra `expected/`, y
-escribe el informe en `logs/verify_determinism_flask-3.1.0.log`. Termina con
+escribe el informe en `logs/verify_determinism_<caso>.log`. Termina con
 `RESULTADO: DETERMINISTA` (código 0).
 
 ### Cómo se garantiza el determinismo

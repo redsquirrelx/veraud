@@ -1,0 +1,80 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-ITS-001",
+      "description": "La biblioteca debe firmar un valor con una clave secreta mediante HMAC y verificar la firma al recuperarlo, rechazando valores alterados.",
+      "acceptance_terms": [
+        "hmac",
+        "def sign",
+        "def unsign"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-002",
+      "description": "La biblioteca debe incluir una marca de tiempo en la firma y rechazar como expirada una firma más antigua que una edad máxima indicada.",
+      "acceptance_terms": [
+        "get_timestamp",
+        "max_age",
+        "SignatureExpired"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-003",
+      "description": "La biblioteca debe permitir rotar claves: firmar con la clave más reciente y seguir aceptando firmas hechas con claves anteriores.",
+      "acceptance_terms": [
+        "secret_keys",
+        "verify_signature"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-004",
+      "description": "La biblioteca debe serializar datos en un formato seguro para URL, comprimiéndolos cuando eso reduzca su tamaño.",
+      "acceptance_terms": [
+        "URLSafeSerializer",
+        "zlib",
+        "urlsafe_b64encode"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-005",
+      "description": "La verificación de firmas debe usar una comparación en tiempo constante para evitar ataques de temporización.",
+      "acceptance_terms": [
+        "compare_digest"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-006",
+      "description": "La biblioteca debe permitir configurar la función hash de la firma (por ejemplo SHA-256) y el método de derivación de la clave.",
+      "acceptance_terms": [
+        "digest_method",
+        "key_derivation"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-007",
+      "description": "La biblioteca debe cifrar el contenido de los datos firmados para que no pueda leerse sin la clave.",
+      "acceptance_terms": [
+        "encrypt",
+        "decrypt",
+        "cipher"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-008",
+      "description": "La biblioteca debe permitir cargar un dato sin verificar su firma y registrar en el log una advertencia de seguridad cada vez que se haga.",
+      "acceptance_terms": [
+        "loads_unsafe",
+        "logging"
+      ]
+    },
+    {
+      "requirement_id": "REQ-ITS-009",
+      "description": "La biblioteca debe firmar tokens JWS cuya cabecera declare el algoritmo usado y rechazar cabeceras inválidas.",
+      "acceptance_terms": [
+        "JSONWebSignatureSerializer",
+        "alg",
+        "BadHeader"
+      ]
+    }
+  ]
+}

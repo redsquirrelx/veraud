@@ -124,6 +124,7 @@ async def _run_agent(repository: Path, requirements_payload: dict, agent_setting
     from server.agents.functional_adequacy.agent import FunctionalAdequacyAgent
     from server.agents.functional_adequacy.config import FunctionalAdequacyConfig
     from server.agents.functional_adequacy.repository_adapter import (
+        MAX_FRAGMENTS,
         prepare_snapshot_input,
     )
     from server.agents.functional_adequacy.schemas import FunctionalRequirement
@@ -158,12 +159,19 @@ async def _run_agent(repository: Path, requirements_payload: dict, agent_setting
 
     output = {}
     started = time.perf_counter()
-    prepared = prepare_snapshot_input(snapshot, requirements)
+    max_fragments = agent_settings.get("max_fragments", MAX_FRAGMENTS)
+    prepared = prepare_snapshot_input(snapshot, requirements, max_fragments)
     logger.info(
-        "Entrada preparada: %d requisitos, %d fragmentos, %d capacidades",
-        len(prepared.requirements), len(prepared.code_fragments),
+        "Entrada preparada: %d requisitos, %d fragmentos (límite %d), %d capacidades",
+        len(prepared.requirements), len(prepared.code_fragments), max_fragments,
         len(prepared.repository_context.capabilities) if prepared.repository_context else 0,
     )
+    if len(prepared.code_fragments) >= max_fragments:
+        logger.warning(
+            "Se alcanzó el límite de %d fragmentos: el resto de archivos no se analiza. "
+            "Suba agent.max_fragments en case.json si el código del paquete quedó fuera.",
+            max_fragments,
+        )
     requirements_result = await build_agent().run(prepared)
     output["requirements_based"] = requirements_result.model_dump(mode="json")
     logger.info("Modo basado en requisitos completado (%.2fs, no determinista)", time.perf_counter() - started)
@@ -176,7 +184,7 @@ async def _run_agent(repository: Path, requirements_payload: dict, agent_setting
 
     if agent_settings.get("include_exploratory", False):
         started = time.perf_counter()
-        exploratory_input = prepare_snapshot_input(snapshot, [])
+        exploratory_input = prepare_snapshot_input(snapshot, [], max_fragments)
         exploratory = await build_agent().run(exploratory_input)
         output["exploratory"] = exploratory.model_dump(mode="json")
         logger.info(

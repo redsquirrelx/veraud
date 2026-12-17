@@ -1,0 +1,21 @@
+{
+  "case_id": "fastapi-0.143.0",
+  "description": "FastAPI 0.143.0 (fastapi/fastapi), commit f5c6e9b del protocolo experimental (REP-001). max_fragments sube a 3000 porque docs_src/ ocupaba el límite por defecto de 500 antes de llegar al paquete fastapi/.",
+  "repository": {
+    "url": "https://github.com/fastapi/fastapi",
+    "commit": "f5c6e9b4f9cadc1bf0f9a1fd672e621206b63007",
+    "tag": "0.143.0"
+  },
+  "requirements_file": "requirements.json",
+  "ground_truth_file": "ground_truth.json",
+  "agent": {
+    "verifier": "deterministic",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_device": "cpu",
+    "retrieval_top_k": 5,
+    "similarity_decimals": 4,
+    "include_exploratory": true,
+    "max_fragments": 3000
+  }
+}

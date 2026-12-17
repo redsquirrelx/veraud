@@ -21,8 +21,8 @@ from pathlib import Path
 
 from fa_common import (
     DEFAULT_CACHE_DIR,
-    EXPECTED_DIR,
     ROOT,
+    expected_paths,
     load_case,
     result_paths,
     sha256_file,
@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--case", required=True)
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--against-expected", action="store_true",
-                        help="Además, comparar los hashes con expected/<caso>.json y expected/<caso>_metrics.json.")
+                        help="Además, comparar los hashes con expected/<caso>/.")
     args = parser.parse_args(argv)
     if args.runs < 2:
         parser.error("--runs debe ser al menos 2")
@@ -75,10 +75,7 @@ def main(argv: list[str] | None = None) -> int:
 
     matches_expected = True
     if args.against_expected:
-        expected = {
-            "result": EXPECTED_DIR / f"{args.case}.json",
-            "metrics": EXPECTED_DIR / f"{args.case}_metrics.json",
-        }
+        expected = expected_paths(args.case)
         for key, path in expected.items():
             if not path.is_file():
                 emit(f"Falta {path.relative_to(ROOT)}")
@@ -87,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
             digest = sha256_file(path)
             same = digest == hashes[0][key]
             matches_expected &= same
-            emit(f"expected/{path.name} sha256={digest} -> {'coincide' if same else 'NO coincide'}")
+            emit(f"{path.relative_to(ROOT).as_posix()} sha256={digest} -> {'coincide' if same else 'NO coincide'}")
 
     ok = identical and matches_expected
     emit(f"RESULTADO: {'DETERMINISTA' if ok else 'FALLO'}")

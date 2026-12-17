@@ -5,7 +5,7 @@ Uso (desde la raíz del repositorio, después de run_functional_adequacy.py):
     uv run --project agent-server python scripts/functional_adequacy/compare_expected.py --case flask-3.1.0
 
 Compara results/<caso>.json y results/<caso>_metrics.json con
-expected/<caso>.json y expected/<caso>_metrics.json: primero por SHA256 y, si
+expected/<caso>/<caso>.json y expected/<caso>/<caso>_metrics.json: primero por SHA256 y, si
 difieren, lista las rutas JSON con diferencias. No depende de tests/ ni de
 agent-server (solo biblioteca estándar). Código de salida 0 si todo coincide.
 
@@ -20,7 +20,14 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from fa_common import EXPECTED_DIR, ROOT, read_json, result_paths, sha256_file
+from fa_common import (
+    EXPECTED_DIR,
+    ROOT,
+    expected_paths,
+    read_json,
+    result_paths,
+    sha256_file,
+)
 
 MAX_DIFFERENCES = 40
 
@@ -61,18 +68,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     paths = result_paths(args.results_dir.resolve(), args.case)
-    pairs = {
-        "result": (args.expected_dir / f"{args.case}.json", paths["result"]),
-        "metrics": (args.expected_dir / f"{args.case}_metrics.json", paths["metrics"]),
-    }
+    expected_files = expected_paths(args.case, args.expected_dir)
+    pairs = {name: (expected_files[name], paths[name]) for name in ("result", "metrics")}
     for _, actual in pairs.values():
         if not actual.is_file():
             print(f"No existe {actual}. Ejecute antes run_functional_adequacy.py --case {args.case}.")
             return 2
 
     if args.update:
-        args.expected_dir.mkdir(parents=True, exist_ok=True)
         for expected, actual in pairs.values():
+            expected.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(actual, expected)
             print(f"Actualizado {expected}")
         return 0
