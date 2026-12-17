@@ -1,22 +1,13 @@
 # Tests unitarios — backend
 
-Directorio de los tests unitarios de backend de Veraud. Antes estaban en `backend/src/`; ahora están copiados aquí, organizados por categoría funcional.
-
-Esta suite es **ejecutable por sí misma**: `tests/units/backend/run.cmd` ejecuta solo backend, regenera su informe y deja todos sus artefactos dentro de esta carpeta.
+Directorio de los tests unitarios de backend de Veraud, organizados por categoría funcional. La raíz conserva solo las fuentes y su catálogo de descripciones; todo lo que produce una corrida vive en `artifacts/`.
 
 ## Escenario
 
-- Suite unitaria de backend: 205 tests en 38 archivos, organizados por categoría
-  funcional e independiente de las demás suites.
-- Deja su evidencia (JSON, log, crudo, captura WT, informe) en esta misma
-  carpeta `tests/units/backend/`.
-- El motor compartido (`../scripts/` + `../runner/`) vive en la raíz de `units/` y
-  valida las versiones fijadas; `run.cmd` es un wrapper fino que lo invoca
-  con `--only=backend`.
-- Los tests copiados importan el código fuente desde `backend/src`; ese
-  directorio **no** se mueve.
-- Los tests de integración de backend viven en `tests/integration/backend/`;
-  esta carpeta conserva solo pruebas unitarias.
+- Suite unitaria de backend: 205 tests en 38 archivos, agrupados por categoría funcional.
+- Escenario de pruebas: los tests (copiados de `backend/src`) ejercitan servicios, controladores, repositorios e infraestructura con `node:test` + `tsx` sobre fixtures temporales, sin depender de las demás suites ni de servicios externos.
+- Los tests importan el código desde `backend/src`; ese directorio no se mueve.
+- Autocontenida: `tests\units\backend\run.cmd` ejecuta solo backend; el motor compartido vive en `tests/units/scripts/` y `tests/units/runner/`.
 
 ## Datos técnicos
 
@@ -24,57 +15,49 @@ Esta suite es **ejecutable por sí misma**: `tests/units/backend/run.cmd` ejecut
 
 ```
 backend/
+├── run.cmd
 ├── README.md
-├── run.cmd                # doble clic / terminal: ejecuta SOLO backend
+├── descriptions.json          # entrada: descripción de cada test
 ├── {project,quality-audit,agent-execution,task,security,config,infrastructure}/
-├── backend.json           # resultado por test
-├── backend.log            # salida de terminal
-├── backend.junit.xml      # resultado crudo del runner
-├── descriptions.json      # descripciones redactadas por test (una frase en inglés, por archivo)
-├── backend-screenshot.png / backend-metadata.json  # captura real de WT
-├── unit-tests-report.md / .pdf
-├── run.log
-└── history/<timestamp>/{summary.json, backend.log.gz}
+└── artifacts/                 # solo salidas generadas
+    ├── backend.json           # resultado por test
+    ├── backend.log            # salida de terminal
+    ├── backend.junit.xml      # resultado crudo del runner
+    ├── unit-tests-report.md   # informe
+    ├── unit-tests-report.pdf  # informe imprimible
+    ├── run.log                # línea de tiempo de corridas
+    └── history/<nnn>/{summary.json, backend.log.gz}
 ```
 
-### Ejecución
-
-La suite se ejecuta por sí misma, desde cualquier directorio (el `run.cmd` resuelve rutas con `%~dp0`):
+## Ejecución
 
 ```bat
-tests\units\backend\run.cmd
-:: argumentos extra se reenvían, p. ej. --reparse (sin volver a ejecutar la suite)
-tests\units\backend\run.cmd --reparse
+tests\units\backend\run.cmd            :: suite + informe + verificación
+tests\units\backend\run.cmd --reparse  :: solo regenera el informe desde lo ya ejecutado
 ```
 
-Equivalente manual con el motor compartido (`--only` es obligatorio):
+Pasos individuales con el motor compartido (`--only` es obligatorio):
 
 ```sh
 node tests/units/scripts/run-unit-tests.mjs --only=backend
-node tests/units/scripts/run-and-report.mjs --only=backend --verify
 node tests/units/scripts/build-report.mjs --only=backend
-powershell -ExecutionPolicy Bypass -File tests\units\scripts\capture-wt-runs.ps1 -Only backend
-node tests/units/scripts/copy-unit-tests.mjs --dry-run          # ver qué incorporaría
+node tests/units/scripts/run-and-report.mjs --only=backend --verify
 ```
 
-La suite se ejecuta con su runner nativo (node:test/JUnit), se muestra en terminal y se captura en `backend.log`. El resultado por test se escribe en `backend.json`. Antes de sobrescribir, el runner guarda un resumen de la corrida anterior en `history/` y conserva los logs comprimidos (máx. 5).
-
-**Descripciones de tests:** cada test tiene una descripción redactada desde su código en `descriptions.json` (archivo → nombre exacto → una frase en inglés sobre qué se prueba y qué se espera). El runner la inyecta como campo `description` en `backend.json` (`descriptionSource: catalog`); el inventario del informe la muestra en la tabla de cada archivo. Cobertura: **205/205**.
-
-`capture-wt-runs.ps1 -Only backend` abre una ventana real de `wt.exe`, ejecuta el comando crudo (`node --import tsx …`) y toma una captura PNG final con `PrintWindow(PW_RENDERFULLCONTENT)` **sin enfocar ni minimizar** la ventana. Guarda `backend-screenshot.png` y `backend-metadata.json` en esta carpeta. No genera las imágenes a partir de los logs.
-
-`backend` recibe `NODE_PATH` apuntando a su `node_modules`.
+- Sin fechas en los artefactos: la fecha de la corrida la da el commit. `history/` se numera `001`, `002`… y el gzip usa `mtime` fijo.
+- Resultado determinista: cada test conserva su estado entre corridas; solo varían las duraciones.
+- `descriptions.json` permanece en la raíz porque es entrada, no salida.
 
 ## Salidas
 
-Última ejecución registrada (2026-12-12), ejecutando `run.cmd`:
+Última ejecución registrada (2026-12-16), ejecutando `run.cmd`:
 **205 tests · 205 passed (100,0 %) · 0 failed · 0 skipped**.
 
 | App | Total | Passed | Failed | Skipped | Duración (s) | Log | JSON | Informe |
-|---|---:|---:|---:|---:|---:|---|---|---|
-| backend | 205 | 205 | 0 | 0 | 31,2 | [backend.log](backend.log) | [backend.json](backend.json) | [unit-tests-report.md](unit-tests-report.md) |
+|---|---|---:|---:|---:|---:|---|---|---|
+| backend | 205 | 205 | 0 | 0 | 20,8 | [backend.log](artifacts/backend.log) | [backend.json](artifacts/backend.json) | [unit-tests-report.md](artifacts/unit-tests-report.md) |
 
-Artefactos de esta carpeta:
+Artefactos (dentro de `artifacts/`):
 
 - `unit-tests-report.md` y `unit-tests-report.pdf`: informe de la suite con el
   resultado de cada test, uno por uno.
@@ -82,9 +65,7 @@ Artefactos de esta carpeta:
 - `backend.junit.xml`: resultado crudo del runner (solo la última corrida).
 - `backend.log` y `run.log`: salida de terminal de la suite y línea de tiempo
   de las corridas.
-- `backend-screenshot.png` con `backend-metadata.json`: captura real de Windows
-  Terminal de la suite.
-- `history/<timestamp>/`: resumen y log comprimido de corridas anteriores,
+- `history/<nnn>/`: resumen y log comprimido de corridas anteriores,
   conservado por el runner antes de sobrescribir.
 - [../categories.json](../categories.json): manifiesto de clasificación original →
   destino/categoría (compartido, en raíz de `units/`).
