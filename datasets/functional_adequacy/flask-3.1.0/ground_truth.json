@@ -1,0 +1,14 @@
+{
+  "description": "Etiquetas manuales revisadas contra el código de Flask 3.1.0. implementado: existe en src/flask; parcial: solo una parte del requisito existe; no_implementado: no existe en Flask (lo aportan extensiones externas).",
+  "labels": {
+    "REQ-FL-001": {"label": "implementado", "evidence": "src/flask/sessions.py (SecureCookieSessionInterface.save_session, response.vary.add(\"Cookie\"))"},
+    "REQ-FL-002": {"label": "implementado", "evidence": "src/flask/sansio/scaffold.py (Scaffold.get -> _method_route(\"GET\", ...))"},
+    "REQ-FL-003": {"label": "implementado", "evidence": "src/flask/app.py (raise_routing_exception) y werkzeug NotFound"},
+    "REQ-FL-004": {"label": "implementado", "evidence": "src/flask/json/__init__.py (jsonify) y src/flask/json/provider.py (mimetype application/json)"},
+    "REQ-FL-005": {"label": "implementado", "evidence": "src/flask/helpers.py (flash, get_flashed_messages)"},
+    "REQ-FL-006": {"label": "parcial", "evidence": "src/flask/wrappers.py (on_json_loading_failed responde 400 ante JSON mal formado), pero no hay validación contra esquema"},
+    "REQ-FL-007": {"label": "no_implementado", "evidence": "Flask no incluye ORM ni migraciones (Flask-SQLAlchemy / Flask-Migrate son extensiones)"},
+    "REQ-FL-008": {"label": "no_implementado", "evidence": "Flask no incluye OAuth ni gestión de inicio de sesión (Flask-Login / Authlib son externos)"},
+    "REQ-FL-009": {"label": "implementado", "evidence": "src/flask/app.py y src/flask/blueprints.py (send_static_file, static_folder)"}
+  }
+}

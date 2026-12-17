@@ -1,0 +1,48 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-FL-001",
+      "description": "Flask debe permitir almacenar un valor en la sesión durante una petición POST, recuperarlo mediante una petición GET posterior y reflejar el acceso a la sesión mediante la cabecera Vary: Cookie.",
+      "acceptance_terms": ["session", "vary", "Cookie"]
+    },
+    {
+      "requirement_id": "REQ-FL-002",
+      "description": "Flask debe permitir registrar una ruta HTTP GET mediante el decorador app.get y devolver la respuesta definida por la función asociada.",
+      "acceptance_terms": ["def get", "_method_route", "GET"]
+    },
+    {
+      "requirement_id": "REQ-FL-003",
+      "description": "Flask debe permitir devolver una respuesta HTTP 404 cuando se solicita una ruta que no está registrada en la aplicación.",
+      "acceptance_terms": ["NotFound", "routing_exception"]
+    },
+    {
+      "requirement_id": "REQ-FL-004",
+      "description": "Flask debe permitir construir respuestas JSON a partir de diccionarios con el tipo de contenido application/json.",
+      "acceptance_terms": ["jsonify", "application/json"]
+    },
+    {
+      "requirement_id": "REQ-FL-005",
+      "description": "Flask debe permitir registrar mensajes flash en una petición y recuperarlos en la siguiente.",
+      "acceptance_terms": ["flash", "get_flashed_messages", "_flashes"]
+    },
+    {
+      "requirement_id": "REQ-FL-006",
+      "description": "Flask debe validar el cuerpo JSON de cada petición contra un esquema declarado y responder 400 Bad Request si no es válido.",
+      "acceptance_terms": ["on_json_loading_failed", "BadRequest", "jsonschema"]
+    },
+    {
+      "requirement_id": "REQ-FL-007",
+      "description": "Flask debe incluir un ORM integrado con migraciones automáticas del esquema de base de datos.",
+      "acceptance_terms": ["ORM", "migration", "alembic"]
+    },
+    {
+      "requirement_id": "REQ-FL-008",
+      "description": "Flask debe ofrecer inicio de sesión de usuarios mediante OAuth integrado.",
+      "acceptance_terms": ["OAuth", "access_token", "login_user"]
+    },
+    {
+      "requirement_id": "REQ-FL-009",
+      "description": "Flask debe permitir servir archivos estáticos desde la carpeta static de la aplicación."
+    }
+  ]
+}
