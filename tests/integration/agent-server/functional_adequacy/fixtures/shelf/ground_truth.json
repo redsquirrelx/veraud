@@ -1,0 +1,10 @@
+{
+  "description": "Etiquetas manuales del fixture shelf, fijadas antes de ejecutar el agente.",
+  "labels": {
+    "REQ-SHF-001": {"label": "implementado", "evidence": "shelf/inventory.py:13-18 (add_item)"},
+    "REQ-SHF-002": {"label": "implementado", "evidence": "shelf/inventory.py:20-28 (remove_item lanza InsufficientStock); shelf/errors.py:5-12"},
+    "REQ-SHF-003": {"label": "implementado", "evidence": "shelf/storage.py:7-15 (save_json, load_json)"},
+    "REQ-SHF-004": {"label": "no_implementado", "evidence": "export_csv solo existe como ayuda en tests/test_inventory.py:13-15"},
+    "REQ-SHF-005": {"label": "parcial", "evidence": "shelf/inventory.py:11 (history); no existe operación para deshacer"}
+  }
+}
