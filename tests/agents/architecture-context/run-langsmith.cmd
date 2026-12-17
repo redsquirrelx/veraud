@@ -6,4 +6,6 @@ uv run --directory "%REPO_ROOT%agent-server" python "%SUITE_ROOT%scripts\run-lan
 set "CODE=%ERRORLEVEL%"
 uv run --directory "%REPO_ROOT%agent-server" python "%REPO_ROOT%tests\agents\scripts\clean-artifact-paths.py"
 node "%SUITE_ROOT%scripts\build-report.mjs"
-exit /b %CODE%
+set "REPORT_CODE=%ERRORLEVEL%"
+if not "%CODE%"=="0" exit /b %CODE%
+exit /b %REPORT_CODE%

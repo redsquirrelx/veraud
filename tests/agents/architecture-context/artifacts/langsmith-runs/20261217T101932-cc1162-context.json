@@ -1,0 +1,1270 @@
+{
+  "schema_version": "1",
+  "document_index": {
+    "index_id": "<index_id>",
+    "repository_id": "<repository_id>",
+    "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8"
+  },
+  "knowledge": [
+    {
+      "category": "architectural_style",
+      "subject": "ParcelDesk",
+      "statement": "The architecture follows domain, application, and ports and adapters style.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb"
+      ],
+      "reasoning": "The document explicitly states the architectural style.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb",
+          "start_line": 3,
+          "end_line": 3,
+          "quote": "**Status:** approved. **Style:** domain, application, ports and adapters.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "domain",
+      "statement": "The domain layer owns parcel rules.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb"
+      ],
+      "reasoning": "The document defines the responsibility of the domain layer.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb",
+          "start_line": 5,
+          "end_line": 5,
+          "quote": "`domain` owns parcel rules. `application` coordinates the office use cases and\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "application",
+      "statement": "The application layer coordinates office use cases and does not choose protocols, files, databases, or devices.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb"
+      ],
+      "reasoning": "The document defines the responsibilities and restrictions of the application layer.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb",
+          "start_line": 5,
+          "end_line": 6,
+          "quote": "`domain` owns parcel rules. `application` coordinates the office use cases and\ndoes not choose protocols, files, databases or devices. `adapters` implement the\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "adapters",
+      "statement": "Adapters implement the ports.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb"
+      ],
+      "reasoning": "The document defines the responsibility of adapters.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "does not choose protocols, files, databases or devices. `adapters` implement the\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "bootstrap",
+      "statement": "Bootstrap selects concrete implementations at startup.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb"
+      ],
+      "reasoning": "The document defines the responsibility of bootstrap.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb",
+          "start_line": 7,
+          "end_line": 7,
+          "quote": "ports. `bootstrap` selects concrete implementations once, at startup.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "use cases",
+      "statement": "Use cases must receive a ParcelStore by injection.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-01 mandates injection for ParcelStore.",
+      "constraint": "required",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 11,
+          "end_line": 11,
+          "quote": "- **PD-AR-01:** Use cases receive a `ParcelStore` by injection; only the composition root creates `FileParcelStore`.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "FileParcelStore",
+      "statement": "Only the composition root creates FileParcelStore.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-01 restricts creation of FileParcelStore to the composition root.",
+      "constraint": "required",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 11,
+          "end_line": 11,
+          "quote": "- **PD-AR-01:** Use cases receive a `ParcelStore` by injection; only the composition root creates `FileParcelStore`.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "application code",
+      "statement": "Application code must not call new Date().",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-02 prohibits calling new Date() in application code.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 12,
+          "end_line": 12,
+          "quote": "- **PD-AR-02:** Pricing obtains the current time from a `Clock`; application code never calls `new Date()`.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "application code",
+      "statement": "Application code must not call fetch itself.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-03 prohibits calling fetch in application code.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 13,
+          "end_line": 13,
+          "quote": "- **PD-AR-03:** Pickup notices are delivered through a `Notifier` port; application code does not call `fetch` itself.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "use cases",
+      "statement": "Use cases must not spawn host processes.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-04 prohibits spawning host processes in use cases.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 14,
+          "end_line": 14,
+          "quote": "- **PD-AR-04:** Labels are printed through a `LabelPrinter`; use cases do not spawn host processes.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "application code",
+      "statement": "Application code must not choose filesystem paths.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-05 prohibits choosing filesystem paths in application code.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 15,
+          "end_line": 15,
+          "quote": "- **PD-AR-05:** Report writers receive a `ReportSink`; application code does not choose filesystem paths.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "components",
+      "statement": "Components must not own setInterval handles.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-06 prohibits components from owning setInterval handles.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 16,
+          "end_line": 16,
+          "quote": "- **PD-AR-06:** Periodic alerts are scheduled by an injected `Scheduler`; components do not own `setInterval` handles.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "distance caches",
+      "statement": "Distance caches must belong to an operation or an injected repository, never to module-level mutable state.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-07 mandates ownership of distance caches.",
+      "constraint": "required",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 17,
+          "end_line": 17,
+          "quote": "- **PD-AR-07:** Distance caches belong to an operation or an injected repository, never to module-level mutable state.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "application code",
+      "statement": "Application code must not open HTTP requests.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"
+      ],
+      "reasoning": "PD-AR-08 prohibits opening HTTP requests in application code.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c",
+          "start_line": 18,
+          "end_line": 18,
+          "quote": "- **PD-AR-08:** Manifest refreshes go through a `ManifestClient` port; application code does not open HTTP requests.\n"
+        }
+      ]
+    },
+    {
+      "category": "architectural_decisions",
+      "subject": "ports",
+      "statement": "The application declares the ports, adapters implement them, and bootstrap performs the selection.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "f0c2110be568fc19362e6d74e0937bea1b90f4dc5b5322c92a8d15c9daf91062"
+      ],
+      "reasoning": "ADR 0001 decision.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "f0c2110be568fc19362e6d74e0937bea1b90f4dc5b5322c92a8d15c9daf91062",
+          "start_line": 6,
+          "end_line": 7,
+          "quote": "- **Decision:** the application declares the ports; adapters implement them;\n  `bootstrap` performs the selection. References from application to concrete\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "application to adapters dependency",
+      "statement": "References from application to concrete adapters are not admitted.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "f0c2110be568fc19362e6d74e0937bea1b90f4dc5b5322c92a8d15c9daf91062"
+      ],
+      "reasoning": "ADR 0001 constraint.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "f0c2110be568fc19362e6d74e0937bea1b90f4dc5b5322c92a8d15c9daf91062",
+          "start_line": 7,
+          "end_line": 8,
+          "quote": "  `bootstrap` performs the selection. References from application to concrete\n  adapters are not admitted dependencies.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "ParcelStore",
+      "statement": "ParcelStore.save(parcel) and ParcelStore.find(trackingId) persist and retrieve a parcel without exposing storage technology.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 3,
+          "end_line": 4,
+          "quote": "- `ParcelStore.save(parcel)` and `ParcelStore.find(trackingId)` persist and\n  retrieve a parcel without exposing storage technology.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "Clock",
+      "statement": "Clock.now() returns a Date; callers never read the system clock directly.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 5,
+          "end_line": 5,
+          "quote": "- `Clock.now()` returns a `Date`; callers never read the system clock directly.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "Notifier",
+      "statement": "Notifier.pickupReady(parcel) delivers a notice; failures do not change the parcel state.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 6,
+          "end_line": 7,
+          "quote": "- `Notifier.pickupReady(parcel)` delivers a notice; failures do not change the\n  parcel state.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "LabelPrinter",
+      "statement": "LabelPrinter.print(parcel) sends a label and returns nothing.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "- `LabelPrinter.print(parcel)` sends a label; it returns nothing.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "ReportSink",
+      "statement": "ReportSink.write(name, content) stores a report; the caller supplies a logical name, not a filesystem path.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 9,
+          "end_line": 10,
+          "quote": "- `ReportSink.write(name, content)` stores a report; the caller supplies a\n  logical name, not a filesystem path.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "Scheduler",
+      "statement": "Scheduler.every(milliseconds, handler) starts a periodic job and returns a handle with stop().",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 11,
+          "end_line": 12,
+          "quote": "- `Scheduler.every(milliseconds, handler)` starts a periodic job and returns a\n  handle with `stop()`.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "ManifestClient",
+      "statement": "ManifestClient.latest() returns the parsed manifest document.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"
+      ],
+      "reasoning": "Contract definition.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820",
+          "start_line": 13,
+          "end_line": 13,
+          "quote": "- `ManifestClient.latest()` returns the parsed manifest document.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "domain",
+      "statement": "domain does not import adapters; infrastructure effects are published through ports.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"
+      ],
+      "reasoning": "AR-01 constraint.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150",
+          "start_line": 5,
+          "end_line": 5,
+          "quote": "- **AR-01:** `domain` does not import `adapters`; infrastructure effects are published through ports.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "use case",
+      "statement": "A use case owns one responsibility.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"
+      ],
+      "reasoning": "AR-02 rule.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "- **AR-02:** A use case owns one responsibility; marketing or billing decisions live in their own component.\n"
+        }
+      ]
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "subject": "port implementations",
+      "statement": "Every implementation of a port returns the published value type, never a provider-specific dictionary.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"
+      ],
+      "reasoning": "AR-03 rule.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150",
+          "start_line": 7,
+          "end_line": 7,
+          "quote": "- **AR-03:** Every implementation of a port returns the published value type, never a provider-specific dictionary.\n"
+        }
+      ]
+    },
+    {
+      "category": "architectural_decisions",
+      "subject": "strategy selection",
+      "statement": "Strategy selection happens in the composition root; consumers receive the chosen policy.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"
+      ],
+      "reasoning": "AR-04 rule.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "- **AR-04:** Strategy selection happens in the composition root; consumers receive the chosen policy.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "use cases",
+      "statement": "Use cases receive stores, clocks, notifiers, printers, sinks and schedulers through their constructor.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"
+      ],
+      "reasoning": "AR-05 rule.",
+      "constraint": "required",
+      "evidence": [
+        {
+          "section_id": "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150",
+          "start_line": 9,
+          "end_line": 9,
+          "quote": "- **AR-05:** Test isolation: use cases receive stores, clocks, notifiers, printers, sinks and schedulers through their constructor.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "components",
+      "statement": "No component reads the machine clock internally; time is obtained from Clock.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"
+      ],
+      "reasoning": "AR-06 rule.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150",
+          "start_line": 10,
+          "end_line": 10,
+          "quote": "- **AR-06:** Time is obtained from `Clock`; no component reads the machine clock internally.\n"
+        }
+      ]
+    },
+    {
+      "category": "components",
+      "subject": "ParcelDesk",
+      "statement": "ParcelDesk runs on the counter machine of a courier office.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac"
+      ],
+      "reasoning": "Context description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac",
+          "start_line": 3,
+          "end_line": 3,
+          "quote": "ParcelDesk runs on the counter machine of a courier office. The clerk registers\n"
+        }
+      ]
+    },
+    {
+      "category": "components",
+      "subject": "external systems",
+      "statement": "The carrier and the manifest server are external systems; the printer and the clock are host resources.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac"
+      ],
+      "reasoning": "Context description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac",
+          "start_line": 5,
+          "end_line": 6,
+          "quote": "carrier and the manifest server are external systems; the printer and the clock\nare host resources.\n"
+        }
+      ]
+    },
+    {
+      "category": "architectural_style",
+      "subject": "deployment",
+      "statement": "There is no multi-tenant server and no database cluster: a single office process uses a local file store and an in-memory store for demonstrations.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac"
+      ],
+      "reasoning": "Context description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac",
+          "start_line": 8,
+          "end_line": 9,
+          "quote": "There is no multi-tenant server and no database cluster: a single office process\nuses a local file store and an in-memory store for demonstrations.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Parcel rules",
+      "statement": "Parcel rules are owned by domain.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 5,
+          "end_line": 5,
+          "quote": "| Parcel rules | `domain` | Pure values and decisions |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Intake",
+      "statement": "Intake is owned by application/intake.js and uses ParcelStore port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "| Intake | `application/intake.js` | `ParcelStore` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Pricing",
+      "statement": "Pricing is owned by application/pricing_service.js and uses Clock port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 7,
+          "end_line": 7,
+          "quote": "| Pricing | `application/pricing_service.js` | `Clock` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Pickup notices",
+      "statement": "Pickup notices are owned by application/notifications.js and use Notifier port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "| Pickup notices | `application/notifications.js` | `Notifier` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Label printing",
+      "statement": "Label printing is owned by application/labels.js and uses LabelPrinter port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 9,
+          "end_line": 9,
+          "quote": "| Label printing | `application/labels.js` | `LabelPrinter` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Daily report",
+      "statement": "Daily report is owned by application/reports.js and uses ReportSink port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 10,
+          "end_line": 10,
+          "quote": "| Daily report | `application/reports.js` | `ReportSink` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Alert scheduling",
+      "statement": "Alert scheduling is owned by application/alerts.js and uses Scheduler port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 11,
+          "end_line": 11,
+          "quote": "| Alert scheduling | `application/alerts.js` | `Scheduler` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Route distances",
+      "statement": "Route distances are owned by application/route_planner.js and use an operation-owned cache.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 12,
+          "end_line": 12,
+          "quote": "| Route distances | `application/route_planner.js` | Operation-owned cache |\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Manifest sync",
+      "statement": "Manifest sync is owned by application/manifest_sync.js and uses ManifestClient port.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8"
+      ],
+      "reasoning": "Ownership table.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8",
+          "start_line": 13,
+          "end_line": 13,
+          "quote": "| Manifest sync | `application/manifest_sync.js` | `ManifestClient` port |\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "IntakeService",
+      "statement": "IntakeService depends on ParcelStore; FileParcelStore belongs to the composition root.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-01.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 17,
+          "end_line": 17,
+          "quote": "- **PD-OWN-01:** `IntakeService` depends on `ParcelStore`; `FileParcelStore` belongs to the composition root.\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "PricingService",
+      "statement": "PricingService depends on Clock; the system clock is chosen in bootstrap.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-02.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 18,
+          "end_line": 18,
+          "quote": "- **PD-OWN-02:** `PricingService` depends on `Clock`; the system clock is chosen in `bootstrap`.\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "NotificationService",
+      "statement": "NotificationService depends on Notifier; the carrier hook is an adapter.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-03.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 19,
+          "end_line": 19,
+          "quote": "- **PD-OWN-03:** `NotificationService` depends on `Notifier`; the carrier hook is an adapter.\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "LabelService",
+      "statement": "LabelService depends on LabelPrinter; the host command lives in an adapter.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-04.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 20,
+          "end_line": 20,
+          "quote": "- **PD-OWN-04:** `LabelService` depends on `LabelPrinter`; the host command lives in an adapter.\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "DailyReportService",
+      "statement": "DailyReportService depends on ReportSink; the filesystem lives in an adapter.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-05.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 21,
+          "end_line": 21,
+          "quote": "- **PD-OWN-05:** `DailyReportService` depends on `ReportSink`; the filesystem lives in an adapter.\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "AlertScheduler",
+      "statement": "AlertScheduler depends on Scheduler; the interval is owned by the composition root.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-06.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 22,
+          "end_line": 22,
+          "quote": "- **PD-OWN-06:** `AlertScheduler` depends on `Scheduler`; the interval is owned by the composition root.\n"
+        }
+      ]
+    },
+    {
+      "category": "constraints",
+      "subject": "RoutePlanner",
+      "statement": "RoutePlanner keeps no cache outside the instance or the operation.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-07.",
+      "constraint": "prohibited",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 23,
+          "end_line": 23,
+          "quote": "- **PD-OWN-07:** `RoutePlanner` keeps no cache outside the instance or the operation.\n"
+        }
+      ]
+    },
+    {
+      "category": "relationships",
+      "subject": "ManifestSync",
+      "statement": "ManifestSync depends on ManifestClient; node:http lives in an adapter.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"
+      ],
+      "reasoning": "PD-OWN-08.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895",
+          "start_line": 24,
+          "end_line": 24,
+          "quote": "- **PD-OWN-08:** `ManifestSync` depends on `ManifestClient`; `node:http` lives in an adapter.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Intake flow",
+      "statement": "IntakeService validates parcel with domain rules and saves it through ParcelStore.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 3,
+          "end_line": 4,
+          "quote": "1. **Intake.** The clerk scans a parcel; `IntakeService` validates it with the\n   domain rules and saves it through `ParcelStore`.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Quote flow",
+      "statement": "PricingService combines billable weight, tariff, and time of day read from Clock.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 5,
+          "end_line": 6,
+          "quote": "2. **Quote.** `PricingService` combines billable weight, the tariff and the time\n   of day read from `Clock`.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Pickup notice flow",
+      "statement": "NotificationService sends a pickup-ready notice through Notifier.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 7,
+          "end_line": 8,
+          "quote": "3. **Pickup notice.** After intake, `NotificationService` sends a pickup-ready\n   notice through `Notifier`.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Label flow",
+      "statement": "The clerk prints a label through LabelPrinter.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 9,
+          "end_line": 9,
+          "quote": "4. **Label.** The clerk prints a label through `LabelPrinter`.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Daily report flow",
+      "statement": "DailyReportService writes the dispatch sheet through ReportSink.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 10,
+          "end_line": 11,
+          "quote": "5. **Daily report.** At closing, `DailyReportService` writes the dispatch sheet\n   through `ReportSink`.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Alerts flow",
+      "statement": "Bootstrap schedules AlertScheduler with Scheduler.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 12,
+          "end_line": 12,
+          "quote": "6. **Alerts.** At startup, `bootstrap` schedules `AlertScheduler` with `Scheduler`.\n"
+        }
+      ]
+    },
+    {
+      "category": "responsibilities",
+      "subject": "Manifest flow",
+      "statement": "A background adapter polls ManifestClient and updates local reference data.",
+      "related_subjects": [],
+      "certainty": "explicit",
+      "section_ids": [
+        "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"
+      ],
+      "reasoning": "Flow description.",
+      "constraint": "unspecified",
+      "evidence": [
+        {
+          "section_id": "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735",
+          "start_line": 13,
+          "end_line": 14,
+          "quote": "7. **Manifest.** A background adapter polls `ManifestClient` and updates local\n   reference data.\n"
+        }
+      ]
+    }
+  ],
+  "knowledge_issues": [],
+  "covered_categories": [],
+  "pending_categories": [
+    "architectural_style",
+    "components",
+    "responsibilities",
+    "relationships",
+    "constraints",
+    "interfaces_and_contracts",
+    "architectural_decisions"
+  ],
+  "evaluated_categories": [
+    "architectural_style",
+    "responsibilities",
+    "relationships",
+    "constraints"
+  ],
+  "coverage_assessment_status": "completed",
+  "coverage_assessments": [
+    {
+      "category": "architectural_style",
+      "sufficient": true,
+      "rationale": "The accumulated knowledge explicitly identifies the architectural style as domain, application, and ports and adapters. It also provides specific constraints regarding the deployment model (single office process, local file store, in-memory store), which sufficiently orients an investigator on the system's structural and operational nature."
+    },
+    {
+      "category": "components",
+      "sufficient": false,
+      "rationale": "While the accumulated knowledge identifies ParcelDesk as the primary component and lists some external systems and host resources, it lacks a comprehensive breakdown of the internal component architecture. The current information does not describe the internal modules, services, or logical grouping of functionality within ParcelDesk. Furthermore, several documents (e.g., README.md, requirements.md) remain unretrieved, which likely contain essential details regarding the system's internal structure and component decomposition."
+    },
+    {
+      "category": "responsibilities",
+      "sufficient": true,
+      "rationale": "The accumulated knowledge provides a clear mapping of responsibilities across the architectural layers (domain, application, adapters, bootstrap) and explicitly links specific business functions (e.g., Intake, Pricing, Label printing) to their respective application modules and required ports. The documentation of flow-based responsibilities further clarifies how these components interact to fulfill system requirements, providing sufficient orientation for an investigator."
+    },
+    {
+      "category": "relationships",
+      "sufficient": true,
+      "rationale": "The documentation provides a clear and consistent set of relationships between application services and their respective ports. Each service is explicitly linked to its dependency (e.g., IntakeService to ParcelStore, PricingService to Clock), and the architectural style (ports and adapters) is consistently applied across all documented flows. The roles of the composition root and adapters in managing these dependencies are well-defined, providing sufficient orientation for an investigator to understand how components interact within the system."
+    },
+    {
+      "category": "constraints",
+      "sufficient": true,
+      "rationale": "The accumulated knowledge provides a comprehensive set of architectural constraints, including explicit prohibitions on side effects (e.g., no direct calls to Date, fetch, or filesystem paths), dependency management rules (e.g., application code cannot import adapters), and state management requirements (e.g., injection of dependencies, no module-level mutable state). These constraints are well-documented across multiple architectural files and provide clear guidance for an investigator regarding the system's boundaries and operational rules."
+    },
+    {
+      "category": "interfaces_and_contracts",
+      "sufficient": false,
+      "rationale": "While the documentation identifies key ports (ParcelStore, Clock, Notifier, etc.) and establishes a general rule against provider-specific data structures, it lacks critical technical detail. There is no information regarding input/output schemas, error handling mechanisms, or specific behavioral guarantees for these interfaces. Furthermore, several relevant documents, such as 'docs/adr/0002-time-and-scheduling.md' and 'docs/requirements.md', remain unretrieved, which likely contain the necessary context to fully define these contracts."
+    },
+    {
+      "category": "architectural_decisions",
+      "sufficient": false,
+      "rationale": "While the accumulated knowledge identifies the use of ports and adapters and the role of the composition root for strategy selection, it lacks a comprehensive set of architectural decisions. Several ADR files (e.g., 0002-time-and-scheduling.md) remain unretrieved, and the existing claims are limited to high-level patterns rather than a documented history of trade-offs, rejected alternatives, or the rationale behind core architectural choices."
+    }
+  ],
+  "comments": [
+    "components: While the accumulated knowledge identifies ParcelDesk as the primary component and lists some external systems and host resources, it lacks a comprehensive breakdown of the internal component architecture. The current information does not describe the internal modules, services, or logical grouping of functionality within ParcelDesk. Furthermore, several documents (e.g., README.md, requirements.md) remain unretrieved, which likely contain essential details regarding the system's internal structure and component decomposition.",
+    "interfaces_and_contracts: While the documentation identifies key ports (ParcelStore, Clock, Notifier, etc.) and establishes a general rule against provider-specific data structures, it lacks critical technical detail. There is no information regarding input/output schemas, error handling mechanisms, or specific behavioral guarantees for these interfaces. Furthermore, several relevant documents, such as 'docs/adr/0002-time-and-scheduling.md' and 'docs/requirements.md', remain unretrieved, which likely contain the necessary context to fully define these contracts.",
+    "architectural_decisions: While the accumulated knowledge identifies the use of ports and adapters and the role of the composition root for strategy selection, it lacks a comprehensive set of architectural decisions. Several ADR files (e.g., 0002-time-and-scheduling.md) remain unretrieved, and the existing claims are limited to high-level patterns rather than a documented history of trade-offs, rejected alternatives, or the rationale behind core architectural choices."
+  ],
+  "consulted_documents": [
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "ARCHITECTURE.md",
+      "content_hash": "83a19bf7102ed040a839feb06d4cf1ce8fbb9319ab4228841d63fd5080134bd7",
+      "line_count": 18
+    },
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "docs/adr/0001-ports-and-adapters.md",
+      "content_hash": "e65a7014d8c65807cc912ec2f74baf9ed7b36736ecb0c0b02372b121c2f92407",
+      "line_count": 10
+    },
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "docs/architecture/01-context.md",
+      "content_hash": "e40cdf7bce3b290615a9d7377d2f6e26db64a64698f6af12f5c9e01a937b16ac",
+      "line_count": 9
+    },
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "docs/architecture/02-ownership.md",
+      "content_hash": "0b940139fb0e04564d6e82e8a1ceb5315933447a285cba3a8c669b5cb1615202",
+      "line_count": 24
+    },
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "docs/architecture/03-contracts.md",
+      "content_hash": "2670026a3f56ab86de95a031ac0af31ec10efa64c38e5ebff8d2488311e21c51",
+      "line_count": 13
+    },
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "docs/architecture/03-rules.md",
+      "content_hash": "3997491dadb850725cccf1d2a000b99cd524b9c4674286ff1336e42455a96d8f",
+      "line_count": 10
+    },
+    {
+      "index_id": "ab9eadcf2cac3d0347bac96507f4ce5d3d5a13348d54c78a5a3eab3d42d2d471",
+      "repository_id": "d7949c9fed975c900c1e51f75c78ee6aa6406fec1d4a3c87fa0ab5ba0aa573df",
+      "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+      "path": "docs/architecture/04-flows.md",
+      "content_hash": "208e09b762257b5e88435a7c7b80927064677830ca5d89b40af00951a9167d1b",
+      "line_count": 14
+    }
+  ],
+  "section_paths": {
+    "e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb": "ARCHITECTURE.md",
+    "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c": "ARCHITECTURE.md",
+    "f0c2110be568fc19362e6d74e0937bea1b90f4dc5b5322c92a8d15c9daf91062": "docs/adr/0001-ports-and-adapters.md",
+    "29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820": "docs/architecture/03-contracts.md",
+    "07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150": "docs/architecture/03-rules.md",
+    "a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac": "docs/architecture/01-context.md",
+    "475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8": "docs/architecture/02-ownership.md",
+    "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895": "docs/architecture/02-ownership.md",
+    "976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735": "docs/architecture/04-flows.md"
+  },
+  "validation_errors": [
+    {
+      "target": "execution",
+      "position": null,
+      "section_ids": [],
+      "reason": "plan_retrieval: ValidationError (response: retrieval_repeated_operation)"
+    }
+  ],
+  "execution_status": "partial",
+  "finalization_reason": "plan_retrieval_failed",
+  "execution_error": "plan_retrieval: ValidationError (response: retrieval_repeated_operation)"
+}

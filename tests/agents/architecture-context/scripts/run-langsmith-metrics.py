@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Pruebas del agente architecture_context (V2) con modelo real (métricas).
+"""Pruebas del agente architecture_context (V1) con modelo real (métricas).
 
 Acumulativo y separado de la suite de maintainability: cada intento crea
-``langsmith-runs/<run_id>.json`` (métricas), ``<run_id>-context.json``
+``artifacts/langsmith-runs/<run_id>.json`` (métricas), ``<run_id>-context.json``
 (resultado canónico del agente) y ``<run_id>.log`` (consola), y agrega una línea
-a ``langsmith-runs.jsonl``. Ningún intento sobrescribe a otro ni toca los JSON
-de maintainability.
+a ``artifacts/langsmith-runs.jsonl``. Ningún intento sobrescribe a otro ni toca
+los JSON de maintainability. Los intentos cortados por límites del proveedor
+(``rate_limit``, ``limit_exceeded``, ``token_limit``) se descartan sin escribir
+artefactos.
 
 Configuración en paridad con los runners históricos: la política de
 presupuestos sale de ``agent-server/launch.json`` (budgets desactivados) y el
-modelo es el perfil ``architecture_context`` de ``config/dev-agents.yaml``
-(google/gemini-3.1-flash-lite), con 32000 tokens de salida por llamada.
+modelo es el perfil ``architecture_context`` de ``config/agents.yaml`` de esta
+suite (google/gemini-3.1-flash-lite), con 32000 tokens de salida por llamada.
 
 Uso:
     uv run --directory agent-server python ../tests/agents/architecture-context/scripts/run-langsmith-metrics.py
@@ -22,6 +24,7 @@ import json
 import os
 import shutil
 import statistics
+import subprocess
 import sys
 import tempfile
 import time
@@ -33,12 +36,18 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 SUITE = HERE.parent
 REPO_ROOT = SUITE.parents[2]
-RUNS_DIR = SUITE / "langsmith-runs"
-LEDGER = SUITE / "langsmith-runs.jsonl"
+ARTIFACTS = SUITE / "artifacts"
+RUNS_DIR = ARTIFACTS / "langsmith-runs"
+LEDGER = ARTIFACTS / "langsmith-runs.jsonl"
+AGENTS_CONFIG = SUITE / "config" / "agents.yaml"
+# Rutas fijas: el runner hashea la ruta absoluta del checkout en sus ids y la
+# escribe en el log. Una ruta estable evita que eso varíe entre corridas.
+WORK_DIR = Path(tempfile.gettempdir()) / "veraud-architecture-context"
+CHECKOUT = WORK_DIR / "parceldesk"
 PROJECT = "architecture-context-agent-tests"
-REPOSITORY = REPO_ROOT / "agent-server" / "examples" / "testisolation" / "parceldesk-01" / "repository"
+REPOSITORY = REPO_ROOT / "tests" / "agents" / "fixtures" / "parceldesk"
 PROFILE = "architecture_context"
-WORKFLOW = "v2"
+WORKFLOW = "v1"
 MAX_OUTPUT_TOKENS = 32000
 TIMEOUT_SECONDS = 300
 
@@ -71,6 +80,8 @@ LIMIT_MARKERS = (
     "call_limit",
     "tool_limit",
 )
+# Límites del proveedor: el intento se descarta sin escribir ningún artefacto.
+DISCARDED_CLASSES = {"rate_limit", "limit_exceeded", "token_limit"}
 
 
 def classify(text, execution_status=None):
@@ -128,6 +139,7 @@ def aggregate(runs):
         group["total_tokens"] += run.total_tokens or 0
         group["total_cost"] += float(run.total_cost or 0)
     for group in groups.values():
+        group["types"] = dict(sorted(group["types"].items()))
         values = group.pop("latency_s")
         group["latency_mean_s"] = round(statistics.mean(values), 3) if values else None
         group["latency_p50_s"] = round(percentile(values, 50), 3) if values else None
@@ -237,7 +249,94 @@ def probe_text(log, result):
     return " ".join(parts)
 
 
-def execute(run_id, holder):
+def sanitize_paths(text):
+    """Quita rutas locales del log para que el artefacto no dependa de la máquina."""
+    replacements = []
+    for path, label in (
+        (REPO_ROOT, ""),
+        (Path(tempfile.gettempdir()), "%TEMP%"),
+        (Path.home(), "~"),
+    ):
+        raw = str(path)
+        # Ruta normal, con barras y escapada dentro de JSON.
+        for variant in (raw, raw.replace("\\", "/"), raw.replace("\\", "\\\\")):
+            replacements.append((variant, label))
+    for old, new in sorted(replacements, key=lambda item: len(item[0]), reverse=True):
+        text = text.replace(old, new)
+    return text
+
+
+def canonicalize_index_ids(result):
+    """Fija los ids del índice derivados de la ruta absoluta del checkout."""
+    document_index = result.get("document_index")
+    if isinstance(document_index, dict):
+        for key in ("index_id", "repository_id"):
+            if key in document_index:
+                document_index[key] = f"<{key}>"
+    return result
+
+
+def force_rmtree(path):
+    """Borra en Windows aunque ``.git`` deje archivos read-only."""
+    def onexc(func, target, _error):
+        try:
+            os.chmod(target, 0o777)
+            func(target)
+        except OSError:
+            pass
+
+    shutil.rmtree(path, onexc=onexc)
+
+
+def checkout_fixture():
+    """Copia el fixture empaquetado a un repo git de ruta fija.
+
+    El fixture no versiona ``.git``; el runner de architecture-context exige un
+    repositorio real. La ruta fija (y las fechas e identidad fijas del commit)
+    mantiene deterministas los ids derivados de la ruta.
+    """
+    root = CHECKOUT
+    root.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(REPOSITORY, root)
+    # El checkout del repo puede tener CRLF en Windows y LF en otras
+    # plataformas: se normaliza para que el commit y el texto indexado sean
+    # iguales en cualquier máquina.
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        raw = path.read_bytes()
+        if b"\0" in raw:
+            continue
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        normalized = raw.replace(b"\r\n", b"\n")
+        if normalized != raw:
+            path.write_bytes(normalized)
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Tests",
+        "GIT_AUTHOR_EMAIL": "tests@example.invalid",
+        "GIT_COMMITTER_NAME": "Tests",
+        "GIT_COMMITTER_EMAIL": "tests@example.invalid",
+        "GIT_AUTHOR_DATE": "2000-01-01T00:00:00 +0000",
+        "GIT_COMMITTER_DATE": "2000-01-01T00:00:00 +0000",
+    }
+    for arguments in (
+        ["init", "-q"],
+        ["config", "core.autocrlf", "false"],
+        ["config", "core.fileMode", "false"],
+        ["add", "."],
+        ["commit", "-qm", "fixture"],
+    ):
+        subprocess.run(
+            ["git", "-C", str(root), *arguments], check=True, capture_output=True, env=env
+        )
+    return root
+
+
+def execute(run_id, holder, discovery_only=False):
     from langsmith import traceable
     from langsmith.run_helpers import get_current_run_tree
 
@@ -251,6 +350,8 @@ def execute(run_id, holder):
         "profile": PROFILE,
         "provider": settings.provider,
         "name": settings.name,
+        "temperature": settings.temperature,
+        "max_tokens": settings.max_tokens,
     }
 
     @traceable(
@@ -270,15 +371,18 @@ def execute(run_id, holder):
         if tree is not None:
             holder["trace_id"] = str(tree.id)
             holder["trace_url"] = tree.url() if hasattr(tree, "url") else None
-        with tempfile.TemporaryDirectory(prefix="architecture-context-") as tmp:
-            tmp = Path(tmp)
-            database = tmp / "index.sqlite"
-            output = tmp / "report.json"
-            buffer = io.StringIO()
+        if WORK_DIR.exists():
+            force_rmtree(WORK_DIR)
+        WORK_DIR.mkdir(parents=True)
+        repository = checkout_fixture()
+        database = WORK_DIR / "index.sqlite"
+        output = WORK_DIR / "report.json"
+        buffer = io.StringIO()
+        try:
             with redirect_stdout(buffer), redirect_stderr(buffer):
                 code = runner.main(
                     [
-                        str(REPOSITORY),
+                        str(repository),
                         "--database",
                         str(database),
                         "--workflow",
@@ -292,6 +396,7 @@ def execute(run_id, holder):
                         "--output",
                         str(output),
                         "--diagnostics",
+                        *(["--discovery-only"] if discovery_only else []),
                     ]
                 )
             log = buffer.getvalue()
@@ -300,7 +405,12 @@ def execute(run_id, holder):
             if output.exists():
                 data = json.loads(output.read_text(encoding="utf-8"))
                 holder["report"] = data
-                holder["result"] = data["state"]["result"]
+                holder["result"] = canonicalize_index_ids(data["state"]["result"])
+        finally:
+            try:
+                force_rmtree(WORK_DIR)
+            except OSError:
+                pass
         return holder.get("exit_code", 1)
 
     return run()
@@ -345,22 +455,30 @@ def summarize(holder, run_id):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ingest-timeout", type=int, default=240)
+    parser.add_argument(
+        "--discovery-only",
+        action="store_true",
+        help="Solo descubrimiento documental: no usa el planificador LLM (verificación determinista).",
+    )
     args = parser.parse_args(argv)
 
     from server.agent_services.budgeting import policy
-    from server.agents.architecture_context.v2.config import ArchitectureContextV2Config
+    from server.agents.architecture_context.config import ArchitectureContextConfig
+    from server.config import dev_agents_config
 
-    limits = ArchitectureContextV2Config(
+    # El perfil de modelo vive en la suite, no en el dev-agents.yaml local.
+    if not AGENTS_CONFIG.is_file():
+        raise SystemExit(f"Falta la configuración de modelos de la suite: {AGENTS_CONFIG}")
+    dev_agents_config.CONFIG_PATH = AGENTS_CONFIG
+
+    limits = ArchitectureContextConfig(
         max_output_tokens=MAX_OUTPUT_TOKENS, timeout_seconds=TIMEOUT_SECONDS
     )
-    RUNS_DIR.mkdir(parents=True, exist_ok=True)
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%S}-{uuid4().hex[:6]}"
-    started = datetime.now(UTC)
     holder = {}
     record = {
         "run_id": run_id,
-        "started_at": started.isoformat(),
-        "agent": "architecture_context_v2",
+        "agent": "architecture_context_v1",
         "workflow": WORKFLOW,
         "fixture": "parceldesk",
         "repository": str(REPOSITORY.relative_to(REPO_ROOT)).replace("\\", "/"),
@@ -374,11 +492,10 @@ def main(argv=None):
         "model": None,
         "summary": None,
         "langsmith": None,
-        "finished_at": None,
     }
     exit_code = 0
     try:
-        execute(run_id, holder)
+        execute(run_id, holder, discovery_only=args.discovery_only)
         record["summary"] = summarize(holder, run_id)
         record["status_class"] = classify(
             probe_text(holder.get("log") or "", holder.get("result") or {}),
@@ -404,8 +521,14 @@ def main(argv=None):
             "max_total_tokens_config": limits.max_total_tokens,
             "max_iterations_config": limits.max_iterations,
         }
-        record["finished_at"] = datetime.now(UTC).isoformat()
 
+    # Un límite del proveedor no deja rastro local: ni registro, ni contexto,
+    # ni log, ni línea en el ledger.
+    if record["status_class"] in DISCARDED_CLASSES:
+        print(f"run_id={run_id} class={record['status_class']} descartado: no se escriben artefactos")
+        return exit_code
+
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
     if record["trace_id"]:
         try:
             runs = poll_runs(
@@ -422,20 +545,22 @@ def main(argv=None):
             record["langsmith_error"] = f"{type(exc).__name__}: {exc}"[:1000]
 
     if holder.get("log"):
-        (RUNS_DIR / f"{run_id}.log").write_text(holder["log"], encoding="utf-8")
+        (RUNS_DIR / f"{run_id}.log").write_text(
+            sanitize_paths(holder["log"]), encoding="utf-8", newline="\n"
+        )
     if holder.get("result"):
         (RUNS_DIR / f"{run_id}-context.json").write_text(
-            json.dumps(holder["result"], indent=2, ensure_ascii=False), encoding="utf-8"
+            json.dumps(holder["result"], indent=2, ensure_ascii=False), encoding="utf-8", newline="\n"
         )
     per_run = RUNS_DIR / f"{run_id}.json"
-    per_run.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
-    with LEDGER.open("a", encoding="utf-8") as handle:
+    per_run.write_text(
+        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n"
+    )
+    with LEDGER.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(
             json.dumps(
                 {
                     "run_id": run_id,
-                    "started_at": record["started_at"],
-                    "finished_at": record["finished_at"],
                     "status_class": record["status_class"],
                     "error": record["error"],
                     "trace_id": record["trace_id"],
