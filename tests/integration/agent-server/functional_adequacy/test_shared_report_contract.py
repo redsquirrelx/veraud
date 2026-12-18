@@ -76,6 +76,23 @@ def test_every_exploratory_finding_publishes_file_and_line_evidence(audit_worksp
             assert item["content"] == "\n".join(lines[item["start_line"] - 1:item["end_line"]])
 
 
+def test_published_evidence_declares_its_role(audit_workspace):
+    """Cada evidencia publicada declara su papel (implementation / test / documentation) según la ruta: el código del paquete es implementación y las pruebas del fixture nunca sostienen un requisito; el mismo papel aparece en la salida del agente."""
+    payload = run_quality_audit(audit_workspace, ["functional_adequacy"])
+    evidence = [item for item in payload["blackboard"]["evidence"] if item["agent_id"] == "functional_adequacy"]
+    assert evidence
+
+    for item in evidence:
+        expected = "test" if item["source"].startswith("tests/") else "implementation"
+        assert item["details"]["evidence_role"] == expected, item["source"]
+    assert all(item["details"]["evidence_role"] != "test" for item in evidence)
+
+    roles = {item["details"]["fragment_id"]: item["details"]["evidence_role"] for item in evidence}
+    for result in functional_output(payload)["results"]:
+        for reference in result["evidence"]:
+            assert reference["evidence_role"] == roles[reference["fragment_id"]]
+
+
 def test_fragment_limit_is_configurable_in_the_shared_audit(audit_workspace):
     """functional_config.max_fragments llega al agente en la auditoría compartida: con un límite menor que el código disponible, el agente recibe ese número de fragmentos y la auditoría declara la limitación y queda parcial."""
     payload = run_quality_audit(audit_workspace, ["functional_adequacy"], functional_config={"max_fragments": 2})

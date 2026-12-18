@@ -34,6 +34,14 @@ Common `details` keys: `quality_attribute`, `subcharacteristic`, `audit_mode`,
 classification rests on missing evidence, which static analysis cannot prove, so it stays
 `insufficient_evidence`.
 
+Every evidence item carries `evidence_role` (`evidence_roles.py`), derived only from the cited
+path: `test` for test files, `documentation` for `docs/`, `docs_src/`, `examples/`, `.md` and
+`.rst`, and `implementation` otherwise. It appears in the agent output (`CodeEvidence`,
+`EvidenceLocation`) and in the published `Evidence.details`, so the report can tell
+implementation apart from behavior (tests) and usage examples. The deterministic verifier keeps
+its rules: it ignores test fragments, as before, and still accepts documentation fragments. The
+LLM prompt receives the role and is told that only `implementation` is enough for `cumple`.
+
 ## Known errors in the reference cases
 
 The deterministic verifier misclassifies 2 of the 45 labeled requirements

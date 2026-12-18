@@ -1,7 +1,9 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
+
+from .evidence_roles import EvidenceRole, evidence_role
 
 ComplianceStatus = Literal[
     "cumple",
@@ -62,6 +64,12 @@ class EvidenceLocation(BaseModel):
     symbol: str | None = None
     fragment_id: str | None = None
     snippet: str | None = None
+
+    @computed_field
+    @property
+    def evidence_role(self) -> EvidenceRole:
+        """Papel de la evidencia según su ruta: implementación, prueba o documentación."""
+        return evidence_role(self.file_path)
 
 
 class DocumentReference(BaseModel):
@@ -163,6 +171,12 @@ class CodeEvidence(BaseModel):
     end_line: int | None = Field(default=None, ge=1)
     symbol: str | None = None
     snippet: str | None = None
+
+    @computed_field
+    @property
+    def evidence_role(self) -> EvidenceRole:
+        """Papel de la evidencia según su ruta: implementación, prueba o documentación."""
+        return evidence_role(self.file_path)
 
 
 class RequirementResult(BaseModel):

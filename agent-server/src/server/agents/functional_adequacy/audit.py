@@ -98,7 +98,8 @@ async def _run_functional_audit(snapshot, requirements, limits, model, board, id
                     kind="source", source=path, content=fragment.code, snapshot_hash=snapshot.repository.snapshot_hash,
                     commit=snapshot.repository.commit, file_id=source.id,
                     content_hash=hashlib.sha256(fragment.code.encode()).hexdigest(), tool_call_id="functional-retrieval",
-                    start_line=start, end_line=end, details={"fragment_id": fragment.fragment_id})
+                    start_line=start, end_line=end,
+                    details={"fragment_id": fragment.fragment_id, "evidence_role": reference.evidence_role})
                 board.publish_evidence(evidence)
                 evidence_by_fragment[fragment.fragment_id] = evidence.id
             evidence_ids.append(evidence_by_fragment[fragment.fragment_id])
@@ -178,7 +179,8 @@ def _publish_exploratory(snapshot, prepared, output, board, identity, tokens, ma
                     start_line=reference.start_line,
                     end_line=(reference.start_line + len(content.splitlines()) - 1)
                     if reference.start_line is not None else None,
-                    details={"fragment_id": reference.fragment_id, "symbol": reference.symbol})
+                    details={"fragment_id": reference.fragment_id, "symbol": reference.symbol,
+                        "evidence_role": reference.evidence_role})
                 board.publish_evidence(evidence)
                 evidence_index[key] = evidence.id
             evidence_ids.append(evidence_index[key])

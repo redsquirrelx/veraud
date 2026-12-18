@@ -21,6 +21,9 @@ REQUIREMENTS_INPUT = {
     "requirements": [{"requirement_id": "REQ-001", "description": "List items."}],
     "code_fragments": [{"fragment_id": "1", "file_path": "app.py:1-2", "code": "def list_items():\n    return []"}],
 }
+# Sprint 2: los fingerprints con evidencias (exploratory, requirements,
+# invalid_llm) se regeneraron al añadir evidence_role a cada evidencia; sin
+# esa clave, la salida coincide byte a byte con los valores anteriores.
 CASES = {
     # EP-004: el fingerprint exploratorio se actualizó al añadir
     # document_references vacíos a CapabilityFinding (sin snapshot no hay
@@ -30,15 +33,15 @@ CASES = {
     "exploratory": ({"code_fragments": [
         {"fragment_id": "1", "file_path": "app.py:1-3", "code": '@app.get("/items")\ndef list_items():\n    return []'},
         {"fragment_id": "2", "file_path": "service.py:1-2", "code": "def pending():\n    pass"},
-    ]}, "62e71a6591048ad2507536cb74e24d9eaa9b7de79c15e55a0d62ead5bc54a4b3"),
+    ]}, "38900c87491af3507c4d2a8c203a16e4fecf322d478f813253bb32f1b2814893"),
     # e1c5c6a añadió limitaciones de propagación visibles en el caso vacío,
     # pero no actualizó este fingerprint; se regeneró al valor verificado
     # (idéntico antes y después de las referencias documentales de EP-004)
     # y de nuevo al eliminar las recomendaciones exploratorias.
     "empty": ({}, "4ac93cd73d707c9253a7e94712d35b783f9046180b8a538171788452d1f5357b"),
-    "requirements": (REQUIREMENTS_INPUT, "6ee90b4c7de2d82c82a294607835a869824d095e4cb9064606e8ef8a7f7c25dd"),
+    "requirements": (REQUIREMENTS_INPUT, "d871d05c5f164cc0e77e8697570110869831e668d96a63d1ddcd9b7bd3d101a1"),
     "missing_dependency": (REQUIREMENTS_INPUT, "db711edb1496b3d05249dd2fdb8603f6af60c1f8a8ede169419bb02c45b67af7"),
-    "invalid_llm": (REQUIREMENTS_INPUT, "d340805963280801c2b166e9ef90f07fdecdf2d9a8094e91959e49bfcf07054a"),
+    "invalid_llm": (REQUIREMENTS_INPUT, "8dd1f27d20d0e105eca23ac5dffa857ae26af4a79435c5fd424ee8a8b9ee5829"),
 }
 
 

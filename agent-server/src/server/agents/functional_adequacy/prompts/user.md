@@ -22,6 +22,9 @@ INSTRUCCIONES DE EVALUACIÓN
 5. Si la evidencia no permite establecer una conclusión, utiliza "evidencia_insuficiente".
 6. Si existe evidencia explícita de una implementación incorrecta, utiliza "no_cumple".
 7. No inventes código, pruebas ni comportamientos no observados.
+8. Cada fragmento indica su "evidence_role": solo "implementation" demuestra que el requisito está
+   implementado; "test" muestra el comportamiento esperado y "documentation" ilustra el uso, pero
+   ninguno de los dos basta por sí solo para "cumple".
 
 Devuelve exclusivamente un objeto JSON válido con esta estructura:
 

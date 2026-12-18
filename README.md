@@ -217,17 +217,17 @@ No depende de la carpeta `tests/`.
 SHA256 de referencia:
 
 ```text
-expected/django-5.1.4/django-5.1.4.json              cccf50c7e82141549e316e45eb03f616438f11f0c8c4b3b273be86daed5940d9
+expected/django-5.1.4/django-5.1.4.json              2afa48a5d962bcd9ad35587151468fdc90ff050da1fd4319f50e41dd8ca00314
 expected/django-5.1.4/django-5.1.4_metrics.json      33d43ed5d490f755064f43d7ef589a91954b0143427fb5add6e13623065d6a9f
-expected/fastapi-0.143.0/fastapi-0.143.0.json        afe5fbbfc65d6ed4d40613e4f1c7ed364b2a76f78e754404bd093dcfffb07276
+expected/fastapi-0.143.0/fastapi-0.143.0.json        12ed721ffb2390d3031f426cba96250cd4e0a4d3916d21c140e1f9795dfdaabe
 expected/fastapi-0.143.0/fastapi-0.143.0_metrics.json d4450bf3602ffa9b92551df799acf7d9a33b1feadc27f17d6fc7b996718e94d0
-expected/flask-3.1.0/flask-3.1.0.json                82e5911ad14e8e55df134dcdd70fe9b59f00c50f5bfbe17995d3e480df75c28d
+expected/flask-3.1.0/flask-3.1.0.json                6b273527a9723981cc056e9a19eafd8fcdeb577dbcabcb7518ed559ef758cf9d
 expected/flask-3.1.0/flask-3.1.0_metrics.json        ca916b21ced284e5b4ef97e0109d261c08454d4935ed34b66ebeb614642e1ba7
-expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  df91b67f4aaff6e644a4bd7e0e210354213bfb9841f765f555bc596d0d411691
+expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  167fcb68dba62a2ac9a9e936917fd0b6a6a60672d5da858b5b350c9be8da78e4
 expected/itsdangerous-2.2.0/itsdangerous-2.2.0_metrics.json 185a68e5da3970b56ea3eb6bbd37547c85bc0e42cfb6d8fe35fdd05d591cc237
-expected/requests-2.32.3/requests-2.32.3.json        3e64ac926027fee8e5402ba6f2a12ba545a488220180e89aa1a336e9498023c2
+expected/requests-2.32.3/requests-2.32.3.json        a91433b87651ea137fba3c5c1b7c88cef0ddd02e83f01f8da00fac5937ed8640
 expected/requests-2.32.3/requests-2.32.3_metrics.json 94aee5b6fac9e9ebd9fe9419508ebd2e8acc6d0457e92be734469fa4cfe51a06
-expected/summary_metrics.json                        6ebef510d919e6309f233986ce848ca3d6e68ade32438a8ccf57b7dbc73a56ac
+expected/summary_metrics.json                        39eb0fe3e8e08a1235780c18377386e5f4a2674ca15a05157f88353a14d01681
 ```
 
 ### 7. Verificar el determinismo

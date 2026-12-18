@@ -13,6 +13,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
+from .evidence_roles import is_test_path
 from .schemas import (
     CapabilityCall,
     CapabilityFinding,
@@ -49,15 +50,6 @@ ENTRYPOINT_KINDS = frozenset(
         "public_api",
         "service",
     }
-)
-TEST_PATH_MARKERS = (
-    "/tests/",
-    "/test/",
-    "tests/",
-    "test_",
-    "_test.",
-    ".spec.",
-    ".test.",
 )
 
 FRAGMENT_PATH_RE = re.compile(r"^(.*):(\d+)-(\d+)$")
@@ -357,11 +349,6 @@ def _relationship_labels(
             break
 
     return labels
-
-
-def _is_test_path(path: str) -> bool:
-    normalized = f"/{path.strip('/')}/"
-    return any(marker in normalized for marker in TEST_PATH_MARKERS)
 
 
 @dataclass(frozen=True)
@@ -1346,7 +1333,7 @@ def extract_repository_capabilities(
         ):
             continue
         source_file = files_by_id.get(symbol.file_id)
-        if source_file is None or _is_test_path(source_file.path):
+        if source_file is None or is_test_path(source_file.path):
             continue
         symbol_candidates.append(symbol)
 
