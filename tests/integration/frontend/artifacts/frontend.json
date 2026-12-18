@@ -1,0 +1,1437 @@
+{
+  "app": "frontend",
+  "command": "npx vitest run --dir ../tests/integration/frontend --no-file-parallelism --sequence.shuffle.files --sequence.seed=1 --reporter=verbose --reporter=json --outputFile.json=tests/integration/frontend/artifacts/frontend-results.json",
+  "exitCode": 0,
+  "log": "tests/integration/frontend/artifacts/frontend.log",
+  "raw": "tests/integration/frontend/artifacts/frontend-results.json",
+  "summary": {
+    "total": 158,
+    "passed": 158,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "shows the reason button only for project-scoped partial or failed audits",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "audit-monitor",
+      "description": "Verifies that 'View reason' appears only for project-scoped partial/failed audits, not for completed or project-less audits.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "opens a modal listing the recorded reasons per agent",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "audit-monitor",
+      "description": "Verifies that opening the modal fetches execution-issues and lists per-agent reasons/diagnostics, excluding silent branches without reasons.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "reports an empty outcome when no actionable incidents exist",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "audit-monitor",
+      "description": "Verifies that a report with only a non-actionable partial assessment shows the empty 'no incidents recorded' outcome in the modal.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "shows a retry action when the report cannot be loaded",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "audit-monitor",
+      "description": "Verifies that a failed report load shows an error with Retry, and retrying reloads and displays the per-agent reasons.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "does not load reports before opening and aborts the request when closed",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "audit-monitor",
+      "description": "Verifies that no report request is made before opening and closing the modal aborts the pending request signal.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "leaves the loading state after 15 seconds even if the request never settles",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/audit-monitor/AuditMonitorIssues.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "audit-monitor",
+      "description": "Verifies that a never-settling report request leaves loading after 15 seconds, aborting it and showing a load error.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "adds Incidents after Evidence, deduplicates inherited causes, sorts chronologically and opens individual details",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Incidents follows Evidence, deduplicates inherited causes, sorts chronologically, and opens individual sanitized error details.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "loads only on opening, caches tab revisits and reloads on Refresh",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that incidents load only when the tab opens, are cached on revisits, and reload once when Refresh is clicked.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "offers retry after a safe loading error and works for unfinished audits without a report",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a safe load error on a running audit hides private transport text and Retry shows its recorded incident.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "does not manufacture incidents from failed states or cancellation without a recorded error",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that failed or cancelled invocations without recorded errors produce no manufactured incident articles.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "shows recorded root and child errors even when cancellation is confirmed",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that recorded root and child errors appear despite confirmed cancellation, with sanitized public detail and no raw root text.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "rejects a mismatched execution and ignores responses for a previously selected audit",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a late response for a previously selected audit is ignored and a mismatched evaluationId execution is rejected with an alert.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "synchronizes top and bottom pagination with 5, 10 and 20 items without refetching",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditIncidentsTab.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that top and bottom pagination controls stay synchronized at 5, 10, and 20 items per page without refetching incidents.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory replaces history with the chosen revalidation details and returns to the previous branch state",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that View details replaces history with the chosen revalidation's commit, counts and findings, and Back restores the prior branch collapse state.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory localizes details and uses the selected node rather than a fixed revalidation",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the Spanish detail view uses the selected #7 node's data with localized statuses/findings badges, not a fixed revalidation.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory opens the shared modal for the chosen revalidation and enables its mock form after selecting a target",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that New revalidation opens the shared modal for the chosen node, enables Start only after selecting a target commit, and shows the mockup notice.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory opens a localized form from another branch and closes via the Modal close button",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a Spanish New revalidation form from another branch (#5) shows its last-evaluated commit and closes via the Modal close button.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory provides a clearly marked mockup with multiple branches and nested revalidations",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the preview is clearly marked Sample data and shows 8 items across multiple branches with nested revalidations (#6 containing #7).",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory starts with only the actual initial audit, without invented revalidations",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that with only real audit data the history shows just the Initial Audit dated by its start time and no invented revalidations.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory places icons and numbered markers outside the cards along connected branch rails",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that icons/numbered toggle markers sit outside the cards on connected rows, with correct has-children/latest data attributes.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory preserves parent branches and supports revalidations of revalidations at multiple levels",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the tree preserves parent branches across levels, e.g. #3 under #1 and #4 under #3, with leaf nodes having no child list.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory collapses only the chosen branch and preserves nested collapse state when it is reopened",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that collapsing a branch hides only its descendants and preserves nested collapse state when the branch is reopened.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory can toggle the entire tree from Initial Audit using the keyboard",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the Initial Audit toggle collapses and expands the whole tree via Enter/Space keyboard activation.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory marks every branch tip as Latest rather than only the globally newest revalidation",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that every branch tip (#4, #5, #7) is marked Latest with a success badge, while internal nodes are not.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory shows each commit and primary/secondary mockup actions on every revalidation",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that every revalidation shows its truncated commit with full hash in title plus primary New and secondary View details actions.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory sorts siblings chronologically and numbers globally without mutating history",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that siblings are sorted chronologically and numbered globally (#1,#3,#4,#2) without mutating the input history order.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory uses the creation date when the initial audit has no start date",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the Initial Audit uses its creation date as the displayed time when no start date is recorded.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory does not render an invalid date",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that an invalid audit creation date renders no time element while still showing the Initial Audit.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AuditValidationHistory localizes the section title while keeping the requested item names",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/AuditValidationHistory.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that in Spanish the section title is localized while item names remain 'Initial Audit' and 'Revalidation #1'.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal renders nothing when closed",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the Execution Explorer renders no dialog when closed.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal opens through the provider, closes with the cross and restores focus to the trigger",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that opening via the provider shows a modal Execution Explorer dialog, and closing with the cross restores focus to the trigger.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal closes on Escape",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that pressing Escape while the explorer is open calls its onClose handler once.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal preselects the audit requested by the provider",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the provider-requested execution id 104 is preselected, showing its Maintainability detail heading on open.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal lists audits and architecture context runs, never other evaluation types",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the list shows audits, Architecture Context and Verification Suite runs, but never analysis pipeline or finding-resolution executions.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal narrows the list to audits or standalone agents with the type filter",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the type filter tabs narrow the list exclusively to audits or to standalone agents (Architecture Context / Verification Suite).",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal renders the cancel action only for running quality audits",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Cancel audit appears for the running quality audit #101 but never for standalone agents such as Architecture Context.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal shows standalone agents without a hierarchy and with their own detail",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a standalone Architecture Context run shows its own detail heading and Execution panel with no hierarchy toggle buttons.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal expands the verification suite's generator receipts with their token usage",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that selecting Verification Suite #501 shows its generator receipt entries for finding test generation and testability probe.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal shows joint audits as a single grouped row with both attributes",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a joint audit appears as one grouped Maintainability + Security row (#102) instead of separate per-attribute rows.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal filters audits by status, keeping the completed ones under their tab",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that status tabs filter the list so Completed shows completed audits only and Failed shows failed audits only.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal filters audits by free text and reports an empty result",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that free-text search narrows to matching audits (security) and shows 'No executions match the current filters' when nothing matches.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal selects an audit in the list and renders its agent hierarchy",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that selecting audit #101 in the list renders its detail heading and agent hierarchy including the Modularity investigator.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal collapses and expands the audit tree branches",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that toggling the Maintainability manager branch collapses its investigators/coordinator and expanding restores them.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal shows joint audits with one root per attribute",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a joint audit detail shows one root per attribute: a Security root and a Maintainability manager root.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal reserves events, traces and results as disabled tabs",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Events, Traces, and Results tabs are present in the explorer but disabled.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal switches between list and detail panes for the small-screen navigation",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that small-screen navigation switches data-mobile-view from list to detail on selection and back via Back to list.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ExecutionExplorerModal localizes the chrome in Spanish",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ExecutionExplorerModal.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that in Spanish the explorer dialog and search box are labeled 'Explorador de ejecuciones' and 'Buscar ejecuciones'.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "maintainability configuration discovers investigators from catalog relationships and toggles them independently",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that investigators are discovered from catalog child/parent relationships and toggle independently, with unavailable ones disabled or hidden.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "maintainability configuration deselects a subcharacteristic when its last investigator is disabled and restores defaults when reselected",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that disabling the last investigator deselects its subcharacteristic, and reselecting restores default investigators.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "maintainability configuration selects only registered, available subcharacteristics by default and hides unimplemented ones",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that by default only registered available subcharacteristics are checked, unimplemented ones stay disabled/unchecked, and unregistered ones are hidden.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "maintainability configuration renders testability as available with its registered investigators once registered",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that once testability is registered as available it is checked by default and expands to show its checked registered investigators.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "maintainability configuration does not assume availability while loading or after a failure and allows retrying",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/MaintainabilityConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that checkboxes stay disabled while loading and after an availability failure an alert's Retry loads testability as checked.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "requests only the selected page and forwards cancellation",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditApi.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that listQualityAuditPage requests only the selected limit/offset page for the project and forwards the caller's AbortSignal to fetch.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "retains the requirements-based API contract although its UI is hidden",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditApi.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that startQualityAudit still sends branch, commit, attributes plus functional_requirements/config in the request body despite the hidden UI.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results executes the selected commit without changing baseline creation or prior result identity",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Run verification suite executes the newly selected descendant commit once, without issuing a baseline-creation request.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not mix a previous execution with a newly generated suite",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that creating a new suite clears the previous execution's old-check results and shows no execution results yet, without mixing them.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results can rerun an existing ZIP after a completed execution without recreating it",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that after a completed execution the existing ZIP can be rerun with execute calls only (no create) and download stays enabled.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results can rerun an existing ZIP after a failed execution without recreating it",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that after a failed execution the existing ZIP can be rerun with execute calls only (no create) once enabled again.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not enable execution when a summary has no ZIP",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a ready summary with zip_path null leaves Run verification suite and every Download suite button disabled.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results places suite creation and download in the audit header while keeping execution in verification",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Create/Download suite live in the audit header (create prepares, not executes) while Run stays only in the Verification tab.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results opens the verification tab directly from the URL",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that opening with ?tab=verification selects the Verification tab directly (aria-selected) and shows Create verification suite.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results resumes an existing recovery on page entry without starting a new suite",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that on page entry an existing recovering suite is resumed by polling to ready/downloadable, with no new suite-creation request.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results keeps polling through recovery and displays the result without a second generation request",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that polling survives a transient fetch failure during recovery, displays the generated result, and issues only one generation request.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results refreshes active audit metadata automatically and stops after completion",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that active audit metadata auto-refreshes after 3s to completion/Final status and then stops polling.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results shows the explicit empty result while retaining metadata and the zero-count summary",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a completed audit with zero findings shows the explicit empty result while retaining metadata and nine zero counts.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not present unfinished Waiting audit artifacts as final results",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a Waiting audit shows only 'has not finished yet' (no final status, report, download, or findings request), in English and Spanish.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not present unfinished Running audit artifacts as final results",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a Running audit, even with reportAvailable true, shows only 'has not finished yet' and requests no report sections.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results reveals results after refreshing an audit that has finished, keeping the selected tab",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Refresh after a running audit finishes reveals its empty findings in the still-selected Findings tab.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results retries metadata errors from the findings tab without navigating away",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that retrying metadata errors from the Findings tab stays on that tab, sanitizes the server error, and finally loads findings.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results paginates cached findings by severity without downloading another report or section",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that cached findings paginate (10/page, then 20) and sort by severity locally with no extra audit, section, or full-report calls.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results defaults to General Overview and shows findings directly in their own tab, sharing the section cache",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that General Overview defaults selected, Findings shows grouped findings/drawer metadata from the shared cache without refetching.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results supports keyboard tab navigation and retries findings independently",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that ArrowRight/Home keyboard navigation moves between tabs and a failed findings section retries independently to the empty result.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not expose finding revalidation and falls back to the overview for its URL",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that ?tab=revalidation exposes no revalidation tab/panel in English or Spanish and falls back to General Overview without new section calls.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not request findings when the audit has no report",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that an audit with reportAvailable false shows 'did not produce a report' in Findings and never requests a report section.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results loads grouped findings only when quality results are expanded and keeps the original details available",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that grouped findings load only on expanding Quality results, and the drawer retains component/agent plus original justification on demand.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results summarizes original findings by attribute and severity without fetching another section",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the summary shows exact total/attribute/severity counts from the executive summary (also in Spanish) with only one section fetch.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results shows zero for absent counter categories and preserves other attributes and undetermined severity",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that absent summary categories show 0 while functional adequacy counts under Other attributes and undetermined severity is preserved.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not invent zero counts when a historical report has no finding statistics",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a historical report lacking finding statistics shows nine 'Not recorded' values instead of inventing zero counts.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results shows the stored revision, partial report and traceability, and downloads the same audit",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the partial audit shows stored branch/commit/run/traceability and source refs, and Download Word downloads audit 8 of project 5.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results shows failed audits even when no report was produced",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a failed audit with no report shows a sanitized error and 'did not produce a report' with no section/full-report fetch or download.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results uses the available historical execution date when the start date was not recorded",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that when startedAt is null the execution date shown falls back to the available finishedAt timestamp.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not present the creation date as execution when no execution timestamp exists",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that with neither startedAt nor finishedAt the execution date shows 'Not recorded' instead of the creation date.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results does not fetch a report for an audit outside this project",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a 404 audit metadata error shows 'This audit does not exist in the project' and never fetches the full report.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results allows retrying a failed request",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a failed initial audit-results request shows a load alert whose Retry reloads and shows the Audit report heading.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results shows metadata while sections load independently, caches them, and renders long lists in batches",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that metadata/download appear while sections load independently, quality_results is cached, and 55-item lists render in batches.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results retries a failed section without reloading metadata or the complete report",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that retrying a failed section reloads only that section to its recovered conclusion, without reloading metadata or the full report.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "dedicated audit results cancels an unfinished section when it is collapsed and ignores its late response",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/QualityAuditResults.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that collapsing an unfinished section aborts its request and its late stale response is ignored for the reopened section's response.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "requests a verification suite with the default create action",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that requesting a suite defaults to a POST create action for project 5 audit 8 and returns the building run.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "forwards green control, target commit and group for an execute",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that an execute request forwards action, targetCommit, group, and greenControl exactly in the POST body.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "surfaces the server error body when requesting the suite fails",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a 422 suite-request failure throws an ApiError carrying the server message verbatim with source 'server'.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "falls back to the client message when the error body carries no message",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a 400 response with no message throws an ApiError with the fallback client message 'Could not request the verification suite'.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "reads verification suite state with the action in the query string and supports the group filter",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that suite state reads use ?action=create by default and ?action=execute&group=testability when filtered, with an AbortSignal.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "forwards pagination parameters for the verification commits listing",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that listVerificationCommits forwards limit=40 and offset=20 to the project/audit verification-commits endpoint.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "downloads the verification suite ZIP and triggers the browser download",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that downloading fetches the suite ZIP endpoint once, creates an object URL, and triggers the browser download anchor.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "throws an ApiError instead of saving an empty artifact when the suite download fails",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/qualityAuditVerification.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a 404 suite download throws an ApiError instead of saving an empty artifact.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "reuse configuration action loads the catalog only after an explicit history reuse action",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a lazy catalog loads nothing until Reuse is clicked, then loads once with an AbortSignal and emits the mapped security-only configuration.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "reuse configuration action preserves the form on failure and translates the error",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a failed reuse-configuration load preserves the form (no onReuse call) and shows the error translated in English and Spanish.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "reuse configuration action aborts requests on unmount so a late response cannot alter a different form",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/ReuseAuditConfiguration.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that unmounting during a reuse fetch aborts its signal so the late response cannot call onReuse or alter another form.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "keeps the descendant commit list visible and selecting one targets execution",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that the descendant commit selector loads from verification-commits and selecting a commit calls onTargetChange only, without executing.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "shows no execution metrics for a created-only suite and keeps execution distinct",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a created-only suite shows no execution metrics/Total tab, and Run invokes execute separately with the baseline temporary-copy note.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "counts real outcomes separately and exposes full diagnostics only in expanded detail",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that outcome tabs count Total/Error/Other/Passed separately and full diagnostics appear only after expanding a row and View full message.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "opens only supplied relative file references through the existing baseline source reader",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that clicking a supplied relative reference (src/report.py) opens it via the baseline source reader with the not-evidence note.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "keeps running disabled without an available artifact",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that Run verification suite stays disabled when no suite artifact is available.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "exposes dynamic group scope tabs from the unified suite and forwards scope changes",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that dynamic group tabs (All, modularity (2), testability (2)) are exposed and clicking one forwards the scope change.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "renders a group badge per row in the results table",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that a grouped execution row renders its testability group badge in the results table.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "keeps technical identifiers collapsed and paginates large result lists",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/features/VerificationWorkspace.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "features",
+      "description": "Verifies that technical identifiers stay collapsed behind Technical details and 63 results paginate 50 then 13 rows.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "posts to the project-scoped endpoint and deduplicates in-flight requests",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/auditCancellation.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that concurrent cancels for project 5 audit 41 share one in-flight POST to the project-scoped endpoint and resolve as cancelling.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "allows retrying after a failed request and rejects another audit's response",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/auditCancellation.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that after a failed cancel a retry is allowed, and a response for another audit id (42) is rejected instead of accepted.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "never sends requests for DEMO or invalid project identifiers",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/auditCancellation.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that DEMO (-1,-1) and invalid (5,0) project/audit ids reject without ever calling fetch.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "listAiProviders returns the provider details",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that listAiProviders returns the stubbed 200 provider details (OpenAI with its model and credential preview) unchanged.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "listAiProviders throws an ApiError when the backend fails",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that listAiProviders rejects with an ApiError of status 500 when the backend returns a 500 error body.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "listAiProviders uses the fixed GET error without parsing a failed response body",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that a 503 non-JSON providers response rejects with the fixed client message 'Could not load AI providers' without parsing the body.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "createAiModel posts the name and returns the model",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that createAiModel POSTs {name:'gpt-4o'} to provider 1's models endpoint and returns the created 201 model.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "createAiModel reports duplicates with the backend message",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that a 409 duplicate-model response rejects with an ApiError carrying the server's duplicate message verbatim.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "createAiModel uses the endpoint fallback when an error response has no message",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that a 400 createAiModel error with an empty body rejects with the endpoint fallback 'AI provider request failed' from the client.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "createAiModel preserves JSON parsing errors for malformed mutation responses",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that a malformed non-JSON mutation response for createAiModel propagates the JSON SyntaxError instead of an ApiError fallback.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "keeps the registration request timeout signal",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that registerProject passes an AbortSignal (its timeout signal) to fetch while registering the repository URL.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "deleteAiModel resolves on 204 without a body",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that deleteAiModel resolves to undefined on a body-less 204 response.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "deleteAiModel reports missing models",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that deleting a missing model rejects with an ApiError of status 404.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "createAiCredential posts the name and key returning only the preview",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that createAiCredential POSTs name plus a non-empty apiKey to provider 3 and returns only the ****1234 preview, with no apiKey property.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "deleteAiCredential resolves on 204 without a body",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that deleteAiCredential resolves to undefined on a body-less 204 response.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "deleteAiCredential reports in-use credentials",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that deleting an in-use credential rejects with an ApiError of status 409.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "requestProjectArchitecture posts the selected version and returns all three runs",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that requestProjectArchitecture POSTs branch/commit to project 2 and returns all three waiting runs (orientation, architecture, semantic).",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "requestProjectArchitecture reports a missing stage configuration with the backend message",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that a 422 missing stage-configuration response rejects requestProjectArchitecture with an ApiError of status 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "getAgentExecution returns the execution by id",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that getAgentExecution returns the stubbed Waiting execution by id 11 unchanged.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "getAgentExecution throws an ApiError when the execution is unknown",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that getAgentExecution rejects with an ApiError of status 404 for an unknown execution id.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "listVersions returns the analyzed versions",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that listVersions returns the stubbed analyzed versions list for the project unchanged.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "listVersions throws an ApiError for unknown projects",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/infrastructure/httpClient.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that listVersions rejects with an ApiError of status 404 for an unknown project id.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentSettingsCard allows applying unchanged root access to a mixed category through the bulk endpoint",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsCard.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that saving unchanged root Google access on a mixed server_quality category PUTs model/credential to the bulk endpoint and reports the saved agent.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentSettingsCard verifies shared access through its effective owner and omits controls for deterministic agents",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsCard.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that a shared agent configured for security shows no Save, verifies via POST /dummy/verify, and a deterministic agent shows no access controls.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentSettingsCard filters credentials, clears them on provider changes, retains them for same-provider models and saves",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsCard.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that credentials filter by provider, clear on cross-provider model change but retain for same-provider change, and save via PUT with a saved status.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentSettingsCard keeps selections on failure and disables controls while saving",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsCard.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that during save controls are disabled, a 422 failure shows the backend alert, and chosen model/credential selections are retained and re-enabled.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentSettingsCard Spanish translates status, selectors and actions to Spanish",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsCard.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that in Spanish the card shows translated unconfigured status, model/credential selectors, configure/save actions, and initial budget text.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "shows inherited output and persists an override or restores inheritance (initial null)",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that with initial null output the drawer shows the inherited 16,000 placeholder/text, and saving 24000 persists it as an override via PUT.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "shows inherited output and persists an override or restores inheritance (initial 8000)",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that with an initial 8000 override the drawer labels it individual, and clearing and saving persists maxTokens null to restore inheritance.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "shows the agent runtime output default when no category override is saved",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentSettingsDrawer.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that with no category override the drawer shows the agent runtime output default 32000 from /output-default, without inherited-from-audit wording.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings configures shared verification-suite generation from the audit tab without fake budget controls",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that the audit-tab verification-suite drawer exposes only temperature/max-output spinbuttons (no budget controls) and saves maxTokens 24000 via PUT.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings renders discovered types including unconfigured agents and shows saved configuration",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that discovered types render including unconfigured new-agent, and opening configured analyzer shows its saved model, credential, and parameters.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings shows catalog failures and reloads on retry",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that a 500 catalog failure shows its alert and Retry reloads to the empty 'No agent types are declared' state clearing the alert.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings edits and saves drawer selections and generation parameters, retaining values on failure",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that drawer edits validate temperature, retain values after a 500 save failure, and a retry saves model/parameters (null budgets) and closes.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings cancels requests when leaving the agents section",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that unmounting AgentsSettings while its catalog fetch is pending aborts the request signal.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings Spanish translates headings, statuses and the drawer to Spanish",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that in Spanish headings/statuses and the drawer (Model & access, Generation parameters, Temperature, Save) are translated.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "AgentsSettings Spanish translates catalog failures to Spanish keeping backend details",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AgentsSettings.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that in Spanish a catalog failure shows the translated prefix while preserving the backend detail 'backend exploded' and a Reintentar button.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "settings navigation opens settings without navigating and closes only with the X",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AppNavigation.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that Settings opens its dialog at the same route ('/'), ignores overlay click and Escape, and closes only via the Close (X) button.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "executions navigation opens the global Execution Explorer without navigating",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AppNavigation.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that Executions opens the global Execution Explorer dialog in place at route '/' without navigating, and Close dismisses it.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "executions navigation shows the active-execution counter only when executions are live",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/AppNavigation.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that Executions navigation shows a '1 active execution' counter only when an execution is live, otherwise the plain label.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage sends the current clone preference (false) when registering",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that registering with an unchecked Shallow clone checkbox sends shallowClone false with the repository URL.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage sends the current clone preference (true) when registering",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that registering with a checked Shallow clone checkbox sends shallowClone true with the repository URL.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage persists the shallow clone preference and restores it when reopening the page",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that toggling Shallow clone persists 'false'/'true' to localStorage and restores the unchecked state when reopened.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage migrates the previous full-clone preference (false)",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that a legacy full-clone preference of false migrates to shallowClone true, stores it, and removes the old localStorage key.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage migrates the previous full-clone preference (true)",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that a legacy full-clone preference of true migrates to shallowClone false, stores it, and removes the old localStorage key.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage shows the registration use case",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that HomePage shows the registration use case: 'Projects and repositories' heading, repository URL input, and Register project button.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage shows Wait on the button while submitting",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that while a registration submission is in progress the submit button label changes to 'Wait'.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage toasts success in the dock after registering",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that a successful 201 registration shows the success toast 'Project acme/Demo registered' in the Dock.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage toasts the backend error in the dock",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that a 422 registration failure shows an alert toast in the Dock for the inaccessible repository.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HomePage does not show the settings demo button",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/HomePage.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that HomePage shows no 'Settings demo' button and no settings dialog.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "route layouts switches headers while retaining shared services, notifications and Dock",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/layout.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that switching route headers retains the same Dock node, shared backend/agent status, and persistent notifications with one status call.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "route layouts opens project detail directly with shared status and one common container",
+      "file": "C:/Users/Duck/Desktop/Taller/veraud/tests/integration/frontend/pages/layout.test.tsx",
+      "status": "passed",
+      "error": null,
+      "category": "pages",
+      "description": "Verifies that deep-linking to project detail uses the project-layout main container with shared status and exactly one Dock.",
+      "descriptionSource": "catalog"
+    }
+  ]
+}

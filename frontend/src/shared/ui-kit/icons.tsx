@@ -44,6 +44,14 @@ export function SlidersIcon({ size = 14 }: IconProps) {
   )
 }
 
+export function ActivityIcon({ size = 14 }: IconProps) {
+  return (
+    <svg {...baseProps(size)} aria-hidden="true">
+      <path d="M1.5 8h3l2-4.5 2.5 7 2-4.5h3.5" />
+    </svg>
+  )
+}
+
 export function CloneIcon({ size = 14 }: IconProps) {
   return (
     <svg {...baseProps(size)} aria-hidden="true">
@@ -255,6 +263,26 @@ export function PencilIcon({ size = 14 }: IconProps) {
     <svg {...baseProps(size)} aria-hidden="true">
       <path d="m10.5 2.5 3 3-8 8-3.5.5.5-3.5 8-8Z" />
       <path d="m9 4 3 3" />
+    </svg>
+  )
+}
+
+export function WrapIcon({ size = 14 }: IconProps) {
+  return (
+    <svg {...baseProps(size)} aria-hidden="true">
+      <path d="M2 4h8m0 0-3-3m3 3-3 3" />
+      <path d="M2 8h12" />
+      <path d="M2 12h6" />
+    </svg>
+  )
+}
+
+export function HelpIcon({ size = 14 }: IconProps) {
+  return (
+    <svg {...baseProps(size)} aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" />
+      <path d="M6.2 6.2A1.9 1.9 0 1 1 8 8.6v.7" />
+      <circle cx="8" cy="11.2" r="0.9" fill="currentColor" stroke="none" />
     </svg>
   )
 }

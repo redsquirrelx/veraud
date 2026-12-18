@@ -1,0 +1,235 @@
+RUN backend
+  cwd: C:\Users\Duck\Desktop\Taller\veraud\backend
+  command: node --import tsx --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\artifacts\backend.junit.xml C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-catalog.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-category-settings.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-configuration-execution.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-execution.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-settings.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\audit-cancellation.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-error-details.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\execution-events.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\trace.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\config\ai-providers.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\infrastructure\openapi.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\architecture-context.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture-live.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-deletion.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-git.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-graph.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-listing.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\projects.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-context.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\maintainability-v2.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit-list.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\quality-audit.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\quality-audit\verification-suite.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\security\credential-boot.integration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\task\tasks.integration.test.ts
+
+✔ HTTP discovery synchronizes only declared agents and optional children, preserving selections and history
+✔ category assignments cover declared model owners atomically and shared agents verify effective access
+✔ model access gates execution; immutable snapshots, credentials and verification revisions
+▶ agent execution endpoints
+  ✔ registers an invocation and returns its id immediately
+  ✔ closes the run with the agent result
+  ✔ records a failure with its error message
+  ✔ refuses to mark a failure without an error
+  ✔ ignores a duplicate callback on a finished run
+  ✔ marks a run as running
+  ✔ 404s for an unknown execution
+  ✔ rejects a malformed id
+  ✔ rejects an open request without an evaluation
+  ✔ returns before the agent finishes
+  ✔ invokes the agent with the checkout path and this execution's id
+  ✔ records the result the agent reports back
+  ✔ records the failure the agent reports back
+  ✔ fails the run when the agent-server cannot be reached
+  ✔ never reaches the agent when the project has no checkout
+  ✔ 422s when the evaluation does not exist
+  ✔ 422s when the agent type is not registered
+  ✔ opens a direct run without an evaluation and hands the input over
+  ✔ passes a direct input without root_path through untouched
+  ✔ 422s a direct run that escapes the workspace
+  ✔ 400s a direct run without an input
+  ✔ fails a direct run when the checkout is missing
+  ✔ 422s a direct run with an unknown agent type
+✔ agent execution endpoints
+✔ agent settings list discovered types and preserve assignments without exposing keys
+✔ absolute-limit migration preserves saved budgets, usage and historical snapshots
+✖ token budgets, immutable snapshots and cumulative usage survive persistence
+✔ project cancellation validates ownership, persists one request and broadcasts without claiming termination
+✔ persisted requests resume after restart and finish only after agent-server confirms cancellation
+✔ persistent dispatch admission cannot win after cancellation and terminal runs remain unchanged
+✔ a persisted request without run_id is delivered after a late running callback, including after restart
+▶ structured errors survive callbacks, projections, stale updates and database reconnection
+  ✔ root completion preserves source attribution across HTTP, WebSocket and audit summaries
+  ✔ child incidents persist under the root and terminal callbacks cannot replace or erase them
+  ✔ legacy failures retain only known data and malformed metadata is rejected
+  ✔ secrets cannot cross callbacks, storage, events or historical read projections
+✔ structured errors survive callbacks, projections, stale updates and database reconnection
+✔ durable events are append-only, idempotent, chronological, isolated and content-free
+✔ writes a parseable NDJSON trace for the audit lifecycle with schema-valid envelopes
+✔ VERAUD_TRACE_ENABLED=0 disables trace writes without breaking the audit
+▶ ai providers API
+  ✔ seeds OpenAI, Anthropic, Google and Groq
+  ✔ seeds both Gemini Flash Lite models under Google and remains idempotent
+  ✔ allows browser deletes through CORS
+  ✔ manages models scoped by provider
+  ✔ manages credentials without ever exposing the full key
+✔ ai providers API
+▶ OpenAPI portal
+  ✔ serves Swagger UI, its assets, and the discovered backend specification
+✔ OpenAPI portal
+▶ version-bound architecture context
+  ✔ discovers active context even when newer completed executions fill the recent window
+  ✔ resolves the path server-side, adopts an active execution and atomically retains native JSON by version
+  ✔ preflights model access before the graph and reuses its verified config exactly once
+  ✔ rejects an unconfigured agent during preflight without creating project execution records
+  ✔ invalidates preflight when the saved configuration changes before dispatch
+  ✔ rejects stale/missing artifacts without closing the execution, preserves retries and separates commits
+  ✔ keeps explicit direct input unassociated and rejects ambiguous or invalid project targets
+✔ version-bound architecture context
+▶ project architecture live pipeline
+  ✖ runs three stages over real HTTP closing every row
+✖ project architecture live pipeline
+▶ project architecture endpoint
+  ✔ saves the version, creates an evaluation and starts the three-stage pipeline
+  ✔ lists versions with all three pipeline runs
+  ✔ merges the pipeline-level diagram into the finished architecture row
+  ✔ 404s for an unknown project
+  ✔ 400s for a malformed hash
+  ✔ 422s when the project is syncing
+  ✔ 422s when the project has no checkout
+  ✔ 422s naming the stage without model and credential configured
+  ✔ 422s when the same version already has an open run
+  ✔ fails all three rows when the pipeline cannot start
+✔ project architecture endpoint
+✔ delete wipes the project database rows, event streams, tasks, artifacts and the checkout
+✔ an open audit execution is asked to cancel first; nothing is deleted until it terminates
+✔ a project with a queued/running git task cannot be deleted
+▶ project git API
+  ✔ lists remote-only branches too
+  ✔ resolves a branch hash via a task
+  ✔ lists commits paginated
+  ✔ checks out a commit detached with force
+  ✔ re-attaches HEAD by checking out a branch
+  ✔ lists the files tracked at HEAD
+  ✔ follows the checkout when listing files again
+  ✔ rejects invalid branches with 400 without creating side effects
+  ✔ reads a text file from the workspace checkout
+  ✔ rejects traversal paths with 400
+  ✔ rejects missing files with 422
+  ✔ rejects unknown projects with 404
+✔ project git API
+✔ runs Graphify as a detached Task, persists callback state and isolates it from audit execution
+▶ project listing API
+  ✔ lists projects with branch and commit when present
+✔ project listing API
+▶ project sync API
+  ✔ pulls an existing checkout and returns the updated project
+  ✔ rejects unknown projects with 404
+  ✔ rejects non-numeric ids with 400
+  ✖ 422s when an analysis is running
+  ✔ fetches a detached checkout keeping HEAD in place
+✖ project sync API
+▶ projects API with mocked github
+  ✔ registers a project and enqueues its task
+  ✔ rejects malformed urls with 400
+  ✔ rejects duplicates with 409
+  ✔ rejects inaccessible repos with 422
+  ✔ registers a private SSH URL without GitHub API metadata and reclones with SSH
+✔ projects API with mocked github
+▶ projects API with the real github api
+  ✔ clones and streams task events over ws
+✔ projects API with the real github api
+▶ automatic maintainability context
+  ✔ blocks missing/wrong-project/wrong-commit context before creating an audit, but allows security
+  ✔ forwards the latest usable JSON unchanged and pins its identity in the audit snapshot
+  ✔ rejects manual substitution, failed-only context and malformed availability queries
+✔ automatic maintainability context
+✔ replaces V1 without deleting history and automatically forwards the version's stored context
+✔ paginates lightweight audit summaries without materializing stored artifacts
+✔ runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: false)
+✔ runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: true)
+✔ runs a maintainability audit and persists one partial report and Word artifact independently of architecture
+✔ runs a security audit and persists one partial report and Word artifact independently of architecture
+✔ runs a maintainability+security audit and persists one partial report and Word artifact independently of architecture
+✔ runs a security+maintainability audit and persists one partial report and Word artifact independently of architecture
+✔ runs a functional_adequacy audit and persists one partial report and Word artifact independently of architecture
+✔ runs a maintainability+functional_adequacy audit and persists one partial report and Word artifact independently of architecture
+✔ runs a security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture
+✔ runs a maintainability+security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture
+✔ runs a maintainability audit after losing its HTTP connection and persists one partial report and Word artifact independently of architecture
+✔ runs the verification suite end-to-end over HTTP against a completed audit with artifacts
+✔ boots over a plaintext legacy database: encrypts in place, preserves IDs, and is idempotent across reboots
+✔ fails closed and refuses to boot when the local master key is corrupted after credentials were encrypted
+✔ lists only Queued/Running tasks in id order with mapped project fields and no internals
+ℹ tests 113
+ℹ suites 12
+ℹ pass 110
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms N
+
+✖ failing tests:
+
+test at ..\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts:16:2425
+✖ token budgets, immutable snapshots and cumulative usage survive persistence
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      agentType: 'orientation',
+      cancellationRequestedAt: null,
+      configuration: {
+        absoluteTokenLimit: 12001,
+  ...
+      invocations: [],
+  -   monitorContext: {
+  -     branch: null,
+  -     commitHash: null,
+  -     evaluationType: null,
+  -     project: null,
+  -     qualityAttributes: [],
+  -     workflowIds: []
+  -   },
+      outputTokens: 2000,
+      result: '{"summary":"partial analysis"}',
+      startedAt: <timestamp>,
+      status: 'Failed'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\agent-execution\agent-token-persistence.integration.test.ts:140:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{"summary":"partial analysis"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: <timestamp>, startedAt: <timestamp>, finishedAt: <timestamp>, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: { model: [Object], credential: [Object], temperature: 0.5, maxTokens: null, tokenBudget: 10001, absoluteTokenLimit: 12001 } },
+    expected: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{"summary":"partial analysis"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: <timestamp>, startedAt: <timestamp>, finishedAt: <timestamp>, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: { model: [Object], credential: [Object], temperature: 0.5, maxTokens: null, tokenBudget: 10001, absoluteTokenLimit: 12001 }, monitorContext: { project: null, branch: null, commitHash: null, evaluationType: null, qualityAttributes: [], workflowIds: [] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\tests\integration\backend\project\project-architecture-live.integration.test.ts:2:3324
+✖ runs three stages over real HTTP closing every row
+  AssertionError [ERR_ASSERTION]: expected 201, got 422: {"message":"Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server","agents":[{"agentType":"orientation","reason":"Agent is not declared by the agent-server"},{"agentType":"architecture","reason":"Agent is not declared by the agent-server"},{"agentType":"semantic_validation","reason":"Agent is not declared by the agent-server"}]}
+  
+  422 !== 201
+  
+      at TestContext.<anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-architecture-live.integration.test.ts:145:14)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at runNextTicks (node:internal/process/task_queues:69:3)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\tests\integration\backend\project\project-sync.integration.test.ts:2:4547
+✖ 422s when an analysis is running
+  PrismaClientKnownRequestError: 
+  Invalid `db.agentSettings.update()` invocation in
+  C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:28
+  
+    109 const credential = await db.aiCredential.create({
+    110   data: { name: "sync-guard-credential", apiKey: "test-key", aiProviderId: provider.id },
+    111 })
+  → 112 await db.agentSettings.update(
+  An operation failed because it depends on one or more records that were required but not found. No record was found for an update.
+      at vn.handleRequestError (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:184:12)
+      at vn.request (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\RequestHandler.ts:153:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async a (C:\Users\Duck\Desktop\Taller\veraud\backend\node_modules\.pnpm\@prisma+client@7.10.0_prism_cb52dfaabe0f338d8737ac11fcf669b9\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:1014:24)
+      at async TestContext.<anonymous> (C:\Users\Duck\Desktop\Taller\veraud\tests\integration\backend\project\project-sync.integration.test.ts:112:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+EXIT backend | code=1

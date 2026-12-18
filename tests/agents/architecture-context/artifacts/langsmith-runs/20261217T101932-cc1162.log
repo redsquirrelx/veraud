@@ -1,0 +1,142 @@
+[architecture_context] {"event": "index_preparation_started", "directory": "%TEMP%\\veraud-architecture-context\\parceldesk", "commit": "HEAD"}
+[architecture_context] {"event": "index_preparation_finished", "seconds": 0.789, "documents": 12, "processed": 12, "reused": 0, "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8"}
+[architecture_context] {"event": "model_setup_started", "elapsed_seconds": 0.136, "node": "setup", "round": 0, "agent_config": "architecture_context"}
+[architecture_context] {"event": "model_setup_finished", "elapsed_seconds": 0.518, "node": "setup", "round": 0, "provider": "google", "model": "gemini-3.1-flash-lite", "max_output_tokens": 32000}
+[architecture_context] {"event": "execution_config", "elapsed_seconds": 0.518, "node": "setup", "round": 0, "cumulative_tokens_unlimited": true, "max_output_tokens": 32000, "max_model_calls": 16, "model_call_limit_enabled": false, "max_tool_calls": 20, "timeout_seconds": 300.0}
+[architecture_context] {"event": "node_started", "elapsed_seconds": 0.644, "node": "discover_documents", "round": 0, "documents": 0, "retained_sections": 0}
+[architecture_context] {"event": "node_finished", "elapsed_seconds": 0.646, "node": "discover_documents", "round": 0, "seconds": 0.002, "documents": 12, "discovery_status": "ready", "retained_sections": 0, "stop_reason": null, "model_attempts": 0, "cumulative_tokens": 0, "estimated_tokens": 0, "node_accounted_tokens": 0, "node_estimated_tokens": 0}
+[architecture_context] {"event": "route", "elapsed_seconds": 0.647, "node": "discover_documents", "round": 0, "destination": "plan_retrieval", "reason": "ready"}
+[architecture_context] {"event": "node_started", "elapsed_seconds": 0.65, "node": "plan_retrieval", "round": 1, "documents": 12, "retained_sections": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 0.655, "node": "plan_retrieval", "round": 1, "call": 1, "stage": "planning", "correction": false, "prompt_characters": 8506, "estimated_input_tokens": 2127, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 1392, "framing": 20, "history": 153, "instructions": 5224, "metadata": 1717}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 0.655, "node": "plan_retrieval", "round": 1, "call": 1, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 6.543, "node": "plan_retrieval", "round": 1, "call": 1, "stage": "planning", "status": "completed", "seconds": 5.9, "attempts": 1, "input_tokens": 1964, "output_tokens": 296, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 2260, "estimated_tokens": 0}
+[architecture_context] {"event": "node_finished", "elapsed_seconds": 6.546, "node": "plan_retrieval", "round": 1, "seconds": 5.897, "documents": 12, "discovery_status": "ready", "retained_sections": 0, "stop_reason": null, "model_attempts": 1, "cumulative_tokens": 2260, "estimated_tokens": 0, "node_accounted_tokens": 2260, "node_estimated_tokens": 0}
+[architecture_context] {"event": "retrieval_plan", "elapsed_seconds": 6.546, "node": "plan_retrieval", "round": 1, "tasks": [{"category": "architectural_style", "operation": "read", "path": "ARCHITECTURE.md"}, {"category": "architectural_decisions", "operation": "read", "path": "docs/adr/0001-ports-and-adapters.md"}, {"category": "interfaces_and_contracts", "operation": "read", "path": "docs/architecture/03-contracts.md"}, {"category": "constraints", "operation": "read", "path": "docs/architecture/03-rules.md"}, {"category": "components", "operation": "read", "path": "docs/architecture/01-context.md"}, {"category": "responsibilities", "operation": "read", "path": "docs/architecture/02-ownership.md"}, {"category": "relationships", "operation": "read", "path": "docs/architecture/04-flows.md"}]}
+[architecture_context] {"event": "route", "elapsed_seconds": 6.547, "node": "plan_retrieval", "round": 1, "destination": "retrieve_documents", "reason": "planned_tasks"}
+[architecture_context] {"event": "node_started", "elapsed_seconds": 6.549, "node": "retrieve_documents", "round": 1, "documents": 12, "retained_sections": 0}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.55, "node": "retrieve_documents", "round": 1, "task": {"category": "architectural_style", "operation": "read", "path": "ARCHITECTURE.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.55, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 1}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.551, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 2}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.551, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["e6f2352edd379fc8684dc02b7ff92a8f1b1a744151cf829f33f2197ab32daacb", "70815ba033b1c26d6823676b784009a00dc502b1357b063023c3214db29af14c"], "newly_retained": 2, "duplicates": 0, "omitted": 0, "response_characters": 2357, "reason": null}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.551, "node": "retrieve_documents", "round": 1, "task": {"category": "architectural_decisions", "operation": "read", "path": "docs/adr/0001-ports-and-adapters.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.551, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 2}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.552, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 1}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.552, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["f0c2110be568fc19362e6d74e0937bea1b90f4dc5b5322c92a8d15c9daf91062"], "newly_retained": 1, "duplicates": 0, "omitted": 0, "response_characters": 1114, "reason": null}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.552, "node": "retrieve_documents", "round": 1, "task": {"category": "interfaces_and_contracts", "operation": "read", "path": "docs/architecture/03-contracts.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.552, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 3}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.552, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 1}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["29e3a14f60f686f4a114f57112eb7ec311feb946dd1d598322f0ae658302c820"], "newly_retained": 1, "duplicates": 0, "omitted": 0, "response_characters": 1225, "reason": null}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "task": {"category": "constraints", "operation": "read", "path": "docs/architecture/03-rules.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 4}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 1}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["07e123c2b26eece1cad118d6462c7e40abbf6467896133cde8294fd078f32150"], "newly_retained": 1, "duplicates": 0, "omitted": 0, "response_characters": 1269, "reason": null}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "task": {"category": "components", "operation": "read", "path": "docs/architecture/01-context.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.553, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 5}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.554, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 1}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.554, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["a342b9a55b58b8fc4b1079c0554f97a4e8936db37bf6ca4ea2059ae9d66d05ac"], "newly_retained": 1, "duplicates": 0, "omitted": 0, "response_characters": 957, "reason": null}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.554, "node": "retrieve_documents", "round": 1, "task": {"category": "responsibilities", "operation": "read", "path": "docs/architecture/02-ownership.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.554, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 6}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.555, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 2}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.555, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["475093aa45a59adce1f065a853b640eb613a2d669827401ed8268385520da8d8", "2822752e9ef4d93bb6c8e292399118052841206d6dc673673ce661d2e3cb4895"], "newly_retained": 2, "duplicates": 0, "omitted": 0, "response_characters": 2630, "reason": null}
+[architecture_context] {"event": "retrieval_task_started", "elapsed_seconds": 6.555, "node": "retrieve_documents", "round": 1, "task": {"category": "relationships", "operation": "read", "path": "docs/architecture/04-flows.md"}}
+[architecture_context] {"event": "retrieval_page_started", "elapsed_seconds": 6.555, "node": "retrieve_documents", "round": 1, "offset": 0, "limit": 50, "tool_call": 7}
+[architecture_context] {"event": "retrieval_page_received", "elapsed_seconds": 6.555, "node": "retrieve_documents", "round": 1, "offset": 0, "sections": 1}
+[architecture_context] {"event": "retrieval_task_finished", "elapsed_seconds": 6.555, "node": "retrieve_documents", "round": 1, "status": "ok", "executed": true, "section_ids": ["976a2d4223dfac25c4994bf71e7d9bece8e7d330f63a27018b4b631d07256735"], "newly_retained": 1, "duplicates": 0, "omitted": 0, "response_characters": 1247, "reason": null}
+[architecture_context] {"event": "node_finished", "elapsed_seconds": 6.556, "node": "retrieve_documents", "round": 1, "seconds": 0.006, "documents": 12, "discovery_status": "ready", "retained_sections": 9, "stop_reason": null, "model_attempts": 1, "cumulative_tokens": 2260, "estimated_tokens": 0, "node_accounted_tokens": 0, "node_estimated_tokens": 0}
+[architecture_context] {"event": "route", "elapsed_seconds": 6.556, "node": "retrieve_documents", "round": 1, "destination": "extract_knowledge", "reason": "retrieval_completed"}
+[architecture_context] {"event": "node_started", "elapsed_seconds": 6.559, "node": "extract_knowledge", "round": 1, "documents": 12, "retained_sections": 9}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 6.587, "node": "extract_knowledge", "round": 1, "call": 2, "stage": "initial_extraction", "correction": false, "prompt_characters": 19264, "estimated_input_tokens": 4816, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 3206, "framing": 38, "instructions": 4985, "source": 11035}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 6.587, "node": "extract_knowledge", "round": 1, "call": 2, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 32.122, "node": "extract_knowledge", "round": 1, "call": 2, "stage": "initial_extraction", "status": "completed", "seconds": 25.5, "attempts": 1, "input_tokens": 5556, "output_tokens": 15711, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 21267, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 32.127, "node": "extract_knowledge", "round": 1, "call": 3, "stage": "coverage_assessment", "correction": false, "prompt_characters": 7848, "estimated_input_tokens": 1962, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 3277, "source": 4045}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 32.127, "node": "extract_knowledge", "round": 1, "call": 3, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 33.875, "node": "extract_knowledge", "round": 1, "call": 3, "stage": "coverage_assessment", "status": "completed", "seconds": 1.7, "attempts": 1, "input_tokens": 2771, "output_tokens": 85, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 2856, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 33.876, "node": "extract_knowledge", "round": 1, "call": 4, "stage": "coverage_assessment", "correction": false, "prompt_characters": 7767, "estimated_input_tokens": 1942, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 3277, "source": 3964}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 33.877, "node": "extract_knowledge", "round": 1, "call": 4, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 35.068, "node": "extract_knowledge", "round": 1, "call": 4, "stage": "coverage_assessment", "status": "completed", "seconds": 1.2, "attempts": 1, "input_tokens": 2753, "output_tokens": 107, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 2860, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 35.071, "node": "extract_knowledge", "round": 1, "call": 5, "stage": "coverage_assessment", "correction": false, "prompt_characters": 13256, "estimated_input_tokens": 3314, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 3277, "source": 9453}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 35.071, "node": "extract_knowledge", "round": 1, "call": 5, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 36.182, "node": "extract_knowledge", "round": 1, "call": 5, "stage": "coverage_assessment", "status": "completed", "seconds": 1.1, "attempts": 1, "input_tokens": 4961, "output_tokens": 102, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 5063, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 36.186, "node": "extract_knowledge", "round": 1, "call": 6, "stage": "coverage_assessment", "correction": false, "prompt_characters": 21258, "estimated_input_tokens": 5315, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 5828, "source": 14904}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 36.187, "node": "extract_knowledge", "round": 1, "call": 6, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 37.4, "node": "extract_knowledge", "round": 1, "call": 6, "stage": "coverage_assessment", "status": "completed", "seconds": 1.2, "attempts": 1, "input_tokens": 7833, "output_tokens": 116, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 7949, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 37.403, "node": "extract_knowledge", "round": 1, "call": 7, "stage": "coverage_assessment", "correction": false, "prompt_characters": 11126, "estimated_input_tokens": 2782, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 3277, "source": 7323}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 37.403, "node": "extract_knowledge", "round": 1, "call": 7, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 38.582, "node": "extract_knowledge", "round": 1, "call": 7, "stage": "coverage_assessment", "status": "completed", "seconds": 1.2, "attempts": 1, "input_tokens": 4134, "output_tokens": 120, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 4254, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 38.584, "node": "extract_knowledge", "round": 1, "call": 8, "stage": "coverage_assessment", "correction": false, "prompt_characters": 9744, "estimated_input_tokens": 2436, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 3277, "source": 5941}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 38.584, "node": "extract_knowledge", "round": 1, "call": 8, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 39.729, "node": "extract_knowledge", "round": 1, "call": 8, "stage": "coverage_assessment", "status": "completed", "seconds": 1.1, "attempts": 1, "input_tokens": 3521, "output_tokens": 137, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 3658, "estimated_tokens": 0}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 39.731, "node": "extract_knowledge", "round": 1, "call": 9, "stage": "coverage_assessment", "correction": false, "prompt_characters": 7827, "estimated_input_tokens": 1957, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 485, "framing": 41, "instructions": 3277, "source": 4024}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 39.731, "node": "extract_knowledge", "round": 1, "call": 9, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 41.247, "node": "extract_knowledge", "round": 1, "call": 9, "stage": "coverage_assessment", "status": "completed", "seconds": 1.5, "attempts": 1, "input_tokens": 2762, "output_tokens": 119, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 2881, "estimated_tokens": 0}
+[architecture_context] {"event": "node_finished", "elapsed_seconds": 41.247, "node": "extract_knowledge", "round": 1, "seconds": 34.689, "documents": 12, "discovery_status": "ready", "retained_sections": 9, "stop_reason": null, "model_attempts": 9, "cumulative_tokens": 53048, "estimated_tokens": 0, "node_accounted_tokens": 50788, "node_estimated_tokens": 0}
+[architecture_context] {"event": "knowledge_extraction", "elapsed_seconds": 41.247, "node": "extract_knowledge", "round": 1, "claims": 56, "issues": 0, "processed_sections": 9, "covered_categories": ["architectural_style", "responsibilities", "relationships", "constraints"], "pending_categories": ["components", "interfaces_and_contracts", "architectural_decisions"]}
+[architecture_context] {"event": "route", "elapsed_seconds": 41.249, "node": "extract_knowledge", "round": 1, "destination": "plan_retrieval", "reason": "pending_categories"}
+[architecture_context] {"event": "node_started", "elapsed_seconds": 41.254, "node": "plan_retrieval", "round": 2, "documents": 12, "retained_sections": 9}
+[architecture_context] {"event": "model_call_started", "elapsed_seconds": 41.258, "node": "plan_retrieval", "round": 2, "call": 10, "stage": "planning", "correction": false, "prompt_characters": 12054, "estimated_input_tokens": 3014, "estimate_method": "ceil_characters_divided_by_4_not_provider_tokenization", "context_characters": {"contracts": 1392, "framing": 20, "history": 3540, "instructions": 5224, "metadata": 1878}}
+[architecture_context] {"event": "provider_request", "elapsed_seconds": 41.258, "node": "plan_retrieval", "round": 2, "call": 10, "attempt": 1, "max_attempts": 5}
+[architecture_context] {"event": "model_call_finished", "elapsed_seconds": 42.604, "node": "plan_retrieval", "round": 2, "call": 10, "stage": "planning", "status": "completed", "seconds": 1.3, "attempts": 1, "input_tokens": 3228, "output_tokens": 165, "finish_reason": "STOP", "unknown_usage_attempts": 0, "accounted_tokens": 3393, "estimated_tokens": 0}
+[architecture_context] {"event": "node_failed", "elapsed_seconds": 42.61, "node": "plan_retrieval", "round": 2, "seconds": 1.353, "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "node_accounted_tokens": 3393, "node_estimated_tokens": 0}
+[architecture_context] {"event": "exception", "cause_depth": 0, "error_type": "ValueError", "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "traceback": []}
+[architecture_context] {"event": "exception", "cause_depth": 1, "error_type": "ValidationError", "diagnostic": "ValidationError (response: retrieval_repeated_operation)", "traceback": [{"file": "\\agent-server\\src\\server\\run_architecture_context.py", "line": 399, "function": "run_node"}, {"file": "\\agent-server\\src\\server\\agents\\architecture_context\\planning.py", "line": 270, "function": "plan_retrieval"}, {"file": "\\agent-server\\src\\server\\runtimes\\investigation\\structured.py", "line": 31, "function": "parse_structured"}, {"file": "\\agent-server\\.venv\\Lib\\site-packages\\pydantic\\main.py", "line": 790, "function": "model_validate"}]}
+[architecture_context] {"event": "route", "elapsed_seconds": 42.614, "node": "plan_retrieval", "round": 2, "destination": "validate_and_finalize", "reason": "plan_retrieval_failed"}
+[architecture_context] {"event": "route", "elapsed_seconds": 42.616, "node": "plan_retrieval", "round": 1, "destination": "__end__", "reason": "plan_retrieval_failed"}
+[architecture_context] {"event": "node_started", "elapsed_seconds": 42.62, "node": "validate_and_finalize", "round": 1, "documents": 12, "retained_sections": 9}
+[architecture_context] {"event": "node_finished", "elapsed_seconds": 42.627, "node": "validate_and_finalize", "round": 1, "seconds": 0.006, "documents": 12, "discovery_status": "ready", "retained_sections": 9, "stop_reason": "plan_retrieval_failed", "model_attempts": 10, "cumulative_tokens": 56441, "estimated_tokens": 0, "node_accounted_tokens": 0, "node_estimated_tokens": 0}
+[architecture_context] {"event": "execution_finished", "elapsed_seconds": 42.631, "node": "validate_and_finalize", "round": 1, "rounds": 1, "stop_reason": "plan_retrieval_failed"}
+[architecture_context] {"event": "model_cleanup_started", "elapsed_seconds": 42.631, "node": "cleanup", "round": 1}
+[architecture_context] {"event": "model_cleanup_finished", "elapsed_seconds": 42.632, "node": "cleanup", "round": 1}
+Repository: %TEMP%\veraud-architecture-context\parceldesk
+Commit: 7f2bbaa0e805222592c79e3f131dd6ea07bda2b8
+Database: %TEMP%\veraud-architecture-context\index.sqlite
+Index preparation: processed 12; reused 0
+Discovery status: ready
+Documents discovered: 12
+Planner summary: 12 documents available in state['documents'] (paths, line counts and provenance). Consult the catalog from state; no document content has been read.
+  ARCHITECTURE.md (18 lines; SHA-256: 83a19bf7102ed040a839feb06d4cf1ce8fbb9319ab4228841d63fd5080134bd7)
+  README.md (22 lines; SHA-256: 8954e87545bb9a45c4d0448d74d6fe514275426fbc43aece635e1a6d88e935fc)
+  docs/adr/0001-ports-and-adapters.md (10 lines; SHA-256: e65a7014d8c65807cc912ec2f74baf9ed7b36736ecb0c0b02372b121c2f92407)
+  docs/adr/0002-time-and-scheduling.md (9 lines; SHA-256: bd75f15dfc1dfe5b9804b3b2c8c04d7194934ef1693b631d7c0b7c700206adb1)
+  docs/architecture/01-context.md (9 lines; SHA-256: e40cdf7bce3b290615a9d7377d2f6e26db64a64698f6af12f5c9e01a937b16ac)
+  docs/architecture/02-ownership.md (24 lines; SHA-256: 0b940139fb0e04564d6e82e8a1ceb5315933447a285cba3a8c669b5cb1615202)
+  docs/architecture/03-contracts.md (13 lines; SHA-256: 2670026a3f56ab86de95a031ac0af31ec10efa64c38e5ebff8d2488311e21c51)
+  docs/architecture/03-rules.md (10 lines; SHA-256: 3997491dadb850725cccf1d2a000b99cd524b9c4674286ff1336e42455a96d8f)
+  docs/architecture/04-flows.md (14 lines; SHA-256: 208e09b762257b5e88435a7c7b80927064677830ca5d89b40af00951a9167d1b)
+  docs/glossary.md (7 lines; SHA-256: 6bda2a8816482f7a720a24f3edd9b9b517bf37a29ecd491c9fbf72dfb227dfd1)
+  docs/operations.md (5 lines; SHA-256: 6c924a9759950f8a19ce5284578dac3b54d080f0b663e37a0dd187e199f1d671)
+  docs/requirements.md (102 lines; SHA-256: 20c7ceb5460f0664fc8f6c323bb03ffe3135887c3b3a75342a0831cc32a4aa13)
+
+Retrieval plan:
+{
+  "tasks": []
+}
+Retrieved sections: 9
+  read: ok
+  read: ok
+  read: ok
+  read: ok
+  read: ok
+  read: ok
+  read: ok
+Architectural claims: 56; documentary issues: 0
+Coverage assessment: completed; model considers 4/7 sufficient; confirmed 0/7
+Section extraction states: 9 completed, 0 partial, 0 failed
+Context execution stopped: plan_retrieval_failed
+Finalization: partial (plan_retrieval_failed); validation errors: 1
+JSON report: %TEMP%\veraud-architecture-context\report.json
+
+Model token usage by phase:
+Phase                        Calls Attempts      Input     Output   Reported  Accounted  Estimated Unknown
+planning                         2        2       5192        461       5653       5653          0       0
+initial_extraction               1        1       5556      15711      21267      21267          0       0
+coverage_assessment              7        7      28735        786      29521      29521          0       0
+TOTAL                           10       10      39483      16958      56441      56441          0       0
+
+Model token usage by node:
+  discover_documents: calls=0, attempts=0, reported=0, accounted=0, estimated=0, unknown_attempts=0
+  plan_retrieval: calls=2, attempts=2, reported=5653, accounted=5653, estimated=0, unknown_attempts=0
+  retrieve_documents: calls=0, attempts=0, reported=0, accounted=0, estimated=0, unknown_attempts=0
+  extract_knowledge: calls=8, attempts=8, reported=50788, accounted=50788, estimated=0, unknown_attempts=0
+  validate_and_finalize: calls=0, attempts=0, reported=0, accounted=0, estimated=0, unknown_attempts=0
+Reported totals and budget-accounted totals are separate views; unknown usage is not interpreted as zero.
+Architecture context failed: plan_retrieval: ValidationError (response: retrieval_repeated_operation)

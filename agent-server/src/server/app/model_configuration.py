@@ -63,6 +63,10 @@ def resolve_model_settings(
     try:
         api_key = config.api_key or api_key_provider()
     except ValidationError:
+        api_key = ""
+    # An absent server key is no longer a settings error: web executions carry
+    # their own credential. Keep the development fallback for offline runners.
+    if not api_key:
         api_key = "dev-dummy-key"
     return (
         ModelSettings(

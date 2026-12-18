@@ -7,7 +7,6 @@ agente con los requisitos, publica en el blackboard y genera el informe
 
 from __future__ import annotations
 
-import base64
 import re
 
 from conftest import functional_output as agent_output
@@ -48,7 +47,7 @@ def test_orchestrator_runs_the_agent_and_consolidates_its_results_in_the_report(
         assert item["title"] == f"{item['criterion']['id']}: {status}"
         assert item["verification_status"] != "verified"
     assert payload["report"]["identification"]["revisions"][0]["commit"] == audit_workspace.commit
-    assert base64.b64decode(payload["docx_base64"]).startswith(b"PK")
+    assert payload["docx"].startswith(b"PK")
 
 
 def test_report_and_blackboard_conform_to_the_shared_schemas(audit_workspace):

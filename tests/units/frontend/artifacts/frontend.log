@@ -1,0 +1,839 @@
+RUN frontend
+  cwd: C:\Users\Duck\Desktop\Taller\veraud\frontend
+  command: npx vitest run --dir ../tests/units/frontend --reporter=default --reporter=json --outputFile.json=C:\Users\Duck\Desktop\Taller\veraud\tests\units\frontend\artifacts\frontend-results.json
+
+
+ RUN  v5.0.3 C:/Users/Duck/Desktop/Taller/veraud/frontend
+
+ ✓ ../tests/units/frontend/features/ArchitectureContextCard.test.tsx (10 tests) 6732ms
+   ✓ ArchitectureContextCard (10)
+     ✓ completes evaluated documentary gaps without claiming sufficient documentation and shows their rationale 1108ms
+     ✓ renders coverage in canonical order and claim details without counters 1256ms
+     ✓ opens category sources on card selection and closes the modal 761ms
+     ✓ opens an evidence in the same modal and returns to the preserved list 1363ms
+     ✓ filters knowledge items and navigates from knowledge detail to evidence viewer and back 1699ms
+     ✓ shows an empty evidence state for a category without sources 317ms
+ ✓ ../tests/units/frontend/features/QualityAuditFindings.test.tsx (11 tests) 8108ms
+   ✓ audit findings list (11)
+     ✓ groups findings and shows their description, severity, components and original detecting agent 2158ms
+     ✓ sorts globally by severity and paginates ten findings at a time without modifying the original order 1559ms
+     ✓ allows 10, 20 or 50 findings per page and resets the current page when the size changes 2206ms
+     ✓ allows ascending or descending severity, keeps unknown values last and resets the page on sort changes 1305ms
+     ✓ opens a documentary reference in the shared evidence viewer and returns to the inspector 478ms
+ ✓ ../tests/units/frontend/features/AuditChronologyTab.test.tsx (16 tests) 6894ms
+   ✓ shows real events with catalog names, parent paths and the event's own state and time 1253ms
+   ✓ loads only when the tab is opened and refreshes from the beginning 356ms
+   ✓ uses incident-style pagination above and below with synchronized page sizes 627ms
+   ✓ orders the entire history before pagination and resets the page without refetching 495ms
+   ✓ never merges a route across intervening routes, even at the same timestamp 593ms
+   ✓ opens event details in the shared modal, traps focus and closes with Escape 727ms
+   ✓ reveals a route's events in batches of 20 and resets the batch when changing order 1625ms
+ ✓ ../tests/units/frontend/features/QualityAuditEvidenceTab.test.tsx (15 tests) 9380ms
+   ✓ embeds real selected-agent evidence without navigation, filtering configured participants by actual executions 2571ms
+   ✓ retains agent selection, source content and section caches when switching tabs 860ms
+   ✓ supports keyboard navigation and Spanish translations for the new tab and agent selector 548ms
+   ✓ shows published evidence for the selected executed agent while the audit is running 464ms
+   ✓ transitions from published evidence to persisted evidence when completion is observed 425ms
+   ✓ links finding evidence to the exact evidence tab selection using inventory ownership, not the detecting agent 1199ms
+   ✓ resolves a shared direct link after loading metadata and allows choosing another agent afterwards 462ms
+   ✓ opens evidence links from the General Overview finding drawer and closes that drawer 848ms
+   ✓ restores exact evidence selections with browser back/forward without rereading the same source file 1040ms
+   ✓ distinguishes findings without evidence references instead of inventing evidence links 384ms
+ ✓ ../tests/units/frontend/ui-kit/DirectoryTree.test.tsx (23 tests) 5364ms
+   ✓ DirectoryTree refresh (3)
+     ✓ hides the refresh control without a handler 703ms
+     ✓ blocks filters and duplicate refreshes until reloading finishes 755ms
+   ✓ DirectoryTree filters (7)
+     ✓ reveals name matches and their ancestors inside collapsed folders 308ms
+     ✓ filters by extension 322ms
+     ✓ combines name and extension filters 508ms
+     ✓ opens an overflow menu with working filter controls 450ms
+ ✓ ../tests/units/frontend/audit-monitor/AuditStatusView.test.tsx (28 tests) 4402ms
+   ✓ updates the active phase dot in place and clears it on completion 1080ms
+   ✓ AuditStatusView (14)
+     ✓ uses the previous agent menu's budget bar and expandable token breakdown 349ms
+     ✓ reveals audit and agent errors on demand at their own level 495ms
+ ✓ ../tests/units/frontend/audit-monitor/AuditStatusDrawer.test.tsx (14 tests) 4415ms
+   ✓ AuditStatusDrawer (13)
+     ✓ keeps the current width as its minimum and allows a bounded keyboard expansion 1007ms
+     ✓ resizes with the pointer, clamps both ends and retains the width when reopened 721ms
+     ✓ starts closed and keeps the panel out of the accessibility tree 340ms
+     ✓ counts the audits on the tab in both numbers 337ms
+     ✓ reveals every audit stacked in the panel 364ms
+     ✓ closes from the header button and from Escape 438ms
+     ✓ does not trap focus or lock the page behind it 336ms
+ ✓ ../tests/units/frontend/pages/SettingsPage.test.tsx (22 tests) 17929ms
+   ✓ SettingsPage (22)
+     ✓ shows a separate Architecture Context card in Audit and saves its own model assignment 2336ms
+     ✓ restores the stored tab and persists mouse and keyboard selection 399ms
+     ✓ opens the audit configuration tab and restores it after a reload 480ms
+     ✓ reuses the agent card in Audit to save common maintainability model access 1584ms
+     ✓ explains missing category metadata and loads all quality cards through catalog synchronization 847ms
+     ✓ edits a model through its existing modal, keeping the provider fixed 1073ms
+     ✓ edits a credential with an empty API key and keeps add mode clean 2022ms
+     ✓ shows the title and separates agent, model and preference settings 1368ms
+     ✓ persists muted read tasks as visible 386ms
+     ✓ switches language immediately while keeping the tab and form state 708ms
+     ✓ loads models and credentials from the backend 528ms
+     ✓ registers a model toasting success 1018ms
+     ✓ toasts registration failures keeping the modal open 1021ms
+     ✓ removes a credential toasting success 462ms
+     ✓ toasts deletion failures 550ms
+     ✓ translates the settings title and tabs to Spanish and back 374ms
+     ✓ translates the model registration toast to Spanish 791ms
+     ✓ translates model registration errors to Spanish keeping backend details 988ms
+     ✓ translates the credential deletion toast to Spanish 585ms
+ ✓ ../tests/units/frontend/pages/ProjectDetailPage.i18n.test.tsx (4 tests) 4418ms
+   ✓ ProjectDetailPage in Spanish (4)
+     ✓ translates the header, sections and registered/synced labels 1728ms
+     ✓ separates audit setup in Analysis from history in Audits in Spanish 1523ms
+     ✓ opens the structural graph as a separate translated section 889ms
+ ✓ ../tests/units/frontend/pages/TestPages.i18n.test.tsx (3 tests) 4222ms
+   ✓ test pages (3)
+     ✓ translates the index and keeps playground links 1025ms
+     ✓ translates showcase copy, plural counts, and annotations but keeps sample content 3090ms
+ ✓ ../tests/units/frontend/audit-monitor/CompactAgentCards.test.tsx (7 tests) 4156ms
+   ✓ starts with compact headers and exposes independent details and branch controls 1680ms
+   ✓ preserves both choices on remount and across new invocation IDs 640ms
+   ✓ opens leaf details from the agent name using the keyboard 349ms
+   ✓ keeps errors in their own section and preserves missing-date information 446ms
+   ✓ updates phase and state while the entire branch is folded 310ms
+   ✓ shows separate state-border and graph-phase colour legends above the audits 429ms
+ ✓ ../tests/units/frontend/audit-monitor/AuditEvidenceNavigation.test.tsx (4 tests) 3721ms
+   ✓ opens registered evidence in the main area while preserving the open audit menu 2566ms
+   ✓ translates the registered evidence and action into Spanish 878ms
+ ✓ ../tests/units/frontend/pages/project-navigation.test.tsx (4 tests) 4227ms
+   ✓ project route navigation (4)
+     ✓ opens Settings over the current project and retains sidebar collapse 2959ms
+     ✓ renders direct detail URLs and restores the sidebar after a fresh route mount 802ms
+ ✓ ../tests/units/frontend/features/VersionSelector.test.tsx (12 tests) 3720ms
+   ✓ VersionSelector (12)
+     ✓ locks git version selection through the disabled prop 585ms
+     ✓ checks out a typed hash directly 875ms
+ ✓ ../tests/units/frontend/pages/AuditSettingsDrawer.test.tsx (7 tests) 3605ms
+   ✓ only edits exploratory time limits and preserves every hidden LLM setting on save 1780ms
+   ✓ translates known field labels without discarding edits 421ms
+   ✓ hides the call limits section for maintainability but saves its values unchanged 359ms
+   ✓ hides generic call limits for maintainability but saves them unchanged 593ms
+ ✓ ../tests/units/frontend/features/AuditAgentEvidence.test.tsx (19 tests) 3614ms
+   ✓ includes every invocation of the recorded investigator, not URL identity or other agents 1236ms
+   ✓ selects real evidence in the viewer without requesting additional data 549ms
+ ✓ ../tests/units/frontend/features/AuditEvidenceHistory.test.tsx (11 tests) 3419ms
+   ✓ keeps recorded symbols in a compact dropdown with their type and source location 1084ms
+   ✓ opens only findings that reference the selected evidence, including multiple links 427ms
+   ✓ scrolls internally and changes highlighting without remounting or requesting source files 443ms
+   ✓ allows selecting unavailable symbols without highlighting unrelated evidence lines 531ms
+ ✓ ../tests/units/frontend/audit-monitor/AuditActions.test.tsx (11 tests) 3390ms
+   ✓ keeps a single cancel action visible when execution cards are collapsed 930ms
+   ✓ identifies the audit, warns about pending tasks and dismisses without changing execution 493ms
+   ✓ keeps DEMO isolated without sending any real request 328ms
+   ✓ shows pending progress, blocks duplicate submissions and waits for a confirmed terminal state 608ms
+   ✓ allows retrying after an error without claiming cancellation 437ms
+ ✓ ../tests/units/frontend/features/SecurityScanWorkspace.test.tsx (2 tests) 3206ms
+   ✓ runs the deterministic SAST scan and offers the immutable result for download 2058ms
+   ✓ filters and paginates large result sets without changing the scan total 1142ms
+ ✓ ../tests/units/frontend/ui-kit/CodeViewer.test.tsx (21 tests) 2608ms
+   ✓ CodeViewer (21)
+     ✓ starts wrapped when the caller requests it 382ms
+     ✓ renders large files in chunks showing progress 1126ms
+ ✓ ../tests/units/frontend/audit-monitor/ExecutionError.test.tsx (6 tests) 2571ms
+   ✓ indicates audit and agent errors and reveals each message only on demand 1413ms
+   ✓ propagates a message-less child failure through collapsed ancestors without changing their states 547ms
+ ✓ ../tests/units/frontend/pages/DrawerExamples.test.tsx (2 tests) 3151ms
+   ✓ Drawer playground examples (2)
+     ✓ discards cancelled edits and retains locally saved values on reopening 2969ms
+ ✓ ../tests/units/frontend/pages/HelpModal.test.tsx (4 tests) 2579ms
+   ✓ HelpModal (4)
+     ✓ muestra una sola sección y permite navegar por el índice 1148ms
+     ✓ filtra por título y contenido, y permite ocultar el índice 621ms
+     ✓ navega con Anterior/Siguiente y abre el manual completo 676ms
+ ✓ ../tests/units/frontend/ui-kit/ItemSearcher.test.tsx (12 tests) 2824ms
+   ✓ ItemSearcher (12)
+     ✓ blocks already-open options and blur commits when disabled during editing 850ms
+     ✓ filters the list while typing 364ms
+     ✓ clears the input restoring every item 359ms
+ ✓ ../tests/units/frontend/ui-kit/Tooltip.test.tsx (6 tests) 2659ms
+   ✓ Tooltip (6)
+     ✓ positions the tooltip to the left when requested 622ms
+     ✓ shows a linked tooltip on hover and hides it on leave 430ms
+     ✓ supports keyboard focus, Escape and blur without stealing focus 614ms
+     ✓ stays visible while hovering the tooltip itself 435ms
+     ✓ cancels disappearance when the pointer returns during the exit 459ms
+ ✓ ../tests/units/frontend/features/QualityAudits.test.tsx (64 tests) 50420ms
+   ✓ project quality audits (64)
+     ✓ removes manual V2 JSON input and leaves saved context resolution to the backend 2454ms
+     ✓ blocks missing context and keeps security available without silently dropping maintainability 1393ms
+     ✓ shows a loading indicator before the empty history and while refreshing 440ms
+     ✓ loads only one summary page without fetching audit details or the agent catalog 367ms
+     ✓ orders history newest first and starts with five records per page 730ms
+     ✓ allows 5 records per page and resets to the first page 584ms
+     ✓ allows 10 records per page and resets to the first page 681ms
+     ✓ allows 15 records per page and resets to the first page 764ms
+     ✓ allows 20 records per page and resets to the first page 788ms
+     ✓ handles the final partial page and clamps the page after history shrinks 1035ms
+     ✓ blocks an unconfigured selection and allows starting after rechecking the catalog 924ms
+     ✓ configures security and exploratory time limits without exposing requirements 2961ms
+     ✓ only exposes exploratory limits even when a functional model is configured (false) 3058ms
+     ✓ only exposes exploratory limits even when a functional model is configured (true) 2947ms
+     ✓ blocks invalid run settings and can restore local defaults without saving global options 1741ms
+     ✓ retries unavailable parameter schemas and leaves inherited settings untouched 576ms
+     ✓ reuses historical selections without changing the original audit (separate views: false) 978ms
+     ✓ reuses historical selections without changing the original audit (separate views: true) 872ms
+     ✓ restores ready scope defaults locally without revealing the hidden LLM mode 2566ms
+     ✓ disables restoring defaults when the registered agents cannot be loaded 322ms
+     ✓ keeps activation controls visible while independently collapsing enabled attribute content 1548ms
+     ✓ disables maintainability when the last subcharacteristic loses its last investigator 1808ms
+     ✓ preserves hierarchy selections across drawer closes and submits only enabled investigators 2757ms
+     ✓ keeps every attribute section visible and localizes the configuration without starting an audit 2071ms
+     ✓ keeps configuration sections available when all attributes are disabled 1694ms
+     ✓ always starts exploratory functional adequacy (joint: false) 2218ms
+     ✓ always starts exploratory functional adequacy (joint: true) 762ms
+     ✓ starts exploration without a functional model and never exposes requirements 2028ms
+     ✓ starts maintainability independently using the selected revision and attribute list 2145ms
+     ✓ links to dedicated results for a completed partial audit and permits downloading its report 311ms
+     ✓ starts security independently with the selected revision 846ms
+     ✓ translates history links and the exploratory label without revealing LLM mode or making requests 972ms
+     ✓ filters evaluation runs by status before paginating and resets to the first page 632ms
+     ✓ keeps the row menu keyboard accessible with the secondary actions 346ms
+ ✓ ../tests/units/frontend/features/AuditEvidenceSource.test.tsx (6 tests) 2927ms
+   ✓ automatically loads audited full source even when evidence has no content, marks source lines and navigates symbols 1441ms
+   ✓ reuses an in-flight historical read for another evidence at the same normalized path 399ms
+   ✓ resolves report reference labels and navigates symbols despite an invalid evidence range 351ms
+ ✓ ../tests/units/frontend/audit-monitor/AuditStatusDisclosure.test.tsx (11 tests) 2337ms
+   ✓ AuditStatusDisclosure (10)
+     ✓ restores audit and pipeline expansion after remounting 911ms
+     ✓ surfaces an audit error only once the audit is opened 342ms
+ ✓ ../tests/units/frontend/features/ProjectList.test.tsx (10 tests) 2629ms
+   ✓ ProjectList (10)
+     ✓ shows the registered count and every project 394ms
+     ✓ narrows by search text 734ms
+     ✓ paginates ten projects per page 675ms
+ ✓ ../tests/units/frontend/ui-kit/Drawer.test.tsx (8 tests) 2695ms
+   ✓ Drawer (8)
+     ✓ renders nothing when closed and exposes its content when opened 674ms
+     ✓ isolates the background, locks scroll and restores both state and opener focus 558ms
+     ✓ keeps Tab focus inside and does not reset focus while editing 705ms
+     ✓ finishes closing after the slide animation and cancels cleanup on reopening 407ms
+ ❯ ../tests/units/frontend/pages/ProjectDetailPage.test.tsx (42 tests | 2 failed) 52789ms
+   ❯ ProjectDetailPage (42)
+     ✓ starts an audit on a detached commit with its reference branch (initial detached: false) 2459ms
+     ✓ starts an audit on a detached commit with its reference branch (initial detached: true) 905ms
+     ✓ shows project insight links only when their data exists for the selected commit 857ms
+     ✓ enables only the structural graph tile when only the selected commit has a graph 1076ms
+     × shows an empty structural graph in its own section, separate from audit setup 667ms
+     ✓ renders historical evidence and findings inside project details without reading the working copy 1756ms
+     ✓ embeds configured executed-agent evidence in the audit results tab while keeping the project context 2676ms
+     ✓ keeps the contextual header and version selection mounted across project sections 2511ms
+     ✓ keeps distinct section icons and named destinations when the sidebar is collapsed 2925ms
+     ✓ shows the project header with sidebar 654ms
+     ✓ shows SSH for a repository registered over SSH 272ms
+     ✓ shows not found for unknown projects 231ms
+     ✓ syncs on demand and refreshes the header 667ms
+     ✓ shows the sync error and re-enables the button 810ms
+     ✓ shows running sync tasks in the menu 231ms
+     ✓ shows a loading state and then the project files in the files section 979ms
+     ✓ previews a file right of the directories when selected 899ms
+     ✓ clears the file preview when the version changes 1900ms
+     ✓ clears the file preview after a sync 1396ms
+     ✓ refreshes the files after a sync 987ms
+     ✓ places audit setup in Analysis and keeps Audits for history 2391ms
+     ✓ starts the extensible pipeline from the header and waits for its graph step without invoking auditors 1312ms
+     ✓ explains missing context model settings before starting graph extraction 892ms
+     ✓ reuses saved graphs, regenerates explicitly, retries descriptive failures and confirms completion once 3514ms
+     ✓ locks revision controls and audit start for project graph tasks until Succeded 1557ms
+     ✓ locks revision controls and audit start for project graph tasks until Failed 1528ms
+     × opens dedicated audit results and keeps the Audits sidebar selected (direct: false) 1143ms
+     ✓ opens dedicated audit results and keeps the Audits sidebar selected (direct: true) 1218ms
+     ✓ applies the selected version from the selectors above the header 1482ms
+     ✓ shows a stored pipeline and its captured configuration in Analysis 1324ms
+     ✓ restores the last validation run without starting another pipeline 514ms
+     ✓ renders parsed orientation content once its run completes 397ms
+     ✓ explains a failed architecture run with its issues 458ms
+     ✓ keeps graph extraction enabled after a completed sync task arrives over WebSocket 643ms
+     ✓ prevents starting graph extraction during sync while audit setup remains separate 1236ms
+     ✓ checks out an analyzed version and shows its stored run 2448ms
+     ✓ does not toast when showing a stored analysis 1077ms
+     ✓ shows the analysis verdict in Overview 1210ms
+     ✓ shows an Analyzing badge while the run is open 632ms
+     ✓ shows the pipeline summary in overview with a button to the analysis 1534ms
+     ✓ renders the full analysis at the analysis subpage 1127ms
+     ✓ redirects unknown sections to overview 289ms
+ ✓ ../tests/units/frontend/features/ProjectSettingsSection.test.tsx (3 tests) 2857ms
+   ✓ ProjectSettingsSection (3)
+     ✓ shows the danger zone with the exact repository slug and asks for it before deleting 1793ms
+     ✓ keeps the user on the section when executions are still cancelling and allows a retry 563ms
+     ✓ surfaces a backend refusal such as in-flight git operations 490ms
+ ✓ ../tests/units/frontend/features/AuditEvidenceCode.test.tsx (16 tests) 2630ms
+   ✓ automatically loads the selected complete file through the Files endpoint and marks evidence lines 1001ms
+   ✓ keeps recorded evidence and allows retrying when the checkout file cannot be read 377ms
+   ✓ does not display a late file response after selecting a different evidence source 381ms
+ ✓ ../tests/units/frontend/audit-monitor/AgentHierarchy.test.tsx (3 tests) 2507ms
+   ✓ updates a restarted agent in place while preserving collapsed branches 1824ms
+   ✓ renders manager, coordinators and investigators as independently collapsible branches 468ms
+ ✓ ../tests/units/frontend/pages/ProjectSidebar.test.tsx (2 tests) 2737ms
+   ✓ ProjectSidebar (2)
+     ✓ separates page links, project sections, documentation and shared service status 1270ms
+     ✓ retains named controls and keyboard documentation access after persisted collapse 1462ms
+ ✓ ../tests/units/frontend/pages/HomePage.i18n.test.tsx (2 tests) 2704ms
+   ✓ HomePage in Spanish (2)
+     ✓ translates the home chrome while keeping repository content intact 1461ms
+     ✓ toasts the translated registration success 1238ms
+ ✓ ../tests/units/frontend/features/AuditEvidenceBrowser.test.tsx (10 tests) 2777ms
+   ✓ displays stored file content and highlights the recorded range without fetching anything 855ms
+   ✓ selects stored symbol excerpts with original numbering and the matching language 662ms
+   ✓ independently collapses metadata without hiding the evidence or viewer and preserves it on updates 482ms
+ ✓ ../tests/units/frontend/task-manager/TaskMenu.test.tsx (12 tests) 2981ms
+   ✓ TaskMenu (9)
+     ✓ opens a task with the keyboard and keeps it open after status updates 1176ms
+     ✓ expands tasks independently and preserves them when toggling the whole menu 819ms
+     ✓ closes through its X button and reopens on new tasks 320ms
+ ✓ ../tests/units/frontend/ui-kit/CodeViewer.scroll.test.tsx (4 tests) 2338ms
+   ✓ smoothly scrolls the viewer to the highlighted source line without moving the page 524ms
+   ✓ waits for the requested line in a progressively rendered large file 1489ms
+ ✓ ../tests/units/frontend/ui-kit/ItemSelector.test.tsx (9 tests) 2397ms
+   ✓ ItemSelector (9)
+     ✓ supports arrow-key selection, Escape focus restoration and tabbing out 1267ms
+ ✓ ../tests/units/frontend/ui-kit/DropdownLinks.test.tsx (4 tests) 2059ms
+   ✓ DropdownLinks (4)
+     ✓ provides real external links and closes without changing the trigger label 984ms
+     ✓ navigates by keyboard, skips unavailable items and restores focus with Escape 313ms
+     ✓ closes when tabbing out or clicking outside and navigates internally 621ms
+ ✓ ../tests/units/frontend/ui-kit/FormControls.test.tsx (5 tests) 2206ms
+   ✓ form controls (5)
+     ✓ toggles an indeterminate checkbox with the keyboard 771ms
+     ✓ toggles a switch and moves between radio choices using arrow keys 446ms
+     ✓ supports type-ahead, Escape, outside dismissal, and clicking combobox options 534ms
+ ✓ ../tests/units/frontend/pages/dock.test.tsx (2 tests) 2029ms
+   ✓ Dock (2)
+     ✓ shows live tasks and pushed toasts together 1460ms
+     ✓ shows agent runs arriving over the socket 564ms
+ ✓ ../tests/units/frontend/audit-monitor/LiveAuditMonitor.test.tsx (1 test) 1926ms
+   ✓ drives the shared drawer with live rows, preserves direct executions and updates finished status 1922ms
+ ✓ ../tests/units/frontend/ui-kit/DropdownMenu.test.tsx (3 tests) 1918ms
+   ✓ DropdownMenu (3)
+     ✓ reports the chosen option and closes restoring focus 922ms
+     ✓ marks the selected option and navigates by keyboard skipping disabled items 389ms
+     ✓ closes when tabbing out or clicking outside and supports empty and loading states 602ms
+ ✓ ../tests/units/frontend/pages/ProjectAuditSummary.test.tsx (6 tests) 1611ms
+   ✓ ProjectAuditSummary (6)
+     ✓ counts audit runs across all statuses and distinguishes the selected commit from the project total 995ms
+ ✓ ../tests/units/frontend/features/ProjectRegistrationForm.test.tsx (2 tests) 1975ms
+   ✓ ProjectRegistrationForm (2)
+     ✓ enables submit only with a url 1241ms
+     ✓ enters loading while registering 729ms
+ ✓ ../tests/units/frontend/features/StructuralGraph.test.tsx (4 tests) 1627ms
+   ✓ structural graph (4)
+     ✓ loads the commit artifact and exposes the legend, filters and canvas 741ms
+     ✓ shows a retryable state when the artifact cannot be loaded 358ms
+     ✓ shows architectural explorer controls and allows searching nodes 401ms
+ ✓ ../tests/units/frontend/audit-monitor/PublicErrorSecurity.test.tsx (8 tests) 1710ms
+   ✓ hides an unverifiable historical error without receiving any credential configuration: sk-proj-fake-key-only-for-tests 847ms
+ ✓ ../tests/units/frontend/pages/AgentAccessVerification.test.tsx (7 tests) 1711ms
+   ✓ shows the persisted access_denied category in the current language and clears it after retry 1017ms
+ ✓ ../tests/units/frontend/ui-kit/Toast.test.tsx (7 tests) 1551ms
+   ✓ Toast (7)
+     ✓ shows a success message 533ms
+     ✓ closes through its button 419ms
+     ✓ dismisses itself after its duration 362ms
+ ✓ ../tests/units/frontend/features/AuditEvidencePreview.test.tsx (2 tests) 1591ms
+   ✓ selects file, symbol and fragment examples in a read-only highlighted viewer without requests 1309ms
+ ✓ ../tests/units/frontend/ui-kit/Sidebar.test.tsx (6 tests) 1542ms
+   ✓ Sidebar (6)
+     ✓ animates resizing and reverses from the visible width on a rapid toggle 885ms
+ ✓ ../tests/units/frontend/features/AuditConfigurationDetails.test.tsx (3 tests) 1342ms
+   ✓ audit configuration history (3)
+     ✓ loads the saved revision and participants on demand without exposing editable settings 1094ms
+ ✓ ../tests/units/frontend/features/useProjectTree.test.tsx (9 tests) 1436ms
+   ✓ useProjectTree inside a view (2)
+     ✓ lets the auditor filter the loaded tree 812ms
+ ✓ ../tests/units/frontend/pages/HelpPage.test.tsx (2 tests) 1294ms
+   ✓ HelpPage (2)
+     ✓ muestra el manual en español con índice y secciones 1099ms
+ ✓ ../tests/units/frontend/ui-kit/Accordion.test.tsx (2 tests) 1377ms
+   ✓ Accordion (2)
+     ✓ supports keyboard disclosure, connected ARIA state, and preserves content when collapsed 1216ms
+ ✓ ../tests/units/frontend/features/PipelineResult.test.tsx (19 tests) 1407ms
+   ✓ ProjectArchitectureResultView (5)
+     ✓ localizes only the fallback diagram title 555ms
+ ✓ ../tests/units/frontend/features/ProjectCard.test.tsx (8 tests) 1356ms
+   ✓ ProjectCard (8)
+     ✓ gates Inspect and the title link on status READY 509ms
+ ✓ ../tests/units/frontend/ui-kit/Modal.test.tsx (6 tests) 1122ms
+   ✓ Modal (6)
+     ✓ renders its content as a dialog when open 440ms
+ ✓ ../tests/units/frontend/features/ProjectList.i18n.test.tsx (3 tests) 1286ms
+   ✓ ProjectList in Spanish (3)
+     ✓ translates the listing chrome while keeping repository names intact 1158ms
+ ✓ ../tests/units/frontend/ui-kit/TextInput.test.tsx (4 tests) 1032ms
+   ✓ TextInput (4)
+     ✓ reports typed text through onChange 944ms
+ ✓ ../tests/units/frontend/ui-kit/ItemList.test.tsx (8 tests) 1044ms
+   ✓ ItemList (7)
+     ✓ renders the default name and description template 622ms
+ ✓ ../tests/units/frontend/pages/LanguageSelector.test.tsx (3 tests) 1208ms
+   ✓ LanguageSelector (3)
+     ✓ marks the current language 661ms
+     ✓ applies the change immediately, persists it and keeps sibling state 437ms
+ ✓ ../tests/units/frontend/pages/ModelListItem.test.tsx (4 tests) 960ms
+   ✓ ModelListItem (4)
+     ✓ shows the name, provider and usage 610ms
+ ✓ ../tests/units/frontend/pages/CredentialListItem.test.tsx (4 tests) 1044ms
+   ✓ CredentialListItem (4)
+     ✓ shows the name, provider, key preview and usage 666ms
+ ✓ ../tests/units/frontend/ui-kit/FilterTabs.test.tsx (3 tests) 937ms
+   ✓ FilterTabs (3)
+     ✓ blocks click and keyboard selection while disabled 658ms
+ ✓ ../tests/units/frontend/ui-kit/SplitView.test.tsx (6 tests) 1256ms
+   ✓ SplitView (6)
+     ✓ renders both panes with the initial ratio 605ms
+ ✓ ../tests/units/frontend/ui-kit/Controls.test.tsx (4 tests) 878ms
+   ✓ Spinner (1)
+     ✓ announces loading 532ms
+ ✓ ../tests/units/frontend/ui-kit/Pagination.test.tsx (3 tests) 849ms
+   ✓ Pagination (3)
+     ✓ shows the current page and navigates 670ms
+ ✓ ../tests/units/frontend/features/AuditAttributeSummary.test.tsx (4 tests) 947ms
+   ✓ audit attribute summary (4)
+     ✓ groups active investigators under their subcharacteristic titles without descriptions or controls 675ms
+ ✓ ../tests/units/frontend/features/ExecutionEventDescription.test.tsx (4 tests) 885ms
+   ✓ keeps the row compact with three priority metrics and no inline disclosure 693ms
+ ✓ ../tests/units/frontend/features/useProjects.test.ts (9 tests) 937ms
+ ✓ ../tests/units/frontend/ui-kit/Button.test.tsx (3 tests) 780ms
+   ✓ Button (3)
+     ✓ disables and shows a spinner while loading 611ms
+ ✓ ../tests/units/frontend/pages/toasts.test.tsx (2 tests) 868ms
+   ✓ ToastProvider (2)
+     ✓ pushes and dismisses toasts 838ms
+ ✓ ../tests/units/frontend/agent-monitor/AgentTokenUsage.test.tsx (2 tests) 760ms
+   ✓ AgentTokenUsage Spanish (2)
+     ✓ keeps reporting known tokens while showing that some attempts are unmetered 712ms
+ ✓ ../tests/units/frontend/agent-monitor/agentMonitor.test.tsx (9 tests) 750ms
+ ✓ ../tests/units/frontend/i18n/i18n.providers.test.tsx (1 test) 604ms
+   ✓ AppProviders i18n wiring (1)
+     ✓ exposes translations and reacts to language changes 593ms
+ ✓ ../tests/units/frontend/ui-kit/IconButton.test.tsx (2 tests) 681ms
+   ✓ IconButton (2)
+     ✓ requires and exposes its accessible label while forwarding button props 613ms
+ ✓ ../tests/units/frontend/ui-kit/MermaidDiagram.test.tsx (3 tests) 682ms
+   ✓ MermaidDiagram (3)
+     ✓ renders the SVG on success 572ms
+ ✓ ../tests/units/frontend/features/useProjectFile.test.tsx (7 tests) 433ms
+ ✓ ../tests/units/frontend/features/useProjectGraph.test.ts (6 tests) 445ms
+ ✓ ../tests/units/frontend/features/useAnalysis.test.tsx (8 tests) 381ms
+ ✓ ../tests/units/frontend/task-manager/useTasks.test.ts (3 tests) 376ms
+ ✓ ../tests/units/frontend/pages/useBackendStatus.test.ts (4 tests) 315ms
+ ✓ ../tests/units/frontend/features/useArchitectureContext.test.ts (3 tests) 233ms
+ ✓ ../tests/units/frontend/features/useRegisterProject.test.tsx (7 tests) 191ms
+ ✓ ../tests/units/frontend/ui-kit/CodeExplanations.test.tsx (2 tests) 177ms
+ ✓ ../tests/units/frontend/features/useArchitectureContextAvailability.test.ts (3 tests) 176ms
+ ✓ ../tests/units/frontend/ui-kit/Badge.test.tsx (3 tests) 146ms
+ ✓ ../tests/units/frontend/ui-kit/useAsyncAction.test.ts (5 tests) 171ms
+ ✓ ../tests/units/frontend/features/useAiProviders.test.ts (6 tests) 161ms
+ ✓ ../tests/units/frontend/features/useAnalyzedVersions.test.ts (5 tests) 179ms
+ ✓ ../tests/units/frontend/ui-kit/Surface.test.tsx (2 tests) 132ms
+ ✓ ../tests/units/frontend/audit-monitor/executionAudits.test.ts (18 tests) 104ms
+ ✓ ../tests/units/frontend/audit-monitor/useExpansion.test.ts (4 tests) 133ms
+ ✓ ../tests/units/frontend/i18n/format.test.ts (5 tests) 96ms
+ ✓ ../tests/units/frontend/features/usePublishedAuditEvidence.test.tsx (3 tests) 141ms
+ ✓ ../tests/units/frontend/features/useProjectPipeline.test.ts (4 tests) 153ms
+ ✓ ../tests/units/frontend/features/useAuditEvidenceAgents.test.tsx (3 tests) 130ms
+ ✓ ../tests/units/frontend/ui-kit/codeViewer.test.ts (7 tests) 70ms
+ ✓ ../tests/units/frontend/features/projectPipeline.test.ts (18 tests) 87ms
+ ✓ ../tests/units/frontend/task-manager/taskVisibility.test.ts (8 tests) 93ms
+ ✓ ../tests/units/frontend/features/graphAdapter.test.ts (12 tests) 85ms
+ ✓ ../tests/units/frontend/features/structuralGraphModel.test.ts (5 tests) 77ms
+ ✓ ../tests/units/frontend/i18n/i18n.test.ts (6 tests) 75ms
+ ✓ ../tests/units/frontend/features/executionEventsApi.test.ts (2 tests) 56ms
+ ✓ ../tests/units/frontend/ui-kit/directoryTree.test.ts (20 tests) 41ms
+ ✓ ../tests/units/frontend/agent-monitor/mergeExecution.test.ts (3 tests) 22ms
+ ✓ ../tests/units/frontend/features/architectureContextApi.test.ts (3 tests) 39ms
+ ✓ ../tests/units/frontend/features/github.test.ts (2 tests) 13ms
+ ✓ ../tests/units/frontend/i18n/language.test.ts (28 tests) 40ms
+ ✓ ../tests/units/frontend/ui-kit/contrast.test.ts (68 tests) 39ms
+ ✓ ../tests/units/frontend/features/auditEvidenceSymbols.test.ts (8 tests) 27ms
+ ✓ ../tests/units/frontend/features/projectPins.test.ts (5 tests) 17ms
+ ✓ ../tests/units/frontend/infrastructure/LocalStorage.test.ts (4 tests) 11ms
+ ✓ ../tests/units/frontend/features/auditReadiness.test.ts (3 tests) 10ms
+ ✓ ../tests/units/frontend/features/functionalAuditUi.test.ts (2 tests) 7ms
+ ✓ ../tests/units/frontend/features/reuseAuditSelection.test.ts (2 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  ../tests/units/frontend/pages/ProjectDetailPage.test.tsx > ProjectDetailPage > shows an empty structural graph in its own section, separate from audit setup
+Error: expect(element).toHaveAttribute("aria-current", "page") // element.getAttribute("aria-current") === "page"
+
+Expected the element to have attribute:
+  aria-current="page"
+Received:
+  null
+ ❯ ../tests/units/frontend/pages/ProjectDetailPage.test.tsx:215:62
+    213|     expect(await within(graph).findByText("aaaaaaa")).toHaveAttribute(…
+    214|     expect(within(graph).queryByRole("img")).toBeNull()
+    215|     expect(screen.getByRole("button", { name: "Overview" })).toHaveAtt…
+       |                                                              ^
+    216|     expect(screen.getByRole("button", { name: "Structural graph" })).n…
+    217|     expect(screen.queryByRole("heading", { name: "Quality audit" })).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  ../tests/units/frontend/pages/ProjectDetailPage.test.tsx > ProjectDetailPage > opens dedicated audit results and keeps the Audits sidebar selected (direct: false)
+TestingLibraryElementError: Unable to find role="link" and name "View details"
+
+Ignored nodes: comments, script, style
+<body
+  style=""
+>
+  <div>
+    <section
+      class="project-page"
+    >
+      <aside
+        aria-label="Project"
+        class="ui-sidebar"
+      >
+        <div
+          class="ui-sidebar-top"
+        >
+          <a
+            aria-label="Veraud"
+            class="app-brand"
+            data-discover="true"
+            href="/"
+            title="Veraud"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 16 16"
+              width="18"
+            >
+              <path
+                d="M8 1.5 13 3.5v4c0 3.5-2.5 5.8-5 7-2.5-1.2-5-3.5-5-7v-4L8 1.5Z"
+              />
+              <path
+                d="m5.8 7.8 1.6 1.6 2.8-3"
+              />
+            </svg>
+            Veraud
+          </a>
+          <button
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="ui-sidebar-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="14"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 16 16"
+              width="14"
+            >
+              <path
+                d="m10 4-4 4 4 4"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          class="project-sidebar-navigation"
+        >
+          <nav
+            aria-label="Main navigation"
+            class="app-nav"
+          >
+            <span
+              class="ui-tooltip-trigger"
+            >
+              <a
+                aria-label="Home"
+                class=""
+                data-discover="true"
+                href="/"
+                title="Home"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 16 16"
+                  width="14"
+                >
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="1.5"
+                    y="1.5"
+                  />
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="9.5"
+                    y="1.5"
+                  />
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="1.5"
+                    y="9.5"
+                  />
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="9.5"
+                    y="9.5"
+                  />
+                </svg>
+                Home
+              </a>
+            </span>
+            <span
+              class="ui-tooltip-trigger"
+            >
+              <button
+                aria-label="Executions"
+                title="Executions"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 16 16"
+                  width="14"
+                >
+                  <path
+                    d="M1.5 8h3l2-4.5 2.5 7 2-4.5h3.5"
+                  />
+                </svg>
+                Executions
+              </button>
+            </span>
+            <span
+              class="ui-tooltip-trigger"
+            >
+              <button
+                aria-haspopup="dialog"
+                aria-label="Settings"
+                title="Settings"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap=...
+
+Ignored nodes: comments, script, style
+<body
+  style=""
+>
+  <div>
+    <section
+      class="project-page"
+    >
+      <aside
+        aria-label="Project"
+        class="ui-sidebar"
+      >
+        <div
+          class="ui-sidebar-top"
+        >
+          <a
+            aria-label="Veraud"
+            class="app-brand"
+            data-discover="true"
+            href="/"
+            title="Veraud"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 16 16"
+              width="18"
+            >
+              <path
+                d="M8 1.5 13 3.5v4c0 3.5-2.5 5.8-5 7-2.5-1.2-5-3.5-5-7v-4L8 1.5Z"
+              />
+              <path
+                d="m5.8 7.8 1.6 1.6 2.8-3"
+              />
+            </svg>
+            Veraud
+          </a>
+          <button
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="ui-sidebar-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="14"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 16 16"
+              width="14"
+            >
+              <path
+                d="m10 4-4 4 4 4"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          class="project-sidebar-navigation"
+        >
+          <nav
+            aria-label="Main navigation"
+            class="app-nav"
+          >
+            <span
+              class="ui-tooltip-trigger"
+            >
+              <a
+                aria-label="Home"
+                class=""
+                data-discover="true"
+                href="/"
+                title="Home"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 16 16"
+                  width="14"
+                >
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="1.5"
+                    y="1.5"
+                  />
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="9.5"
+                    y="1.5"
+                  />
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="1.5"
+                    y="9.5"
+                  />
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="5"
+                    x="9.5"
+                    y="9.5"
+                  />
+                </svg>
+                Home
+              </a>
+            </span>
+            <span
+              class="ui-tooltip-trigger"
+            >
+              <button
+                aria-label="Executions"
+                title="Executions"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 16 16"
+                  width="14"
+                >
+                  <path
+                    d="M1.5 8h3l2-4.5 2.5 7 2-4.5h3.5"
+                  />
+                </svg>
+                Executions
+              </button>
+            </span>
+            <span
+              class="ui-tooltip-trigger"
+            >
+              <button
+                aria-haspopup="dialog"
+                aria-label="Settings"
+                title="Settings"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap=...
+
+ Test Files  1 failed | 118 passed (119)
+      Tests  2 failed | 968 passed (970)
+   Start at  19:24:56
+   Duration  133.25s (environment 42%, tests 36%, setup 14%, import 4%, transform 3%)
+
+Environment  jsdom was created 119 times · 367.63s total, 42% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/Duck/Desktop/Taller/veraud/tests/units/frontend/artifacts/frontend-results.json
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ ../tests/units/frontend/pages/ProjectDetailPage.test.tsx:852:53
+    850|     })
+    851|     renderDetail(direct ? "/projects/2/audits/8" : "/projects/2/audits…
+    852|     if (!direct) await userEvent.click(await screen.findByRole("link",…
+       |                                                     ^
+    853|     expect(await screen.findByRole("heading", { name: "Audit results ·…
+    854|     expect(await screen.findByText("Saved audit result")).toBeInTheDoc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT frontend | code=1 | duration=134621ms

@@ -1,4 +1,5 @@
 import type { AiProviderStore } from "./ai-provider.repository.js"
+import { credentialPreview } from "../../infrastructure/security/credential-cipher.js"
 
 export class AiProviderNotFoundError extends Error {}
 export class AiModelNotFoundError extends Error {}
@@ -8,6 +9,9 @@ export class DuplicateAiError extends Error {}
 export class AiInUseError extends Error {}
 
 export const SEEDED_AI_PROVIDERS: Array<string> = ["OpenAI", "Anthropic", "Google", "Groq"]
+export const SEEDED_AI_MODELS: Readonly<Record<string, readonly string[]>> = {
+  Google: ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"],
+}
 
 export interface AiModelView {
   id: number
@@ -33,11 +37,7 @@ const MODEL_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._/:-]*$/
 const CREDENTIAL_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 _-]*$/
 
 export function maskApiKey(apiKey: string): string {
-  if (apiKey.length <= 4) {
-    return "****"
-  }
-
-  return `****${apiKey.slice(-4)}`
+  return credentialPreview(apiKey)
 }
 
 export class AiProviderService {

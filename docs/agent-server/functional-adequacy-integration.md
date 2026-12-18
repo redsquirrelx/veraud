@@ -7,11 +7,14 @@ tests of a repository audit.
 
 The existing suites live in:
 
-- [`agent-server/tests/integration/test_functional_adequacy_integration.py`](../../agent-server/tests/integration/test_functional_adequacy_integration.py)
-- [`agent-server/tests/integration/test_functional_adequacy_pipeline.py`](../../agent-server/tests/integration/test_functional_adequacy_pipeline.py)
+- [`tests/units/agent-server/pipeline/test_functional_adequacy_integration.py`](../../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py)
+- [`tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py`](../../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py)
 
 Each suite contains two tests. They were moved with `git mv`; no new tests were
-introduced as part of their organization. See [EP-004](../EP-004-functional-adequacy.md)
+introduced as part of their organization. The repository-wide test layout keeps them
+with the unit suites under `tests/units/agent-server/pipeline/`; the end-to-end
+integration tests (CLI and quality-audit orchestrator) are in
+[`tests/integration/agent-server/functional_adequacy/`](../../tests/integration/agent-server/functional_adequacy/README.md). See [EP-004](../EP-004-functional-adequacy.md)
 for the agent's broader behavior and historical validation results.
 
 ## Execution Service
@@ -75,8 +78,8 @@ Run from the repository root with the existing agent-server environment:
 cd agent-server
 
 .venv/bin/python -m pytest -v -s \
-  tests/integration/test_functional_adequacy_integration.py \
-  tests/integration/test_functional_adequacy_pipeline.py
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py
 ```
 
 Recorded verified environment and result:

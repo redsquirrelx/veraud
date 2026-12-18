@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from config.agents.catalog import describe_agent_config
+from config.agents.catalog import configuration_type, describe_agent_config
 
 from .agent_registry import UnknownAgentError
 
@@ -39,6 +39,9 @@ class AgentDetail(AgentDescriptor):
     input_schema: dict[str, Any] | None = None
     output_schema: dict[str, Any] | None = None
     configuration: dict[str, Any] | None = None
+    # Derived from the same effective config class the runtime uses. Display-only:
+    # publishing the full developer contract here would expose internal controls.
+    output_token_default: int | None = None
 
 
 class WorkflowSelection(BaseModel):
@@ -74,12 +77,15 @@ def _definitions(service):
     """Return descriptors and optional typed input/output contracts, lazily."""
     from server.app.pipeline_registry import default_pipeline_registry
 
-    from ..agents.maintainability.manager.registry import COORDINATORS
-    from ..agents.maintainability.modularity.coordinator.registry import (
-        INVESTIGATORS as MODULARITY,
+    from ..agents.maintainability.v2.manager.registry import registered_coordinators
+    from ..agents.maintainability.v2.modularity.coordinator.registry import (
+        registered_investigators as modularity_investigators,
     )
-    from ..agents.maintainability.reusability.coordinator.registry import (
-        INVESTIGATORS as REUSABILITY,
+    from ..agents.maintainability.v2.reusability.coordinator.registry import (
+        registered_investigators as reusability_investigators,
+    )
+    from ..agents.maintainability.v2.testability.coordinator.registry import (
+        registered_investigators as testability_investigators,
     )
     from .audit_models import MAINTAINABILITY_AGENT_TYPES
     from .project_architecture_definition import ProjectArchitectureInput
@@ -115,13 +121,19 @@ def _definitions(service):
             config=package, workflows=["project-architecture"], aliases=[package],
             result=_symbol(f"project_analysis.{package}.schemas", result))
 
-    add("maintainability_manager", "MaintainabilityManagerAgent", "manager", ["audit", "pipeline"],
+    coordinators = registered_coordinators()
+    add("maintainability_manager", "MaintainabilityManager", "manager", ["audit", "pipeline"],
         "Coordinates the implemented maintainability dimensions over one audit snapshot.",
-        config="maintainability_manager", workflows=["quality-audit"], attributes=["maintainability"], children=COORDINATORS,
-        request=_symbol("maintainability.manager.schemas", "MaintainabilityRequest"),
-        result=_symbol("maintainability.manager.schemas", "MaintainabilityReport"))
-    for identifier, spec in COORDINATORS.items():
-        investigators = MODULARITY if identifier == "modularity" else REUSABILITY
+        config="maintainability_manager", workflows=["quality-audit"], attributes=["maintainability"], children=coordinators,
+        request=_symbol("maintainability.v2.manager.schemas", "MaintainabilityRequest"),
+        result=_symbol("maintainability.v2.manager.schemas", "AuditResult"))
+    investigators_by_coordinator = {
+        "modularity": modularity_investigators,
+        "reusability": reusability_investigators,
+        "testability": testability_investigators,
+    }
+    for identifier, spec in coordinators.items():
+        investigators = investigators_by_coordinator.get(identifier, modularity_investigators)()
         add(identifier, spec.agent_class.__name__, "coordinator", ["internal"],
             "Coordinates its registered investigators; invoked by the maintainability manager.",
             config=identifier, workflows=["quality-audit"], attributes=["maintainability"], parents=["maintainability_manager"],
@@ -155,6 +167,13 @@ def _definitions(service):
         "Deterministic ten-section report from Blackboard; no model or repository reads.", model=False,
         workflows=["quality-audit"], attributes=["maintainability", "security", "functional_adequacy"], request=_symbol("reporting.schemas", "AuditReportRequest"),
         result=_symbol("reporting.schemas", "SoftwareAuditReport"))
+
+    # Model-access discovery only: generators remain private to the suite
+    # composition and are never registered for /api/agents/run.
+    add("verification_suite", "Verification Suite", "verification_suite", ["internal"],
+        "Shared model access for FindingTestGenerationAgent and TestabilityProbeAgent. "
+        "Used only when generating a suite; re-execution requires no model.",
+        workflows=["verification-suite"])
 
     pipelines = default_pipeline_registry()
     groups = {"maintainability": list(MAINTAINABILITY_AGENT_TYPES), "security": ["security"], "functional_adequacy": ["functional_adequacy"]}
@@ -196,7 +215,13 @@ def describe_catalog_agent(service, agent_id: str) -> AgentDetail:
     descriptor = entries[agent_id]
     request, result = contracts[agent_id]
     schemas = service.describe_agent(agent_id) if "direct" in descriptor.execution_modes else {}
+    output_default = None
+    if descriptor.configuration_id:
+        configured = configuration_type(descriptor.configuration_id)()
+        value = getattr(configured, "max_output_tokens", None)
+        output_default = value if isinstance(value, int) else None
     return AgentDetail(**descriptor.model_dump(),
         input_schema=request.model_json_schema() if request else schemas.get("input_schema"),
         output_schema=result.model_json_schema() if result else schemas.get("output_schema"),
-        configuration=describe_agent_config(descriptor.configuration_id) if descriptor.configuration_id else None)
+        configuration=describe_agent_config(descriptor.configuration_id) if descriptor.configuration_id else None,
+        output_token_default=output_default)

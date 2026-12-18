@@ -7,8 +7,6 @@ lo que queda fuera de estas pruebas (ver README.md).
 
 from __future__ import annotations
 
-import base64
-
 from conftest import functional_output, run_quality_audit
 
 
@@ -32,7 +30,7 @@ def test_security_and_functional_adequacy_share_one_consolidated_report(audit_wo
     assert any(item["quality_attribute"] == "functional_adequacy"
                for item in payload["report"]["quality_results"]["findings"])
     assert payload["report"]["identification"]["revisions"][0]["commit"] == audit_workspace.commit
-    assert base64.b64decode(payload["docx_base64"]).startswith(b"PK")
+    assert payload["docx"].startswith(b"PK")
 
 
 def test_functional_result_does_not_depend_on_the_other_agents(audit_workspace):

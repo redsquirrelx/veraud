@@ -1,0 +1,11 @@
+Corrida,Run_ID_LangSmith,Caso,Archivo,CWE,Prompt_Tokens,Completion_Tokens,Total_Tokens,Costo_USD,Latencia_ms,Estado
+#01,01a277fd...,RUN-01,users.py,CWE-89,0,0,0,$0.000000,530.88,success
+#02,01a277fd...,RUN-02,orders.js,CWE-89,0,0,0,$0.000000,83.48,success
+#03,01a277fd...,RUN-03,UserDao.java,CWE-89,0,0,0,$0.000000,85.0,success
+#04,01a277fd...,RUN-04,session.py,CWE-502,0,0,0,$0.000000,69.38,success
+#05,01a277fd...,RUN-05,SessionLoader.java,CWE-502,0,0,0,$0.000000,73.15,success
+#06,01a277fd...,RUN-06,settings.py,CWE-798,0,0,0,$0.000000,76.19,success
+#07,01a277fd...,RUN-07,aws_client.py,CWE-798,0,0,0,$0.000000,63.42,success
+#08,01a277fd...,RUN-08,backup.py,CWE-78,0,0,0,$0.000000,70.34,success
+#09,01a277fd...,RUN-09,requirements.txt,CWE-1395,0,0,0,$0.000000,71.83,success
+#10,01a277fd...,RUN-10,users_safe.py,SAFE,0,0,0,$0.000000,1.69,success

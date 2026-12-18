@@ -11,6 +11,7 @@ export interface AuditAgentRun {
   name?: string
   configuration?: Pick<AgentConfiguration, "tokenBudget" | "absoluteTokenLimit"> | null
   estimatedTokens?: number | null
+  unknownUsageAttempts?: number
   interruptionReason?: string | null
   phase?: string | null
   id: number | string
@@ -122,9 +123,13 @@ export function stateLabelKey(state: Exclude<AuditRunState, "cancelling" | "canc
 }
 
 const pipelineLabelKeys: Record<string, ParseKeys<"projects">> = {
+  architecture_context: "analyze.pipeline.contextAgent",
+  finding_resolution: "auditStatus.pipelines.findingResolution",
   maintainability: "auditStatus.pipelines.maintainability",
   security: "auditStatus.pipelines.security",
   functional_adequacy: "auditStatus.pipelines.functionalAdequacy",
+  verification_suite: "analyze.pipeline.verificationSuite",
+  "verification-suite": "analyze.pipeline.verificationSuite",
 }
 
 /** Translation key for a quality attribute, or null when the backend sends an

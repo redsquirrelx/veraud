@@ -61,7 +61,7 @@ instead of a fixed development port or the React frontend origin.
 
 ## Maintaining coverage
 
-`src/tests/openapi.integration.test.ts` validates `/docs/json` with
+`tests/integration/backend/infrastructure/openapi.integration.test.ts` validates `/docs/json` with
 `@apidevtools/swagger-parser`, including OpenAPI structure and schema references,
 and compares the exact HTTP methods and paths against a baseline defined in the test.
 It checks operation metadata, successful responses, empty DELETE contracts and

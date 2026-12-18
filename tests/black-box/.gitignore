@@ -1,0 +1,13 @@
+node_modules/
+.runtime/
+__pycache__/
+*.py[cod]
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/*.sqlite
+**/.secrets/
+**/credentials/
+Black_Box_Test_Report.docx
+artifacts/partial-*-report.docx

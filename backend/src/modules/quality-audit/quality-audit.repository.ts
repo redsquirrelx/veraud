@@ -2,10 +2,34 @@ import type { PrismaClient } from "../../generated/prisma/client.js"
 import type { AuditReportSection } from "./audit-report-sections.js"
 import { UnknownExecutionTargetError } from "../agent-execution/agent-execution.repository.js"
 import { AgentConfigurationError } from "../agent-settings/agent-configuration.js"
+import { architectureContextResult } from "../agent-execution/architecture-context.js"
 
 /** Audit artifacts live in the existing version/evaluation/execution storage. */
 export class QualityAuditRepository {
   constructor(private db: PrismaClient) {}
+
+  /** Most recent usable immutable artifact for exactly this project revision.
+   * A failed regeneration does not invalidate an earlier valid context. */
+  async architectureContext(projectId: number, commitHash: string) {
+    let cursor: number | undefined
+    while (true) {
+      const artifacts = await this.db.architectureContextArtifact.findMany({
+        where: { projectVersion: { projectId, commitHash }, executionStatus: { in: ["complete", "partial"] },
+          execution: { agentType: "architecture_context", status: "Completed",
+            evaluation: { projectVersion: { projectId, commitHash } } },
+          ...(cursor === undefined ? {} : { executionId: { lt: cursor } }),
+        }, orderBy: { executionId: "desc" }, take: 20,
+      })
+      for (const artifact of artifacts) {
+        try {
+          const parsed = architectureContextResult(artifact.result, commitHash)
+          if (parsed.schemaVersion === artifact.schemaVersion && parsed.executionStatus === artifact.executionStatus) return artifact
+        } catch { /* Corrupted/legacy artifacts are not a prerequisite. */ }
+      }
+      if (artifacts.length < 20) return null
+      cursor = artifacts.at(-1)!.executionId
+    }
+  }
 
   /** The deterministic functional adapter has no model snapshot to prepare.
    *  It uses the same QualityAudit rows and dispatch/cancellation lifecycle. */
@@ -47,10 +71,10 @@ export class QualityAuditRepository {
       const rows = await tx.agentExecution.findMany({
         where, take: limit, skip: actualOffset, orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         select: { id: true, agentType: true, evaluationId: true, status: true, error: true, createdAt: true,
-          startedAt: true, finishedAt: true, cancellationRequestedAt: true,
+          startedAt: true, finishedAt: true, cancellationRequestedAt: true, errorDetail: true,
           evaluation: { select: { projectVersion: { select: { branch: true, commitHash: true } } } } },
       })
-      // SQLite projects only summary metadata; result contains Blackboard and base64 DOCX.
+      // SQLite stores compact metadata only for new audits; large artifacts are filesystem-backed.
       const projections = await tx.$queryRaw<Array<{ id: number, runId: string | null, attributes: string | null,
         auditStatus: string | null, reportType: string | null, configurationSnapshot: string | null }>>`
         WITH page AS (
@@ -63,7 +87,8 @@ export class QualityAuditRepository {
           CASE WHEN json_valid(a.result) THEN COALESCE(json_extract(a.result, '$.run_id'), json_extract(a.result, '$.report.identification.audit_id')) END AS runId,
           CASE WHEN json_valid(a.result) THEN json_extract(a.result, '$.attributes') END AS attributes,
           CASE WHEN json_valid(a.result) THEN json_extract(a.result, '$.status') END AS auditStatus,
-          CASE WHEN json_valid(a.result) THEN json_type(a.result, '$.report') END AS reportType,
+          CASE WHEN json_valid(a.result)
+            THEN CASE WHEN json_extract(a.result, '$.artifacts.format') = 'veraud.audit.artifacts.v1' THEN 'object' ELSE json_type(a.result, '$.report') END END AS reportType,
           CASE WHEN json_valid(a.configuration_snapshot) THEN json_object('auditConfiguration', json_object(
             'version', json_extract(a.configuration_snapshot, '$.auditConfiguration.version'),
             'branch', json_extract(a.configuration_snapshot, '$.auditConfiguration.branch'),
@@ -88,7 +113,7 @@ export class QualityAuditRepository {
   }
 
   async findSummary(projectId: number, executionId: number) {
-    // Do not materialize result: it also contains Blackboard data and base64 DOCX.
+    // Do not materialize result: it also contains legacy report data and base64 DOCX.
     const [row, projected] = await this.db.$transaction([
       this.db.agentExecution.findFirst({
         where: { id: executionId, evaluation: { type: "QualityAudit", projectVersion: { projectId } } },
@@ -100,7 +125,8 @@ export class QualityAuditRepository {
         SELECT CASE WHEN json_valid(a.result) THEN COALESCE(json_extract(a.result, '$.run_id'), json_extract(a.result, '$.report.identification.audit_id')) END AS runId,
           CASE WHEN json_valid(a.result) THEN json_extract(a.result, '$.attributes') END AS attributes,
           CASE WHEN json_valid(a.result) THEN json_extract(a.result, '$.status') END AS auditStatus,
-          CASE WHEN json_valid(a.result) THEN json_type(a.result, '$.report') END AS reportType
+          CASE WHEN json_valid(a.result)
+            THEN CASE WHEN json_extract(a.result, '$.artifacts.format') = 'veraud.audit.artifacts.v1' THEN 'object' ELSE json_type(a.result, '$.report') END END AS reportType
         FROM agent_execution a JOIN evaluation e ON e.id = a.evaluation_id
           JOIN project_version v ON v.id = e.project_version_id
         WHERE a.id = ${executionId} AND v.project_id = ${projectId} AND e.type = 'QualityAudit'

@@ -159,11 +159,18 @@ def audit_workspace(tmp_path, monkeypatch, offline_embeddings):
     model.ainvoke = AsyncMock(side_effect=AssertionError("El LLM no debe invocarse en estas pruebas"))
     monkeypatch.setattr(audit_service, "build_chat_model", Mock(return_value=model))
     monkeypatch.setattr(audit_service, "LangSmithTracingBackend", NoOpTracingBackend)
-    return SimpleNamespace(root=root, commit=commit, model=model)
+    # El pipeline publica el informe y el DOCX como artefactos en disco.
+    artifacts = tmp_path / "audit-artifacts"
+    monkeypatch.setenv("VERAUD_ARTIFACT_DIR", str(artifacts))
+    return SimpleNamespace(root=root, commit=commit, model=model, artifacts=artifacts)
 
 
 def run_quality_audit(workspace, attributes: list[str]) -> dict:
-    """Ejecuta el pipeline orquestador ``quality-audit`` y devuelve su carga ``audit``."""
+    """Ejecuta el pipeline orquestador ``quality-audit`` y devuelve su carga ``audit``.
+
+    Añade ``report`` (report.json) y ``docx`` (report.docx), leídos de los
+    artefactos que publica el pipeline para esa ejecución.
+    """
     from server.api.schemas import ExecutionConfig
     from server.app.pipeline_service import GenericPipelineService
     from server.infrastructure.tracing import NoOpTracingBackend
@@ -180,9 +187,14 @@ def run_quality_audit(workspace, attributes: list[str]) -> dict:
             "attributes": attributes,
             "attribute_options": options,
             "functional_requirements": load_requirements(),
+            "include_blackboard": True,
         }, ExecutionConfig(), stage_configs=stage_configs)
 
-    return asyncio.run(execute())["audit"]
+    payload = asyncio.run(execute())["audit"]
+    published = workspace.artifacts / payload["run_id"]
+    payload["report"] = json.loads((published / "report.json").read_text(encoding="utf-8"))
+    payload["docx"] = (published / "report.docx").read_bytes()
+    return payload
 
 
 def functional_output(payload: dict) -> dict:

@@ -2,8 +2,8 @@ import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import "../../shared/ui-kit/Field.css"
 import type { ParseKeys } from "i18next"
-import { ApiError, saveAgentSettings, type AgentSettings, type AiProviderDetail } from "../../infrastructure/http-client/httpClient.ts"
-import { Badge, Button, Drawer, ItemSelector } from "../../shared/ui-kit/index.ts"
+import { ApiError, getAgentOutputDefault, saveAgentSettings, type AgentSettings, type AiProviderDetail } from "../../infrastructure/http-client/httpClient.ts"
+import { Badge, Button, Drawer, FieldLimitHint, ItemSelector } from "../../shared/ui-kit/index.ts"
 import { AgentAccessVerification } from "./AgentAccessVerification.tsx"
 import { DEFAULT_TOKEN_BUDGET, DEFAULT_ABSOLUTE_TOKEN_LIMIT } from "../../shared/agent-monitor/tokenBudgets.ts"
 import { formatNumber } from "../../shared/i18n/format.ts"
@@ -22,6 +22,7 @@ interface Props {
 
 export function AgentSettingsDrawer({ agent, open, providers, providersLoading, providersError, onClose, onSaved, onVerified }: Props) {
   const { t } = useTranslation("settings")
+  const suite = agent.agentType === "verification_suite"
   const [modelId, setModelId] = useState<number | null>(agent.configuration?.model.id ?? null)
   const [credentialId, setCredentialId] = useState<number | null>(agent.configuration?.credential.id ?? null)
   const [temperature, setTemperature] = useState(String(agent.configuration?.temperature ?? ""))
@@ -33,6 +34,9 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
   const categoryKey = (agent.qualityAttributes ?? []).join(",")
   const inheritanceKey = `${agent.agentType}:${categoryKey}`
   const [inheritance, setInheritance] = useState<{ key: string, values: Array<{ attribute: string, value: number, minimum: number }>, error: boolean } | null>(null)
+  const [schemaMinimum, setSchemaMinimum] = useState(1)
+  const [agentDefaultState, setAgentDefaultState] = useState<{ key: string, value: number | null } | null>(null)
+  const agentDefault = agentDefaultState?.key === inheritanceKey ? agentDefaultState.value : null
   const inheritedOutputs = inheritance?.key === inheritanceKey ? inheritance.values : []
   const inheritanceError = inheritance?.key === inheritanceKey && inheritance.error
   const inheritanceLoading = !!categoryKey && inheritance?.key !== inheritanceKey
@@ -45,16 +49,28 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
       const output = fields.find((field) => field.path.join(".") === "agent_defaults.max_output_tokens")
       const defaults = descriptor.values["agent_defaults"] as Record<string, unknown> | undefined
       const specific = descriptor.values["security_config"] as Record<string, unknown> | undefined
+      // Only a saved category value is an override. The schema default is the
+      // generic field default, not the runtime default of this specific agent.
       const value = (attribute === "security" ? specific?.["max_output_tokens"] : undefined)
-        ?? defaults?.["max_output_tokens"] ?? output?.schema.default
-      return typeof value === "number" ? { attribute, value, minimum: output?.schema.minimum ?? 1 } : null
-    })).then((values) => {
-      if (!controller.signal.aborted) setInheritance({ key: inheritanceKey, values: values.filter((value) => value !== null), error: false })
+        ?? defaults?.["max_output_tokens"]
+      return { attribute, value: typeof value === "number" ? value : null, minimum: output?.schema.minimum ?? 1 }
+    })).then((entries) => {
+      if (controller.signal.aborted) return
+      setSchemaMinimum(Math.max(1, ...entries.map((entry) => entry.minimum)))
+      setInheritance({ key: inheritanceKey, values: entries.flatMap((entry) => entry.value === null ? [] : [{ attribute: entry.attribute, value: entry.value, minimum: entry.minimum }]), error: false })
     }).catch(() => {
       if (!controller.signal.aborted) setInheritance({ key: inheritanceKey, values: [], error: true })
     })
     return () => controller.abort()
   }, [open, categoryKey, inheritanceKey])
+  useEffect(() => {
+    if (!open || !categoryKey) return
+    const controller = new AbortController()
+    getAgentOutputDefault(agent.agentType, controller.signal).then((value) => {
+      if (!controller.signal.aborted) setAgentDefaultState({ key: inheritanceKey, value })
+    }).catch(() => {})
+    return () => controller.abort()
+  }, [open, categoryKey, inheritanceKey, agent.agentType])
 
   const [previous, setPrevious] = useState({ open, agent })
   if (previous.open !== open || previous.agent !== agent) {
@@ -77,17 +93,21 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
   const numericMaxTokens = maxTokens.trim() === "" ? null : Number(maxTokens)
   const numericBudget = tokenBudget.trim() === "" ? null : Number(tokenBudget)
   const numericAbsolute = absoluteTokenLimit.trim() === "" ? null : Number(absoluteTokenLimit)
-  const positiveTokens = (value: number | null) => value === null || (Number.isInteger(value) && value >= 1 && value <= 2147483647)
-  const budgetValid = positiveTokens(numericBudget)
-  const absoluteValid = positiveTokens(numericAbsolute)
+  const TOKEN_BUDGET_MIN = 1000
+  const TOKEN_BUDGET_MAX = 1_000_000
+  const ABSOLUTE_TOKEN_LIMIT_MAX = 2_000_000
+  const MAX_OUTPUT_TOKENS_MAX = 40_000
+  const budgetValid = numericBudget === null || (Number.isInteger(numericBudget) && numericBudget >= TOKEN_BUDGET_MIN && numericBudget <= TOKEN_BUDGET_MAX)
   const effectiveBudget = numericBudget ?? DEFAULT_TOKEN_BUDGET
+  const absoluteMaximum = Math.min(ABSOLUTE_TOKEN_LIMIT_MAX, effectiveBudget * 2)
+  const absoluteValid = numericAbsolute === null || (Number.isInteger(numericAbsolute) && numericAbsolute >= TOKEN_BUDGET_MIN && numericAbsolute <= absoluteMaximum)
   const effectiveAbsolute = numericAbsolute ?? DEFAULT_ABSOLUTE_TOKEN_LIMIT
   const limitsValid = effectiveAbsolute >= effectiveBudget
-  const temperatureValid = numericTemperature === null || (Number.isFinite(numericTemperature) && numericTemperature >= 0 && numericTemperature <= 2)
-  const outputMinimum = Math.max(1, ...inheritedOutputs.map((entry) => entry.minimum))
-  const tokensValid = numericMaxTokens === null || (Number.isInteger(numericMaxTokens) && numericMaxTokens >= outputMinimum && numericMaxTokens <= 2147483647)
+  const temperatureValid = numericTemperature === null || (Number.isFinite(numericTemperature) && numericTemperature >= 0 && numericTemperature <= 1)
+  const outputMinimum = Math.max(256, schemaMinimum, ...inheritedOutputs.map((entry) => entry.minimum))
+  const tokensValid = numericMaxTokens === null || (Number.isInteger(numericMaxTokens) && numericMaxTokens >= outputMinimum && numericMaxTokens <= MAX_OUTPUT_TOKENS_MAX)
   const inheritedValue = inheritedOutputs.length && inheritedOutputs.every((entry) => entry.value === inheritedOutputs[0]?.value)
-    ? inheritedOutputs[0]?.value : undefined
+    ? inheritedOutputs[0]?.value : agentDefault ?? undefined
   const dirty = modelId !== (agent.configuration?.model.id ?? null)
     || credentialId !== (agent.configuration?.credential.id ?? null)
     || numericTemperature !== (agent.configuration?.temperature ?? null)
@@ -104,7 +124,7 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
     try {
       const updated = await saveAgentSettings(agent.agentType, modelId, credentialId, {
         temperature: numericTemperature, maxTokens: numericMaxTokens,
-        tokenBudget: numericBudget, absoluteTokenLimit: numericAbsolute,
+        ...(!suite ? { tokenBudget: numericBudget, absoluteTokenLimit: numericAbsolute } : {}),
       })
       onSaved(updated)
       onClose()
@@ -125,7 +145,7 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
 
   return <Drawer
     open={open}
-    title={t("agents.drawer.title", { agentType: agent.agentType })}
+    title={t("agents.drawer.title", { agentType: suite ? t("audit.verificationSuite") : agent.agentType })}
     description={t("agents.drawer.description")}
     onClose={() => { if (!saving) onClose() }}
     footer={<>
@@ -161,16 +181,16 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
         <div className="settings-agent-parameters">
           <div className="settings-agent-parameter">
             <label className="ui-field ui-text-input">
-            <span className="ui-field-label">{t("agents.drawer.temperature")}</span>
-            <input className="ui-input" type="number" min="0" max="2" step="any" value={temperature} placeholder={t("agents.drawer.defaultPlaceholder")} disabled={saving}
+            <span className="ui-field-label">{t("agents.drawer.temperature")}<FieldLimitHint minimum={0} maximum={1} defaultValue={0.2} /></span>
+            <input className="ui-input" type="number" min="0" max="1" step="0.1" value={temperature} placeholder={t("agents.drawer.defaultPlaceholder")} disabled={saving}
               aria-invalid={!temperatureValid} onChange={(event) => { setTemperature(event.target.value); setError(null) }} />
             </label>
             <span className="settings-hint">{t("agents.drawer.temperatureHint")}</span>
           </div>
           <div className="settings-agent-parameter">
             <label className="ui-field ui-text-input">
-             <span className="ui-field-label">{t("agents.drawer.maxTokens")}</span>
-             <input className="ui-input" type="number" min={outputMinimum} max="2147483647" step="1" value={maxTokens}
+             <span className="ui-field-label">{t("agents.drawer.maxTokens")}<FieldLimitHint minimum={outputMinimum} maximum={MAX_OUTPUT_TOKENS_MAX} defaultValue={inheritedValue} /></span>
+             <input className="ui-input" type="number" min={outputMinimum} max={MAX_OUTPUT_TOKENS_MAX} step="1" value={maxTokens}
                placeholder={inheritedValue === undefined ? t("agents.drawer.defaultPlaceholder") : String(inheritedValue)} disabled={saving}
               aria-invalid={!tokensValid} onChange={(event) => { setMaxTokens(event.target.value); setError(null) }} />
             </label>
@@ -188,22 +208,22 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
         {!temperatureValid && <p className="settings-error" role="alert">{t("agents.drawer.temperatureInvalid")}</p>}
         {!tokensValid && <p className="settings-error" role="alert">{t("agents.drawer.maxTokensInvalid")}</p>}
       </section>
-      <section className="settings-agent-editor-section">
+      {!suite && <section className="settings-agent-editor-section">
         <h3>{t("agents.drawer.tokenBudget")}</h3>
         <p className="settings-hint">{t("agents.drawer.tokenBudgetHint")}</p>
         <div className="settings-agent-parameters">
           <div className="settings-agent-parameter">
           <label className="ui-field ui-text-input">
-            <span className="ui-field-label">{t("agents.drawer.initialBudget")}</span>
-             <input className="ui-input" type="number" min="1" max="2147483647" step="1" value={tokenBudget} placeholder={t("agents.drawer.initialBudgetPlaceholder", { default: formatNumber(DEFAULT_TOKEN_BUDGET) })} disabled={saving}
+            <span className="ui-field-label">{t("agents.drawer.initialBudget")}<FieldLimitHint minimum={TOKEN_BUDGET_MIN} maximum={TOKEN_BUDGET_MAX} defaultValue={DEFAULT_TOKEN_BUDGET} /></span>
+             <input className="ui-input" type="number" min={TOKEN_BUDGET_MIN} max={TOKEN_BUDGET_MAX} step="1" value={tokenBudget} placeholder={t("agents.drawer.initialBudgetPlaceholder", { default: formatNumber(DEFAULT_TOKEN_BUDGET) })} disabled={saving}
               aria-invalid={!budgetValid || !limitsValid} onChange={(event) => { setTokenBudget(event.target.value); setError(null) }} />
           </label>
           <span className="settings-hint">{t("agents.drawer.initialBudgetHint", { default: formatNumber(DEFAULT_TOKEN_BUDGET) })}</span>
           </div>
           <div className="settings-agent-parameter">
           <label className="ui-field ui-text-input">
-            <span className="ui-field-label">{t("agents.drawer.absoluteLimit")}</span>
-             <input className="ui-input" type="number" min="1" max="2147483647" step="1" value={absoluteTokenLimit} placeholder={t("agents.drawer.absoluteLimitPlaceholder", { default: formatNumber(DEFAULT_ABSOLUTE_TOKEN_LIMIT) })} disabled={saving}
+            <span className="ui-field-label">{t("agents.drawer.absoluteLimit")}<FieldLimitHint minimum={effectiveBudget} maximum={absoluteMaximum} defaultValue={DEFAULT_ABSOLUTE_TOKEN_LIMIT} note={t("agents.drawer.absoluteLimitRule")} /></span>
+             <input className="ui-input" type="number" min={effectiveBudget} max={absoluteMaximum} step="1" value={absoluteTokenLimit} placeholder={t("agents.drawer.absoluteLimitPlaceholder", { default: formatNumber(DEFAULT_ABSOLUTE_TOKEN_LIMIT) })} disabled={saving}
               aria-invalid={!absoluteValid || !limitsValid} onChange={(event) => { setAbsoluteTokenLimit(event.target.value); setError(null) }} />
           </label>
           <span className="settings-hint">{t("agents.drawer.absoluteLimitHint", { default: formatNumber(DEFAULT_ABSOLUTE_TOKEN_LIMIT) })}</span>
@@ -214,8 +234,8 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
         {budgetValid && absoluteValid && limitsValid && <p className="settings-hint">
           {t(effectiveAbsolute === effectiveBudget ? "agents.drawer.toleranceMarginStrict" : "agents.drawer.toleranceMargin", { margin: formatNumber(effectiveAbsolute - effectiveBudget), percent: formatNumber((effectiveAbsolute - effectiveBudget) / effectiveBudget * 100, { maximumFractionDigits: 1 }) })}
         </p>}
-      </section>
-      <section className="settings-agent-editor-section">
+      </section>}
+      {!suite && <section className="settings-agent-editor-section">
         <div className="settings-agent-options-heading">
           <h3>{t("agents.drawer.agentOptions")}</h3>
           <Badge tone="info">{t("agents.drawer.comingSoon")}</Badge>
@@ -224,7 +244,7 @@ export function AgentSettingsDrawer({ agent, open, providers, providersLoading, 
           <p>{t("agents.drawer.customSettings", { agentType: agent.agentType })}</p>
           <p className="settings-hint">{t("agents.drawer.agentOptionsHint")}</p>
         </div>
-      </section>
+      </section>}
     </form>
   </Drawer>
 }

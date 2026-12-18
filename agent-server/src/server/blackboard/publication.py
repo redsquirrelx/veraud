@@ -129,10 +129,23 @@ class Publication:
                     "La invocación contiene referencias incompatibles para una misma evidencia.", stage="publish_result",
                     diagnostics=["record_type=Evidence", "differing_fields=" + ",".join(fields)])
             originals[value["id"]] = value
+        # Retain the complete investigation once among the evidence records.
+        # A deterministic anchor makes retries independent of reference order.
+        # Findings retain their existing documentary context for compatibility.
+        anchor = min(originals) if originals else None
+        anchor_id = self.record_id("evidence", anchor) if anchor is not None else None
+
+        def investigation_details(local_id):
+            existing = self.blackboard.get_evidence(self.run_id, self.record_id("evidence", local_id))
+            if local_id == anchor or (existing is not None and "investigation" in existing.details):
+                # Preserve append-only historical publications on replay.
+                return {"investigation": investigation}
+            return {"investigation_ref": anchor_id}
+
         evidence = [Evidence(
             **self._identity("evidence", local_id),
             **{key: value for key, value in ref.items() if key not in {"id", "path"}},
-            source=ref["path"], details={"reference": ref, "investigation": investigation,
+            source=ref["path"], details={"reference": ref, **investigation_details(local_id),
                 **({"tool_name": measurements[ref["tool_call_id"]]["tool"],
                     "measurement": measurements[ref["tool_call_id"]]} if ref["tool_call_id"] in measurements else {})},
         ) for local_id, ref in originals.items()]
@@ -154,14 +167,15 @@ class Publication:
         self.result = PublishedResult(tuple(r.id for r in findings), tuple(r.id for r in evidence))
         return self.result
 
-    def publish_assessment(self, result: BaseModel) -> PublishedResult:
-        children = []
+    def publish_assessment(self, result: BaseModel, *, children: list[PublishedResult] | None = None) -> PublishedResult:
+        supplied_children = children is not None
+        children = list(children or [])
         existing = self.blackboard.get_assessment(self.run_id, self.record_id("assessment", ""))
         if existing is not None:
             # Replaying a saved assessment must keep its original references,
             # not republish the supervisor's reviewed copies as original claims.
             children.append(PublishedResult(existing.finding_ids, existing.evidence_ids, existing.assessment_ids))
-        else:
+        elif not supplied_children:
             manager = hasattr(result, "assessments")
             for invocation in result.assessments if manager else result.invocations:
                 child = self.child(invocation.assignment.invocation_id, invocation.assignment.investigator_id)
@@ -182,7 +196,9 @@ class Publication:
         record = Assessment(
             **self._identity("assessment", report["assessment_id"]),
             **{key: report[key] for key in ("repository_id", "commit", "snapshot_hash", "objective", "targets",
-                "status", "termination_reason", "summary", "limitations", "consumption", "rounds_completed", "duration_seconds")},
+                "termination_reason", "summary", "limitations", "consumption", "duration_seconds")},
+            status=report["status"] if report["status"] != "not_applicable" else "partial",
+            rounds_completed=report.get("rounds_completed", 0),
             quality_attribute=report.get("quality_attribute"), scope=scope,
             finding_ids=findings, evidence_ids=evidence, assessment_ids=assessments,
             consolidated_findings=report.get("consolidated_findings", []),

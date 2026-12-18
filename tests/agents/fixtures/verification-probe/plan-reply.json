@@ -1,0 +1,17 @@
+{
+  "verifications": [
+    {
+      "title": "Clock source is directly the system clock",
+      "condition": "mod.tag() calls datetime.datetime.now() directly without an injectable clock",
+      "strategy": "static_ast",
+      "target_components": ["src/syntheticproj/mod.py"],
+      "property": "The module binds the wall clock at call time with no injection seam",
+      "scenarios": ["inspect the source of syntheticproj.mod"],
+      "violation_oracle": "the source references datetime.datetime.now() with no injected time provider",
+      "fixed_oracle": "a time provider can be supplied by the caller and used by tag()",
+      "limits": ["static check; does not prove the absence of other clocks"],
+      "test_name": "test_mod_clock_dependency"
+    }
+  ],
+  "notes": []
+}

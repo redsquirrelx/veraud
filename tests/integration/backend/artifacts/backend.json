@@ -1,0 +1,1038 @@
+{
+  "app": "backend",
+  "command": "node --import tsx --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=tests/integration/backend/artifacts/backend.junit.xml tests/integration/backend/agent-execution/agent-catalog.integration.test.ts tests/integration/backend/agent-execution/agent-category-settings.integration.test.ts tests/integration/backend/agent-execution/agent-configuration-execution.integration.test.ts tests/integration/backend/agent-execution/agent-execution.integration.test.ts tests/integration/backend/agent-execution/agent-settings.integration.test.ts tests/integration/backend/agent-execution/agent-token-persistence.integration.test.ts tests/integration/backend/agent-execution/audit-cancellation.integration.test.ts tests/integration/backend/agent-execution/execution-error-details.integration.test.ts tests/integration/backend/agent-execution/execution-events.integration.test.ts tests/integration/backend/agent-execution/trace.integration.test.ts tests/integration/backend/config/ai-providers.integration.test.ts tests/integration/backend/infrastructure/openapi.integration.test.ts tests/integration/backend/project/architecture-context.integration.test.ts tests/integration/backend/project/project-architecture-live.integration.test.ts tests/integration/backend/project/project-architecture.integration.test.ts tests/integration/backend/project/project-deletion.integration.test.ts tests/integration/backend/project/project-git.integration.test.ts tests/integration/backend/project/project-graph.integration.test.ts tests/integration/backend/project/project-listing.integration.test.ts tests/integration/backend/project/project-sync.integration.test.ts tests/integration/backend/project/projects.integration.test.ts tests/integration/backend/quality-audit/maintainability-context.integration.test.ts tests/integration/backend/quality-audit/maintainability-v2.integration.test.ts tests/integration/backend/quality-audit/quality-audit-list.integration.test.ts tests/integration/backend/quality-audit/quality-audit.integration.test.ts tests/integration/backend/quality-audit/verification-suite.integration.test.ts tests/integration/backend/security/credential-boot.integration.test.ts tests/integration/backend/task/tasks.integration.test.ts",
+  "exitCode": 1,
+  "log": "tests/integration/backend/artifacts/backend.log",
+  "raw": "tests/integration/backend/artifacts/backend.junit.xml",
+  "summary": {
+    "total": 104,
+    "passed": 104,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "agent execution endpoints::registers an invocation and returns its id immediately",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that creating an evaluation-bound execution returns 201 immediately with its id and Waiting status.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::closes the run with the agent result",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a completion callback stores the agent result, token counts, status and finish time.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::records a failure with its error message",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a failure completion is stored as Failed with a withheld error and no result.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::refuses to mark a failure without an error",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that marking a run Failed without an error is rejected with 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::ignores a duplicate callback on a finished run",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a second failure callback on a completed run returns 200 without changing its Completed result.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::marks a run as running",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that the running callback returns 200 and changes the run status to Running.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::404s for an unknown execution",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that reading or completing unknown execution 4242 returns 404.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::rejects a malformed id",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a non-numeric execution id is rejected with 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::rejects an open request without an evaluation",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that opening an execution with only an agent type and no evaluationId returns 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::returns before the agent finishes",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that opening returns 201 with Waiting status even when the agent invoker never settles.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::invokes the agent with the checkout path and this execution's id",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that dispatch passes the resolved checkout root_path and the new execution id to the agent.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::records the result the agent reports back",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that running then completing callbacks persist the reported result with start and finish times.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::records the failure the agent reports back",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a reported failure persists as Failed with a withheld error and null result.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::fails the run when the agent-server cannot be reached",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that an unreachable agent-server fails the run with sanitized backend_dispatch_failed detail and no result.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::never reaches the agent when the project has no checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a project without checkout never invokes the agent and the run fails as undispatched.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::422s when the evaluation does not exist",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that opening with a nonexistent evaluationId returns 422 naming the missing evaluation.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::422s when the agent type is not registered",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that opening with the unregistered agent type not-an-agent returns 422 naming it.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::opens a direct run without an evaluation and hands the input over",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a direct run returns 201 with null evaluationId and passes its input to the invoker.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::passes a direct input without root_path through untouched",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a direct input without root_path reaches the invoker unchanged and unassociated.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::422s a direct run that escapes the workspace",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a direct root_path escaping the workspace is rejected with 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::400s a direct run without an input",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a direct run without an input payload is rejected with 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::fails a direct run when the checkout is missing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a direct run with a missing checkout fails without ever invoking the agent.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent execution endpoints::422s a direct run with an unknown agent type",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a direct run with an unknown agent type returns 422 naming that type.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::root completion preserves source attribution across HTTP, WebSocket and audit summaries",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that root errorDetail attribution survives HTTP, WebSocket and audit summaries, and repeat callbacks cannot replace it.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::child incidents persist under the root and terminal callbacks cannot replace or erase them",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that child invocation error_detail persists under the root despite late or changed terminal callbacks.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::legacy failures retain only known data and malformed metadata is rejected",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that legacy failures keep only known data, and malformed errorDetail dates, codes or long messages return 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "structured errors survive callbacks, projections, stale updates and database reconnection::secrets cannot cross callbacks, storage, events or historical read projections",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-error-details.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that secrets sent in errors never leak into storage, events, responses or historical read projections.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ai providers API::seeds OpenAI, Anthropic, Google and Groq",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "config",
+      "description": "Verifies that the provider list seeds Anthropic, Google, Groq and OpenAI in order.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ai providers API::seeds both Gemini Flash Lite models under Google and remains idempotent",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "config",
+      "description": "Verifies that Google seeds both Gemini Flash Lite models idempotently without duplicating seeded ids.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ai providers API::allows browser deletes through CORS",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "config",
+      "description": "Verifies that a browser DELETE preflight for provider models is allowed through CORS headers.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ai providers API::manages models scoped by provider",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "config",
+      "description": "Verifies that provider-scoped model CRUD returns 201, 200 and 204 and rejects duplicates, invalid names and wrong providers.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "ai providers API::manages credentials without ever exposing the full key",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\config\\ai-providers.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "config",
+      "description": "Verifies that credential create, rename, rotate and delete expose only a masked preview, never the full key.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "OpenAPI portal::serves Swagger UI, its assets, and the discovered backend specification",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\infrastructure\\openapi.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "infrastructure",
+      "description": "Verifies that /docs serves Swagger UI and assets and /docs/json exposes a valid spec matching the expected 66 operations.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::discovers active context even when newer completed executions fill the recent window",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that /recent returns 50 ids including a running architecture-context execution despite 55 newer completions, without payloads.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::resolves the path server-side, adopts an active execution and atomically retains native JSON by version",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that server-side path resolution adopts one active execution, then atomically retains its native JSON artifact by version.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::preflights model access before the graph and reuses its verified config exactly once",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that preflight verifies the model once, issues a one-time token, and dispatch reuses it without re-verifying.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::rejects an unconfigured agent during preflight without creating project execution records",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that preflight for an agent without model and credential returns 422 and creates no execution records.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::invalidates preflight when the saved configuration changes before dispatch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that changing saved model or credential after preflight makes dispatch return 422 and creates no execution.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::rejects stale/missing artifacts without closing the execution, preserves retries and separates commits",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that stale or null context results return 422 without closing the run, and retries stay separated by commit.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "version-bound architecture context::keeps explicit direct input unassociated and rejects ambiguous or invalid project targets",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\architecture-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that explicit direct input stays unassociated, while ambiguous or invalid project targets are rejected.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::saves the version, creates an evaluation and starts the three-stage pipeline",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that POST architecture saves version and evaluation and starts the three-stage pipeline with per-stage configs.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::lists versions with all three pipeline runs",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that listing versions returns the saved version with all three completed pipeline executions.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::merges the pipeline-level diagram into the finished architecture row",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that the pipeline-level architecture diagram is merged into the finished architecture execution result.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::404s for an unknown project",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that requesting architecture for an unknown project returns 404.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::400s for a malformed hash",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a malformed commit hash is rejected with 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::422s when the project is syncing",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that architecture for a syncing project returns 422 mentioning syncing.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::422s when the project has no checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that architecture for a project without a checkout returns 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::422s naming the stage without model and credential configured",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a missing semantic_validation model and credential returns 422 naming that stage.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::422s when the same version already has an open run",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a second architecture run for a version with an open run returns 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project architecture endpoint::fails all three rows when the pipeline cannot start",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that an unreachable pipeline start fails all three stage executions.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::lists remote-only branches too",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that branch listing includes main and feature, reports main as current with no detached hash.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::resolves a branch hash via a task",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that rev-parse for main returns its commit hash and a task id.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::lists commits paginated",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that log with limit 1 and offset 1 returns only the first commit with matching pagination fields.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::checks out a commit detached with force",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that checking out the main commit returns its hash and a task id.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::re-attaches HEAD by checking out a branch",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that after a detached checkout, checkout-branch feature re-attaches HEAD and log shows its third commit.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::lists the files tracked at HEAD",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that tree listing at HEAD includes file.txt and returns a task id.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::follows the checkout when listing files again",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that after checking out feature, tree listing includes feature-only files from that checkout.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::rejects invalid branches with 400 without creating side effects",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that rev-parse rejects the malformed branch bad;branch with 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::reads a text file from the workspace checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that reading file.txt from the checkout returns its path, non-empty content and byte size.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::rejects traversal paths with 400",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a file path escaping the checkout is rejected with 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::rejects missing files with 422",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that reading a nonexistent file returns 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project git API::rejects unknown projects with 404",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-git.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that listing branches for an unknown project returns 404.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project listing API::lists projects with branch and commit when present",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-listing.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that GET /projects lists both projects, exposing branch and commit only for the selected version.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "projects API with mocked github::registers a project and enqueues its task",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that registering a mocked GitHub URL returns 201 QUEUED and leaves one active task.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "projects API with mocked github::rejects malformed urls with 400",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a malformed repository URL is rejected with 400.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "projects API with mocked github::rejects duplicates with 409",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that registering the same GitHub repository twice returns 409 on retry.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "projects API with mocked github::rejects inaccessible repos with 422",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a GitHub 404 repository response is rejected with 422.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "projects API with mocked github::registers a private SSH URL without GitHub API metadata and reclones with SSH",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a private SSH URL registers without GitHub metadata, lists as ssh, and reclones via SSH on sync.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "projects API with the real github api::clones and streams task events over ws",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\projects.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a real GitHub registration clones Hello-World and streams Queued, Running and Succeeded task events over WS.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "automatic maintainability context::blocks missing/wrong-project/wrong-commit context before creating an audit, but allows security",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that missing, wrong-project or wrong-commit context blocks maintainability audits with 422 but allows security.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "automatic maintainability context::forwards the latest usable JSON unchanged and pins its identity in the audit snapshot",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that the latest usable context JSON is forwarded unchanged and its identity is pinned in the audit snapshot.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "automatic maintainability context::rejects manual substitution, failed-only context and malformed availability queries",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-context.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that manual context substitution, failed-only context and malformed availability queries are rejected.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "HTTP discovery synchronizes only declared agents and optional children, preserving selections and history",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-catalog.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that catalog sync imports only declared agents and children, preserves settings and history, and leaves data unchanged for invalid catalogs.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "category assignments cover declared model owners atomically and shared agents verify effective access",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-category-settings.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that category assignment atomically covers declared model owners, and shared agents verify through their effective access.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "model access gates execution; immutable snapshots, credentials and verification revisions",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-configuration-execution.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that access checks gate execution and later config or credential changes reset verification without altering prior snapshots.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "agent settings list discovered types and preserve assignments without exposing keys",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-settings.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that settings list discovered types with preserved assignments and parameters, reject mismatched providers, and never expose keys.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "project cancellation validates ownership, persists one request and broadcasts without claiming termination",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that cancellation for a wrong project 404s, then persists one request, broadcasts Running and sends only once.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "persisted requests resume after restart and finish only after agent-server confirms cancellation",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a persisted cancellation resumes after restart and completes only after the agent-server reports cancelled.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "persistent dispatch admission cannot win after cancellation and terminal runs remain unchanged",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that dispatch claim fails after cancellation is requested, and cancelling a completed run leaves it unchanged.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "a persisted request without run_id is delivered after a late running callback, including after restart",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\audit-cancellation.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a cancellation saved without run_id is sent once after a late running callback, even across restart.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "durable events are append-only, idempotent, chronological, isolated and content-free",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\execution-events.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that durable events are append-only and idempotent, ordered, isolated by execution and stripped of private content.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "writes a parseable NDJSON trace for the audit lifecycle with schema-valid envelopes",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\trace.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that a real audit writes a parseable, schema-valid NDJSON trace with lifecycle events and no secrets.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "VERAUD_TRACE_ENABLED=0 disables trace writes without breaking the audit",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\trace.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "agent-execution",
+      "description": "Verifies that VERAUD_TRACE_ENABLED=0 creates no trace directory while the audit still completes.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "delete wipes the project database rows, event streams, tasks, artifacts and the checkout",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that DELETE removes all project rows, events, tasks, artifacts and checkout, then a retry returns 404.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "an open audit execution is asked to cancel first; nothing is deleted until it terminates",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that deleting with an open audit sends one cancellation, returns 202 cancelling and deletes nothing until it terminates.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "a project with a queued/running git task cannot be deleted",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-deletion.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that a project with a Running git task returns 422 on delete and remains stored.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs Graphify as a detached Task, persists callback state and isolates it from audit execution",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-graph.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "project",
+      "description": "Verifies that Graphify runs as a detached task with token-protected callbacks, persists phases, and creates no audit execution.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "replaces V1 without deleting history and automatically forwards the version's stored context",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\maintainability-v2.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that replacing V1 agents keeps historical executions, rejects manual context, and forwards the version stored context.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "paginates lightweight audit summaries without materializing stored artifacts",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit-list.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that audit listing paginates lightweight summaries without returning stored report or configuration artifacts.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: false)",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that exploratory functional adequacy alone runs via the audits endpoint with no model config or snapshot.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs exploratory functional adequacy through the unchanged audit endpoint without functional credentials (security: true)",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that exploratory functional adequacy with security runs via the audits endpoint verifying only the security agent.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a maintainability audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a maintainability audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a security audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a security audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a maintainability+security audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a maintainability plus security audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a security+maintainability audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a security plus maintainability audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a functional_adequacy audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a maintainability+functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a maintainability plus functional_adequacy audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a security plus functional_adequacy audit persists one partial report and Word artifact independently of architecture.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a maintainability+security+functional_adequacy audit and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a maintainability, security and functional_adequacy audit persists one partial report and Word artifact independently.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs a maintainability audit after losing its HTTP connection and persists one partial report and Word artifact independently of architecture",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\quality-audit.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that a maintainability audit losing its HTTP connection recovers without duplicate dispatch and still persists report and Word artifact.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "runs the verification suite end-to-end over HTTP against a completed audit with artifacts",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\quality-audit\\verification-suite.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "quality-audit",
+      "description": "Verifies that verification-suite generation over HTTP returns 202 without leaking credentials, reaches ready and serves a ZIP.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "boots over a plaintext legacy database: encrypts in place, preserves IDs, and is idempotent across reboots",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\security\\credential-boot.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "security",
+      "description": "Verifies that booting over a plaintext legacy database encrypts credentials in place, preserves ids and stays idempotent on reboot.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "fails closed and refuses to boot when the local master key is corrupted after credentials were encrypted",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\security\\credential-boot.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "security",
+      "description": "Verifies that corrupting the DPAPI master key after encryption makes buildApp reject with CredentialEncryptionError.",
+      "descriptionSource": "catalog"
+    },
+    {
+      "name": "lists only Queued/Running tasks in id order with mapped project fields and no internals",
+      "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\task\\tasks.integration.test.ts",
+      "status": "passed",
+      "error": null,
+      "category": "task",
+      "description": "Verifies that active tasks list only Queued and Running tasks in id order with mapped project fields and no internal fields.",
+      "descriptionSource": "catalog"
+    }
+  ],
+  "tolerated": {
+    "files": [
+      "agent-token-persistence.integration.test.ts",
+      "project-architecture-live.integration.test.ts",
+      "project-sync.integration.test.ts"
+    ],
+    "summary": {
+      "total": 8,
+      "passed": 5,
+      "failed": 3,
+      "skipped": 0
+    },
+    "tests": [
+      {
+        "name": "project architecture live pipeline::runs three stages over real HTTP closing every row",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-architecture-live.integration.test.ts",
+        "status": "failed",
+        "error": "expected 201, got 422: {\"message\":\"Agents require attention: orientation ΓÇö Agent is not declared by the agent-server; architecture ΓÇö Agent is not declared by the agent-server; semantic_validation ΓÇö Agent is not declared by the agent-server\",\"agents\":[{\"agentType\":\"orientation\",\"reason\":\"Agent is not declared by the agent-server\"},{\"agentType\":\"architecture\",\"reason\":\"Agent is not declared by the agent-server\"},{\"agentType\":\"semantic_validation\",\"reason\":\"Agent is not declared by the agent-server\"}]}\n\n422 !== 201",
+        "category": "project",
+        "description": "Verifies that three live pipeline stages run over real HTTP and close every row; tolerated failure: opening returns 422 with agents undeclared.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "project sync API::pulls an existing checkout and returns the updated project",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "error": null,
+        "category": "project",
+        "description": "Verifies that syncing an existing checkout returns 200 with the project READY and lastSyncedAt set.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "project sync API::rejects unknown projects with 404",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "error": null,
+        "category": "project",
+        "description": "Verifies that syncing an unknown project returns 404.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "project sync API::rejects non-numeric ids with 400",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "error": null,
+        "category": "project",
+        "description": "Verifies that a non-numeric project id is rejected with 400.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "project sync API::422s when an analysis is running",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "failed",
+        "error": "Invalid `db.agentSettings.update()` invocation in\nC:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts:112:28\n\n  109 const credential = await db.aiCredential.create({\n  110   data: { name: \"sync-guard-credential\", apiKey: \"test-key\", aiProviderId: provider.id },\n  111 })\n→ 112 await db.agentSettings.update(\nAn operation failed because it depends on one or more records that were required but not found. No record was found for an update.",
+        "category": "project",
+        "description": "Verifies that sync returns 422 while an analysis execution is open; tolerated failure: setup update finds no orientation settings row.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "project sync API::fetches a detached checkout keeping HEAD in place",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\project\\project-sync.integration.test.ts",
+        "status": "passed",
+        "error": null,
+        "category": "project",
+        "description": "Verifies that syncing a detached checkout returns READY and leaves HEAD at the pinned commit.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "absolute-limit migration preserves saved budgets, usage and historical snapshots",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-token-persistence.integration.test.ts",
+        "status": "passed",
+        "error": null,
+        "category": "agent-execution",
+        "description": "Verifies that the absolute-limit migration derives limits and totals while preserving budgets, usage and historical snapshots.",
+        "descriptionSource": "catalog"
+      },
+      {
+        "name": "token budgets, immutable snapshots and cumulative usage survive persistence",
+        "file": "C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-token-persistence.integration.test.ts",
+        "status": "failed",
+        "error": ",\n    status: 'Failed'\n  }\">\n[Error [ERR_TEST_FAILURE]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    agentType: 'orientation',\n    cancellationRequestedAt: null,\n    configuration: {\n      absoluteTokenLimit: 12001,\n...\n    invocations: [],\n-   monitorContext: {\n-     branch: null,\n-     commitHash: null,\n-     evaluationType: null,\n-     project: null,\n-     qualityAttributes: [],\n-     workflowIds: []\n-   },\n    outputTokens: 2000,\n    result: '{\"summary\":\"partial analysis\"}',\n    startedAt: <timestamp>,\n    status: 'Failed'\n  }\n] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  ... Skipped lines\n  \n    {\n      agentType: 'orientation',\n      cancellationRequestedAt: null,\n      configuration: {\n        absoluteTokenLimit: 12001,\n  ...\n      invocations: [],\n  -   monitorContext: {\n  -     branch: null,\n  -     commitHash: null,\n  -     evaluationType: null,\n  -     project: null,\n  -     qualityAttributes: [],\n  -     workflowIds: []\n  -   },\n      outputTokens: 2000,\n      result: '{\"summary\":\"partial analysis\"}',\n      startedAt: <timestamp>,\n      status: 'Failed'\n    }\n  \n      at TestContext.<anonymous> (C:\\Users\\Duck\\Desktop\\Taller\\veraud\\tests\\integration\\backend\\agent-execution\\agent-token-persistence.integration.test.ts:140:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{\"summary\":\"partial analysis\"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: <timestamp>, startedAt: <timestamp>, finishedAt: <timestamp>, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: [Object] },\n    expected: { id: 1, invocations: [], evaluationId: null, agentType: 'orientation', status: 'Failed', result: '{\"summary\":\"partial analysis\"}', error: 'Error details withheld because their safety could not be verified.', errorDetail: null, inputTokens: 8000, outputTokens: 2000, estimatedTokens: 1000, interruptionReason: 'token_budget_exhausted', createdAt: <timestamp>, startedAt: <timestamp>, finishedAt: <timestamp>, cancellationRequestedAt: null, dispatchStartedAt: null, configuration: [Object], monitorContext: [Object] },\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n}",
+        "category": "agent-execution",
+        "description": "Verifies that budgets, immutable snapshots and cumulative usage survive persistence; tolerated failure: monitorContext is missing.",
+        "descriptionSource": "catalog"
+      }
+    ]
+  }
+}

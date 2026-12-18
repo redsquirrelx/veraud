@@ -413,15 +413,21 @@ The same rule applies to intermediate implemented methods that participate in th
 ### Focused tests
 
 The historical focused run covered five Functional Adequacy suites. With the
-integration suites now under `tests/integration/`, the command is:
+suites now under `tests/units/agent-server/pipeline/`, the command is:
 
 ```bash
 cd agent-server
-uv run pytest tests/test_functional_adequacy.py \
-  tests/test_functional_adequacy_exploratory.py \
-  tests/integration/test_functional_adequacy_integration.py \
-  tests/integration/test_functional_adequacy_pipeline.py \
-  tests/test_functional_adequacy_repository_adapter.py -q
+uv run pytest ../tests/units/agent-server/pipeline/test_functional_adequacy.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_exploratory.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py \
+  ../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py -q
+```
+
+The whole agent-server unit suite runs from the repository root with:
+
+```bash
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 ```
 
 Historical verified result for the five-suite run: **83 passed**. This result
@@ -578,7 +584,7 @@ Focused frontend validation of the Functional Adequacy result view:
 
 ```bash
 cd frontend
-pnpm exec vitest run src/features/project-management/PipelineResult.test.tsx
+pnpm exec vitest run ../tests/units/frontend/features/PipelineResult.test.tsx
 ```
 
 Verified result:
@@ -599,7 +605,7 @@ Five tests specifically validate the repository adapter:
 - Maximum fragment limit.
 - Requirement preservation when using the shared repository analysis service.
 
-Test file: `agent-server/tests/test_functional_adequacy_repository_adapter.py`.
+Test file: `tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py`.
 
 ## Evidence Files
 

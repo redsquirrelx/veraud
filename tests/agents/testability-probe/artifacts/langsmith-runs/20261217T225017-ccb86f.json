@@ -1,0 +1,334 @@
+{
+  "run_id": "20261217T225017-ccb86f",
+  "started_at": "2026-12-17T22:50:17.414694+00:00",
+  "fixture": "polleria-best-audit",
+  "project": "analyzer-agent",
+  "status_class": "ok",
+  "error": null,
+  "trace_id": "01a28633-00cc-7e30-a7eb-118338e74c41",
+  "trace_url": "https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a28633-00cc-7e30-a7eb-118338e74c41?trace_id=01a28633-00cc-7e30-a7eb-118338e74c41&start_time=2026-12-17T22:50:19.212585",
+  "model": {
+    "profile": "dummy",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite"
+  },
+  "summary": {
+    "ok": true,
+    "termination_reason": "artifacts_exported",
+    "suite_id": "probe-cesar-sanchez-sof-polleria-a73bf027",
+    "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+    "repository_id": "Cesar-Sanchez-sof/Polleria",
+    "total_findings": 32,
+    "verifications": 35,
+    "outcomes": {
+      "execution_error": 18,
+      "not_verifiable": 16,
+      "invalid_test": 1
+    },
+    "validation_status": "environment_blocked",
+    "validation_records": {
+      "environment_blocked": 18,
+      "not_generated": 16,
+      "invalid": 1
+    },
+    "metrics": {
+      "findings": 32,
+      "planned_verifications": 35,
+      "shipped_verifications": 19,
+      "generated_tests": 19,
+      "executed_tests": 1,
+      "repairs": 0,
+      "llm_calls": 147,
+      "llm_tokens": 720859,
+      "tool_calls": 96,
+      "violation_present": 0,
+      "not_observed_within_scope": 0,
+      "execution_error": 18,
+      "inconclusive": 0,
+      "invalid_test": 1,
+      "green_validated": 0
+    },
+    "limitations": 52,
+    "warnings": 0,
+    "errors": [],
+    "limitations_tail": [
+      "probe-033: generation failed (GoogleRateLimitError: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 8h54m47.854251741s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '32087s'}]}}).",
+      "probe-035: generation failed (GoogleRateLimitError: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 8h54m36.721436237s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '32076s'}]}}).",
+      "Test execution is disabled; results were not validated in this generation run.",
+      "probe-019: outcome=invalid_test; the verification does not discriminate the denounced condition (trivial test rejected before execution)",
+      "Not shipped (not discriminating the condition or never generated): probe-005, probe-006, probe-007, probe-009, probe-010, probe-011, probe-014, probe-015, probe-022, probe-025, probe-028, probe-030, probe-031, probe-032, probe-033, probe-035"
+    ]
+  },
+  "langsmith": {
+    "totals": {
+      "latency_s": 904.671,
+      "runs": 270,
+      "errors": 16,
+      "llm_runs": 163,
+      "tool_runs": 96,
+      "prompt_tokens": 698236,
+      "completion_tokens": 22623,
+      "total_tokens": 720859,
+      "total_cost": 0.191636
+    },
+    "by_name": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "is_agent": false,
+        "runs": 163,
+        "errors": 16,
+        "prompt_tokens": 698236,
+        "completion_tokens": 22623,
+        "total_tokens": 720859,
+        "total_cost": 0.191636,
+        "types": {
+          "llm": 163
+        },
+        "latency_mean_s": 1.29,
+        "latency_p50_s": 0.906,
+        "latency_p95_s": 2.804,
+        "latency_max_s": 6.922
+      },
+      {
+        "name": "LangGraph",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 698236,
+        "completion_tokens": 22623,
+        "total_tokens": 720859,
+        "total_cost": 0.191636,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 900.856,
+        "latency_p50_s": 900.856,
+        "latency_p95_s": 900.856,
+        "latency_max_s": 900.856
+      },
+      {
+        "name": "_route_evaluated",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.002
+      },
+      {
+        "name": "_route_prepared",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.001,
+        "latency_p50_s": 0.001,
+        "latency_p95_s": 0.001,
+        "latency_max_s": 0.001
+      },
+      {
+        "name": "evaluate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.006,
+        "latency_p50_s": 0.006,
+        "latency_p95_s": 0.006,
+        "latency_max_s": 0.006
+      },
+      {
+        "name": "execute_tests",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.003,
+        "latency_p50_s": 0.003,
+        "latency_p95_s": 0.003,
+        "latency_max_s": 0.003
+      },
+      {
+        "name": "finalize",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.02,
+        "latency_p50_s": 0.02,
+        "latency_p95_s": 0.02,
+        "latency_max_s": 0.02
+      },
+      {
+        "name": "generate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 93417,
+        "completion_tokens": 10050,
+        "total_tokens": 103467,
+        "total_cost": 0.038429,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 196.144,
+        "latency_p50_s": 196.144,
+        "latency_p95_s": 196.144,
+        "latency_max_s": 196.144
+      },
+      {
+        "name": "investigate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 429564,
+        "completion_tokens": 1968,
+        "total_tokens": 431532,
+        "total_cost": 0.093485,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 530.035,
+        "latency_p50_s": 530.035,
+        "latency_p95_s": 530.035,
+        "latency_max_s": 530.035
+      },
+      {
+        "name": "list_files",
+        "is_agent": false,
+        "runs": 67,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "tool": 67
+        },
+        "latency_mean_s": 0.029,
+        "latency_p50_s": 0.041,
+        "latency_p95_s": 0.047,
+        "latency_max_s": 0.05
+      },
+      {
+        "name": "plan_verifications",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 175255,
+        "completion_tokens": 10605,
+        "total_tokens": 185860,
+        "total_cost": 0.059721,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 172.84,
+        "latency_p50_s": 172.84,
+        "latency_p95_s": 172.84,
+        "latency_max_s": 172.84
+      },
+      {
+        "name": "prepare_input",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 1.616,
+        "latency_p50_s": 1.616,
+        "latency_p95_s": 1.616,
+        "latency_max_s": 1.616
+      },
+      {
+        "name": "read_file",
+        "is_agent": false,
+        "runs": 15,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "tool": 15
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.003
+      },
+      {
+        "name": "search_text",
+        "is_agent": false,
+        "runs": 14,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "tool": 14
+        },
+        "latency_mean_s": 0.125,
+        "latency_p50_s": 0.101,
+        "latency_p95_s": 0.252,
+        "latency_max_s": 0.254
+      },
+      {
+        "name": "testability-probe-metrics:20261217T225017-ccb86f",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 698236,
+        "completion_tokens": 22623,
+        "total_tokens": 720859,
+        "total_cost": 0.191636,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 904.671,
+        "latency_p50_s": 904.671,
+        "latency_p95_s": 904.671,
+        "latency_max_s": 904.671
+      }
+    ],
+    "ingested_runs": 270
+  },
+  "finished_at": "2026-12-17T23:05:23.886767+00:00"
+}

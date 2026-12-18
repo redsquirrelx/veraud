@@ -62,17 +62,18 @@ def unique(values):
 
 
 def statistics(findings):
+    statuses = ("verified", "inconclusive", "discarded") + (("unreviewed",) if any(item.verification_status == "unreviewed" for item in findings) else ())
     return FindingStatistics(total=len(findings),
         by_severity=dict(Counter(item.severity or "undetermined" for item in findings)),
         by_verification={status: sum(item.verification_status == status for item in findings)
-            for status in ("verified", "inconclusive", "discarded")},
+            for status in statuses},
         by_severity_and_verification={severity: dict(Counter(item.verification_status for item in findings
             if (item.severity or "undetermined") == severity)) for severity in (*SEVERITIES, "undetermined")},
         by_attribute=dict(Counter(item.quality_attribute for item in findings)),
         verified_by_component=dict(Counter(component for item in findings if item.verification_status == "verified" and item.lifecycle == "current"
             for component in set(item.components))), active_total=sum(item.lifecycle == "current" for item in findings),
         active_by_verification={status: sum(item.lifecycle == "current" and item.verification_status == status for item in findings)
-            for status in ("verified", "inconclusive", "discarded")})
+            for status in statuses})
 
 
 def evaluated_status(assessments, findings):
@@ -92,8 +93,9 @@ def conclusion(title, status, findings):
         return f"{title}: No evaluado. No se emite una valoración de calidad."
     verified = sum(item.verification_status == "verified" for item in findings)
     inconclusive = sum(item.verification_status == "inconclusive" for item in findings)
+    unreviewed = sum(item.verification_status == "unreviewed" for item in findings)
     return (f"{title}: evaluación { {'completed': 'completada', 'partial': 'parcial', 'failed': 'fallida'}[status]}. "
-        f"Se registran {verified} hallazgos verificados y {inconclusive} inconclusos. "
+        f"Se registran {verified} hallazgos verificados, {inconclusive} inconclusos y {unreviewed} sin revisión. "
         "La valoración se limita al alcance y las evidencias registrados; la ausencia de hallazgos no demuestra conformidad.")
 
 
@@ -112,6 +114,16 @@ class ReportExecution:
                 raise ValueError("Blackboard returned records from another audit.")
             items.sort(key=lambda item: (item.created_at.isoformat(), item.id))
         validate_extensions(records)
+        evidence_by_id = {item.id: item for item in records["evidence"]}
+        for item in records["evidence"]:
+            identifier = item.details.get("investigation_ref")
+            if identifier is None:
+                continue
+            anchor = evidence_by_id.get(identifier) if isinstance(identifier, str) else None
+            if (anchor is None or anchor.invocation_id != item.invocation_id
+                    or anchor.agent_id != item.agent_id
+                    or not isinstance(anchor.details.get("investigation"), dict)):
+                raise ValueError("Investigation reference is unresolved or belongs to another invocation.")
         return {"records": records}
 
     def assemble_report(self, state):

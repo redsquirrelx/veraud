@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Button, Spinner } from "../../shared/ui-kit/index.ts"
+import { Button, FieldLimitHint, Spinner } from "../../shared/ui-kit/index.ts"
 import "../../shared/ui-kit/Field.css"
 import { AuditAttributeSummary } from "./AuditAttributeSummary.tsx"
 import type { AuditAgentCatalog } from "./auditAgentCatalog.ts"
@@ -46,7 +46,7 @@ export function AuditAttributeConfiguration({ attribute, catalog, draft, onChang
         const numeric = schema.type !== "string"
         const saved = descriptor ? fieldValue(descriptor.values, path) : ""
         return <label className="ui-field ui-text-input" htmlFor={`${id}-${key}`} key={key}>
-          <span className="ui-field-label">{path.join(" · ")}</span>
+          <span className="ui-field-label">{path.join(" · ")}{numeric && <FieldLimitHint minimum={schema.minimum} exclusiveMinimum={schema.minimum === undefined ? schema.exclusiveMinimum : undefined} maximum={schema.maximum} defaultValue={typeof schema.default === "number" ? schema.default : undefined} />}</span>
           <input className="ui-input" id={`${id}-${key}`} type={numeric ? "number" : "text"}
             min={schema.minimum} max={schema.maximum} minLength={schema.minLength} step={schema.type === "integer" ? "1" : "any"}
             value={draft.form[key] ?? ""} placeholder={saved || (schema.default == null ? "" : String(schema.default))}

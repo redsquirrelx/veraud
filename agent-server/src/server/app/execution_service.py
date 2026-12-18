@@ -1,4 +1,3 @@
-import asyncio
 from collections.abc import Callable
 from contextlib import AsyncExitStack
 from functools import lru_cache
@@ -26,6 +25,15 @@ from server.services.execution_error_details import (
     result_error_detail,
 )
 
+from ..agent_services.budgeting.policy import wait_for
+from ..agent_services.budgeting.timing import ActiveDeadline, within_deadline
+from ..agent_services.execution_tracking.callback.schemas import ExecutionOutcome
+from ..agent_services.execution_tracking.events import record_execution
+from ..agent_services.execution_tracking.observer import (
+    CallbackSink,
+    backend_url,
+    default_callback_sink,
+)
 from ..agents.functional_adequacy.agent import FunctionalAdequacyAgent
 from ..config import tracing
 from ..config.logs import get_logger
@@ -34,16 +42,8 @@ from ..config.schemas import (
     ModelCredentials,
     ModelSettings,
 )
-from ..infrastructure.callback.schemas import ExecutionOutcome
-from ..infrastructure.execution_events import record_execution
 from ..infrastructure.llm.base import Model
-from ..runtimes.repository.timing import ActiveDeadline, within_deadline
 from .agent_registry import AgentRegistry
-from .callback_port import (
-    CallbackSink,
-    backend_url,
-    default_callback_sink,
-)
 from .usage_reporting import ReportingModel
 
 logger = get_logger("execution-service")
@@ -82,7 +82,15 @@ async def close_model_client(model) -> None:
 
 
 def build_default_registry() -> AgentRegistry:
+    from server.agents.architecture_context.agent import ArchitectureContextAgent
+    from server.agents.architecture_context.v2.agent import ArchitectureContextV2Agent
+    from server.agents.finding_resolution import FindingResolutionDirectAgent
+
     registry = AgentRegistry()
+
+    registry.register(ArchitectureContextAgent.agent_type, ArchitectureContextAgent)
+    registry.register(ArchitectureContextV2Agent.agent_type, ArchitectureContextV2Agent)
+    registry.register(FindingResolutionDirectAgent.agent_type, FindingResolutionDirectAgent)
 
     registry.register(DummyAgent.agent_type, DummyAgent)
     registry.register(
@@ -109,13 +117,27 @@ class AgentExecutionService:
         callbacks_factory: Callable[[], CallbackSink | None] | None = None,
     ) -> None:
         self._registry = registry or build_default_registry()
-        self._base_config = dict(default_model_configuration())
+        # Development defaults are only needed when resolving an execution.
+        # Discovery endpoints share this service but must work without the
+        # optional local dev-agents.yaml file.
+        self._base_config_cache: dict | None = None
         self._tracing = tracing_backend or LangSmithTracingBackend()
         self._callbacks_factory = callbacks_factory or default_callback_sink
 
         # Before any agent runs, so the LangSmith flags are in place by the
         # time the first graph builds its tracer.
         tracing.setup()
+
+    @property
+    def _base_config(self) -> dict:
+        if self._base_config_cache is None:
+            self._base_config_cache = dict(default_model_configuration())
+        return self._base_config_cache
+
+    @_base_config.setter
+    def _base_config(self, value: dict) -> None:
+        # Keep the existing injection seam used by integrations and tests.
+        self._base_config_cache = value
 
     def list_agents(self) -> list[str]:
         return self._registry.list_agents()
@@ -230,13 +252,14 @@ class AgentExecutionService:
         callbacks = self._callbacks(execution_id)
         reporting_model = ReportingModel(agent.model, callbacks, execution_id)
         agent.model = reporting_model
+        agent.on_usage = reporting_model.report_gateway_usage
 
         try:
             await self._mark_running(callbacks, execution_id)
 
             with capture_execution_errors() as incidents:
                 result = await self._tracing.wrap_stage(
-                    asyncio.wait_for(agent.run(agent_input), timeout),
+                    wait_for(agent.run(agent_input), timeout),
                     name=agent_type,
                     model=agent.model.settings.name,
                     timeout_seconds=timeout,

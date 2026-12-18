@@ -1,0 +1,579 @@
+RUN backend
+  cwd: C:\Users\Duck\Desktop\Taller\veraud\backend
+  command: node --import tsx --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\artifacts\backend.junit.xml C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\agent-execution\agent-execution.monitor.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\agent-execution\agent-execution.repository.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\agent-execution\agent-monitor-cache.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\agent-execution\audit-cancellation.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\agent-execution\audit-reconciliation.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\agent-execution\invocationReceipt.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\config\ai-provider.service.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\config\cors-origins.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\config\workspace.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\agent-server.client.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\direct-input.guard.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\git.executor.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\github.client.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\registerApiSchemas.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\registerAsyncApi.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\responseSerializationAudit.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\service.task-executor.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\status.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\task-git.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\task.runner.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\infrastructure\task.scheduler.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\project\project-git.service.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\project\project-historical-file.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\project\project-listing.unit.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\project\project.controller.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\project\project.service.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\audit-issues.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\audit-run-configuration.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\quality-audit-artifacts.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\quality-audit-evidence.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\quality-audit-file.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\quality-audit-finding-resolution.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\verification-commits.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\quality-audit\verification-suite.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\security\credential-encryption.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\security\security-scan.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\task\task.controller.test.ts C:\Users\Duck\Desktop\Taller\veraud\tests\units\backend\task\task.service.test.ts
+
+✔ context monitor keeps native status but excludes documentary evidence (3.3464ms)
+✔ compact monitor preserves actual invocation parents without exposing retained reports (1.8851ms)
+✔ recordInvocation uses a serializable transaction and retries serialization failures (8.034ms)
+✔ recordInvocation gives up after repeated serialization failures (1.5488ms)
+✔ recordInvocation does not retry non-serialization errors (0.6356ms)
+✔ partial invocation usage keeps increasing and stale receipts cannot erase uncertainty (1.308ms)
+✔ monitor polls reuse the cached compact projection until something mutates the row (367.6252ms)
+✔ an unknown execution is reported as not found (22.6809ms)
+✔ a persisted request/remote acknowledgement is not terminal; repeated requests forward only once (404.9024ms)
+✔ a cancellation requested before dispatch prevents the pipeline POST (55.2117ms)
+✔ a request without run_id is resumed by the running callback and survives service recovery (12.3801ms)
+✔ an unavailable agent-server leaves the request pending, including failed execution callbacks (8.5791ms)
+✔ an interrupted pipeline POST after a cancellation request preserves the pending run (10.8298ms)
+✔ normal completion wins a concurrent cancellation response; late callbacks cannot overwrite it (11.3709ms)
+✔ an active run remains Running across status polls and closes only when its report is recovered (412.402ms)
+✔ transient reconciliation errors preserve Running; recovery has a finite deadline (21.2759ms)
+✔ audit delivery and reconciliation retain the child's structured incident independently of Completed status (19.9092ms)
+✔ a missing retained run terminates recovery explicitly instead of waiting forever (10.8105ms)
+✔ dispatch preserves the run identity when recovery is unavailable, instead of recording a generic agent failure (16.4978ms)
+✔ a connection refused before dispatch fails promptly without polling a nonexistent audit (16.8507ms)
+✔ dispatch logs never include exception payloads or connection credentials (134.8142ms)
+✔ invocation HTTP validation and serialization retain partial-usage metadata (712.4848ms)
+▶ maskApiKey
+  ✔ hides everything but the last four characters (1.723ms)
+✔ maskApiKey (4.2579ms)
+▶ AiProviderService providers
+  ✔ lists seeded providers with masked credentials (3.3443ms)
+  ✔ marks models and credentials assigned to an agent (0.7074ms)
+  ✔ rejects unknown providers (1.8657ms)
+✔ AiProviderService providers (6.8155ms)
+▶ AiProviderService models
+  ✔ renames in-use models but rejects duplicates and foreign ids (2.1072ms)
+  ✔ creates a model trimming its name (1.0749ms)
+  ✔ rejects duplicate and invalid model names (1.1914ms)
+  ✔ deletes a model of the same provider (0.7582ms)
+  ✔ rejects deleting missing, foreign or in-use models (0.7657ms)
+✔ AiProviderService models (14.0372ms)
+▶ AiProviderService credentials
+  ✔ renames credentials without changing the key unless a replacement is supplied (2.495ms)
+  ✔ creates a credential returning only its preview (0.5259ms)
+  ✔ rejects duplicate and invalid credentials (0.4982ms)
+  ✔ deletes a credential of the same provider (1.2419ms)
+  ✔ rejects deleting missing, foreign or in-use credentials (0.4665ms)
+✔ AiProviderService credentials (6.0637ms)
+▶ CORS origin normalization
+  ✔ adds https to a bare Cloudflare Quick Tunnel hostname (6.6189ms)
+  ✔ removes trailing slashes and paths (0.5482ms)
+  ✔ uses http for local development hosts (0.574ms)
+  ✔ accepts comma-separated values, trims, and deduplicates (0.4711ms)
+  ✔ ignores blanks and invalid entries (0.7948ms)
+✔ CORS origin normalization (13.5637ms)
+▶ workspace resolution
+  ✔ finds the repo root by git marker from any nested package (4.7577ms)
+  ✔ falls back to the historical layout without a git marker (6.7305ms)
+  ✔ prefers the explicit override (1.348ms)
+✔ workspace resolution (19.0921ms)
+✔ suite dispatch uses execution transport, forwards attempt identity and preserves uncertainty on socket loss (584.9065ms)
+✔ snapshot reads only the existing live GET endpoint and validates audit identity (68.84ms)
+✔ access verification distinguishes provider failures without exposing response bodies (61.2398ms)
+✔ HTTP dispatch sends captured config and access checks do not expose provider errors (51.4607ms)
+✔ generic pipeline dispatch posts stage maps to the named pipeline (18.5188ms)
+✔ catalog discovery bounds stalled requests and rejects non-JSON responses with a controlled error (65.888ms)
+✔ agent output default reads catalog detail without requesting developer controls (11.1084ms)
+✔ execution transport waits for delayed headers independently of fetch and bounds a stalled response body (167.0636ms)
+✔ a socket loss after dispatch is an uncertain outcome, not proof that the agent failed (14.8095ms)
+✔ audit cancellation posts to the existing run and treats cancelling as active during reconciliation (18.7877ms)
+✔ reconciliation prefers compact summary and artifact manifests (31.2984ms)
+✔ reconciliation reads only the existing run and downloads artifacts only after termination (22.0934ms)
+▶ direct input guard
+  ✔ passes inputs without root_path through untouched (1.7036ms)
+  ✔ resolves a relative root_path inside the workspace (1.3297ms)
+  ✔ rejects traversal outside the workspace (2.199ms)
+  ✔ rejects a sibling sharing a string prefix with the workspace (1.1958ms)
+  ✔ fails the checkout check when the folder is missing or empty (4.8205ms)
+  ✔ accepts a checkout with content (2.5475ms)
+✔ direct input guard (17.2095ms)
+▶ git executor
+  ✔ accepts new SSH hosts non-interactively and retains the external SSH environment (8.5023ms)
+  ✔ reports captured SSH authentication errors instead of waiting for terminal input (150.4862ms)
+  ✔ times out remote commands and terminates their child process tree (2280.2159ms)
+  ✔ formats arguments with spaces, quotes and empty values unambiguously (1.7276ms)
+  ✔ uses depth 1 only for shallow clones over HTTPS and SSH (1.4516ms)
+  ✔ builds argv without shell interpolation (0.9209ms)
+  ✔ marks only clone and pull as mutating (0.7329ms)
+  ✔ describes the execution resolving the workspace folder (0.6764ms)
+✔ git executor (2451.8774ms)
+▶ parseGithubUrl
+  ✔ parses a plain repo url (4.346ms)
+  ✔ trims .git suffix, slashes and extra path noise (0.9345ms)
+  ✔ rejects non-github hosts (0.9867ms)
+  ✔ accepts GitHub SSH URLs without consulting the public API (0.788ms)
+  ✔ rejects malformed and unexpected Git/SSH addresses (0.9156ms)
+  ✔ rejects urls without owner and repo (0.7363ms)
+✔ parseGithubUrl (14.7256ms)
+▶ GithubClient.checkAccess
+  ✔ returns metadata when the repo exists (94.2911ms)
+  ✔ throws when the repo is missing (3.5521ms)
+✔ GithubClient.checkAccess (98.5257ms)
+▶ shared API schemas
+  ✔ resolves every schema and converts nullable fields and references to OpenAPI 3.0 (1807.2266ms)
+  ✔ serializes nested public provider responses without exposing stored API keys (26.2125ms)
+  ✔ preserves Date serialization, nullable task fields and the existing success spelling (24.2471ms)
+✔ shared API schemas (1865.5879ms)
+▶ AsyncAPI portal
+  ✔ serves the generated specification and local assets alongside Swagger (3402.309ms)
+  ✔ loads the same-origin spec, shows ws/wss addresses and handles HTTP errors (13.3688ms)
+✔ AsyncAPI portal (3423.3535ms)
+▶ response serialization audit
+  ✔ detects fields silently removed by a response schema (427.3527ms)
+  ✔ accepts normal Date conversion, nulls and empty 204 responses (16.549ms)
+✔ response serialization audit (447.4739ms)
+▶ service tasks
+  ✔ runs registered procedures with context, persisted states and events, without CLI or project sync (27.2312ms)
+  ✔ supports async service calls and handlers with no return value (1.5512ms)
+  ✔ can call an HTTP service without launching a command (141.3309ms)
+  ✔ fails unknown handlers without leaving queued rows or executing arbitrary work (1.8638ms)
+  ✔ persists service failure safely, releases its locks and continues the queue (9.2083ms)
+  ✔ does not execute work if its Running state cannot be persisted and releases the queue (4.0698ms)
+  ✔ lets independent services run during clone, but checkout readers wait (10.1989ms)
+  ✔ fails checkout-dependent services if clone fails, without invoking them (14.8958ms)
+  ✔ shares checkout locks with Git and does not let a later reader overtake a writer (6.1954ms)
+  ✔ serializes a service group across projects without blocking unrelated work (1.7638ms)
+✔ service tasks (227.535ms)
+▶ status endpoint
+  ✔ reports the agent server online (9562.0072ms)
+  ✔ reports the agent server offline (4834.5426ms)
+  ✔ reports unknown without a configured url (3055.5447ms)
+✔ status endpoint (17454.8763ms)
+▶ TaskRunner git commands
+  ✔ lists local branches without touching project status (1597.3037ms)
+  ✔ resolves a branch hash without touching project status (2309.545ms)
+  ✔ lists commits with pagination (1571.9612ms)
+  ✔ checks out a commit detached with force (2506.4902ms)
+  ✔ re-attaches a detached HEAD by checking out a branch (2050.6649ms)
+warning: in the working copy of 'src/nested/deep/module-0000.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0001.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0002.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0003.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0004.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0005.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0006.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0007.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0008.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0009.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0010.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0011.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0012.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0013.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0014.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0015.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0016.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0017.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0018.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0019.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0020.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0021.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0022.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0023.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0024.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0025.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0026.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0027.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0028.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0029.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0030.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0031.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0032.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0033.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0034.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0035.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0036.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0037.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0038.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0039.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0040.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0041.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0042.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0043.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0044.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0045.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0046.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0047.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0048.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0049.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0050.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0051.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0052.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0053.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0054.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0055.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0056.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0057.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0058.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0059.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0060.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0061.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0062.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0063.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0064.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0065.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0066.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0067.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0068.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0069.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0070.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0071.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0072.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0073.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0074.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0075.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0076.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0077.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0078.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0079.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0080.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0081.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0082.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0083.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0084.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0085.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0086.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0087.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0088.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0089.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0090.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0091.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0092.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0093.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0094.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0095.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0096.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0097.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0098.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0099.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0100.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0101.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0102.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0103.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0104.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0105.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0106.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0107.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0108.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0109.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0110.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0111.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0112.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0113.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0114.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0115.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0116.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0117.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0118.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0119.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0120.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0121.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0122.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0123.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0124.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0125.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0126.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0127.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0128.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0129.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0130.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0131.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0132.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0133.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0134.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0135.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0136.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0137.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0138.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0139.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0140.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0141.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0142.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0143.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0144.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0145.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0146.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0147.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0148.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0149.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0150.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0151.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0152.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0153.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0154.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0155.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0156.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0157.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0158.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0159.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0160.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0161.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0162.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0163.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0164.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0165.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0166.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0167.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0168.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0169.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0170.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0171.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0172.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0173.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0174.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0175.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0176.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0177.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0178.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0179.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0180.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0181.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0182.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0183.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0184.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0185.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0186.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0187.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0188.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0189.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0190.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0191.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0192.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0193.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0194.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0195.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0196.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0197.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0198.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0199.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0200.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0201.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0202.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0203.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0204.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0205.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0206.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0207.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0208.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0209.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0210.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0211.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0212.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0213.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0214.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0215.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0216.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0217.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0218.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0219.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0220.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0221.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0222.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0223.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0224.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0225.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0226.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0227.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0228.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0229.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0230.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0231.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0232.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0233.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0234.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0235.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0236.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0237.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0238.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0239.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0240.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0241.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0242.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0243.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0244.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0245.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0246.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0247.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0248.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0249.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0250.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0251.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0252.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0253.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0254.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0255.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0256.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0257.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0258.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0259.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0260.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0261.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0262.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0263.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0264.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0265.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0266.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0267.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0268.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0269.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0270.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0271.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0272.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0273.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0274.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0275.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0276.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0277.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0278.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0279.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0280.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0281.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0282.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0283.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0284.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0285.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0286.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0287.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0288.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0289.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0290.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0291.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0292.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0293.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0294.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0295.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0296.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0297.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0298.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/nested/deep/module-0299.ts', LF will be replaced by CRLF the next time Git touches it
+  ✔ lists the files tracked at HEAD without touching the project status (1070.9273ms)
+  ✔ returns the whole listing even when it does not fit in the log trail (2788.9091ms)
+  ✔ fails cleanly for unknown branches (897.4717ms)
+✔ TaskRunner git commands (14799.4065ms)
+▶ TaskRunner.enqueue
+  ✔ clones only the latest commit in shallow mode and all history in full mode (2941.6364ms)
+  ✔ announces the queued task before running it (172.2994ms)
+  ✔ marks an SSH clone as failed and preserves the public-key diagnostic (4.0174ms)
+  ✔ marks the project READY on success (644.1736ms)
+  ✔ pulls an existing checkout keeping its branch (1297.7324ms)
+  ✔ fetches without moving a detached HEAD while marking sync (2005.2842ms)
+✔ TaskRunner.enqueue (7070.2929ms)
+▶ TaskRunner scheduling
+  ✔ keeps clones FIFO while unrelated queries run in parallel (23.8969ms)
+  ✔ blocks commands for both queued and active clones of their project (6.2443ms)
+  ✔ allows concurrent reads but does not let reads overtake a waiting writer (3.0584ms)
+  ✔ makes pull exclusive only within its project (7.585ms)
+  ✔ makes fetch exclusive only within its project (3.8196ms)
+  ✔ makes checkout-branch exclusive only within its project (6.3495ms)
+  ✔ makes checkout-detach exclusive only within its project (1.5879ms)
+  ✔ fails clone dependents without executing them and continues the clone queue (2.0744ms)
+  ✔ waits for active reads before cloning and lets a pending clone precede waiting reads (2.7421ms)
+✔ TaskRunner scheduling (62.917ms)
+▶ ProjectService git commands
+  ✔ lists branches parsing local and remote names once (12.7099ms)
+  ✔ reports a detached HEAD with its hash (2.9119ms)
+  ✔ resolves a branch hash trimming newlines (4.3118ms)
+  ✔ lists commits paginated parsing hash and subject (5.2144ms)
+  ✔ checks out a hash lowering case (3.4138ms)
+  ✔ lists the tracked files at HEAD (4.1062ms)
+  ✔ maps a failed tree listing to a git error (5.8935ms)
+  ✔ reads a file from the workspace checkout (5.6771ms)
+  ✔ reads a nested file normalizing the path (4.1582ms)
+  ✔ rejects traversal, absolute and git paths without touching the runner (8.2031ms)
+  ✔ rejects missing files, directories and binary content (8.063ms)
+  ✔ rejects unknown projects when reading files (4.4161ms)
+  ✔ checks out a branch attaching HEAD (3.9263ms)
+  ✔ rejects invalid branches without creating tasks (3.0661ms)
+  ✔ keeps tasks on git failure and maps to 422 errors (3.9561ms)
+  ✔ rejects missing workspaces without enqueueing (1.5857ms)
+  ✔ rejects unknown projects (2.9132ms)
+✔ ProjectService git commands (91.4156ms)
+✔ reads the audited Git blob rather than later or dirty checkout content, without changing HEAD or status (3202.754ms)
+✔ rejects missing history, absent paths, directories, symlinks, binary and oversized blobs without falling back (3268.2216ms)
+▶ project listing unit
+  ✔ returns every project with its selected version (11.3861ms)
+  ✔ returns an empty list when nothing is registered (1.073ms)
+✔ project listing unit (18.866ms)
+▶ POST /api/projects clone preference
+  ✔ accepts both modes, defaults omitted values to full, and rejects invalid values (966.2894ms)
+✔ POST /api/projects clone preference (969.6248ms)
+▶ ProjectService.registerProject
+  ✔ persists and requests a shallow clone for https://github.com/octocat/Hello-World (7.0439ms)
+  ✔ persists and requests a shallow clone for git@github.com:octocat/Hello-World.git (1.4815ms)
+  ✔ clones private SSH repositories without requesting public GitHub metadata (3.9564ms)
+  ✔ rolls back a failed SSH clone (3.7059ms)
+  ✔ creates a QUEUED project once its clone succeeds (2.4865ms)
+  ✔ rolls back when the clone fails (1.6856ms)
+  ✔ rejects malformed urls (1.7387ms)
+  ✔ rejects already registered repositories (1.7472ms)
+  ✔ wraps unexpected github failures as access errors without persisting (1.5345ms)
+✔ ProjectService.registerProject (31.2967ms)
+▶ ProjectService.syncProject
+  ✔ pulls when the workspace already has files (6.2865ms)
+  ✔ fetches without moving HEAD when detached (5.1876ms)
+  ✔ clones when the workspace is empty (1.6558ms)
+  ✔ reclones over SSH when an SSH project's workspace is empty (1.5674ms)
+  ✔ rejects unknown projects (1.1109ms)
+  ✔ preserves shallow mode when recloning over https (1.6854ms)
+  ✔ preserves shallow mode when recloning over ssh (1.1347ms)
+  ✔ restores the previous status when sync fails (4.3074ms)
+✔ ProjectService.syncProject (26.3609ms)
+✔ extracts incidents after a large nested inventory without retaining it (109.9265ms)
+✔ handles escaped top-level keys, primitive siblings and missing incidents (31.5731ms)
+✔ stops reading once incidents are available and rejects oversized incident payloads (324.0054ms)
+✔ projects only incident metadata, never evidence or arbitrary producer fields (1.0891ms)
+✔ snapshots the selected hierarchy and available techniques without mutable catalog references or secrets (7.0007ms)
+▶ quality audit filesystem artifacts
+  ✔ serves compact execution issues and enforces project ownership (1197.1533ms)
+  ✔ validates compact artifacts and serves only the selected section (33.4142ms)
+  ✔ streams report JSON and DOCX without materializing the artifacts in Node memory (490.4237ms)
+  ✔ revalidates findings from the quality section instead of an embedded DOCX (18.7056ms)
+✔ quality audit filesystem artifacts (1745.0706ms)
+✔ reads published evidence while running with provenance and no private Blackboard details (5.0853ms)
+✔ checks project scope before querying agent-server (1.4001ms)
+✔ can resolve the live run from recorded invocation receipts before a result is stored (0.701ms)
+✔ uses the original persisted report after completion even if agent-server is unavailable (1.746ms)
+✔ distinguishes an empty published inventory from an unavailable live run (2.6883ms)
+✔ fails safely on upstream errors and mismatched snapshot identity (1.8753ms)
+✔ exposes a scoped no-store endpoint with partial data and explicit upstream failure (853.4275ms)
+✔ scopes historical reads to the audit and immutable configuration, and rejects client-supplied revisions (1525.7846ms)
+✔ maps persisted report findings and starts the standalone execution (6.4929ms)
+✔ refuses a commit other than the audited revision (2.4904ms)
+✔ refuses unknown finding selections (0.9969ms)
+✔ maps the persisted report without forwarding historical evidence bodies (2.4646ms)
+▶ project verification commits
+  ✔ lists strict descendants of the baseline and never the baseline itself (2530.9115ms)
+  ✔ fails explicitly when the baseline does not exist locally (198.3178ms)
+✔ project verification commits (2737.1511ms)
+▶ verification-suite fire-and-poll flow
+  ✔ forwards saved suite access only for generation, without exposing the credential (1015.9255ms)
+  ✔ rejects unconfigured generation before dispatch but allows model-free re-execution (358.3412ms)
+  ✔ forwards an explicit commit only for execution and rejects invalid hashes before dispatch (315.2158ms)
+  ✔ POST returns 202 building and GET reaches ready with the agent summary (225.4065ms)
+  ✔ failure of the agent call surfaces status=failed with the error message (229.3097ms)
+  ✔ not built yet and unknown audit behave predictably (231.4976ms)
+  ✔ a summary on disk wins over the agent-server: status read works while the agent is busy (285.9031ms)
+  ✔ gates create and execute statuses against each other across actions (251.033ms)
+  ✔ falls back to the agent-server when the disk summary is absent (233.8592ms)
+  ✔ an unreachable agent-server does not turn status reads into terminal failures (378.2757ms)
+  ✔ recovers the current artifact after a transport failure, rejecting stale results and duplicate dispatch (428.6466ms)
+  ✔ threads a group filter through execute and rejects it for create (353.9794ms)
+✔ verification-suite fire-and-poll flow (4313.4636ms)
+✔ AES-GCM authenticates identity, ciphertext, preview and master key without disclosing secrets (11.3916ms)
+✔ DPAPI survives restart and refuses to replace a missing/corrupt local master (1817.4375ms)
+✔ legacy credential migration is atomic, idempotent, restores access and preserves revisions (352.0682ms)
+✔ application migrates on startup, keeps API previews and unlocks replaced keys after restart (6023.7877ms)
+▶ security-scan routes
+  ✔ forwards only the run id to agent-server and returns the deterministic summary (746.0084ms)
+  ✔ rejects an audit from another project and downloads the stored JSON (131.942ms)
+✔ security-scan routes (882.2354ms)
+▶ GET /api/tasks/active
+  ✔ returns saved commands and null for tasks without a recorded command (479.7835ms)
+✔ GET /api/tasks/active (483.1714ms)
+▶ TaskService.listActive
+  ✔ returns whatever the repository reports (2.706ms)
+✔ TaskService.listActive (5.4631ms)
+▶ TaskService.launch
+  ✔ creates a queued task and awaits its queueing (2.1917ms)
+  ✔ removes tasks by id (0.5848ms)
+✔ TaskService.launch (3.3027ms)
+ℹ tests 205
+ℹ suites 30
+ℹ pass 205
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20833.7814
+
+EXIT backend | code=0 | duration=20976ms

@@ -1,0 +1,15 @@
+.ui-field-limit-hint {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  color: var(--color-text-muted);
+  cursor: help;
+  pointer-events: auto;
+  vertical-align: -2px;
+}
+
+.ui-field-limit-hint:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 999px;
+}

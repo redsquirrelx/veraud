@@ -8,8 +8,12 @@
     "brand": "Veraud",
     "home": "Inicio",
     "settings": "Configuración",
+    "executions": "Ejecuciones",
+    "executionsActive_one": "{{count}} ejecución activa",
+    "executionsActive_other": "{{count}} ejecuciones activas",
     "main": "Navegación principal",
     "apiDocs": "Docs de API",
+    "userManual": "Manual de usuario",
     "docs": {
       "backend": "Docs del backend",
       "websocket": "Docs de WebSocket",
@@ -108,6 +112,7 @@
       "fileContent": "Contenido del archivo",
       "loadingFile": "Cargando el contenido del archivo",
       "readOnly": "Solo lectura",
+      "wrapLines": "Ajustar líneas",
       "plainText": "Texto sin formato",
       "line_one": "{{count}} línea",
       "line_other": "{{count}} líneas"
@@ -120,6 +125,14 @@
     },
     "splitView": {
       "resize": "Redimensionar paneles"
+    },
+    "fieldLimits": {
+      "hint": "Mostrar límites",
+      "range": "Límite: {{min}} – {{max}}",
+      "minimum": "Mínimo: {{min}}",
+      "exclusiveMinimum": "Mayor que: {{min}}",
+      "maximum": "Máximo: {{max}}",
+      "default": "Predeterminado: {{default}}"
     }
   },
   "testPages": {

@@ -31,7 +31,7 @@ See [the usage guide](execution-guide.md) for configuration and callback flows.
 
 ## Automated verification
 
-`tests/test_openapi_contracts.py` uses FastAPI TestClient with substituted
+`../tests/units/agent-server/http/test_openapi_contracts.py` uses FastAPI TestClient with substituted
 execution dependencies and tracing disabled. It makes no model or callback
 network calls. It checks:
 
@@ -57,7 +57,7 @@ From `agent-server/`:
 ```bash
 uv sync
 uv run pytest tests -q
-uv run ruff check src/server/main.py src/server/api tests/test_openapi_contracts.py
+uv run ruff check src/server/main.py src/server/api ../tests/units/agent-server/http/test_openapi_contracts.py
 ```
 
 The specification validator is a development dependency. No browser automation
@@ -66,7 +66,7 @@ dependency is needed.
 ## Maintenance
 
 1. Update route metadata and Pydantic models alongside HTTP changes.
-2. Update the method/path baseline in `tests/test_openapi_contracts.py` when
+2. Update the method/path baseline in `../tests/units/agent-server/http/test_openapi_contracts.py` when
    adding, removing or renaming an operation.
 3. Add representative contract cases when introducing new response behavior.
 4. Keep examples consistent with registered agents and supported providers.

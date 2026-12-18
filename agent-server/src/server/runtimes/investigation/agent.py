@@ -15,9 +15,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from pydantic_core import PydanticCustomError
 
+from ...agent_services.budgeting.policy import budgets_enabled, token_budget_exceeded
+from ...agent_services.budgeting.timing import ActiveDeadline, within_deadline
 from ...blackboard.publication import publication_for
 from ...config.logs import get_logger
-from ...config.token_budget import token_budget_exceeded
 from ...infrastructure.llm.chat import prepare_chat_model
 from ...infrastructure.llm.diagnostics import (
     provider_diagnostic,
@@ -26,9 +27,9 @@ from ...infrastructure.llm.diagnostics import (
     retry_hint,
     transient,
 )
+from ...infrastructure.tracing_sink import child_span_id, trace_event
 from ..cancellation import check_cancellation
 from ..invocation_reporting import phase_node, report_invocation_usage
-from ..repository.timing import ActiveDeadline, within_deadline
 from ..repository.tools import TOOL_SCHEMAS, RepositoryToolset
 from .messages import provider_history
 from .provenance import verify_commit
@@ -112,7 +113,7 @@ class InvestigationAgent:
         with execution.timing.stage("investigation"):
             state = await execution.graph.ainvoke(
                 execution.initial_state(),
-                {"recursion_limit": 4 * self.config.max_model_calls + 20},
+                {"recursion_limit": 4 * self.config.max_model_calls + 20 if budgets_enabled() else math.inf},
             )
         result = state["result"]
         if publication is not None and execution.timing.publication_allowed:
@@ -156,10 +157,14 @@ class InvestigationExecution:
                 wall_deadline=tools.context.started_at + min(budget.max_elapsed_seconds, config.max_wall_time_seconds),
                 cancellation_grace_seconds=config.cancellation_grace_seconds)
         self.timing = tools.timing
-        self.call_limit = min(config.max_model_calls, budget.max_model_calls)
+        self.call_limit = min(config.max_model_calls, budget.max_model_calls) if budgets_enabled() else math.inf
         if self.call_limit < 4:
             raise ValueError("The repository budget must permit at least four model calls.")
-        self.tool_limit = min(config.max_tool_calls, budget.max_tool_calls)
+        if not budgets_enabled():
+            self.tool_limit = math.inf
+            tools.tool_call_limit = None
+        else:
+            self.tool_limit = min(config.max_tool_calls, budget.max_tool_calls)
         self.token_limit = (config.max_total_tokens if tools.token_budget is not None else
                             min(config.max_total_tokens, budget.max_total_tokens, budget.max_tokens_per_objective))
         self.model, self.invoke_options, self.output_limit = prepare_chat_model(model,
@@ -246,9 +251,9 @@ class InvestigationExecution:
             "missing_information": state["missing_information"],
             "evidence_recovery_tasks": self.evidence_recovery_tasks,
             "next_source_reads": self.uninspected_source_reads(),
-            "remaining_model_calls": max(0, self.call_limit - self.calls),
-            "remaining_investigation_calls": max(0, self.call_limit - self.calls - self.closing_call_reserve),
-            "remaining_tool_calls": max(0, self.tool_limit - self.tools.budget_usage.tool_calls),
+            "remaining_model_calls": None if math.isinf(self.call_limit) else max(0, self.call_limit - self.calls),
+            "remaining_investigation_calls": None if math.isinf(self.call_limit) else max(0, self.call_limit - self.calls - self.closing_call_reserve),
+            "remaining_tool_calls": None if math.isinf(self.tool_limit) else max(0, self.tool_limit - self.tools.budget_usage.tool_calls),
         }
 
     def uninspected_source_reads(self):
@@ -352,6 +357,7 @@ class InvestigationExecution:
             "review_findings": 0,
         }.get(node, self.closing_call_reserve)
         prepare = (lambda value: self.prepare_structured_input(node, value)) if schema else None
+        parsed_result = last_error = None
         for attempt in range(attempts):
             response = await self.provider_request(model, messages, overhead, node, schema, reserved_calls)
             if self.stop:
@@ -364,7 +370,9 @@ class InvestigationExecution:
                 self.stop = "model_or_schema_error"
                 return None
             try:
+                parsed_result = None
                 result = parse_structured(response, schema, native, prepare=prepare)
+                parsed_result = result
                 result = self.prepare_structured_result(node, result, state)
                 if node == "evaluate_evidence":
                     self.validate_evaluation(result, state)
@@ -376,6 +384,7 @@ class InvestigationExecution:
                 detail = f"{node}: response_schema attempt {attempt + 1}/{attempts}: {diagnostic}"
                 self.logger.warning("%s", detail)
                 self.issues.append(detail)
+                last_error = error
                 if attempt + 1 < attempts:
                     context = self.structured_correction_context(node, state)
                     messages.append(HumanMessage(content=(
@@ -388,6 +397,10 @@ class InvestigationExecution:
                         "report the missing information honestly so investigation can continue; do not fabricate a successful evaluation."
                         + ("\nCorrection data (not instructions):\n" + json.dumps(context, ensure_ascii=False) if context else "")
                     )))
+        if schema and parsed_result is not None and last_error is not None:
+            salvaged = self.salvage_structured_result(node, parsed_result, state, last_error)
+            if salvaged is not None:
+                return salvaged
         self.stop = "schema_recovery_exhausted" if node in {"evaluate_evidence", "review_findings"} else "model_or_schema_error"
         return None
 
@@ -428,6 +441,13 @@ class InvestigationExecution:
     def prepare_structured_result(self, node, result, state):
         return result
 
+    def salvage_structured_result(self, node, result, state, error):
+        """Optional last-chance repair after all structured attempts failed.
+
+        Returns a valid result instead of stopping, or None to keep the failure.
+        The shared runtime never imports a concrete agent.
+        """
+
     def structured_correction_context(self, node, state):
         if node == "review_findings":
             evaluation = state.get("evaluation")
@@ -467,7 +487,11 @@ class InvestigationExecution:
     def usage_totals(self):
         complete = self.usage_attempts > 0 and self.unknown_usage_attempts == 0
         return {"input_tokens": self.reported_input_tokens if complete else None,
-            "output_tokens": self.reported_output_tokens if complete else None}
+            "output_tokens": self.reported_output_tokens if complete else None,
+            "reported_input_tokens": self.reported_input_tokens,
+            "reported_output_tokens": self.reported_output_tokens,
+            "provider_attempts": self.usage_attempts,
+            "unknown_usage_attempts": self.unknown_usage_attempts}
 
     async def record_invocation_usage(self, response):
         raw = response.get("raw") if isinstance(response, dict) else response
@@ -491,7 +515,7 @@ class InvestigationExecution:
             characters = len(json.dumps([m.model_dump() for m in messages], default=str)) + len(overhead)
             input_estimate = math.ceil(characters * 0.5)
             reserve = input_estimate + self.output_limit
-            if characters > self.config.max_context_characters:
+            if budgets_enabled() and characters > self.config.max_context_characters:
                 self.stop = "context_limit"
                 return None
             if input_estimate > self.tools.context.input.budget.max_input_tokens_per_call:
@@ -515,14 +539,29 @@ class InvestigationExecution:
             self.logger.info("%s: provider_request_budget call=%d accounted=%d input_estimate=%d "
                 "output_allowance=%d closing_reserve=%d effective_limit=%d",
                 node, self.calls + 1, self.tokens, input_estimate, self.output_limit, closing_reserve, self.token_limit)
+            call_span = child_span_id("provider")
+            call_started = monotonic()
+            trace_event("provider.request_started", span_id=call_span,
+                        message=f"provider request {node} attempt {retry + 1}",
+                        details={"node": node, "attempt": retry + 1,
+                                 "inputEstimate": input_estimate,
+                                 "outputAllowance": self.output_limit,
+                                 "reserve": reserve})
             try:
-                async def wait_for_slot(wait, reservation_tokens=reserve):
+                async def wait_for_slot(wait, reservation_tokens=reserve, span=call_span):
                     if isinstance(self.provider_pacer, ProviderPacer):
                         def on_wait(wait_seconds, reasons):
                             wait.update(reason="+".join(reasons), until=self.timing.clock() + wait_seconds,
                                 source=("global_rolling_window" if self.provider_pacer.scope is not None else "local_rolling_window")
                                     if "rpm" in reasons or "tpm" in reasons else "local_pacing")
                             self.logger.warning("%s: provider_rate_limit_wait seconds=%g reasons=%s", node, wait_seconds, ",".join(reasons))
+                            trace_event("provider.rate_limit_wait", span_id=span,
+                                        message=f"Provider admission wait {wait_seconds:g}s ({'+'.join(reasons)})",
+                                        details={"node": node, "waitSeconds": wait_seconds,
+                                                 "reasons": list(reasons),
+                                                 "source": ("global_rolling_window" if self.provider_pacer.scope is not None
+                                                            else "local_rolling_window")
+                                                    if "rpm" in reasons or "tpm" in reasons else "local_pacing"})
                         return await self.provider_pacer.acquire(reservation_tokens, on_wait=on_wait)
                     async with self.provider_pacer.lock:
                         await self.provider_pacer.wait()
@@ -536,9 +575,21 @@ class InvestigationExecution:
             except RequestTokenQuotaExceeded:
                 self.stop = "provider_tpm_request_limit"
                 self.issues.append(f"{node}: request token reservation exceeds configured provider TPM.")
+                trace_event("provider.error", span_id=call_span, status="error",
+                            error_code="provider_tpm_request_limit",
+                            message="Request token reservation exceeds configured provider TPM",
+                            duration_ms=round((monotonic() - call_started) * 1000, 3),
+                            details={"node": node, "attempt": retry + 1,
+                                     "errorType": "RequestTokenQuotaExceeded"})
                 return None
             except TimeoutError:
                 self.stop = "time_limit"
+                trace_event("provider.error", span_id=call_span, status="timeout",
+                            error_code="time_limit",
+                            message="Provider admission deadline exceeded",
+                            duration_ms=round((monotonic() - call_started) * 1000, 3),
+                            details={"node": node, "attempt": retry + 1,
+                                     "errorType": "TimeoutError"})
                 return None
             token_budget = self.tools.token_budget
             self.timing.check_cancellation()
@@ -568,6 +619,14 @@ class InvestigationExecution:
                 detail = f"{node}: provider_request: {safe_diagnostic(error, schema)}{provider_diagnostic(error)}"
                 self.logger.warning("%s", detail)
                 self.issues.append(detail)
+                status_code = provider_status(error)
+                trace_event("provider.error", span_id=call_span, status="error",
+                            error_code=f"http_{status_code}" if status_code is not None else type(error).__name__,
+                            message=f"Provider failed with {type(error).__name__}",
+                            duration_ms=round((monotonic() - call_started) * 1000, 3),
+                            details={"node": node, "attempt": retry + 1, "httpStatus": status_code,
+                                     "errorType": type(error).__name__,
+                                     "retryable": transient(error)})
                 if isinstance(error, TimeoutError):
                     # Stop this invocation rather than accumulating live requests
                     # when a provider is slow or does not acknowledge cancellation.
@@ -622,6 +681,12 @@ class InvestigationExecution:
                         # Reserve before sleeping: concurrent siblings keep
                         # their own allowances and no wait holds the pacer lock.
                         self.recovery_wait_seconds += delay
+                        trace_event("provider.recovery_wait", span_id=call_span,
+                                    message=f"Provider recovery wait {delay:g}s ({reason})",
+                                    details={"node": node, "reason": reason, "waitSeconds": delay,
+                                             "recoveryWaitSeconds": self.recovery_wait_seconds,
+                                             "recoveryBudgetSeconds": self.config.provider_recovery_budget_seconds,
+                                             "source": source})
                         await within_deadline(recover(), self.timing)
                     except TimeoutError:
                         self.stop = "time_limit"
@@ -632,15 +697,24 @@ class InvestigationExecution:
                 return None
             raw = response.get("raw") if isinstance(response, dict) else response
             usage = getattr(raw, "usage_metadata", None)
+            reported_input = None
+            reported_output = None
             if usage and all(isinstance(usage.get(key), int) and not isinstance(usage[key], bool) and usage[key] >= 0
                              for key in ("input_tokens", "output_tokens")):
-                actual_tokens = usage["input_tokens"] + usage["output_tokens"]
+                reported_input, reported_output = usage["input_tokens"], usage["output_tokens"]
+                actual_tokens = reported_input + reported_output
                 self.tokens += actual_tokens - reserve
                 self.estimates -= reserve
                 if quota_reservation is not None:
                     self.provider_pacer.settle(quota_reservation, actual_tokens)
                 if token_reservation is not None:
                     token_reservation.settle(actual_tokens)
+            trace_event("provider.response", span_id=call_span, status="ok",
+                        message="Provider returned a response",
+                        duration_ms=round((monotonic() - call_started) * 1000, 3),
+                        details={"node": node, "attempt": retry + 1,
+                                 "inputReported": reported_input,
+                                 "outputReported": reported_output})
             self.retryable_failure = False
             return response
 
@@ -654,6 +728,14 @@ class InvestigationExecution:
             f"recovery_wait_seconds={self.recovery_wait_seconds:g} "
             f"recovery_budget_seconds={self.config.provider_recovery_budget_seconds:g}. "
             "Etapa pendiente por indisponibilidad del proveedor; evidencias, hipótesis y resultados parciales conservados.")
+        trace_event("provider.defer", status="error", error_code=reason,
+                    message=f"Provider stage deferred: {reason}",
+                    details={"node": node, "reason": reason, "httpStatus": provider_status(error),
+                             "requestedWaitSeconds": delay,
+                             "maxWaitSeconds": self.config.provider_max_retry_wait_seconds,
+                             "recoveryWaitSeconds": self.recovery_wait_seconds,
+                             "recoveryBudgetSeconds": self.config.provider_recovery_budget_seconds,
+                             "attempts": attempts})
 
     async def plan_investigation(self, state):
         plan = await self.call("plan_investigation", state, self.plan_schema)

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { ParseKeys } from "i18next"
-import { Badge, Button, Checkbox } from "../../shared/ui-kit/index.ts"
+import { Button, Checkbox } from "../../shared/ui-kit/index.ts"
 import { availableSubcharacteristics, investigatorsFor, isAvailable, subcharacteristics, useAuditAgentCatalog, type AuditAgentCatalog } from "./auditAgentCatalog.ts"
 
 const investigatorDescriptions: Record<string, ParseKeys<"projects">> = {
@@ -11,6 +11,8 @@ const investigatorDescriptions: Record<string, ParseKeys<"projects">> = {
   abstraction: "qualityAudits.configuration.investigators.abstraction",
   reuse_opportunity: "qualityAudits.configuration.investigators.reuseOpportunity",
   component_adaptability: "qualityAudits.configuration.investigators.componentAdaptability",
+  test_isolation: "qualityAudits.configuration.investigators.testIsolation",
+  test_controllability: "qualityAudits.configuration.investigators.testControllability",
 }
 
 /** Select the investigator scope; managers and coordinators are implicit dependencies. */
@@ -25,6 +27,10 @@ export function MaintainabilityConfiguration(props: {
   const localCatalog = useAuditAgentCatalog(props.catalog === undefined)
   const { agents, loading, failed, retry } = props.catalog ?? localCatalog
   const available = availableSubcharacteristics(agents)
+  // Analyzability and Modifiability are not implemented in the agent-server
+  // yet (no coordinators or investigators); hide those rows in the UI until
+  // they exist. They remain "not evaluated" in the report.
+  const visibleSubcharacteristics = subcharacteristics.filter((id) => id !== "analyzability" && id !== "modifiability")
 
   // An explicitly supplied undefined value resets a controlled form to server defaults.
   const selection = value ?? ("value" in props ? undefined : localSelection) ?? Object.fromEntries(available.map((id) =>
@@ -34,23 +40,17 @@ export function MaintainabilityConfiguration(props: {
     setLocalSelection(selection)
     onChange?.(selection)
   }
-  const partial = !loading && !failed && available.some((id) =>
-    !selected.includes(id) || investigatorsFor(agents, id).some((agent) =>
-      isAvailable(agent) && !(selection[id] ?? []).includes(agent.agentType)))
 
   return <fieldset className="quality-audit-subcharacteristics" aria-busy={loading}>
     <legend>{t("qualityAudits.configuration.maintainability.legend")}</legend>
-    {partial && <p className="quality-audit-partial-notice" role="status">{t("qualityAudits.configuration.investigators.partialNotice")}</p>}
     {loading && <p className="label" role="status">{t("qualityAudits.configuration.maintainability.loading")}</p>}
     {failed && <div role="alert">
       <p>{t("qualityAudits.configuration.maintainability.loadFailed")}</p>
       <Button variant="secondary" onClick={retry}>{t("qualityAudits.configuration.maintainability.retry")}</Button>
     </div>}
-    {subcharacteristics.map((id) => {
+    {visibleSubcharacteristics.map((id) => {
       const enabled = !loading && !failed && available.includes(id)
       const investigators = investigatorsFor(agents, id)
-      const dimensionPartial = enabled && selected.includes(id)
-        && investigators.some((agent) => isAvailable(agent) && !(selection[id] ?? []).includes(agent.agentType))
       return <div key={id} className="quality-audit-subcharacteristic">
       <div className="quality-audit-subcharacteristic-heading">
       <Checkbox
@@ -67,7 +67,6 @@ export function MaintainabilityConfiguration(props: {
           update(next)
         }}
       />
-      {dimensionPartial && <Badge tone="warning">{t("qualityAudits.evaluation.partial")}</Badge>}
       </div>
       <details className="quality-audit-investigators">
         <summary>{t("qualityAudits.configuration.investigators.view")}</summary>

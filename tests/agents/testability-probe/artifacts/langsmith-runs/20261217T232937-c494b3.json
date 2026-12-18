@@ -1,0 +1,334 @@
+{
+  "run_id": "20261217T232937-c494b3",
+  "started_at": "2026-12-17T23:29:37.678681+00:00",
+  "fixture": "polleria-best-audit",
+  "project": "analyzer-agent",
+  "status_class": "ok",
+  "error": null,
+  "trace_id": "01a28657-045a-7890-a1be-48e75f6e24cf",
+  "trace_url": "https://smith.langchain.com/o/e98146a1-efe0-4042-a58e-e09b17752c96/projects/p/01a2dd47-3519-4401-8a31-44b33874562a/r/01a28657-045a-7890-a1be-48e75f6e24cf?trace_id=01a28657-045a-7890-a1be-48e75f6e24cf&start_time=2026-12-17T23:29:39.418688",
+  "model": {
+    "profile": "dummy",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite"
+  },
+  "summary": {
+    "ok": true,
+    "termination_reason": "artifacts_exported",
+    "suite_id": "probe-cesar-sanchez-sof-polleria-865fd4b0",
+    "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+    "repository_id": "Cesar-Sanchez-sof/Polleria",
+    "total_findings": 32,
+    "verifications": 35,
+    "outcomes": {
+      "execution_error": 30,
+      "invalid_test": 2,
+      "not_verifiable": 3
+    },
+    "validation_status": "environment_blocked",
+    "validation_records": {
+      "environment_blocked": 30,
+      "invalid": 2,
+      "not_generated": 3
+    },
+    "metrics": {
+      "findings": 32,
+      "planned_verifications": 35,
+      "shipped_verifications": 32,
+      "generated_tests": 32,
+      "executed_tests": 2,
+      "repairs": 0,
+      "llm_calls": 160,
+      "llm_tokens": 785189,
+      "tool_calls": 95,
+      "violation_present": 0,
+      "not_observed_within_scope": 0,
+      "execution_error": 30,
+      "inconclusive": 0,
+      "invalid_test": 2,
+      "green_validated": 0
+    },
+    "limitations": 40,
+    "warnings": 0,
+    "errors": [],
+    "limitations_tail": [
+      "probe-035: generation skipped (LLM budget exhausted).",
+      "Test execution is disabled; results were not validated in this generation run.",
+      "probe-029: outcome=invalid_test; the verification does not discriminate the denounced condition (trivial test rejected before execution)",
+      "probe-032: outcome=invalid_test; the verification does not discriminate the denounced condition (trivial test rejected before execution)",
+      "Not shipped (not discriminating the condition or never generated): probe-033, probe-034, probe-035"
+    ]
+  },
+  "langsmith": {
+    "totals": {
+      "latency_s": 886.422,
+      "runs": 266,
+      "errors": 0,
+      "llm_runs": 160,
+      "tool_runs": 95,
+      "prompt_tokens": 756665,
+      "completion_tokens": 28524,
+      "total_tokens": 785189,
+      "total_cost": 0.213273
+    },
+    "by_name": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "is_agent": false,
+        "runs": 160,
+        "errors": 0,
+        "prompt_tokens": 756665,
+        "completion_tokens": 28524,
+        "total_tokens": 785189,
+        "total_cost": 0.213273,
+        "types": {
+          "llm": 160
+        },
+        "latency_mean_s": 1.296,
+        "latency_p50_s": 0.941,
+        "latency_p95_s": 2.628,
+        "latency_max_s": 5.296
+      },
+      {
+        "name": "LangGraph",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 756665,
+        "completion_tokens": 28524,
+        "total_tokens": 785189,
+        "total_cost": 0.213273,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 882.521,
+        "latency_p50_s": 882.521,
+        "latency_p95_s": 882.521,
+        "latency_max_s": 882.521
+      },
+      {
+        "name": "_route_evaluated",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.002
+      },
+      {
+        "name": "_route_prepared",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.002
+      },
+      {
+        "name": "evaluate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.004,
+        "latency_p50_s": 0.004,
+        "latency_p95_s": 0.004,
+        "latency_max_s": 0.004
+      },
+      {
+        "name": "execute_tests",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.004,
+        "latency_p50_s": 0.004,
+        "latency_p95_s": 0.004,
+        "latency_max_s": 0.004
+      },
+      {
+        "name": "finalize",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.025,
+        "latency_p50_s": 0.025,
+        "latency_p95_s": 0.025,
+        "latency_max_s": 0.025
+      },
+      {
+        "name": "generate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 151195,
+        "completion_tokens": 16048,
+        "total_tokens": 167243,
+        "total_cost": 0.061871,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 177.915,
+        "latency_p50_s": 177.915,
+        "latency_p95_s": 177.915,
+        "latency_max_s": 177.915
+      },
+      {
+        "name": "investigate",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 430215,
+        "completion_tokens": 2094,
+        "total_tokens": 432309,
+        "total_cost": 0.092016,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 530.031,
+        "latency_p50_s": 530.031,
+        "latency_p95_s": 530.031,
+        "latency_max_s": 530.031
+      },
+      {
+        "name": "list_files",
+        "is_agent": false,
+        "runs": 66,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "tool": 66
+        },
+        "latency_mean_s": 0.03,
+        "latency_p50_s": 0.042,
+        "latency_p95_s": 0.046,
+        "latency_max_s": 0.051
+      },
+      {
+        "name": "plan_verifications",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 175255,
+        "completion_tokens": 10382,
+        "total_tokens": 185637,
+        "total_cost": 0.059387,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 172.848,
+        "latency_p50_s": 172.848,
+        "latency_p95_s": 172.848,
+        "latency_max_s": 172.848
+      },
+      {
+        "name": "prepare_input",
+        "is_agent": true,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 1.488,
+        "latency_p50_s": 1.488,
+        "latency_p95_s": 1.488,
+        "latency_max_s": 1.488
+      },
+      {
+        "name": "read_file",
+        "is_agent": false,
+        "runs": 14,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "tool": 14
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.002,
+        "latency_max_s": 0.003
+      },
+      {
+        "name": "search_text",
+        "is_agent": false,
+        "runs": 15,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "tool": 15
+        },
+        "latency_mean_s": 0.165,
+        "latency_p50_s": 0.225,
+        "latency_p95_s": 0.254,
+        "latency_max_s": 0.265
+      },
+      {
+        "name": "testability-probe-metrics:20261217T232937-c494b3",
+        "is_agent": false,
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 756665,
+        "completion_tokens": 28524,
+        "total_tokens": 785189,
+        "total_cost": 0.213273,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 886.422,
+        "latency_p50_s": 886.422,
+        "latency_p95_s": 886.422,
+        "latency_max_s": 886.422
+      }
+    ],
+    "ingested_runs": 266
+  },
+  "finished_at": "2026-12-17T23:44:25.844393+00:00"
+}

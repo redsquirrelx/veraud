@@ -6,23 +6,32 @@ from time import monotonic
 from types import SimpleNamespace
 
 from config.agents.provider import ProviderRetryConfig
+from server.infrastructure.llm.diagnostics import (
+    provider_status as http_status,
+)
+from server.infrastructure.llm.diagnostics import (
+    retry_delay as retry_after,
+)
+from server.infrastructure.llm.diagnostics import (
+    transient as retryable,
+)
 from server.infrastructure.llm.factory import (
     create_project_model as create_project_model,  # noqa: PLC0414 - public runtime facade
 )
 from server.infrastructure.llm.resources import (
     close_model_clients as close_model_clients,  # noqa: PLC0414 - public runtime facade
 )
-from server.infrastructure.llm.retry import (
-    RequestPacer,
-    http_status,
-    retry_after,
-    retryable,
-)
+from server.infrastructure.llm.retry import RequestPacer
 from server.infrastructure.llm.usage import extract_text, response_usage
+from server.infrastructure.tracing_sink import child_span_id, trace_event
 
-from ...infrastructure.execution_events import provider_event, record_action
-from .telemetry import ModelCallMeasurement, execution_telemetry, measured_prompt
-from .timing import ActiveDeadline, within_deadline
+from ...agent_services.budgeting.telemetry import (
+    ModelCallMeasurement,
+    execution_telemetry,
+    measured_prompt,
+)
+from ...agent_services.budgeting.timing import ActiveDeadline, within_deadline
+from ...agent_services.execution_tracking.events import provider_event, record_action
 
 
 class ModelGateway:
@@ -72,8 +81,10 @@ class ModelGateway:
         self.on_usage = on_usage
 
     @record_action("model", name="model_gateway")
-    async def __call__(self, prompt):
+    async def __call__(self, prompt, *, return_response=False):
         if self.stopped:
+            trace_event("provider.request_blocked", status="error", error_code="provider_unavailable",
+                        message="Provider unavailable after an earlier terminal failure")
             raise RuntimeError("Provider unavailable after a terminal failure.")
         record = {
             "attempts": 0,
@@ -89,6 +100,7 @@ class ModelGateway:
                 [(prompt, "instructions")], stage="unknown"
             ).measurement
         response_characters = None
+        finish_reason = None
         delegate = self.delegate
         output_limit = getattr(prompt, "max_output_tokens", None)
         limited_generate = getattr(delegate, "generate_with_output_limit", None)
@@ -111,6 +123,7 @@ class ModelGateway:
             if self.on_event is not None:
                 self.on_event(event, {"call": call_number, **values})
 
+        call_span = child_span_id("provider")
         emit(
             "model_call_started",
             stage=measurement.stage,
@@ -122,6 +135,9 @@ class ModelGateway:
                 part.category: part.characters for part in measurement.context
             },
         )
+        trace_event("provider.request_started", span_id=call_span, parent_span_id=None, message=f"provider request {call_number}",
+                    details={"stage": measurement.stage, "attempt": 0, "estimatedInputTokens": measurement.estimated_input_tokens,
+                             "promptCharacters": len(prompt)})
         try:
             async with self.pacer.lock:
                 for index in range(self.pacer.max_retries + 1):
@@ -177,15 +193,30 @@ class ModelGateway:
                             and record["output_tokens"] is not None
                         )
                         text = extract_text(response)
+                        raw_finish = (getattr(response, "response_metadata", None) or {}).get("finish_reason")
+                        finish_reason = raw_finish if isinstance(raw_finish, str) and raw_finish in {
+                            "STOP", "stop", "MAX_TOKENS", "length", "SAFETY", "RECITATION",
+                            "PROHIBITED_CONTENT", "content_filter", "OTHER",
+                        } else ("other" if raw_finish is not None else None)
+                        trace_event("provider.response", span_id=call_span, status="ok", message="Provider returned a response",
+                                    duration_ms=round((monotonic() - started) * 1000, 3),
+                                    details={"attempt": index + 1, "httpStatus": 200, "finishReason": finish_reason,
+                                             "promptCharacters": len(prompt), "responseCharacters": len(text),
+                                             "inputReported": record["input_tokens"], "outputReported": record["output_tokens"]})
                         if text.strip().startswith("```json") and text.strip().endswith(
                             "```"
                         ):
                             text = text.strip()[7:-3].strip()
                         response_characters = len(text)
-                        return text
+                        return response if return_response else text
                     except Exception as error:
                         record["http_status"] = http_status(error)
                         record["error_type"] = type(error).__name__
+                        status = http_status(error)
+                        trace_event("provider.error", span_id=call_span, status="error",
+                                    error_code=f"http_{status}" if status is not None else type(error).__name__,
+                                    message=f"Provider failed with {type(error).__name__}", duration_ms=round((monotonic() - started) * 1000, 3),
+                                    details={"attempt": index + 1, "httpStatus": status, "errorType": type(error).__name__})
                         emit(
                             "provider_error",
                             error_type=type(error).__name__,
@@ -234,7 +265,7 @@ class ModelGateway:
                                 recovery_budget_seconds=self.recovery_budget_seconds,
                                 http_status=http_status(error))
                             raise
-                        delay = self.pacer.cooldown(error, index)
+                        delay = self.pacer.cooldown(error, index, retry_after_seconds=provider_delay)
                         self.recovery_wait_seconds += delay
                         last_http_status = http_status(error)
                         wait_reason = (
@@ -284,6 +315,7 @@ class ModelGateway:
                 attempts=record["attempts"],
                 input_tokens=record["input_tokens"],
                 output_tokens=record["output_tokens"],
+                finish_reason=finish_reason,
             )
             if self.on_usage is not None:
                 await self.on_usage(self)

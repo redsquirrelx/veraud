@@ -1,0 +1,779 @@
+{
+  "schema_version": "1.0",
+  "audit_id": 1,
+  "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+  "suite_id": "audit-1-9e8af71b",
+  "generator_version": "prototype-0.1",
+  "project_language": "node",
+  "runner": "node",
+  "root_layout": ".tallercito",
+  "documentary_references": [
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          63,
+          63
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+      "constraint": "prohibited",
+      "status": "applicable",
+      "sources": [
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+      ],
+      "lines": {
+        "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md": [
+          94,
+          94
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    },
+    {
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "document_claim_id": "claim-107",
+      "constraint": "unspecified",
+      "status": "applicable",
+      "sources": [
+        "specs/049-migracion-arquitectura-dominio-compras-inventario/spec.md"
+      ],
+      "lines": {
+        "specs/049-migracion-arquitectura-dominio-compras-inventario/spec.md": [
+          38,
+          45
+        ]
+      },
+      "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+    }
+  ],
+  "verifications": [
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "verification_id": "verification-001",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/journal-entries/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "verification_id": "verification-002",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/cash-flow-statement/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "verification_id": "verification-003",
+      "test_path": "tests/test_prohibited_direct_dependency_on_prisma_in_route.test.tsx",
+      "test_name": "test_prohibited_direct_dependency_on_prisma_in_route",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/accounts/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "verification_id": "verification-004",
+      "test_path": "tests/test_violation_of_route_layer_import_restriction.test.tsx",
+      "test_name": "test_violation_of_route_layer_import_restriction",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/journal-entries/[id]/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "template",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "verification_id": "verification-005",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "verification_id": "verification-007",
+      "test_path": "tests/test_route_layer_imports_prohibited_prisma_client.test.tsx",
+      "test_name": "test_route_layer_imports_prohibited_prisma_client",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/leaves/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "verification_id": "verification-008",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/executive-summary/route.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "verification_id": "verification-011",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "strategy": "static_ast",
+      "covered_property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "target_components": [
+        "app/api/accounting/dashboard/route.ts",
+        "lib/prisma.ts"
+      ],
+      "document_claim_ids": [
+        "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+        "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+      ],
+      "rule_id": "layer_import",
+      "rule_params": {},
+      "generated_by": "template",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "verification_id": "verification-015",
+      "test_path": "tests/test_direct_dependency_on_api_coupled_logic.test.tsx",
+      "test_name": "test_direct_dependency_on_api_coupled_logic",
+      "strategy": "static_ast",
+      "covered_property": "lib/services/products.service.ts exposes methods for listing products by filter, getting product by ID with recipe and inputs, creating products with validation rules, updating products, setting product active state, and logical deletion.",
+      "target_components": [
+        "app/sales/kitchen/products/page.tsx"
+      ],
+      "document_claim_ids": [
+        "claim-107"
+      ],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference claim-107 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    },
+    {
+      "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "verification_id": "verification-016",
+      "test_path": "tests/test_uncontrollable_ambient_clock_usage.test.tsx",
+      "test_name": "test_uncontrollable_ambient_clock_usage",
+      "strategy": "static_ast",
+      "covered_property": "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps.",
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "document_claim_ids": [],
+      "rule_id": null,
+      "rule_params": {},
+      "generated_by": "llm",
+      "generation_status": "environment_blocked",
+      "coverage_limitations": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "language": "typescript",
+      "framework": "vitest"
+    }
+  ],
+  "limitations": [
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 05d00f01-702a-5471-810f-bfec0a5684e0: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 0e9cdece-c5df-5909-a428-9967c3649cbf: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 30ec4048-ca91-5480-b743-19f3b0e1be59: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding da382520-8739-5a54-95d5-2ace59ade95c: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding b645d244-846f-5525-978c-74420ad55905: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "Checkout HEAD (29e94058ab4d4f3d48778b761241f3d986e1b1b5) does not match the audited commit (b516646312b44b24c42b608fa9d379922b34ee08); the suite is still usable for checking corrections, but it is not validated against the original version.",
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding b645d244-846f-5525-978c-74420ad55905: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a python verification.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a python verification.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a typescript verification.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a typescript verification.",
+    "verification-004: LLM-written test was rejected (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); deterministic template used instead. (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}})",
+    "verification-006: no deterministic template can render this verification (No TS rule renderer for None (verification verification-006).); it is excluded from the exported suite.",
+    "verification-006: LLM-written test was rejected (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); deterministic template used instead. (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}})",
+    "verification-009: no deterministic template can render this verification (No TS rule renderer for None (verification verification-009).); it is excluded from the exported suite.",
+    "verification-009: LLM-written test was rejected (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); deterministic template used instead. (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}})",
+    "verification-010: no deterministic template can render this verification (No TS rule renderer for None (verification verification-010).); it is excluded from the exported suite.",
+    "verification-010: LLM-written test was rejected (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 49.116723219s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '49s'}]}}); deterministic template used instead. (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 49.116723219s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '49s'}]}})",
+    "verification-011: LLM-written test was rejected (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 40.921920803s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}}); deterministic template used instead. (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 40.921920803s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}})",
+    "verification-012: no deterministic template can render this verification (No TS rule renderer for None (verification verification-012).); it is excluded from the exported suite.",
+    "verification-012: LLM-written test was rejected (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 36.362583099s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '36s'}]}}); deterministic template used instead. (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 36.362583099s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '36s'}]}})",
+    "verification-013: no deterministic template can render this verification (No TS rule renderer for None (verification verification-013).); it is excluded from the exported suite.",
+    "verification-013: LLM-written test was rejected (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.928013972s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '31s'}]}}); deterministic template used instead. (Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.928013972s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '31s'}]}})",
+    "verification-014: no deterministic template can render this verification (No TS rule renderer for None (verification verification-014).); it is excluded from the exported suite.",
+    "verification-014: LLM-written test was rejected (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); deterministic template used instead. (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}})",
+    "verification-017: no deterministic template can render this verification (No TS rule renderer for None (verification verification-017).); it is excluded from the exported suite.",
+    "verification-017: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-018: no deterministic template can render this verification (No TS rule renderer for None (verification verification-018).); it is excluded from the exported suite.",
+    "verification-018: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-019: no deterministic template can render this verification (No TS rule renderer for None (verification verification-019).); it is excluded from the exported suite.",
+    "verification-019: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-020: no deterministic template can render this verification (No rule renderer for None (verification verification-020).); it is excluded from the exported suite.",
+    "verification-020: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-021: no deterministic template can render this verification (No TS rule renderer for None (verification verification-021).); it is excluded from the exported suite.",
+    "verification-021: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-022: no deterministic template can render this verification (No rule renderer for None (verification verification-022).); it is excluded from the exported suite.",
+    "verification-022: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-023: no deterministic template can render this verification (No TS rule renderer for None (verification verification-023).); it is excluded from the exported suite.",
+    "verification-023: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-024: no deterministic template can render this verification (No TS rule renderer for None (verification verification-024).); it is excluded from the exported suite.",
+    "verification-024: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-025: no deterministic template can render this verification (No rule renderer for None (verification verification-025).); it is excluded from the exported suite.",
+    "verification-025: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-026: no deterministic template can render this verification (No rule renderer for None (verification verification-026).); it is excluded from the exported suite.",
+    "verification-026: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-027: no deterministic template can render this verification (No rule renderer for None (verification verification-027).); it is excluded from the exported suite.",
+    "verification-027: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-028: no deterministic template can render this verification (No TS rule renderer for None (verification verification-028).); it is excluded from the exported suite.",
+    "verification-028: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-029: no deterministic template can render this verification (No rule renderer for None (verification verification-029).); it is excluded from the exported suite.",
+    "verification-029: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-030: no deterministic template can render this verification (No rule renderer for None (verification verification-030).); it is excluded from the exported suite.",
+    "verification-030: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-031: no deterministic template can render this verification (No TS rule renderer for None (verification verification-031).); it is excluded from the exported suite.",
+    "verification-031: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "verification-032: no deterministic template can render this verification (No TS rule renderer for None (verification verification-032).); it is excluded from the exported suite.",
+    "verification-032: LLM-written test was rejected (Token cap (500000) reached; accounted 520466.); deterministic template used instead. (Token cap (500000) reached; accounted 520466.)",
+    "Local execution is disabled; the suite is packaged without in-loop validation. Run it on the target machine with .tallercito/run.bat (or run.sh)."
+  ]
+}

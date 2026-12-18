@@ -1,4 +1,56 @@
 {
+  "verificationWorkspace": {
+    "targetCommit": "Target commit (full SHA)", "browseCommits": "Browse branch commits", "loadingCommits": "Loading commits…",
+    "descendantsLabel": "Commits after the audited one", "noDescendants": "No later commits are available on this branch.",
+    "loadMoreCommits": "Load more commits", "descendantsUnavailable": "Could not load later commits.",
+    "noRequestedCommit": "Select a target commit",
+    "useBaseline": "Use baseline", "commitList": "Recent commits", "selectCommit": "Select a commit",
+    "commitLoadError": "Could not load commits. You can still enter the full SHA manually.",
+    "fullHashRequired": "Enter a full 40-character Git hash to run verification.",
+    "commitExecution": "The same ZIP will run against a temporary copy of the selected commit, without changing the workspace or including uncommitted edits. Results retain the actually verified commit.",
+    "actionError": "Could not complete the verification operation.",
+    "suiteTitle": "Verification Suite", "suiteDescription": "Reusable artifact generated from baseline findings. Creating and downloading do not run tests.",
+    "runTitle": "Run Verification", "runDescription": "Run the existing ZIP without regenerating tests or calling the LLM.",
+    "resultsTitle": "Verification Results", "baseline": "Audit baseline commit", "target": "Target repository", "auditRepository": "Repository associated with this audit",
+    "effectiveCommit": "Actually verified commit", "notReported": "Not reported", "checks": "Checks in the suite",
+    "available": "Available", "noSuite": "No suite", "createFirst": "Create a suite before downloading or running it.",
+    "create": "Create verification suite", "creating": "Creating suite…", "download": "Download suite", "downloading": "Downloading…",
+    "createHeaderNotice": "Creating the suite prepares the artifact; it does not run the checks.",
+    "execute": "Run verification suite", "running": "Running suite…",
+    "passedExplanation": "A passed test only means the condition was not observed within its scope; it does not by itself confirm a fix.",
+    "noRuns": "No execution results are available yet. Creating a suite is not the same as running it.",
+    "latestRun": "Latest available execution (no execution history in this contract)", "auditRun": "Audit", "attempt": "Attempt",
+    "all": "Total", "passed": "Passed", "violation": "Violation", "error": "Error", "other": "Other / no verdict",
+    "filterLabel": "Filter verification results", "noMatches": "No checks match this result.",
+    "rule": "Evaluated rule", "result": "Original result", "strategy": "Strategy", "fullMessage": "View full message",
+    "referencedFiles": "Referenced files (baseline)", "baselineSource": "Baseline source; not evidence of the executed checkout",
+    "noReferences": "No verifiable file or line references were provided.", "sourceUnavailable": "The file could not be verified at the baseline.",
+    "limitations": "Limitations", "reconnecting": "Connection interrupted. Still checking the result without regenerating the suite.",
+    "scopeLabel": "Verification scope",
+    "scopeAll": "All verifications",
+    "groups": "Groups", "levelSuite": "Verification suite", "levelRun": "Run verification", "levelResults": "Explore results",
+    "copyBaseline": "Copy baseline commit", "copied": "Copied", "suiteReuseNotice": "Generated from the audit baseline; this suite can be reused to check other commits.",
+    "useBaselineOption": "Use audited baseline", "resultsSummary": "Verification result summary", "technicalDetails": "Technical details", "resultsPages": "Verification result pages"
+  },
+  "securityScanWorkspace": {
+    "title": "Security Verification", "description": "Runs the SAST rules against the audited commit, with no model and no audit rerun.",
+    "status": { "complete": "Scan complete", "running": "Scanning…", "failed": "Scan failed", "notRun": "Not run" },
+    "run": "Run SAST scan", "download": "Download results", "downloading": "Downloading…",
+    "actionError": "Could not complete the security scan.", "loadError": "Could not load the security scan.", "loading": "Loading scan results…",
+    "copyError": "Could not copy to clipboard.", "copyCommit": "Copy commit hash", "copyDigest": "Copy result digest", "copied": "Copied",
+    "commit": "Scanned commit", "files": "Files inspected", "findings": "Candidates", "digest": "Result digest", "notReported": "Not reported",
+    "disclaimer": "SAST candidates are heuristic indicators and do not necessarily represent confirmed vulnerabilities.",
+    "previousResultKept": "The previous scan result is still available.", "explorerEyebrow": "CANDIDATE EXPLORER", "candidates": "SAST candidates",
+    "resultCount": "{{visible}} of {{total}} candidates", "searchLabel": "Search candidates", "searchPlaceholder": "Rule, file, or path…",
+    "severityFilter": "Severity", "ruleFilter": "Rule", "all": "All", "groupBy": "Group by", "groupRule": "Rule", "groupFile": "File",
+    "groupCandidateCount": "{{count}} candidates", "line": "Line {{line}}", "noMatches": "No candidates match these filters.",
+    "noFindings": "No candidates were detected by the current rules.", "pagination": "Candidate pages",
+    "candidateDetail": "CANDIDATE DETAIL", "backToCandidates": "Back to candidates", "backToDetail": "Back to detail",
+    "category": "Category", "owasp": "OWASP", "file": "File", "lineNumber": "Line", "evidence": "Recorded evidence",
+    "matchedText": "Matched text", "viewSource": "View source at scanned commit", "sourceViewer": "Source at scanned commit",
+    "notRunHelp": "No SAST scan is available yet. Run the scan to explore candidates.",
+    "limitations": "Limitations", "showMore": "Show {{count}} more"
+  },
   "home": {
     "title": "Projects and repositories",
     "description": "Continuous autonomous supervision of quality attributes under <strong>ISO/IEC 25010</strong>: Performance, Maintainability, Operational Security and Functional Adequacy.",
@@ -42,6 +94,7 @@
     "git": "Git",
     "analyzed": "Analyzed",
     "loadingBranches": "Loading branches",
+    "loadingVersion": "Loading version (branch and commit)…",
     "applying": "Applying version",
     "detachedNotice": "(HEAD detached at {{hash}}) - select a branch to re-attach",
     "appliedNotice": "On {{branch}} at {{shortHash}}",
@@ -70,6 +123,26 @@
     "noSelection": "Not selected"
   },
   "analyze": {
+    "pipeline": {
+      "title": "Project analysis pipeline",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed. No subsequent steps were executed. You can retry Analyze.",
+      "step": "Step {{index}} of {{total}}: {{name}}",
+      "contextPreflight": "Verify Architecture Context model and credential",
+      "structuralGraph": "Generate structural graph",
+      "architectureContext": "Extract architecture context",
+      "contextAgent": "Architecture Context",
+      "verificationSuite": "Verification Suite",
+      "contextConfigurationError": "Analysis did not start: Architecture Context has no valid model and credential. Configure them and verify access in Agent Settings, then retry Analyze.",
+      "graphStepFailed": "The structural graph step could not complete. Architecture Context was not started.",
+      "contextStepFailed": "The graph step finished, but Architecture Context could not start or finish. Retry Analyze to reuse the graph and retry this step.",
+      "contextChecking": "Checking architecture context for this version…",
+      "contextCheckFailed": "Could not check architecture context. Maintainability is disabled until verification succeeds.",
+      "contextRequired": "Run Analyze to generate architecture context for this project version before auditing maintainability.",
+      "context_complete": "Architecture context saved for this version with complete documentary coverage. This is not a compliance assessment.",
+      "context_partial": "Architecture context saved for this version with partial documentary coverage. Limitations and pending categories are retained."
+    },
     "audit": {
       "label": "Quality audit",
       "description": "Maintainability and security, with one Word report"
@@ -86,16 +159,22 @@
   "qualityAudits": {
     "loading": "Loading audits",
     "viewDetails": "View details",
+    "viewDetailsLabel": "View audit #{{id}} details",
     "findingsList": {
       "pageRange": "Findings {{start}}–{{end}} of {{total}} · {{order}}",
       "perPage": "Findings per page", "sortOrder": "Severity order",
       "severityDescending": "Highest to lowest severity", "severityAscending": "Lowest to highest severity",
       "identifier": "Identifier", "description": "Full description", "impact": "Software impact", "recommendation": "Recommendations",
       "attribute": "Attribute", "subcharacteristic": "Subcharacteristic", "validation": "Validation",
-      "verified": "Verified", "inconclusive": "Inconclusive", "discarded": "Discarded",
+      "verified": "Verified", "inconclusive": "Inconclusive", "discarded": "Discarded", "unreviewed": "Unreviewed",
       "title": "Findings by quality attribute", "severity": "Severity", "components": "Affected component",
       "agent": "Detecting agent", "original": "View original details", "empty": "No findings were recorded in the report.",
-      "functionalAdequacy": "Functional adequacy"
+      "functionalAdequacy": "Functional adequacy",
+      "documentaryReferences": "Referenced documents", "documentarySubject": "Subject", "documentaryStatement": "Statement",
+      "documentaryConstraint": "Constraint", "documentaryQuote": "Quote", "noDocumentaryReferences": "No documentary references",
+      "whatsWrong": "What's wrong", "recommendedFix": "Recommended fix", "evidenceReferences": "Evidence & References",
+      "technicalMetadata": "Technical metadata", "copyId": "Copy ID", "copied": "ID copied", "noComponents": "No components recorded",
+      "noEvidenceReferences": "No evidence references"
     },
     "findingsSummary": {
       "title": "Findings summary", "total": "Total findings detected",
@@ -124,7 +203,7 @@
     },
     "results": {
       "noFindings": "No findings were identified in this audit", "unfinished": "The audit has not finished yet", "retry": "Retry",
-      "generalTab": "General Overview", "findingsTab": "Findings", "tabsLabel": "Audit result views",
+      "generalTab": "General Overview", "findingsTab": "Findings", "verificationTab": "Verification", "tabsLabel": "Audit result views",
       "headerLabel": "Audit details", "executionDate": "Execution date", "finalStatus": "Final status",
       "sectionFailed": "Could not load this section.", "showMore": "Show more ({{remaining}} remaining)",
       "title": "Audit results · #{{id}}", "back": "Back to audits",
@@ -141,7 +220,12 @@
       "loadFailed": "Could not load this audit's configuration.",
       "invocations": "Invoked agents", "noInvocations": "No invocations recorded.",
       "scopeNotice": "The recorded selection does not imply that every agent was executed.",
-      "running": "Running", "completed": "Completed", "failed": "Failed", "skipped": "Skipped", "cancelled": "Cancelled"
+      "running": "Running", "completed": "Completed", "failed": "Failed", "skipped": "Skipped", "cancelled": "Cancelled",
+      "architectureContext": "Architecture context",
+      "architectureContextExecutionId": "Execution ID",
+      "architectureContextProjectVersionId": "Project version ID",
+      "architectureContextSchemaVersion": "Schema version",
+      "architectureContextExecutionStatus": "Execution status"
     },
     "summary": {
       "unavailable": "Summary unavailable",
@@ -149,7 +233,7 @@
         "architectureBoundary": "Architectural boundaries", "responsibility": "Responsibilities", "dependencyImpact": "Dependency impact",
         "abstraction": "Abstractions", "reuseOpportunity": "Reuse opportunities", "componentAdaptability": "Adaptability",
         "sast": "Static analysis", "secrets": "Secrets", "dependencies": "Dependencies", "enrichment": "Context",
-        "remediation": "Remediation", "validation": "Validation", "verification": "Verification", "functional": "Functional verification", "functionalExploratory": "Static capability analysis"
+        "remediation": "Remediation", "validation": "Validation", "verification": "Verification", "functional": "Functional verification", "functionalExploratory": "Static capability analysis", "testability": "Testability", "testIsolation": "Test isolation", "testControllability": "Test controllability"
       }
     },
     "title": "Quality audit",
@@ -176,6 +260,8 @@
       "inactive": "Disabled",
       "previewNotice": "The maintainability selection applies to the next audit. Its manager and the coordinators of selected subcharacteristics are included automatically.",
       "maintainability": {
+        "requestData": "Maintainability V2 input (optional JSON)",
+        "requestDataHelp": "Supply objective, structured targets, constraints and documented_architecture (ArchitectureContextResult JSON). Leave blank to use the default scope without supplied documentary claims. Investigator prompts cannot be overridden.",
         "selectDimension": "Select at least one maintainability subcharacteristic or deselect Maintainability.",
         "legend": "Subcharacteristics to evaluate",
         "modularity": "Modularity",
@@ -192,7 +278,6 @@
       "optionsPending": "Configuration options will be available soon.",
       "investigators": {
         "view": "View investigators",
-        "partialNotice": "The audit result will be partial because not all available investigators are selected.",
         "empty": "No investigators are registered for this subcharacteristic.",
         "noDescription": "No description is available for this investigator.",
         "architectureBoundary": "Evaluates whether dependencies respect architectural boundaries and design principles.",
@@ -200,7 +285,9 @@
         "dependencyImpact": "Analyzes dependency impacts on maintenance and change propagation.",
         "abstraction": "Evaluates whether abstractions enable reuse or introduce unnecessary complexity.",
         "reuseOpportunity": "Identifies functionality that could share an implementation and weighs its differences.",
-        "componentAdaptability": "Examines constraints that make components difficult to reuse in other contexts."
+        "componentAdaptability": "Examines constraints that make components difficult to reuse in other contexts.",
+        "testIsolation": "Evaluates whether dependencies can be substituted or their effects controlled for independent testing.",
+        "testControllability": "Evaluates whether the entries, states, dependencies and conditions needed to test documented behaviors can be controlled."
       },
       "noAttributes": "Enable at least one attribute in this panel to start the audit."
     },
@@ -212,7 +299,8 @@
       "load": "Could not load audits",
       "start": "Could not start audit",
       "report": "Could not load report",
-      "download": "Could not download report"
+      "download": "Could not download report",
+      "export": "Could not export findings"
     },
     "runId": {
       "label": "Run ID",
@@ -220,6 +308,15 @@
       "unavailable": "Unavailable",
       "openBlackboard": "View Blackboard"
     },
+    "historyFilter": {
+      "label": "Filter by status",
+      "all": "All",
+      "completed": "Completed",
+      "partial": "Partial",
+      "failed": "Failed",
+      "empty": "No audits recorded for this filter."
+    },
+    "moreActions": "More actions for audit #{{id}}",
     "evaluation": {
       "partial": "Partial evaluation",
       "completed": "Evaluation completed",
@@ -228,6 +325,8 @@
     "viewReport": "View report",
     "downloadWord": "Download Word report",
     "downloading": "Downloading…",
+    "exportJson": "Export findings JSON",
+    "exporting": "Exporting…",
     "report": {
       "title": "Audit report · #{{id}}",
       "originalNotice": "Original report generated from this run's Blackboard.",
@@ -326,9 +425,37 @@
     "serviceStatus": "Service status",
     "sections": {
       "overview": "Overview",
+      "architectureContext": "Architecture Context",
       "analysis": "Analysis",
       "audits": "Audits",
-      "files": "Files"
+      "files": "Files",
+      "projectSettings": "Project Settings"
+    },
+    "projectSettings": {
+      "title": "Project Settings",
+      "regionLabel": "Project settings",
+      "dangerZoneTitle": "Danger zone",
+      "dangerZoneDescription": "This action is irreversible. The project and everything it owns will be permanently deleted.",
+      "whatDeleted": {
+        "clone": "The local clone of {{target}} will be deleted from the workspace.",
+        "history": "All analyzed versions, evaluations, executions and audit history will be deleted.",
+        "artifacts": "All report and verification-suite artifacts of this project will be deleted from disk.",
+        "databaseNote": "The history cannot be recovered. The database file itself is not shrunk."
+      },
+      "deleteButton": "Delete project",
+      "deleteModalTitle": "Delete project",
+      "deleteModalDescription": "This will permanently delete {{target}} and all of its versions, audits, executions, artifacts and the local checkout. This cannot be undone.",
+      "typeToConfirm": "Type {{target}} to confirm",
+      "cancel": "Cancel",
+      "confirmButton": "Delete permanently",
+      "deleting": "Deleting",
+      "cancellingDescription": "Open executions were asked to cancel ({{count}} still running). Nothing has been deleted yet — retry once they finish.",
+      "cancellingToast": "Cancellation requested for {{count}} execution(s); nothing deleted yet",
+      "deleted": "Project deleted",
+      "deletedWithWarnings": "Project deleted, but {{count}} item(s) could not be removed from disk — check the response in the server logs",
+      "alreadyDeleted": "This project no longer exists",
+      "deleteFailed": "Could not delete the project",
+      "deleteFailedWithDetail": "Could not delete the project: {{detail}}"
     },
     "overview": {
       "title": "Overview",
@@ -342,7 +469,111 @@
       "projectType": "Project type",
       "pattern": "Pattern",
       "review": "Review",
-      "viewFullAnalysis": "View full analysis"
+      "viewFullAnalysis": "View full analysis",
+      "insights": {
+        "title": "Project insights",
+        "notAnalyzed": "Not analyzed yet — run Analyze to enable these sections.",
+        "architecture-context": { "title": "Architecture Context", "description": "Review documented architecture, coverage, knowledge items, and evidence." },
+        "graph": { "title": "Structural Graph", "description": "Explore modules, dependencies, and relationships across the codebase." }
+      },
+      "architectureContext": {
+        "title": "Architecture context",
+        "loading": "Loading architecture context",
+        "empty": "No architecture context yet for this version",
+        "error": "Could not load architecture context",
+        "knowledge": "Knowledge items",
+        "issues": "Knowledge issues",
+        "validationErrors": "Validation errors",
+        "covered": "Covered categories",
+        "pending": "Pending categories",
+        "reason": "Finalization reason",
+        "coverageTitle": "Coverage",
+        "coveredStatus": "Covered",
+        "reviewedStatus": "Completed",
+        "areasReviewed": "{{covered}}/{{total}} areas reviewed",
+        "explorationNote": "Completed means the documentary exploration finished successfully, not that all technical details are documented. Any limitations remain in the category comments.",
+        "pendingStatus": "Pending",
+        "areasCovered": "{{covered}}/{{total}} areas covered",
+        "coverageComplete": "Complete",
+        "coveragePartial": "Partial",
+        "coverageMissing": "Missing",
+        "partialStatus": "Partial",
+        "missingStatus": "Missing",
+        "coverageNote": "Covered means recovered documented information exists; it is not an architecture compliance assessment.",
+        "noCategoryEvidence": "No documentary evidence is available for this category yet.",
+        "closeDetails": "Close details",
+        "all": "All",
+        "categoryFilter": "Category",
+        "explicitnessFilter": "Explicitness",
+        "requiredOnly": "Required only",
+        "noKnowledgeItems": "No knowledge items match the current filters.",
+        "rationale": "Rationale",
+        "evidence": "Evidence",
+        "back": "Back",
+        "referencedExcerpt": "Referenced excerpt",
+        "evidenceRange": "Evidence range",
+        "documentUnavailable": "Document unavailable",
+        "invalidEvidenceRange": "Invalid evidence range",
+        "retryEvidence": "Retry evidence",
+        "expandDocument": "Expand document {{document}}",
+        "collapseDocument": "Collapse document {{document}}",
+        "categoryDescriptions": {
+          "architecturalStyle": "Patterns, principles and the overarching design approach.",
+          "components": "Main parts of the system and their boundaries.",
+          "responsibilities": "What each component owns and handles.",
+          "relationships": "How parts connect and depend on each other.",
+          "constraints": "Rules, limits and non-negotiable decisions.",
+          "interfacesAndContracts": "APIs, schemas and contracts between parts.",
+          "architecturalDecisions": "Important trade-offs and recorded decisions."
+        },
+        "documents": "Consulted documents",
+        "lines_one": "{{count}} line",
+        "lines_other": "{{count}} lines",
+        "categories": {
+          "architecturalStyle": "Architectural style",
+          "components": "Components",
+          "responsibilities": "Responsibilities",
+          "relationships": "Relationships",
+          "constraints": "Constraints",
+          "interfacesAndContracts": "Interfaces and contracts",
+          "architecturalDecisions": "Architectural decisions"
+        },
+        "certainty": {
+          "explicit": "Explicit",
+          "derived": "Derived",
+          "unknown": "Unknown"
+        },
+        "constraint": {
+          "allowed": "Allowed",
+          "prohibited": "Prohibited",
+          "required": "Required",
+          "exception": "Exception"
+        },
+        "issueKind": {
+          "unknown": "Unknown",
+          "ambiguity": "Ambiguity",
+          "discrepancy": "Discrepancy"
+        },
+        "coverageStatus": {
+          "completed": "Assessed",
+          "failed": "Assessment failed",
+          "notRun": "Not assessed"
+        },
+        "reasonValues": {
+          "coverageComplete": "Coverage complete",
+          "explorationComplete": "Documentary exploration completed",
+          "incompleteCoverage": "Incomplete coverage",
+          "pendingCategories": "Pending categories",
+          "retrievalIncomplete": "Retrieval incomplete",
+          "coverageNotEvaluated": "Coverage not evaluated",
+          "documentDiscoveryFailed": "Document discovery failed",
+          "validationFailed": "Validation failed",
+          "extractionFailed": "Extraction failed",
+          "extractionContextExhausted": "Extraction context exhausted",
+          "coverageAssessmentFailed": "Coverage assessment failed",
+          "coverageContextExhausted": "Coverage context exhausted"
+        }
+      }
     },
     "files": {
       "resizeLabel": "Resize file preview and directories",
@@ -407,7 +638,8 @@
       "toggleLabel": "{{pipeline}} · {{state}} · {{progress}}",
       "maintainability": "Maintainability",
       "security": "Security",
-      "functionalAdequacy": "Functional adequacy"
+      "functionalAdequacy": "Functional adequacy",
+      "findingResolution": "Finding resolution"
     },
     "phases": {
       "plan_investigation": "Planning", "investigate": "Investigation", "evaluate_evidence": "Evidence evaluation",
@@ -436,6 +668,14 @@
       "title": "Audits",
       "panelLabel": "Audit statuses",
       "empty": "No audits to show"
+    },
+    "issues": {
+      "view": "View reason",
+      "title": "Audit result reason",
+      "empty": "The report records no incidents for this run.",
+      "loadFailed": "The report detail could not be loaded.",
+      "retry": "Retry",
+      "diagnostics": "Technical diagnostics ({{count}})"
     }
   },
   "status": {

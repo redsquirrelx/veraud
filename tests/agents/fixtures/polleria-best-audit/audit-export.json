@@ -1,0 +1,3442 @@
+{
+  "auditId": 1,
+  "commitHash": "b516646312b44b24c42b608fa9d379922b34ee08",
+  "project_name": "Cesar-Sanchez-sof/Polleria",
+  "findings": [
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "title": "Prohibited Import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The Route layer is prohibited from importing @/lib/prisma, but app/api/journal-entries/route.ts performs this import.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The file app/api/journal-entries/route.ts explicitly imports 'prisma' from '@/lib/prisma', which contradicts the documented architectural constraint.",
+      "evidence_ids": [
+        "17efc828-5de3-52e7-85ba-228568dafe9a"
+      ],
+      "components": [
+        "app/api/journal-entries/route.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the persistence layer, bypassing the intended architectural separation.",
+      "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly importing the Prisma client.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-84f6fb0e2a495741a69e"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "candidate:violation_route_prisma_import",
+        "title": "Prohibited Import of @/lib/prisma in Route layer",
+        "description": "The Route layer is prohibited from importing @/lib/prisma, but app/api/journal-entries/route.ts performs this import.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/journal-entries/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:b6e63655a5df5f4428708693"
+        ],
+        "justification": "The file app/api/journal-entries/route.ts explicitly imports 'prisma' from '@/lib/prisma', which contradicts the documented architectural constraint.",
+        "modularity_impact": "Direct coupling between the API route layer and the persistence layer, bypassing the intended architectural separation.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly importing the Prisma client.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/journal-entries/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file app/api/cash-flow-statement/route.ts imports the prisma client from @/lib/prisma, violating the architectural constraint that prohibits this dependency in the Route layer.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The project documentation (specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md) explicitly forbids importing @/lib/prisma in the Route layer. The source code of app/api/cash-flow-statement/route.ts contains 'import { prisma } from \"@/lib/prisma\";', which directly violates this rule.",
+      "evidence_ids": [
+        "727ea5d3-fac4-592d-8d34-822e9ac965eb",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "components": [
+        "app/api/cash-flow-statement/route.ts",
+        "lib/prisma.ts"
+      ],
+      "impact": "The direct dependency couples the API route layer to the persistence layer, bypassing the intended architectural separation.",
+      "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer that abstracts the prisma client.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-372f722f9d6dcacf3986"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "candidate:536c6097d54072e05b46e027:1",
+        "title": "Prohibited import of @/lib/prisma in Route layer",
+        "description": "The file app/api/cash-flow-statement/route.ts imports the prisma client from @/lib/prisma, violating the architectural constraint that prohibits this dependency in the Route layer.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/cash-flow-statement/route.ts",
+          "lib/prisma.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:4f9113193eaaa7f67da4873c",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ],
+        "justification": "The project documentation (specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md) explicitly forbids importing @/lib/prisma in the Route layer. The source code of app/api/cash-flow-statement/route.ts contains 'import { prisma } from \"@/lib/prisma\";', which directly violates this rule.",
+        "modularity_impact": "The direct dependency couples the API route layer to the persistence layer, bypassing the intended architectural separation.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer that abstracts the prisma client.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/cash-flow-statement/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "title": "Prohibited direct dependency on Prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The Route layer (app/api/accounts/route.ts) imports and uses @/lib/prisma, which is explicitly prohibited by project architectural documentation.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The code in app/api/accounts/route.ts performs a direct import of 'prisma' from '@/lib/prisma' and executes database queries, which is explicitly forbidden by the project's architectural specifications.",
+      "evidence_ids": [
+        "89bea767-90fd-5529-afd1-609dc148eacb",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "components": [
+        "app/api/accounts/route.ts",
+        "lib/prisma.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the database access layer bypasses intended abstraction boundaries, complicating future architectural refactoring.",
+      "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer, removing the direct dependency on @/lib/prisma.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-6938f16fa2cbe59c1395"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "candidate:6625268bc568debc74cd7627:01",
+        "title": "Prohibited direct dependency on Prisma in Route layer",
+        "description": "The Route layer (app/api/accounts/route.ts) imports and uses @/lib/prisma, which is explicitly prohibited by project architectural documentation.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/accounts/route.ts",
+          "lib/prisma.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:5484f120294dc68bebd21744",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ],
+        "justification": "The code in app/api/accounts/route.ts performs a direct import of 'prisma' from '@/lib/prisma' and executes database queries, which is explicitly forbidden by the project's architectural specifications.",
+        "modularity_impact": "Direct coupling between the API route layer and the database access layer bypasses intended abstraction boundaries, complicating future architectural refactoring.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer, removing the direct dependency on @/lib/prisma.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/accounts/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "title": "Violation of Route layer import restriction",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The Route layer (app/api/journal-entries/[id]/route.ts) imports @/lib/prisma, which is explicitly prohibited by the project's architectural documentation.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The documentation (specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md) states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/journal-entries/[id]/route.ts contains 'import { prisma } from \"@/lib/prisma\";'.",
+      "evidence_ids": [
+        "9a3a233a-eb2b-5be4-b4fb-f1b688639070",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "components": [
+        "app/api/journal-entries/[id]/route.ts",
+        "lib/prisma.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the database client bypasses intended architectural layers, complicating future refactoring or migration efforts.",
+      "recommendation": "Refactor the API route to interact with a service or domain layer instead of directly accessing the Prisma client.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-29c44014e8e2f35b2621"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "candidate:1",
+        "title": "Violation of Route layer import restriction",
+        "description": "The Route layer (app/api/journal-entries/[id]/route.ts) imports @/lib/prisma, which is explicitly prohibited by the project's architectural documentation.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/journal-entries/[id]/route.ts",
+          "lib/prisma.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:c1b83e72263a65ed681d3188",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ],
+        "justification": "The documentation (specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md) states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/journal-entries/[id]/route.ts contains 'import { prisma } from \"@/lib/prisma\";'.",
+        "modularity_impact": "Direct coupling between the API route layer and the database client bypasses intended architectural layers, complicating future refactoring or migration efforts.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with a service or domain layer instead of directly accessing the Prisma client.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/journal-entries/[id]/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file app/api/accounting-periods/route.ts imports @/lib/prisma, violating the architectural constraint that prohibits the Route layer from accessing the Prisma client directly.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The documentation explicitly states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/accounting-periods/route.ts imports this module on line 2.",
+      "evidence_ids": [
+        "67317ffb-2b79-52c2-8608-e9726ee8e49b"
+      ],
+      "components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "impact": "Direct coupling between the Route layer and the persistence layer (Prisma) bypasses the intended service-oriented architecture, complicating future migrations or testing.",
+      "recommendation": "Refactor the Route layer to interact with the database exclusively through the defined service layer (e.g., @/lib/services/accounting-period-closing.service) instead of importing @/lib/prisma directly.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-addfd5107e1d6c14729e"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "candidate:001",
+        "title": "Prohibited import of @/lib/prisma in Route layer",
+        "description": "The file app/api/accounting-periods/route.ts imports @/lib/prisma, violating the architectural constraint that prohibits the Route layer from accessing the Prisma client directly.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/accounting-periods/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:6fe8c597f777ed92202ce8d9"
+        ],
+        "justification": "The documentation explicitly states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/accounting-periods/route.ts imports this module on line 2.",
+        "modularity_impact": "Direct coupling between the Route layer and the persistence layer (Prisma) bypasses the intended service-oriented architecture, complicating future migrations or testing.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the Route layer to interact with the database exclusively through the defined service layer (e.g., @/lib/services/accounting-period-closing.service) instead of importing @/lib/prisma directly.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/accounting-periods/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "title": "Prohibited Import of @/lib/prisma in Route Layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file 'app/api/journal-entries/accounts/route.ts' imports '@/lib/prisma', violating the architectural constraint that prohibits the Route layer from accessing the Prisma client directly.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The documentation explicitly prohibits importing '@/lib/prisma' in the Route layer. The source code in 'app/api/journal-entries/accounts/route.ts' contains 'import { prisma } from \"@/lib/prisma\";', which is a direct violation.",
+      "evidence_ids": [
+        "17783266-7bdf-55a9-b2fe-9ac8b22e1348"
+      ],
+      "components": [
+        "app/api/journal-entries/accounts/route.ts"
+      ],
+      "impact": "Direct coupling between the API Route layer and the persistence layer (Prisma), bypassing intended architectural boundaries.",
+      "recommendation": "Refactor the API route to use an intermediate service or repository layer to access data, removing the direct dependency on '@/lib/prisma'.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-95fbb88c3e09c7fddd26"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "candidate:boundary_violation_prisma_import",
+        "title": "Prohibited Import of @/lib/prisma in Route Layer",
+        "description": "The file 'app/api/journal-entries/accounts/route.ts' imports '@/lib/prisma', violating the architectural constraint that prohibits the Route layer from accessing the Prisma client directly.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/journal-entries/accounts/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:d6df44a7a0aa63f0486916a0"
+        ],
+        "justification": "The documentation explicitly prohibits importing '@/lib/prisma' in the Route layer. The source code in 'app/api/journal-entries/accounts/route.ts' contains 'import { prisma } from \"@/lib/prisma\";', which is a direct violation.",
+        "modularity_impact": "Direct coupling between the API Route layer and the persistence layer (Prisma), bypassing intended architectural boundaries.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to use an intermediate service or repository layer to access data, removing the direct dependency on '@/lib/prisma'.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/journal-entries/accounts/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "title": "Route layer imports prohibited Prisma client",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file app/api/leaves/route.ts imports and uses the prisma client, violating the documented restriction.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The code explicitly imports 'prisma' from '@/lib/prisma' and uses it in the GET handler, which is explicitly forbidden by the project's architectural documentation.",
+      "evidence_ids": [
+        "716c32a9-6d3f-5a05-be3c-fd0112a64bd5"
+      ],
+      "components": [
+        "app/api/leaves/route.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the database access layer, bypassing the intended abstraction or service layer.",
+      "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly accessing the Prisma client.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-25250a249bccc84dc4dd"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "boundary-candidate:2d016b487899967153c1db78",
+        "title": "Route layer imports prohibited Prisma client",
+        "description": "The file app/api/leaves/route.ts imports and uses the prisma client, violating the documented restriction.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/leaves/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:f2ba8b93fc2572b701a1a0d7"
+        ],
+        "justification": "The code explicitly imports 'prisma' from '@/lib/prisma' and uses it in the GET handler, which is explicitly forbidden by the project's architectural documentation.",
+        "modularity_impact": "Direct coupling between the API route layer and the database access layer, bypassing the intended abstraction or service layer.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly accessing the Prisma client.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/leaves/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file app/api/executive-summary/route.ts imports @/lib/prisma, violating the architectural constraint that prohibits the Route layer from accessing the database client directly.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The documentation explicitly forbids this import in the Route layer, and the source code confirms its presence.",
+      "evidence_ids": [
+        "a52cc37c-95cd-5f2a-9b86-8ceb0c7ebea5"
+      ],
+      "components": [
+        "app/api/executive-summary/route.ts"
+      ],
+      "impact": "Direct database access from the Route layer bypasses intended abstraction layers, increasing coupling between the API surface and the persistence layer.",
+      "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer that adheres to the architectural boundaries.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-e4eb7db808c50760efe5"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "boundary-candidate:13cb653ae41245134d04f648",
+        "title": "Prohibited import of @/lib/prisma in Route layer",
+        "description": "The file app/api/executive-summary/route.ts imports @/lib/prisma, violating the architectural constraint that prohibits the Route layer from accessing the database client directly.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/executive-summary/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:0c070dd254147357e655ee37"
+        ],
+        "justification": "The documentation explicitly forbids this import in the Route layer, and the source code confirms its presence.",
+        "modularity_impact": "Direct database access from the Route layer bypasses intended abstraction layers, increasing coupling between the API surface and the persistence layer.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with the database through an intermediate service or repository layer that adheres to the architectural boundaries.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/executive-summary/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "title": "Unauthorized import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file app/api/daily-book/route.ts imports the prisma client, violating the architectural restriction against direct database access in the Route layer.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The code explicitly imports 'prisma' from '@/lib/prisma' in app/api/daily-book/route.ts, which is explicitly prohibited by the project's architectural specifications.",
+      "evidence_ids": [
+        "f26652d1-803e-5505-9d68-588a7a893c8d"
+      ],
+      "components": [
+        "app/api/daily-book/route.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the database access layer, bypassing intended architectural boundaries.",
+      "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly importing the prisma client.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-54aeef95685fda0b6980"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "boundary-candidate:0309decf2dd6b2b84cedcf18",
+        "title": "Unauthorized import of @/lib/prisma in Route layer",
+        "description": "The file app/api/daily-book/route.ts imports the prisma client, violating the architectural restriction against direct database access in the Route layer.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/daily-book/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:67b5ddb0e410839e6163fe0f"
+        ],
+        "justification": "The code explicitly imports 'prisma' from '@/lib/prisma' in app/api/daily-book/route.ts, which is explicitly prohibited by the project's architectural specifications.",
+        "modularity_impact": "Direct coupling between the API route layer and the database access layer, bypassing intended architectural boundaries.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with a service or repository layer instead of directly importing the prisma client.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/daily-book/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The file app/api/orders/route.ts imports @/lib/prisma, which is explicitly prohibited by the architectural documentation.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The documentation states that the Route layer is prohibited from importing @/lib/prisma. The source code in app/api/orders/route.ts contains 'import { prisma } from \"@/lib/prisma\";'.",
+      "evidence_ids": [
+        "641eef16-2225-57b0-a4ea-1c14ff909a91"
+      ],
+      "components": [
+        "app/api/orders/route.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the database client, violating the defined architectural boundary.",
+      "recommendation": "Refactor the API route to interact with the database through an abstraction layer or service, removing the direct dependency on @/lib/prisma.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-1fb22d2704132003a4d2"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "boundary-candidate:a3b7703eb017312556f4b2dd",
+        "title": "Prohibited import of @/lib/prisma in Route layer",
+        "description": "The file app/api/orders/route.ts imports @/lib/prisma, which is explicitly prohibited by the architectural documentation.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/orders/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:79428a4caf9ef254f82b1b58"
+        ],
+        "justification": "The documentation states that the Route layer is prohibited from importing @/lib/prisma. The source code in app/api/orders/route.ts contains 'import { prisma } from \"@/lib/prisma\";'.",
+        "modularity_impact": "Direct coupling between the API route layer and the database client, violating the defined architectural boundary.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with the database through an abstraction layer or service, removing the direct dependency on @/lib/prisma.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/orders/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "modularity",
+      "kind": "violation",
+      "severity": "high",
+      "description": "The Route layer (app/api/accounting/dashboard/route.ts) imports @/lib/prisma, violating the architectural constraint that prohibits this dependency.",
+      "criterion": {
+        "id": "architectural-boundaries",
+        "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The documentation explicitly states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/accounting/dashboard/route.ts performs this exact import.",
+      "evidence_ids": [
+        "41ed32fc-3cde-50e6-8202-28198761b709",
+        "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+      ],
+      "components": [
+        "app/api/accounting/dashboard/route.ts",
+        "lib/prisma.ts"
+      ],
+      "impact": "Direct coupling between the API route layer and the database access layer, violating the intended separation of concerns.",
+      "recommendation": "Refactor the API route to interact with a service or domain layer that encapsulates database access, rather than importing the Prisma client directly.",
+      "verification_status": "unreviewed",
+      "verification_rationale": "No consta una revisión explícita. Decisión documental: unreviewed; violation_requires_explicit_criterion.",
+      "validation_issues": [
+        "violation_requires_explicit_criterion"
+      ],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+          "agent_id": "architecture_boundary",
+          "invocation_id": "modularity-invocation-5da86e045f7e3635b698"
+        }
+      ],
+      "consolidation_ids": [
+        "03051dac-903d-5024-ae44-4dfcfd70d090/modularity-finding-cef209e125478764b86b"
+      ],
+      "classification": "problem",
+      "technical_details": {
+        "id": "boundary-candidate:2d523410618897a1ed623b19",
+        "title": "Prohibited import of @/lib/prisma in Route layer",
+        "description": "The Route layer (app/api/accounting/dashboard/route.ts) imports @/lib/prisma, violating the architectural constraint that prohibits this dependency.",
+        "criterion_id": "architectural-boundaries",
+        "kind": "violation",
+        "components": [
+          "app/api/accounting/dashboard/route.ts",
+          "lib/prisma.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:7a38a9481e313ce9abe7f61c",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ],
+        "justification": "The documentation explicitly states that the Route layer is prohibited from importing @/lib/prisma. The code in app/api/accounting/dashboard/route.ts performs this exact import.",
+        "modularity_impact": "Direct coupling between the API route layer and the database access layer, violating the intended separation of concerns.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Refactor the API route to interact with a service or domain layer that encapsulates database access, rather than importing the Prisma client directly.",
+        "criterion": {
+          "id": "architectural-boundaries",
+          "description": "Investigate whether dependency directions and integration access paths respect boundaries supported by code declarations and structural relationships.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "claim_check": null,
+        "validation_issues": [],
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "verification": {
+          "directives": [
+            {
+              "kind": "prohibited_import",
+              "scope": [
+                "app/api/accounting/dashboard/route.ts"
+              ],
+              "targets": [
+                "@/lib/prisma"
+              ],
+              "claim_ids": [
+                "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+                "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+              ],
+              "basis": "explicit-document-claim"
+            }
+          ]
+        },
+        "verification_limitations": [],
+        "documentary_references": [
+          {
+            "document_claim_id": "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+            "subject": "Route layer import restriction",
+            "statement": "The Route layer is prohibited from importing @/lib/prisma or executing queries.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "3eb4da99bfd664416937e59f7547496a49badb6d3ab6fa64a0e8c650d5809573",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "│    • 🚫 PROHIBIDO: Importar @/lib/prisma o ejecutar queries  │\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          },
+          {
+            "document_claim_id": "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13",
+            "subject": "Route layer strict restriction",
+            "statement": "The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+            "constraint": "prohibited",
+            "certainty": "explicit",
+            "category": "constraints",
+            "section_paths": {
+              "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "8c78a6349b469c0eccb05cacd9e9f1806c46d1f0384db0b45b6905cb35fe5586",
+                "path": "specs/044-migracion-arquitectura-dominio-andamiaje-convencion/spec.md",
+                "start_line": 94,
+                "end_line": 94,
+                "quote": "  - **Restricción estricta**: No importar `@/lib/prisma` bajo ninguna circunstancia.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "explicit dependency/interface boundary",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": null,
+      "original_review_rationale": "",
+      "disposition": "defect"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+      "title": "Uncontrollable Date Logic",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component uses a hard-coded 'new Date()' call in 'todayIsoUtc' to determine the default reporting date, with no parameter to override the clock.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The 'todayIsoUtc' function is called when the 'hasta' query parameter is missing. Because it instantiates 'new Date()' internally, tests cannot simulate different 'today' dates to verify the balance sheet logic for past or future periods.",
+      "evidence_ids": [
+        "14d14e8a-4722-5cd8-860b-65108c3be01e"
+      ],
+      "components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "impact": "Tests are coupled to the wall-clock time of the machine running the test suite.",
+      "recommendation": "Refactor 'todayIsoUtc' to accept an optional 'date' parameter or inject a clock provider.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-7a2dbefc53d1a5d33b3c"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:65b7d6ec6dbe18640be31b73",
+        "title": "Uncontrollable Date Logic",
+        "description": "The component uses a hard-coded 'new Date()' call in 'todayIsoUtc' to determine the default reporting date, with no parameter to override the clock.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/api/balance-sheet/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:f6a9aaf22c4da97005272675"
+        ],
+        "justification": "The 'todayIsoUtc' function is called when the 'hasta' query parameter is missing. Because it instantiates 'new Date()' internally, tests cannot simulate different 'today' dates to verify the balance sheet logic for past or future periods.",
+        "modularity_impact": "Tests are coupled to the wall-clock time of the machine running the test suite.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor 'todayIsoUtc' to accept an optional 'date' parameter or inject a clock provider.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "title": "Uncontrollable ambient clock and timer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component uses 'new Date()' and 'setTimeout' internally without any injection seams, making time-dependent logic and asynchronous loading non-deterministic for tests.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component directly instantiates 'new Date()' in its state initializers and uses a hard-coded 'setTimeout' in 'useEffect'. There is no constructor or prop-based injection for a clock or a scheduler, preventing tests from controlling the 'from'/'to' date range or the timing of the 'load' execution.",
+      "evidence_ids": [
+        "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+        "74f6d5ad-989c-5e6d-88e7-205f98a9a74b"
+      ],
+      "components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "impact": "Tests cannot simulate different report periods or verify the loading state transitions without relying on the actual system clock and real-time execution.",
+      "recommendation": "Refactor the component to accept a 'clock' provider or 'initialDate' props, and replace 'setTimeout' with a testable scheduling mechanism or a direct call if the delay is unnecessary.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-d168a5c6400471c51c8d"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:20f73bf8338599b443f5a1d7",
+        "title": "Uncontrollable ambient clock and timer",
+        "description": "The component uses 'new Date()' and 'setTimeout' internally without any injection seams, making time-dependent logic and asynchronous loading non-deterministic for tests.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/accounting/reports/cash-flow/page.tsx"
+        ],
+        "evidence_ids": [
+          "retrieval:621ff2e90026c24c6658d277",
+          "retrieval:9f8a591743a897abb9cbcc4f"
+        ],
+        "justification": "The component directly instantiates 'new Date()' in its state initializers and uses a hard-coded 'setTimeout' in 'useEffect'. There is no constructor or prop-based injection for a clock or a scheduler, preventing tests from controlling the 'from'/'to' date range or the timing of the 'load' execution.",
+        "modularity_impact": "Tests cannot simulate different report periods or verify the loading state transitions without relying on the actual system clock and real-time execution.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor the component to accept a 'clock' provider or 'initialDate' props, and replace 'setTimeout' with a testable scheduling mechanism or a direct call if the delay is unnecessary.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+      "title": "Hard-coded Database Dependency",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "high",
+      "description": "The component directly imports and uses the 'prisma' client instance, preventing the injection of a test database or mock.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The 'GET' function performs database queries using the imported 'prisma' object. Since this object is a singleton/module-level instance, it cannot be swapped for a test-specific database or mock during unit testing.",
+      "evidence_ids": [
+        "03afde6e-30b1-591d-a639-46233ed357a2"
+      ],
+      "components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "impact": "Tests require a live database connection, making them slow, stateful, and difficult to isolate.",
+      "recommendation": "Inject the database client into the route handler or use a repository pattern to abstract the data access layer.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-26294d7ac09657aa453f"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:21f961e6740e3769db8cc539",
+        "title": "Hard-coded Database Dependency",
+        "description": "The component directly imports and uses the 'prisma' client instance, preventing the injection of a test database or mock.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/api/balance-sheet/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:e311e845bfbcca777f4953f9"
+        ],
+        "justification": "The 'GET' function performs database queries using the imported 'prisma' object. Since this object is a singleton/module-level instance, it cannot be swapped for a test-specific database or mock during unit testing.",
+        "modularity_impact": "Tests require a live database connection, making them slow, stateful, and difficult to isolate.",
+        "severity": "high",
+        "confidence": 1.0,
+        "recommendation": "Inject the database client into the route handler or use a repository pattern to abstract the data access layer.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "title": "Direct dependency on API-coupled logic",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component lacks an injectable service layer for product operations, forcing tests to interact with the live API or complex internal state.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component performs product save operations (handleSaveProduct) without an injected service port. This couples the UI component to the concrete implementation of the product service, making it impossible to mock the network boundary at the component level.",
+      "evidence_ids": [
+        "dd4f7498-0041-5334-a57b-8e0f8dab8210"
+      ],
+      "components": [
+        "app/sales/kitchen/products/page.tsx"
+      ],
+      "impact": "Tests cannot isolate the UI rendering from the backend service, requiring full integration tests or complex global mocking.",
+      "recommendation": "Refactor the component to accept a product service instance via props or a context provider, allowing for the injection of a mock service during testing.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-94ee0fbf64befe305ccf"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:8c078471b968ce902a3117bb",
+        "title": "Direct dependency on API-coupled logic",
+        "description": "The component lacks an injectable service layer for product operations, forcing tests to interact with the live API or complex internal state.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/sales/kitchen/products/page.tsx"
+        ],
+        "evidence_ids": [
+          "retrieval:cd6100684c0ad3c57bb3ef82"
+        ],
+        "justification": "The component performs product save operations (handleSaveProduct) without an injected service port. This couples the UI component to the concrete implementation of the product service, making it impossible to mock the network boundary at the component level.",
+        "modularity_impact": "Tests cannot isolate the UI rendering from the backend service, requiring full integration tests or complex global mocking.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "recommendation": "Refactor the component to accept a product service instance via props or a context provider, allowing for the injection of a mock service during testing.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": [
+          "claim-107"
+        ],
+        "documentary_references": [
+          {
+            "document_claim_id": "claim-107",
+            "subject": "Unified Products Service",
+            "statement": "lib/services/products.service.ts exposes methods for listing products by filter, getting product by ID with recipe and inputs, creating products with validation rules, updating products, setting product active state, and logical deletion.",
+            "constraint": "unspecified",
+            "certainty": "explicit",
+            "category": "components",
+            "section_paths": {
+              "c1da7ad38821cb80fcb011166061a5ef820607bec89740a915552824c44026fe": "specs/049-migracion-arquitectura-dominio-compras-inventario/spec.md"
+            },
+            "quotes": [
+              {
+                "section_id": "c1da7ad38821cb80fcb011166061a5ef820607bec89740a915552824c44026fe",
+                "path": "specs/049-migracion-arquitectura-dominio-compras-inventario/spec.md",
+                "start_line": 38,
+                "end_line": 45,
+                "quote": "2. **Criterio 2: Servicio Unificado de Productos (`lib/services/products.service.ts`)**\n   - Expone métodos para:\n     - `listProducts(filter)`: Búsqueda por texto, categoría, estado (`active`), vendible (`sellable`) y carga opcional de recetas.\n     - `getProductById(id)`: Obtención de producto con detalle de receta e insumos.\n     - `createProduct(data)`: Validación de reglas (precio obligatorio si es vendible, nombre único, unidad de medida).\n     - `updateProduct(id, data)`: Edición de campos generales y recetas.\n     - `setProductActive(id, active)`: Activación o pausa en carta.\n     - `deleteProduct(id)`: Baja lógica sin pérdida de integridad referencial.\n"
+              }
+            ],
+            "status": "applicable",
+            "reason": "Capability affinity match: attached to 5 selected component(s) by shared domain tokens; no explicit index anchor.",
+            "commit": "b516646312b44b24c42b608fa9d379922b34ee08"
+          }
+        ]
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "title": "Uncontrollable ambient clock usage",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component uses the global `Date` object to generate stream timestamps, preventing deterministic time-based testing.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps.",
+      "evidence_ids": [
+        "4d582b4a-6516-52cb-873b-b54913c18f23"
+      ],
+      "components": [
+        "app/api/realtime/route.ts"
+      ],
+      "impact": "Verification of time-sensitive stream data is impossible, as the output depends on the non-deterministic wall clock.",
+      "recommendation": "Inject a clock provider or pass the current time as an argument to the stream generation logic.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-e20d73dbf3987789a67e"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:8d5f488dc5ed9002c806650c",
+        "title": "Uncontrollable ambient clock usage",
+        "description": "The component uses the global `Date` object to generate stream timestamps, preventing deterministic time-based testing.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/api/realtime/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:416975268d151a788467ab2d"
+        ],
+        "justification": "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps.",
+        "modularity_impact": "Verification of time-sensitive stream data is impossible, as the output depends on the non-deterministic wall clock.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Inject a clock provider or pass the current time as an argument to the stream generation logic.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+      "title": "Uncontrolled system clock dependency",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component uses 'new Date().getFullYear()' to determine the default year, which cannot be overridden by tests.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The code reads the ambient system clock directly. Because there is no injected clock or time-provider parameter, tests cannot simulate different years to verify the logic for period boundaries, making the behavior non-deterministic relative to the test environment.",
+      "evidence_ids": [
+        "39b48386-9d7e-56ea-948c-4a9e0a6b8e91"
+      ],
+      "components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "impact": "Tests must rely on system-level clock manipulation (e.g., using fake timers or monkeypatching the global Date object) rather than standard dependency injection, which is fragile and non-idiomatic.",
+      "recommendation": "Inject a clock service or accept an optional 'year' parameter that defaults to the current year only if not provided, or better, pass the current date as a dependency.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-0abadffaa9a244fc6d43"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:1b89527f1b30ec2febaa786a",
+        "title": "Uncontrolled system clock dependency",
+        "description": "The component uses 'new Date().getFullYear()' to determine the default year, which cannot be overridden by tests.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/api/accounting-periods/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:40b1dcac276cf730a3232adf"
+        ],
+        "justification": "The code reads the ambient system clock directly. Because there is no injected clock or time-provider parameter, tests cannot simulate different years to verify the logic for period boundaries, making the behavior non-deterministic relative to the test environment.",
+        "modularity_impact": "Tests must rely on system-level clock manipulation (e.g., using fake timers or monkeypatching the global Date object) rather than standard dependency injection, which is fragile and non-idiomatic.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Inject a clock service or accept an optional 'year' parameter that defaults to the current year only if not provided, or better, pass the current date as a dependency.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+      "title": "Uncontrolled global fetch dependency",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component relies on a hard-coded, module-level 'send' function that uses the global 'fetch' API, preventing per-instance injection of a mock transport.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The 'send' function is defined locally and calls 'fetch' directly. There is no mechanism to inject a custom fetcher or transport, meaning tests cannot isolate the dialog logic from the network layer without global side effects.",
+      "evidence_ids": [
+        "cce3d21a-3f85-589d-a1ce-36a5bdd22c16",
+        "1d436dc2-ed1e-5a75-89d2-3814f419d271"
+      ],
+      "components": [
+        "app/hr/schedules/ScheduleDialogs.tsx"
+      ],
+      "impact": "Tests are forced to rely on global environment manipulation (e.g., jest.spyOn(global, 'fetch')) rather than clean dependency injection, making tests brittle and harder to parallelize.",
+      "recommendation": "Refactor the dialog components to accept an optional 'fetcher' or 'apiClient' dependency via props, defaulting to the global fetch if not provided.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-a6664733dc397644e56d"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:e8154f680ea7f3b8a0595f02",
+        "title": "Uncontrolled global fetch dependency",
+        "description": "The component relies on a hard-coded, module-level 'send' function that uses the global 'fetch' API, preventing per-instance injection of a mock transport.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/hr/schedules/ScheduleDialogs.tsx"
+        ],
+        "evidence_ids": [
+          "retrieval:6befc92a904e85331a7504f3",
+          "retrieval:17d07fc82782f5d481ffa508"
+        ],
+        "justification": "The 'send' function is defined locally and calls 'fetch' directly. There is no mechanism to inject a custom fetcher or transport, meaning tests cannot isolate the dialog logic from the network layer without global side effects.",
+        "modularity_impact": "Tests are forced to rely on global environment manipulation (e.g., jest.spyOn(global, 'fetch')) rather than clean dependency injection, making tests brittle and harder to parallelize.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor the dialog components to accept an optional 'fetcher' or 'apiClient' dependency via props, defaulting to the global fetch if not provided.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+      "title": "Uncontrollable Time Dependency",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component uses 'new Date()' to initialize the fiscal month and year, preventing tests from simulating different time periods.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component reads the ambient system clock via 'new Date()' during initialization. There is no parameter or context provider to inject a specific date, making it impossible to test behavior for different fiscal periods deterministically.",
+      "evidence_ids": [
+        "e3d31ac6-4149-5104-8cb0-d435a4ec40c4"
+      ],
+      "components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "impact": "Tests are coupled to the execution time, leading to brittle test suites that fail when run at different times of the month or year.",
+      "recommendation": "Inject a clock provider or accept the current date as a prop.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-06b88590392b064bafe9"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:7bae5c2abc1f953cb4b166d8",
+        "title": "Uncontrollable Time Dependency",
+        "description": "The component uses 'new Date()' to initialize the fiscal month and year, preventing tests from simulating different time periods.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/accounting/(records)/periods/page.tsx"
+        ],
+        "evidence_ids": [
+          "retrieval:72d092caa9c5e3a50e195069"
+        ],
+        "justification": "The component reads the ambient system clock via 'new Date()' during initialization. There is no parameter or context provider to inject a specific date, making it impossible to test behavior for different fiscal periods deterministically.",
+        "modularity_impact": "Tests are coupled to the execution time, leading to brittle test suites that fail when run at different times of the month or year.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Inject a clock provider or accept the current date as a prop.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+      "title": "Hardcoded Environment and Filesystem Dependencies",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component directly accesses environment variables for configuration and writes results to the filesystem, with no injection points for these dependencies.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The 'main' function reads 'READONLY_DSN_VAR' from 'os.environ' and writes to the path provided in 'sys.argv[1]' using 'Path(out).write_text()'. Because these are hardcoded interactions with the host environment, a test cannot redirect the output to a memory buffer or provide a mock database connection without modifying the global environment or the filesystem.",
+      "evidence_ids": [
+        "2b03c7c0-dc77-59f3-8c67-3352727eeff8"
+      ],
+      "components": [
+        "ai-service/scripts/extract_erp_modules.py"
+      ],
+      "impact": "The script cannot be tested in a CI/CD pipeline or isolated unit test environment without requiring a live database and filesystem access.",
+      "recommendation": "Refactor 'main' to accept a database connection object and an output stream/buffer as arguments instead of constructing them internally.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-c001403af60c37adcaf6"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:06f3891d66ca391ebd66e083",
+        "title": "Hardcoded Environment and Filesystem Dependencies",
+        "description": "The component directly accesses environment variables for configuration and writes results to the filesystem, with no injection points for these dependencies.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "ai-service/scripts/extract_erp_modules.py"
+        ],
+        "evidence_ids": [
+          "retrieval:b210a97ac613ac818535d75e"
+        ],
+        "justification": "The 'main' function reads 'READONLY_DSN_VAR' from 'os.environ' and writes to the path provided in 'sys.argv[1]' using 'Path(out).write_text()'. Because these are hardcoded interactions with the host environment, a test cannot redirect the output to a memory buffer or provide a mock database connection without modifying the global environment or the filesystem.",
+        "modularity_impact": "The script cannot be tested in a CI/CD pipeline or isolated unit test environment without requiring a live database and filesystem access.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor 'main' to accept a database connection object and an output stream/buffer as arguments instead of constructing them internally.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "b645d244-846f-5525-978c-74420ad55905",
+      "title": "Hard-coded dependency on system clock",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The function 'getPresetRange' constructs 'new Date()' internally, preventing the injection of a test-controlled date or clock.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The function relies on the ambient system clock by calling 'new Date()' at the start of its execution. Because it does not accept a date parameter or a clock interface, it is impossible to exercise the logic for historical dates in a deterministic way.",
+      "evidence_ids": [
+        "77f715a5-339d-5ad8-95d3-ab9218f99888"
+      ],
+      "components": [
+        "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+      ],
+      "impact": "Tests for dashboard reports are forced to rely on global state manipulation or are restricted to testing only the current date.",
+      "recommendation": "Refactor 'getPresetRange' to accept an optional 'now' parameter (a Date object or timestamp) that defaults to 'new Date()' if not provided.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "b645d244-846f-5525-978c-74420ad55905",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-776cdb6cc662e5d4f8e9"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:2d646bc909cb709c9ac6792c",
+        "title": "Hard-coded dependency on system clock",
+        "description": "The function 'getPresetRange' constructs 'new Date()' internally, preventing the injection of a test-controlled date or clock.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:a04690a360ed6dbb69a787d5"
+        ],
+        "justification": "The function relies on the ambient system clock by calling 'new Date()' at the start of its execution. Because it does not accept a date parameter or a clock interface, it is impossible to exercise the logic for historical dates in a deterministic way.",
+        "modularity_impact": "Tests for dashboard reports are forced to rely on global state manipulation or are restricted to testing only the current date.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor 'getPresetRange' to accept an optional 'now' parameter (a Date object or timestamp) that defaults to 'new Date()' if not provided.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+      "title": "Hard-coded threading primitives in ModelState",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The ModelState component constructs its own threading.Lock and threading.Thread instances, preventing test-time control over concurrency.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component lacks injection points for its concurrency primitives. The constructor creates a threading.Lock, and the lifespan manager creates a threading.Thread, both of which are private to the instance and not configurable by the test suite.",
+      "evidence_ids": [
+        "6953746b-80f9-5e70-9bf4-d96ccdf628dc"
+      ],
+      "components": [
+        "ai-service/inference_server/app.py"
+      ],
+      "impact": "Tests cannot synchronize with or observe the internal state transitions of the model loader, leading to non-deterministic test outcomes or the need for brittle sleep-based synchronization.",
+      "recommendation": "Refactor ModelState to accept an optional lock and a thread factory or executor in its constructor, allowing tests to inject mock or synchronous implementations.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-48a200854c3482e1fa0b"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "cand-1",
+        "title": "Hard-coded threading primitives in ModelState",
+        "description": "The ModelState component constructs its own threading.Lock and threading.Thread instances, preventing test-time control over concurrency.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "ai-service/inference_server/app.py"
+        ],
+        "evidence_ids": [
+          "retrieval:a6c9627643db496428c67580"
+        ],
+        "justification": "The component lacks injection points for its concurrency primitives. The constructor creates a threading.Lock, and the lifespan manager creates a threading.Thread, both of which are private to the instance and not configurable by the test suite.",
+        "modularity_impact": "Tests cannot synchronize with or observe the internal state transitions of the model loader, leading to non-deterministic test outcomes or the need for brittle sleep-based synchronization.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor ModelState to accept an optional lock and a thread factory or executor in its constructor, allowing tests to inject mock or synchronous implementations.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+      "title": "Uncontrollable time dependency via hardcoded new Date()",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The function `executeTransformation` uses `new Date()` to set the transformation date, which cannot be controlled or mocked in tests.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The `executeTransformation` function performs a direct call to `new Date()` inside a database transaction. Because this is a module-level function without any dependency injection or clock provider parameter, the time of the transaction is fixed to the system clock at the moment of execution, preventing deterministic testing of historical records.",
+      "evidence_ids": [
+        "5b6ffd0a-4a00-5390-a0b4-5631b1ce53d5"
+      ],
+      "components": [
+        "lib/services/purchases/transformation.ts"
+      ],
+      "impact": "Tests cannot verify logic dependent on specific transaction dates or simulate past/future states without relying on real-time execution or complex database state manipulation.",
+      "recommendation": "Refactor `executeTransformation` to accept an optional `date` parameter or inject a clock provider that defaults to `new Date()` but allows overrides in test environments.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-0058fe10f86f0cc96ecf"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:5f08a4d5afda75ea8a5e5ecc",
+        "title": "Uncontrollable time dependency via hardcoded new Date()",
+        "description": "The function `executeTransformation` uses `new Date()` to set the transformation date, which cannot be controlled or mocked in tests.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "lib/services/purchases/transformation.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:910e534e6616b24342bcd772"
+        ],
+        "justification": "The `executeTransformation` function performs a direct call to `new Date()` inside a database transaction. Because this is a module-level function without any dependency injection or clock provider parameter, the time of the transaction is fixed to the system clock at the moment of execution, preventing deterministic testing of historical records.",
+        "modularity_impact": "Tests cannot verify logic dependent on specific transaction dates or simulate past/future states without relying on real-time execution or complex database state manipulation.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor `executeTransformation` to accept an optional `date` parameter or inject a clock provider that defaults to `new Date()` but allows overrides in test environments.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+      "title": "Uncontrollable heartbeat timer",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The heartbeat interval is managed by a hard-coded `setInterval` call that cannot be intercepted or advanced by tests.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component initiates a `setInterval` within the request handler. Because this timer is not injected or managed by a test-aware scheduler, tests cannot trigger heartbeats or observe their timing behavior without waiting for real-time intervals.",
+      "evidence_ids": [
+        "4d582b4a-6516-52cb-873b-b54913c18f23",
+        "45419c3f-17f4-5f09-8255-be251ee17942"
+      ],
+      "components": [
+        "app/api/realtime/route.ts"
+      ],
+      "impact": "Tests are forced to rely on real-time waits, leading to slow, non-deterministic, and flaky test suites.",
+      "recommendation": "Inject a scheduler or timer factory that allows tests to control the passage of time and the execution of periodic tasks.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-8a6e796496146fa9480b"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:1b48d435472f2dd0809994ef",
+        "title": "Uncontrollable heartbeat timer",
+        "description": "The heartbeat interval is managed by a hard-coded `setInterval` call that cannot be intercepted or advanced by tests.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/api/realtime/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:416975268d151a788467ab2d",
+          "retrieval:a9cbfb4df31273a69e095a54"
+        ],
+        "justification": "The component initiates a `setInterval` within the request handler. Because this timer is not injected or managed by a test-aware scheduler, tests cannot trigger heartbeats or observe their timing behavior without waiting for real-time intervals.",
+        "modularity_impact": "Tests are forced to rely on real-time waits, leading to slow, non-deterministic, and flaky test suites.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Inject a scheduler or timer factory that allows tests to control the passage of time and the execution of periodic tasks.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+      "title": "Uninjectable HTTP client",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The GeminiHttpClient constructs its own httpx.Client, limiting the ability to mock network responses.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "While the constructor accepts a transport, the client itself is instantiated inside the constructor. This limits the ability to easily swap the entire client for a mock or a test-specific instance.",
+      "evidence_ids": [
+        "87f03087-a1da-5562-8d8c-1277d123a237"
+      ],
+      "components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "impact": "Testing network failure scenarios requires complex transport-level mocking rather than simple client substitution.",
+      "recommendation": "Allow the injection of an httpx.Client instance or a factory for the client in the constructor.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-b8a13fcac9cd8912890b"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "cand-2",
+        "title": "Uninjectable HTTP client",
+        "description": "The GeminiHttpClient constructs its own httpx.Client, limiting the ability to mock network responses.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "agents-service/src/agents_service/agent_sql/client.py"
+        ],
+        "evidence_ids": [
+          "retrieval:9e6b9be9d6c087e83a739cb2"
+        ],
+        "justification": "While the constructor accepts a transport, the client itself is instantiated inside the constructor. This limits the ability to easily swap the entire client for a mock or a test-specific instance.",
+        "modularity_impact": "Testing network failure scenarios requires complex transport-level mocking rather than simple client substitution.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "recommendation": "Allow the injection of an httpx.Client instance or a factory for the client in the constructor.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+      "title": "Hard-coded filesystem and environment dependencies",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The engine component directly reads from the local filesystem and modifies global environment variables, preventing test-time substitution.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The 'load' method forces 'HF_HUB_OFFLINE' and 'TRANSFORMERS_OFFLINE' to '1' and reads 'adapter_config.json' from a path derived from 'self._settings.adapter_dir'. There is no mechanism to inject a mock filesystem or override these environment settings, locking the component to the local environment.",
+      "evidence_ids": [
+        "97a68797-af94-5ccd-93ad-73e8d5cf60f8"
+      ],
+      "components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "impact": "Tests cannot exercise failure modes related to missing files, network unavailability, or different model configurations without relying on the actual local filesystem state.",
+      "recommendation": "Introduce an abstraction for the filesystem (e.g., a FileSystem port) and allow configuration of environment-dependent settings through the constructor.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-01190013e352caab4906"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:7b78e849aecb3c4264e95595",
+        "title": "Hard-coded filesystem and environment dependencies",
+        "description": "The engine component directly reads from the local filesystem and modifies global environment variables, preventing test-time substitution.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "ai-service/inference_server/engine.py"
+        ],
+        "evidence_ids": [
+          "retrieval:5896e67c684c71b74629e84b"
+        ],
+        "justification": "The 'load' method forces 'HF_HUB_OFFLINE' and 'TRANSFORMERS_OFFLINE' to '1' and reads 'adapter_config.json' from a path derived from 'self._settings.adapter_dir'. There is no mechanism to inject a mock filesystem or override these environment settings, locking the component to the local environment.",
+        "modularity_impact": "Tests cannot exercise failure modes related to missing files, network unavailability, or different model configurations without relying on the actual local filesystem state.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "recommendation": "Introduce an abstraction for the filesystem (e.g., a FileSystem port) and allow configuration of environment-dependent settings through the constructor.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+      "title": "Uncontrollable retry delay",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The retry logic uses a hard-coded time.sleep(RETRY_PAUSE_S) which cannot be bypassed or accelerated in tests.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The _post_with_retry function calls time.sleep directly. There is no mechanism to inject a sleeper or scheduler, making tests that exercise retry logic slow and non-deterministic.",
+      "evidence_ids": [
+        "87f03087-a1da-5562-8d8c-1277d123a237"
+      ],
+      "components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "impact": "Tests for retry behavior are forced to wait for real-time delays, increasing test suite execution time.",
+      "recommendation": "Inject a sleeper or clock abstraction into the retry logic to allow tests to advance time or skip delays.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-58d3304ca5a1c0e9d168"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:3491cd07e9b4fbbcfc010671",
+        "title": "Uncontrollable retry delay",
+        "description": "The retry logic uses a hard-coded time.sleep(RETRY_PAUSE_S) which cannot be bypassed or accelerated in tests.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "agents-service/src/agents_service/agent_sql/client.py"
+        ],
+        "evidence_ids": [
+          "retrieval:9e6b9be9d6c087e83a739cb2"
+        ],
+        "justification": "The _post_with_retry function calls time.sleep directly. There is no mechanism to inject a sleeper or scheduler, making tests that exercise retry logic slow and non-deterministic.",
+        "modularity_impact": "Tests for retry behavior are forced to wait for real-time delays, increasing test suite execution time.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Inject a sleeper or clock abstraction into the retry logic to allow tests to advance time or skip delays.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+      "title": "Hard-coded Network Dependency",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The 'fetchPeriods' function is defined internally and performs network operations without an injectable transport or gateway.",
+      "criterion": {
+        "id": "test-controllability",
+        "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component encapsulates its data fetching logic internally. Without an injected service or repository, tests cannot mock the network response or simulate failure conditions (e.g., 500 errors, timeouts).",
+      "evidence_ids": [
+        "c10e5a82-3d0d-5711-ba46-4d16ea807e7d",
+        "6cd24106-f6e7-5a51-bee8-c7eabd6df5d3"
+      ],
+      "components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "impact": "Requires complex network-level mocking (e.g., MSW) rather than simple unit-level dependency substitution.",
+      "recommendation": "Extract the fetch logic into a service or repository and inject it as a dependency.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+          "agent_id": "test_controllability",
+          "invocation_id": "testability-invocation-fc442fc4bbb26edae8f9"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-bfd567f571a590611e58"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-controllability-candidate:8dd2bfa02b6757ffac8938ce",
+        "title": "Hard-coded Network Dependency",
+        "description": "The 'fetchPeriods' function is defined internally and performs network operations without an injectable transport or gateway.",
+        "criterion_id": "test-controllability",
+        "kind": "design_observation",
+        "components": [
+          "app/accounting/(records)/periods/page.tsx"
+        ],
+        "evidence_ids": [
+          "retrieval:893d867ce6f85ed622021ff6",
+          "retrieval:7ca7be710fdb495cbc692830"
+        ],
+        "justification": "The component encapsulates its data fetching logic internally. Without an injected service or repository, tests cannot mock the network response or simulate failure conditions (e.g., 500 errors, timeouts).",
+        "modularity_impact": "Requires complex network-level mocking (e.g., MSW) rather than simple unit-level dependency substitution.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Extract the fetch logic into a service or repository and inject it as a dependency.",
+        "criterion": {
+          "id": "test-controllability",
+          "description": "Components should allow the entries, states, dependencies and conditions needed to execute their documented behaviors to be established and varied by the test.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+      "title": "Direct dependency on httpx and time.sleep",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component directly uses httpx and time.sleep, which are not injected, preventing per-instance substitution.",
+      "criterion": {
+        "id": "test-isolation",
+        "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The function _post_with_retry uses httpx.Client and time.sleep directly. These are hard-coded dependencies that cannot be substituted per-instance.",
+      "evidence_ids": [
+        "355663ac-02d8-5245-8cd3-c7c91d20e6e1"
+      ],
+      "components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "impact": "Tests must rely on network access or monkeypatching to verify retry logic, making tests slow and brittle.",
+      "recommendation": "Inject an HTTP client interface and a clock/sleeper interface into the client classes.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+          "agent_id": "test_isolation",
+          "invocation_id": "testability-invocation-9d9d5252345cc1c3b89b"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-3b917062de8832663b90"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "cand-1",
+        "title": "Direct dependency on httpx and time.sleep",
+        "description": "The component directly uses httpx and time.sleep, which are not injected, preventing per-instance substitution.",
+        "criterion_id": "test-isolation",
+        "kind": "design_observation",
+        "components": [
+          "agents-service/src/agents_service/agent_sql/client.py"
+        ],
+        "evidence_ids": [
+          "retrieval:d9b64a7d19a16ac431b03a9d"
+        ],
+        "justification": "The function _post_with_retry uses httpx.Client and time.sleep directly. These are hard-coded dependencies that cannot be substituted per-instance.",
+        "modularity_impact": "Tests must rely on network access or monkeypatching to verify retry logic, making tests slow and brittle.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Inject an HTTP client interface and a clock/sleeper interface into the client classes.",
+        "criterion": {
+          "id": "test-isolation",
+          "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "title": "Hard-coded environment and filesystem dependencies",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The TransformersEngine class directly modifies os.environ and performs blocking filesystem I/O in its load() method, with no mechanism for dependency injection or substitution.",
+      "criterion": {
+        "id": "test-isolation",
+        "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The load() method hard-codes environment variable assignments (HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE) and uses Path objects to read local configuration files. These actions are performed directly on the global environment and local disk, preventing test isolation.",
+      "evidence_ids": [
+        "319d1b04-f455-5355-9c2c-9541a86e5ff8"
+      ],
+      "components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "impact": "Tests cannot run in parallel or in isolation because they share the same global environment and filesystem state, leading to potential race conditions and non-deterministic test outcomes.",
+      "recommendation": "Refactor TransformersEngine to accept an environment-provider and a filesystem-gateway interface via the constructor, allowing for in-memory or mock implementations during testing.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+          "agent_id": "test_isolation",
+          "invocation_id": "testability-invocation-9d9d5252345cc1c3b89b"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-e1976d62cf26e3c4710b"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-isolation-candidate:8fc0c973ba5ab81e8037b672",
+        "title": "Hard-coded environment and filesystem dependencies",
+        "description": "The TransformersEngine class directly modifies os.environ and performs blocking filesystem I/O in its load() method, with no mechanism for dependency injection or substitution.",
+        "criterion_id": "test-isolation",
+        "kind": "design_observation",
+        "components": [
+          "ai-service/inference_server/engine.py"
+        ],
+        "evidence_ids": [
+          "retrieval:680267f6aac5a79ab17521bd"
+        ],
+        "justification": "The load() method hard-codes environment variable assignments (HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE) and uses Path objects to read local configuration files. These actions are performed directly on the global environment and local disk, preventing test isolation.",
+        "modularity_impact": "Tests cannot run in parallel or in isolation because they share the same global environment and filesystem state, leading to potential race conditions and non-deterministic test outcomes.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor TransformersEngine to accept an environment-provider and a filesystem-gateway interface via the constructor, allowing for in-memory or mock implementations during testing.",
+        "criterion": {
+          "id": "test-isolation",
+          "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+      "title": "Direct use of uncontrolled time and timer dependencies",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component directly invokes setInterval and Date.now() inside the ReadableStream start method, preventing time-based testing and deterministic heartbeat control.",
+      "criterion": {
+        "id": "test-isolation",
+        "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The component relies on global browser/Node.js APIs (setInterval, Date.now) for its core heartbeat functionality. Because these are invoked directly within the stream's start method without any abstraction or injection, they cannot be mocked or controlled by a test suite.",
+      "evidence_ids": [
+        "9df4fdec-2089-5d35-9eb3-b8aa08faaa0a"
+      ],
+      "components": [
+        "app/api/realtime/route.ts"
+      ],
+      "impact": "Tests for the realtime stream are forced to rely on real-time execution, making them slow, flaky, and unable to verify specific heartbeat logic or timestamp behavior deterministically.",
+      "recommendation": "Introduce a timer/clock abstraction (e.g., a Clock interface) that can be injected into the route handler or the hub, allowing tests to provide a virtual clock or a mock timer.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+          "agent_id": "test_isolation",
+          "invocation_id": "testability-invocation-9d9d5252345cc1c3b89b"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-11f4062a0fe6fcaeb113"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-isolation-candidate:2c5ea5fe91934593c7985e9f",
+        "title": "Direct use of uncontrolled time and timer dependencies",
+        "description": "The component directly invokes setInterval and Date.now() inside the ReadableStream start method, preventing time-based testing and deterministic heartbeat control.",
+        "criterion_id": "test-isolation",
+        "kind": "design_observation",
+        "components": [
+          "app/api/realtime/route.ts"
+        ],
+        "evidence_ids": [
+          "retrieval:0b9abe8d9f6d3a0da0f5beba"
+        ],
+        "justification": "The component relies on global browser/Node.js APIs (setInterval, Date.now) for its core heartbeat functionality. Because these are invoked directly within the stream's start method without any abstraction or injection, they cannot be mocked or controlled by a test suite.",
+        "modularity_impact": "Tests for the realtime stream are forced to rely on real-time execution, making them slow, flaky, and unable to verify specific heartbeat logic or timestamp behavior deterministically.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Introduce a timer/clock abstraction (e.g., a Clock interface) that can be injected into the route handler or the hub, allowing tests to provide a virtual clock or a mock timer.",
+        "criterion": {
+          "id": "test-isolation",
+          "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    },
+    {
+      "assessed_context": "",
+      "sharing_boundary": "",
+      "conditions": [],
+      "assumptions": [],
+      "unknowns": [],
+      "limitations": [],
+      "id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+      "title": "Direct dependency on system clock via new Date()",
+      "quality_attribute": "maintainability",
+      "subcharacteristic": "testability",
+      "kind": "design_observation",
+      "severity": "medium",
+      "description": "The component uses 'new Date()' inside module-level helper functions, which are invoked during state initialization. This makes the component's initial state non-deterministic and impossible to control in a test environment.",
+      "criterion": {
+        "id": "test-isolation",
+        "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+        "origin": "design_principle",
+        "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+      },
+      "justification": "The functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' are used as initializers for React state hooks. Since they are hard-coded to call 'new Date()', the component cannot be tested with a fixed or mocked date without global monkeypatching of the Date object.",
+      "evidence_ids": [
+        "e1ec2e9a-59e3-5e61-8aea-a7a9b3a8db63",
+        "30ac30e9-1a49-5c23-a13e-a5f0370e492b"
+      ],
+      "components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "impact": "Tests cannot reliably assert the behavior of the component for specific date ranges because the initial state is coupled to the execution time of the test.",
+      "recommendation": "Refactor the component to accept a clock provider or pass the initial dates as props from a parent component that manages the time context.",
+      "verification_status": "inconclusive",
+      "verification_rationale": "No critical review performed; consolidated provisional candidate.",
+      "validation_issues": [],
+      "source_refs": [
+        {
+          "record_type": "finding",
+          "record_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+          "agent_id": "test_isolation",
+          "invocation_id": "testability-invocation-9d9d5252345cc1c3b89b"
+        },
+        {
+          "record_type": "assessment",
+          "record_id": "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34",
+          "agent_id": "testability",
+          "invocation_id": "coordinator-assignment-f0762e9174956dc69cd7"
+        }
+      ],
+      "consolidation_ids": [
+        "dccc3a0c-dfae-54f7-bd5b-1dcda7f82d34/testability-finding-77ee52dbf55e1e599e6d"
+      ],
+      "classification": "observation",
+      "technical_details": {
+        "id": "test-isolation-candidate:d9438c6136540f583d37b7b0",
+        "title": "Direct dependency on system clock via new Date()",
+        "description": "The component uses 'new Date()' inside module-level helper functions, which are invoked during state initialization. This makes the component's initial state non-deterministic and impossible to control in a test environment.",
+        "criterion_id": "test-isolation",
+        "kind": "design_observation",
+        "components": [
+          "app/accounting/reports/cash-flow/page.tsx"
+        ],
+        "evidence_ids": [
+          "retrieval:018c90f3996fdaf47ef96cd7",
+          "retrieval:0a9c8cf0bdd8b5407a87dee2"
+        ],
+        "justification": "The functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' are used as initializers for React state hooks. Since they are hard-coded to call 'new Date()', the component cannot be tested with a fixed or mocked date without global monkeypatching of the Date object.",
+        "modularity_impact": "Tests cannot reliably assert the behavior of the component for specific date ranges because the initial state is coupled to the execution time of the test.",
+        "severity": "medium",
+        "confidence": 1.0,
+        "recommendation": "Refactor the component to accept a clock provider or pass the initial dates as props from a parent component that manages the time context.",
+        "criterion": {
+          "id": "test-isolation",
+          "description": "Components should allow their hard-to-substitute dependencies to be substituted or their effects controlled for independent verification.",
+          "origin": "design_principle",
+          "provenance": "Auditor design heuristic, not a normative ISO rule or a documented project constraint."
+        },
+        "validation_status": "insufficient_evidence",
+        "review_rationale": "No critical review performed; consolidated provisional candidate.",
+        "document_claim_ids": []
+      },
+      "lifecycle": "current",
+      "superseded_by": [],
+      "original_validation_status": "insufficient_evidence",
+      "original_review_rationale": "No critical review performed; consolidated provisional candidate.",
+      "disposition": "observation"
+    }
+  ]
+}

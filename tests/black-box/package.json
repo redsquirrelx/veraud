@@ -1,0 +1,13 @@
+{
+  "name": "veraud-black-box-tests",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "test": "node runner/run.mjs",
+    "playwright": "playwright test --config playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

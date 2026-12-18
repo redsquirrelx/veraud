@@ -11,6 +11,9 @@ CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "dev-agents.yaml"
 
 def load_dev_agents_config() -> dict[str, tuple[AgentSettings, ModelSettings]]:
     logger.info("Loading base agent config from %s", CONFIG_PATH)
+    if not CONFIG_PATH.is_file():
+        logger.warning("Optional development agent config is missing; using request/server defaults")
+        return {}
     with CONFIG_PATH.open("r", encoding="utf-8") as file:
         data = yaml.safe_load(file) or {}
 

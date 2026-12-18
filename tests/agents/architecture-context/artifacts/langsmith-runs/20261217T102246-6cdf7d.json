@@ -1,0 +1,387 @@
+{
+  "run_id": "20261217T102246-6cdf7d",
+  "agent": "architecture_context_v1",
+  "workflow": "v1",
+  "fixture": "parceldesk",
+  "repository": "tests/agents/fixtures/parceldesk",
+  "project": "architecture-context-agent-tests",
+  "budgets": {
+    "source": "agent-server/launch.json via policy.budgets_enabled (paridad runners)"
+  },
+  "status_class": "ok",
+  "error": null,
+  "trace_id": "01a28386-9971-7110-a3aa-ba4acfe5ebcb",
+  "model": {
+    "profile": "architecture_context",
+    "provider": "google",
+    "name": "gemini-3.1-flash-lite",
+    "temperature": 0.2,
+    "max_tokens": 32000
+  },
+  "summary": {
+    "execution_status": "complete",
+    "finalization_reason": "coverage_complete",
+    "execution_error": null,
+    "knowledge": 99,
+    "knowledge_issues": 0,
+    "consulted_documents": 12,
+    "section_paths": 30,
+    "covered_categories": [
+      "architectural_style",
+      "components",
+      "responsibilities",
+      "relationships",
+      "constraints",
+      "interfaces_and_contracts",
+      "architectural_decisions"
+    ],
+    "pending_categories": [],
+    "evaluated_categories": [
+      "architectural_style",
+      "components",
+      "responsibilities",
+      "relationships",
+      "constraints",
+      "interfaces_and_contracts",
+      "architectural_decisions"
+    ],
+    "coverage_assessment_status": "completed",
+    "validation_errors": 0,
+    "comments_tail": [],
+    "retrieval_rounds": 3,
+    "documents": 12,
+    "processed_sections": 30,
+    "model_usage": {
+      "model_calls": 30,
+      "provider_attempts": 30,
+      "provider_retries": 0,
+      "reported_input_tokens": 167934,
+      "reported_output_tokens": 30602,
+      "reported_total_tokens": 198536,
+      "reported_usage_complete": true,
+      "unknown_usage_attempts": 0,
+      "accounted_tokens": 198536,
+      "estimated_tokens": 0
+    },
+    "model_usage_by_phase": {
+      "planning": {
+        "model_calls": 3,
+        "reported_total_tokens": 10101
+      },
+      "initial_extraction": {
+        "model_calls": 4,
+        "reported_total_tokens": 40157
+      },
+      "coverage_assessment": {
+        "model_calls": 21,
+        "reported_total_tokens": 139414
+      },
+      "section_reexamination": {
+        "model_calls": 2,
+        "reported_total_tokens": 8864
+      }
+    },
+    "exit_code": 0,
+    "context": "langsmith-runs/20261217T102246-6cdf7d-context.json",
+    "log": "langsmith-runs/20261217T102246-6cdf7d.log"
+  },
+  "langsmith": {
+    "totals": {
+      "latency_s": 146.631,
+      "runs": 323,
+      "errors": 0,
+      "llm_runs": 30,
+      "tool_runs": 0,
+      "prompt_tokens": 167934,
+      "completion_tokens": 30602,
+      "total_tokens": 198536,
+      "total_cost": 0.087096
+    },
+    "by_name": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "runs": 30,
+        "errors": 0,
+        "prompt_tokens": 167934,
+        "completion_tokens": 30602,
+        "total_tokens": 198536,
+        "total_cost": 0.087096,
+        "types": {
+          "llm": 30
+        },
+        "latency_mean_s": 3.969,
+        "latency_p50_s": 2.469,
+        "latency_p95_s": 17.685,
+        "latency_max_s": 18.356
+      },
+      {
+        "name": "JsonOutputParser",
+        "runs": 30,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "parser": 30
+        },
+        "latency_mean_s": 0.001,
+        "latency_p50_s": 0.001,
+        "latency_p95_s": 0.003,
+        "latency_max_s": 0.003
+      },
+      {
+        "name": "LangGraph",
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 167934,
+        "completion_tokens": 30602,
+        "total_tokens": 198536,
+        "total_cost": 0.087096,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 144.783,
+        "latency_p50_s": 144.783,
+        "latency_p95_s": 144.783,
+        "latency_max_s": 144.783
+      },
+      {
+        "name": "RunnableAssign<parsed,parsing_error>",
+        "runs": 30,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 30
+        },
+        "latency_mean_s": 0.008,
+        "latency_p50_s": 0.007,
+        "latency_p95_s": 0.013,
+        "latency_max_s": 0.017
+      },
+      {
+        "name": "RunnableLambda",
+        "runs": 60,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 60
+        },
+        "latency_mean_s": 0.003,
+        "latency_p50_s": 0.003,
+        "latency_p95_s": 0.005,
+        "latency_max_s": 0.007
+      },
+      {
+        "name": "RunnableParallel<parsed,parsing_error>",
+        "runs": 30,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 30
+        },
+        "latency_mean_s": 0.007,
+        "latency_p50_s": 0.006,
+        "latency_p95_s": 0.011,
+        "latency_max_s": 0.016
+      },
+      {
+        "name": "RunnableParallel<raw>",
+        "runs": 30,
+        "errors": 0,
+        "prompt_tokens": 167934,
+        "completion_tokens": 30602,
+        "total_tokens": 198536,
+        "total_cost": 0.087096,
+        "types": {
+          "chain": 30
+        },
+        "latency_mean_s": 3.971,
+        "latency_p50_s": 2.471,
+        "latency_p95_s": 17.687,
+        "latency_max_s": 18.359
+      },
+      {
+        "name": "RunnableSequence",
+        "runs": 60,
+        "errors": 0,
+        "prompt_tokens": 167934,
+        "completion_tokens": 30602,
+        "total_tokens": 198536,
+        "total_cost": 0.087096,
+        "types": {
+          "chain": 60
+        },
+        "latency_mean_s": 1.994,
+        "latency_p50_s": 1.178,
+        "latency_p95_s": 7.866,
+        "latency_max_s": 18.369
+      },
+      {
+        "name": "RunnableWithFallbacks",
+        "runs": 30,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 30
+        },
+        "latency_mean_s": 0.009,
+        "latency_p50_s": 0.008,
+        "latency_p95_s": 0.015,
+        "latency_max_s": 0.019
+      },
+      {
+        "name": "Unnamed",
+        "runs": 9,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 9
+        },
+        "latency_mean_s": 0.002,
+        "latency_p50_s": 0.002,
+        "latency_p95_s": 0.005,
+        "latency_max_s": 0.005
+      },
+      {
+        "name": "architecture-context-metrics:20261217T102246-6cdf7d",
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 167934,
+        "completion_tokens": 30602,
+        "total_tokens": 198536,
+        "total_cost": 0.087096,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 146.631,
+        "latency_p50_s": 146.631,
+        "latency_p95_s": 146.631,
+        "latency_max_s": 146.631
+      },
+      {
+        "name": "discover_documents",
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.004,
+        "latency_p50_s": 0.004,
+        "latency_p95_s": 0.004,
+        "latency_max_s": 0.004
+      },
+      {
+        "name": "extract_knowledge",
+        "runs": 3,
+        "errors": 0,
+        "prompt_tokens": 158480,
+        "completion_tokens": 29955,
+        "total_tokens": 188435,
+        "total_cost": 0.083762,
+        "types": {
+          "chain": 3
+        },
+        "latency_mean_s": 45.096,
+        "latency_p50_s": 48.871,
+        "latency_p95_s": 49.317,
+        "latency_max_s": 49.317
+      },
+      {
+        "name": "plan_retrieval",
+        "runs": 3,
+        "errors": 0,
+        "prompt_tokens": 9454,
+        "completion_tokens": 647,
+        "total_tokens": 10101,
+        "total_cost": 0.003334,
+        "types": {
+          "chain": 3
+        },
+        "latency_mean_s": 3.099,
+        "latency_p50_s": 2.526,
+        "latency_p95_s": 5.527,
+        "latency_max_s": 5.527
+      },
+      {
+        "name": "retrieve_documents",
+        "runs": 3,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 3
+        },
+        "latency_mean_s": 0.011,
+        "latency_p50_s": 0.011,
+        "latency_p95_s": 0.014,
+        "latency_max_s": 0.014
+      },
+      {
+        "name": "route_discovery",
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.001,
+        "latency_p50_s": 0.001,
+        "latency_p95_s": 0.001,
+        "latency_max_s": 0.001
+      },
+      {
+        "name": "validate_and_finalize",
+        "runs": 1,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "total_cost": 0.0,
+        "types": {
+          "chain": 1
+        },
+        "latency_mean_s": 0.01,
+        "latency_p50_s": 0.01,
+        "latency_p95_s": 0.01,
+        "latency_max_s": 0.01
+      }
+    ],
+    "ingested_runs": 323
+  },
+  "trace_url": "https://smith.langchain.com/projects/20ed5464-3fe8-4855-8537-7c536e6e17db/runs/01a28386-9971-7110-a3aa-ba4acfe5ebcb",
+  "commit": "7f2bbaa0e805222592c79e3f131dd6ea07bda2b8",
+  "budgets_enabled": false,
+  "runner_config": {
+    "max_output_tokens_per_call": 32000,
+    "timeout_seconds": 300,
+    "max_model_calls_config": 16,
+    "max_tool_calls_config": 24,
+    "max_total_tokens_config": 100000,
+    "max_iterations_config": 3
+  }
+}

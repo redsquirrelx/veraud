@@ -1,0 +1,1209 @@
+{
+  "agent-monitor/AgentTokenUsage.test.tsx": {
+    "AgentTokenUsage Spanish keeps reporting known tokens while showing that some attempts are unmetered": "Verifies that known token counts still update in Spanish while a partial-count warning notes unmetered attempts.",
+    "AgentTokenUsage Spanish translates token budget states and breakdown labels": "Verifies that Spanish labels appear for token-budget states, absolute limit, breakdown, and reported input."
+  },
+  "agent-monitor/agentMonitor.test.tsx": {
+    "AgentExecutionsProvider collects opened runs and applies later updates": "Verifies that opened executions are collected and later socket updates apply status and result changes.",
+    "AgentExecutionsProvider discovers architecture-context executions after reload without local IDs or socket events": "Verifies that discovery after reload finds an architecture-context execution without local IDs or socket events and stores its ID.",
+    "AgentExecutionsProvider hydrates context and terminal audit output even when completion races the initial lookup": "Verifies that context and terminal audit output hydrate even when completion races the initial lookup.",
+    "AgentExecutionsProvider ignores unrelated socket messages": "Verifies that unrelated, malformed, or incomplete socket messages are ignored without adding executions.",
+    "AgentExecutionsProvider keeps live children and terminal usage when a stale hydration response arrives": "Verifies that a stale hydration response does not overwrite live child invocations or terminal token usage.",
+    "AgentExecutionsProvider merges cancellation responses and terminal events without reopening a confirmed audit": "Verifies that cancellation responses and terminal events merge without reopening a confirmed cancelled audit.",
+    "AgentExecutionsProvider polls discovery to recover missed opened events and aborts requests on unmount": "Verifies that polling discovery recovers a missed opened execution and aborts pending requests on unmount.",
+    "AgentExecutionsProvider reconnects after the socket closes": "Verifies that a closed socket is reconnected by creating a new socket instance.",
+    "AgentExecutionsProvider rediscovers work on reconnect even if its opened event was missed": "Verifies that reconnecting the socket triggers rediscovery of work whose opened event was missed."
+  },
+  "agent-monitor/mergeExecution.test.ts": {
+    "enriches terminal child receipts with missing metadata without reopening or replacing the cause": "Verifies that terminal child receipts gain missing error metadata without reopening or replacing the cause.",
+    "keeps the newest phase across stale hydration and clears it at completion": "Verifies that merging keeps the newest invocation phase over stale hydration and clears it on completion.",
+    "preserves the original incident across stale and metadata-less root updates": "Verifies that merging preserves the original root incident across stale or metadata-less updates."
+  },
+  "audit-monitor/AgentHierarchy.test.tsx": {
+    "renders manager, coordinators and investigators as independently collapsible branches": "Verifies that manager, coordinators, and investigators render as independently collapsible branches without a pipeline label.",
+    "updates a restarted agent in place while preserving collapsed branches": "Verifies that a restarted agent updates in place, preserving collapsed branches and their persisted expansion on remount.",
+    "uses the root as the group header before children arrive and for security": "Verifies that the root agent acts as the group header before children arrive and for security pipelines, collapsibly."
+  },
+  "audit-monitor/AuditActions.test.tsx": {
+    "allows retrying after an error without claiming cancellation": "Verifies that after a cancellation request error, retry is offered without claiming cancellation and clears the alert on success.",
+    "closes confirmation if the audit finishes while it is open": "Verifies that the confirmation dialog closes and cancel disappears when the audit completes while it is open.",
+    "does not offer cancellation for completed audits": "Verifies that no cancel button is offered for a completed audit.",
+    "does not offer cancellation for failed audits": "Verifies that no cancel button is offered for a failed audit.",
+    "identifies the audit, warns about pending tasks and dismisses without changing execution": "Verifies that the confirmation identifies the audit, warns pending tasks will stop, and dismissing restores focus without cancelling.",
+    "keeps DEMO isolated without sending any real request": "Verifies that confirming cancellation for a DEMO audit sends no request and leaves the audit running.",
+    "keeps a single cancel action visible when execution cards are collapsed": "Verifies that one icon-only cancel button stays visible beside the project link whether cards are folded or expanded.",
+    "never offers cancellation for analysis-only or unidentified executions": "Verifies that cancellation is not offered for analysis-only or unidentified executions disallowed by the model.",
+    "restores a server-requested cancellation without offering another request": "Verifies that an audit already in cancelling state shows a disabled pending button and sends no new request.",
+    "shows pending progress, blocks duplicate submissions and waits for a confirmed terminal state": "Verifies that submission shows pending progress, blocks duplicates, sends one request, and waits for confirmed cancelled state.",
+    "shows the confirmation in Spanish": "Verifies that the cancellation confirmation and pending-task warning appear in Spanish."
+  },
+  "audit-monitor/AuditEvidenceNavigation.test.tsx": {
+    "does not offer project evidence navigation without a project context": "Verifies that no evidence navigation link is shown without a project context.",
+    "keeps catalog investigator identity on the invocation used by evidence links": "Verifies that executionAudits keeps the catalog investigator role and name on the invocation used by evidence links.",
+    "opens registered evidence in the main area while preserving the open audit menu": "Verifies that evidence links open agents in main, keep the drawer open, show no-evidence state, and support back navigation.",
+    "translates the registered evidence and action into Spanish": "Verifies that the View evidence action and registered-evidence heading are translated into Spanish."
+  },
+  "audit-monitor/AuditStatusDisclosure.test.tsx": {
+    "AuditStatusDisclosure Spanish translates the summary while keeping the identifier": "Verifies that the Spanish summary accessible name and project link label translate while the audit number stays.",
+    "AuditStatusDisclosure exposes its state so the card can carry the accent": "Verifies that the disclosure wrapper exposes data-state completed for accent colouring.",
+    "AuditStatusDisclosure folds and unfolds from its summary row": "Verifies that clicking the summary row toggles aria-expanded and inert/aria-hidden detail state.",
+    "AuditStatusDisclosure keeps folded agents mounted but out of the accessibility tree": "Verifies that folded detail keeps agents mounted but inert and out of the accessibility tree.",
+    "AuditStatusDisclosure keeps the project link separate from the disclosure button": "Verifies that the project link sits outside the disclosure toggle button inside the header.",
+    "AuditStatusDisclosure opens and closes with the keyboard": "Verifies that Enter opens and Space closes the disclosure via keyboard.",
+    "AuditStatusDisclosure opens by default unless the caller asks otherwise": "Verifies that the disclosure opens by default and shows its agent run.",
+    "AuditStatusDisclosure restores audit and pipeline expansion after remounting": "Verifies that audit and pipeline expansion states are restored after remounting the disclosure.",
+    "AuditStatusDisclosure shows the identity once, whether folded or open": "Verifies that audit identity and project link appear once whether folded or opened.",
+    "AuditStatusDisclosure summarises the audit without opening it": "Verifies that the folded summary shows identity, state, progress, and report availability while details stay hidden.",
+    "AuditStatusDisclosure surfaces an audit error only once the audit is opened": "Verifies that a failed audit's error stays hidden until opening and invoking View error, which withholds unverified details."
+  },
+  "audit-monitor/AuditStatusDrawer.test.tsx": {
+    "AuditStatusDrawer Spanish translates the tab, the panel and its audits": "Verifies that the tab, panel title, close button, and audit link translate into Spanish.",
+    "AuditStatusDrawer closes from the header button and from Escape": "Verifies that the drawer closes via its Close header button and via the Escape key.",
+    "AuditStatusDrawer counts the audits on the tab in both numbers": "Verifies that the tab label counts audits as '2 audits' or singular '1 audit'.",
+    "AuditStatusDrawer does not trap focus or lock the page behind it": "Verifies that the open drawer is non-modal, locks no scroll, and lets Tab move from panel to Close to tab without trapping.",
+    "AuditStatusDrawer folds finished audits and leaves the unfinished ones open": "Verifies that opening the drawer leaves the running audit expanded and folds the completed audit.",
+    "AuditStatusDrawer keeps the current width as its minimum and allows a bounded keyboard expansion": "Verifies that the panel width separator is bounded 420-560px and keyboard arrows/Home/End adjust it within range.",
+    "AuditStatusDrawer marks the tab while an audit is running or queued": "Verifies that the tab gets the active marker for a running audit and not for a completed one.",
+    "AuditStatusDrawer moves focus into the panel and back to the tab": "Verifies that opening moves focus to the panel and Escape closing returns focus to the tab.",
+    "AuditStatusDrawer never steals focus on mount while closed": "Verifies that mounting a closed drawer does not steal focus from an outside button.",
+    "AuditStatusDrawer puts the tab in the sliding shell, beside the panel it controls": "Verifies that the tab precedes the panel inside the sliding shell that moves both together.",
+    "AuditStatusDrawer resizes with the pointer, clamps both ends and retains the width when reopened": "Verifies that pointer dragging resizes the panel, clamps at both ends, captures/releases pointer, and retains width on reopen.",
+    "AuditStatusDrawer reveals every audit stacked in the panel": "Verifies that opening the drawer expands it, un-inerts the panel, and lists each audit with its own project link.",
+    "AuditStatusDrawer shows an empty state when there are no audits": "Verifies that an empty audit list shows a 'No audits to show' empty state when opened.",
+    "AuditStatusDrawer starts closed and keeps the panel out of the accessibility tree": "Verifies that the drawer starts closed with the panel aria-hidden, inert, unreachable, and shell data-open false."
+  },
+  "audit-monitor/AuditStatusView.test.tsx": {
+    "AuditStatusView Spanish translates chrome while keeping backend identifiers and errors verbatim": "Verifies that Spanish UI text applies while backend/agent identifiers and the withheld-error message stay verbatim.",
+    "AuditStatusView distinguishes a partial audit from a completed one at the header": "Verifies that a partial audit's header shows 'Partial' and not 'Completed'.",
+    "AuditStatusView exposes a labelled region and shows the audit identity": "Verifies that the view exposes an 'Audit status' group showing audit number, branch/commit, and Running state.",
+    "AuditStatusView falls back to a readable revision when the audit has none": "Verifies that an audit without branch or commit shows 'No revision recorded' instead of an @ revision.",
+    "AuditStatusView falls back to the raw identifier for an unknown quality attribute": "Verifies that an unknown quality attribute pipeline shows its raw identifier instead of a friendly name.",
+    "AuditStatusView flags an available report and the finished timestamp": "Verifies that a completed audit with a report shows 'Report available' and a Finished timestamp in metadata.",
+    "AuditStatusView hides the tokens section when the agent reported no token usage": "Verifies that an agent reporting no tokens hides its token section while a reported agent still shows tokens.",
+    "AuditStatusView keeps the header when a pipeline has no agents": "Verifies that an agent-less pipeline still shows its header with 'No agents recorded' and 'No agents yet' counts.",
+    "AuditStatusView keeps the project link on its own repository for another audit": "Verifies that changing the project keeps the link targeting that audit's own repository.",
+    "AuditStatusView links the audited project to its audits section": "Verifies that the project name links to that project's audits section.",
+    "AuditStatusView names known quality attributes": "Verifies that a known maintainability pipeline is labelled 'Maintainability' in its header.",
+    "AuditStatusView pipeline folding folds pipelines independently": "Verifies that folding one pipeline leaves the other pipeline expanded.",
+    "AuditStatusView pipeline folding hides and reveals a pipeline's agents with the keyboard": "Verifies that Enter folds a pipeline hiding agents inertly while keeping rows mounted, and clicking reopens it.",
+    "AuditStatusView pipeline folding marks the folded pipeline's own progress and the audit total visible": "Verifies that folded pipeline and audit headers still show the pipeline's agent progress count.",
+    "AuditStatusView pipeline folding opens every pipeline by default and names each toggle from its contents": "Verifies that pipeline toggles start expanded with accessible names combining attribute, state, and progress.",
+    "AuditStatusView pipeline folding wires each toggle to the region it controls": "Verifies that each pipeline toggle's aria-controls points to its expanded, non-inert region.",
+    "AuditStatusView reveals audit and agent errors on demand at their own level": "Verifies that audit and agent errors stay hidden until their View error controls reveal withheld-detail dialogs at each level.",
+    "AuditStatusView shows tokens, timestamps and the agent identifier verbatim": "Verifies that the agent card shows its identifier, total and split tokens, and Started/Finished labels verbatim.",
+    "AuditStatusView state accents exposes the state on the audit, its pipelines and its agents for colouring": "Verifies that data-state is exposed on audit, pipeline, and agent elements for colouring across levels.",
+    "AuditStatusView state accents gives the completed state its own accent at every level": "Verifies that the completed state sets data-state='completed' on audit, pipeline, and agent for its accent.",
+    "AuditStatusView state accents gives the failed state its own accent at every level": "Verifies that the failed state sets data-state='failed' on audit, pipeline, and agent for its accent.",
+    "AuditStatusView state accents gives the partial state its own accent at every level": "Verifies that the partial state sets data-state='partial' on audit, pipeline, and agent for its accent.",
+    "AuditStatusView state accents gives the running state its own accent at every level": "Verifies that the running state sets data-state='running' on audit, pipeline, and agent for its accent.",
+    "AuditStatusView state accents gives the waiting state its own accent at every level": "Verifies that the waiting state sets data-state='waiting' on audit, pipeline, and agent for its accent.",
+    "AuditStatusView sums agent progress across every pipeline in the header": "Verifies that the header sums finished agents across all pipelines (1 of 2) including empty ones.",
+    "AuditStatusView uses the previous agent menu's budget bar and expandable token breakdown": "Verifies that execution details show the token budget bar and percentage, with breakdown expanding input/output counts.",
+    "holds the phase highlight, clears it, and restarts it only for a new phase": "Verifies that the phase highlight holds 240ms, clears, ignores token-only rerenders, restarts for a new phase, and cleans timers on unmount.",
+    "updates the active phase dot in place and clears it on completion": "Verifies that the active phase badge updates in place on rerender, changes with phase, and disappears on completion."
+  },
+  "audit-monitor/CompactAgentCards.test.tsx": {
+    "groups execution identity, dates and tokens into separate labelled sections": "Verifies that expanded details group identity, Timeline dates (with Not recorded finish), and Token usage into labelled regions.",
+    "keeps errors in their own section and preserves missing-date information": "Verifies that errors stay in their own section behind View error (withheld dialog) and missing dates show Not recorded twice.",
+    "opens leaf details from the agent name using the keyboard": "Verifies that Enter/Space on a leaf agent name toggles its details and token visibility.",
+    "preserves both choices on remount and across new invocation IDs": "Verifies that details-open and branch-folded choices persist across remount and a restarted root invocation ID.",
+    "shows separate state-border and graph-phase colour legends above the audits": "Verifies that the drawer shows a 7-item execution-state legend and a separate 5-item graph-phase legend above audits.",
+    "starts with compact headers and exposes independent details and branch controls": "Verifies that cards start as compact headers, and details and branch toggles work independently including from a folded branch.",
+    "updates phase and state while the entire branch is folded": "Verifies that a folded root updates its phase badge and failed state/label on rerender without expanding."
+  },
+  "audit-monitor/ExecutionError.test.tsx": {
+    "does not crash on an invalid incident date and traps focus within the modal": "Verifies that an invalid incident date shows 'Not recorded' without crashing and dialog Tab cycles focus within the modal.",
+    "does not offer error controls without a recorded message": "Verifies that with no error message/detail, no View error control is offered but the error indicator still shows.",
+    "identifies the actual child when a parent forwards an incident and supports metadata-only errors": "Verifies that a forwarded incident names the actual child agent/invocation (not the parent) in the dialog, including metadata-only errors.",
+    "indicates audit and agent errors and reveals each message only on demand": "Verifies that audit and agent error indicators are visible and each message/metadata dialog appears only via its View error control.",
+    "propagates a message-less child failure through collapsed ancestors without changing their states": "Verifies that a message-less failed child marks audit and ancestors with error icons while their states stay completed/partial and no control appears.",
+    "shows unknown incident fields for legacy messages rather than inferring dates or exception types": "Verifies that a legacy error dialog shows 'Not recorded' for date/type, audit identity as affected, and withheld message without a time element."
+  },
+  "audit-monitor/LiveAuditMonitor.test.tsx": {
+    "drives the shared drawer with live rows, preserves direct executions and updates finished status": "Verifies that LiveAuditMonitor drives the shared drawer with live/direct rows, hides cancel/links for direct runs, and reflects a later failed rerender."
+  },
+  "audit-monitor/PublicErrorSecurity.test.tsx": {
+    "hides an unverifiable historical error without receiving any credential configuration: Authorization: Bearer fake-bearer-942": "Verifies that an unverifiable historical error with a fake bearer token shows only the hidden message and the token never reaches the DOM.",
+    "hides an unverifiable historical error without receiving any credential configuration: https://fake-user:fake-pass@provider.invalid?api_key=fake-query-315": "Verifies that an unverifiable historical error with a fake credentialed URL shows only the hidden message and the URL never reaches the DOM.",
+    "hides an unverifiable historical error without receiving any credential configuration: password=fake-password-731": "Verifies that an unverifiable historical error with a fake password shows only the hidden message and the password never reaches the DOM.",
+    "hides an unverifiable historical error without receiving any credential configuration: sk-proj-fake-key-only-for-tests": "Verifies that an unverifiable historical error with a fake API key shows only the hidden message and the key never reaches the DOM.",
+    "reconstructs structured messages even when a callback claims a safe error code: Authorization: Bearer fake-bearer-942": "Verifies that a structured message containing a fake bearer token is replaced by the safe public message for its code, without rendering it.",
+    "reconstructs structured messages even when a callback claims a safe error code: https://fake-user:fake-pass@provider.invalid?api_key=fake-query-315": "Verifies that a structured message containing a fake credentialed URL is replaced by the safe public message for its code, without rendering it.",
+    "reconstructs structured messages even when a callback claims a safe error code: password=fake-password-731": "Verifies that a structured message containing a fake password is replaced by the safe public message for its code, without rendering it.",
+    "reconstructs structured messages even when a callback claims a safe error code: sk-proj-fake-key-only-for-tests": "Verifies that a structured message containing a fake API key is replaced by the safe public message for its code, without rendering the key."
+  },
+  "audit-monitor/executionAudits.test.ts": {
+    "executionAudits distinguishes a persisted request from confirmed cancellation, including compact events": "Verifies that a requested cancellation stays 'cancelling' until a terminal cancelled reason/state, even via compact events.",
+    "executionAudits does not offer audit cancellation for architecture pipelines or direct executions": "Verifies that Analysis evaluationType and direct executions without evaluation/context get canCancel false.",
+    "executionAudits groups project stages by evaluation without merging different evaluations or direct runs": "Verifies that project-stage executions group by evaluationId, keeping different evaluations and direct project-less runs separate.",
+    "executionAudits keeps joint audit roots and descendants in their own attributes after completion (catalog loaded: false)": "Verifies that after completion, joint roots and descendants stay split by attribute when catalog is not loaded.",
+    "executionAudits keeps joint audit roots and descendants in their own attributes after completion (catalog loaded: true)": "Verifies that after completion, joint roots and descendants stay split by attribute when catalog is loaded.",
+    "executionAudits keeps malformed output visible as a run and does not turn failed evaluation into success": "Verifies that malformed JSON output still yields a failed, report-less run preserving its error, and empty state maps to unknown.",
+    "executionAudits keeps recovered token updates and partial-count metadata through stale events and final reports": "Verifies that recovered token counts and unknown-usage metadata survive stale merges and final report receipts.",
+    "executionAudits normalizes retained incident fields without guessing legacy exception types or dates": "Verifies that snake_case incident fields normalize to camelCase details, while legacy error text yields no guessed detail.",
+    "executionAudits places a joint audit manager in maintainability before the report (catalog loaded: false)": "Verifies that before any report, a joint manager sits in maintainability (security unknown/empty) when catalog is not loaded.",
+    "executionAudits places a joint audit manager in maintainability before the report (catalog loaded: true)": "Verifies that before any report, a joint manager sits in maintainability (security unknown/empty) when catalog is loaded.",
+    "executionAudits renders live invocations before a report and reconciles final receipts by invocation id": "Verifies that live invocations render before a report with root configuration only, then reconcile by invocation ID to final receipt.",
+    "executionAudits retains root and child incident provenance when compact report traces omit metadata": "Verifies that root and child incident details are retained in audit and tree when compact report traces omit error metadata.",
+    "executionAudits reuses one row per agent for repeated coordinator and investigator invocations": "Verifies that repeated invocations reuse one row per agent (latest wins), keeping progress counts and orphan handling correct.",
+    "executionAudits shows independent context with native complete outcome, not as a maintainability audit": "Verifies that independent architecture context with native complete outcome is shown completed, not cancellable, in its own pipeline.",
+    "executionAudits shows independent context with native failed outcome, not as a maintainability audit": "Verifies that independent architecture context with native failed outcome is shown failed, not cancellable, in its own pipeline.",
+    "executionAudits shows independent context with native partial outcome, not as a maintainability audit": "Verifies that independent architecture context with native partial outcome is shown partial, not cancellable, in its own pipeline.",
+    "executionAudits shows real report invocations with their own outcomes, not duplicate backend totals": "Verifies that real report invocations show their own outcomes and tokens, not duplicated backend totals, in a partial audit with report.",
+    "executionAudits uses start time rather than callback order and reconnects retained children to the current coordinator": "Verifies that latest-by-start-time coordinator wins over callback order and retained children are reconnected to it."
+  },
+  "audit-monitor/useExpansion.test.ts": {
+    "honors defaults and ignores malformed or non-boolean saved values": "Verifies that the caller default is honored and malformed or non-boolean saved values are ignored.",
+    "isolates audits, pipelines and parent branches even when the mounted view changes identity": "Verifies that expansion is isolated per audit, pipeline, and parent branch path even as the hook path changes.",
+    "keeps toggles usable when browser storage is unavailable": "Verifies that toggling still flips in-memory state when storage get/set throws.",
+    "persists toggles through the storage service and restores them on remount": "Verifies that toggling expansion writes via the storage service under the path key and restores on remount."
+  },
+  "features/ArchitectureContextCard.test.tsx": {
+    "ArchitectureContextCard completes evaluated documentary gaps without claiming sufficient documentation and shows their rationale": "Verifies that an evaluated coverage gap counts as reviewed (7/7) while still showing its insufficiency rationale.",
+    "ArchitectureContextCard does not promote failed, historical partial or unevaluated categories": "Verifies that failed, partial, or unevaluated coverage categories are not promoted to covered.",
+    "ArchitectureContextCard fills the coverage bar with partial areas in yellow": "Verifies that the coverage bar fills 14% in the partial style when a category is only partially covered.",
+    "ArchitectureContextCard filters knowledge items and navigates from knowledge detail to evidence viewer and back": "Verifies that knowledge items filter by category and navigate detail-to-evidence and back with state preserved.",
+    "ArchitectureContextCard opens an evidence in the same modal and returns to the preserved list": "Verifies that opening an evidence inside the modal shows its excerpt and Back restores the preserved source list.",
+    "ArchitectureContextCard opens category sources on card selection and closes the modal": "Verifies that selecting a category opens its sources modal and that Close dismisses it.",
+    "ArchitectureContextCard renders coverage in canonical order and claim details without counters": "Verifies that coverage renders in canonical order with counts, claim details, documents, issues, and validation errors.",
+    "ArchitectureContextCard shows an empty evidence state for a category without sources": "Verifies that a category without sources shows an empty evidence message in its modal.",
+    "ArchitectureContextCard shows the applying indicator in the card": "Verifies that versionApplying shows the applying message and spinner inside the card.",
+    "ArchitectureContextCard shows the version loading indicator in the card and hides context content": "Verifies that versionLoading shows a spinner and message in the card while hiding all context content."
+  },
+  "features/AuditAgentEvidence.test.tsx": {
+    "aborts an obsolete section request and never replaces the newly selected audit with its data": "Verifies that an obsolete section request is aborted and never replaces the newly selected audit's data.",
+    "distinguishes missing traceability, empty evidence and unavailable inventory (0)": "Verifies that an empty evidence inventory shows the no-evidence-registered message for the agent.",
+    "distinguishes missing traceability, empty evidence and unavailable inventory (1)": "Verifies that an execution absent from traceability shows the not-recorded-in-traceability message.",
+    "distinguishes missing traceability, empty evidence and unavailable inventory (2)": "Verifies that a null report shows the unavailable-evidence-inventory message.",
+    "distinguishes missing traceability, empty evidence and unavailable inventory (3)": "Verifies that a report without an evidence inventory shows the unavailable-inventory message.",
+    "does not request an unavailable report": "Verifies that an unavailable report is never requested and an explanatory message is shown instead.",
+    "does not request or display final report artifacts while the audit is running": "Verifies that while the audit runs no final report section is requested or displayed.",
+    "finds earlier evidence even when the selected latest invocation produced none": "Verifies that earlier-invocation evidence is found when the selected latest invocation produced none.",
+    "ignores malformed inventory entries without inventing provenance or locations": "Verifies that malformed inventory entries are ignored without inventing provenance or source locations.",
+    "includes every invocation of the recorded investigator, not URL identity or other agents": "Verifies that all invocations of the recorded investigator appear, excluding URL identity, other agents, and unattributed records.",
+    "keeps all investigator evidence when switching between its invocations without refetching": "Verifies that switching between an investigator's invocations keeps all its evidence without refetching.",
+    "replaces the list when selecting a different investigator": "Verifies that selecting a different investigator replaces the evidence list with that agent's records.",
+    "retains an explicit empty state when no historical content is recorded": "Verifies that evidence recorded without content keeps an explicit empty state and no invented line range.",
+    "retries metadata failures before requesting evidence": "Verifies that a metadata failure is retried before any evidence section is requested.",
+    "retries section failures independently": "Verifies that a failed evidence-section load can be retried independently and then displays the evidence.",
+    "selects real evidence in the viewer without requesting additional data": "Verifies that selecting another stored evidence shows it in the viewer without requesting additional data.",
+    "shows published evidence before the audit finishes without generating a report": "Verifies that partial published evidence is shown while running, labelled partial, without generating a report.",
+    "switches to persisted report evidence when the live endpoint observes completion": "Verifies that observing completion switches from published evidence to persisted report evidence.",
+    "uses a recorded live identity when the latest invocation is absent from the report": "Verifies that a recorded live agent identity resolves earlier evidence when the latest invocation is absent."
+  },
+  "features/AuditAttributeSummary.test.tsx": {
+    "audit attribute summary does not invent a summary while loading or on failure and offers retry": "Verifies that loading shows no summary and failure shows unavailable with a working Retry button.",
+    "audit attribute summary groups active investigators under their subcharacteristic titles without descriptions or controls": "Verifies that active investigators group under subcharacteristic headings with no descriptions or controls.",
+    "audit attribute summary reflects the selected scope and translates its titles": "Verifies that the summary reflects the selected scope and translates its titles into Spanish.",
+    "audit attribute summary uses registered child names, excluding unavailable components": "Verifies that registered child display names are used and unavailable components are excluded."
+  },
+  "features/AuditChronologyTab.test.tsx": {
+    "aborts history requests when leaving the tab": "Verifies that leaving the chronology tab aborts its pending history request.",
+    "builds paths without mixing audits and handles cycles": "Verifies that invocation paths do not mix audits and resolve parents correctly across runs.",
+    "groups consecutive same-path events with different timestamps into a time interval": "Verifies that consecutive same-path events group into one interval showing both timestamps and ordered articles.",
+    "keeps an existing route mounted when newer events have lexically smaller IDs": "Verifies that an expanded route stays mounted and open when newer events arrive with smaller IDs.",
+    "loads only when the tab is opened and refreshes from the beginning": "Verifies that events load only after opening the tab and that Refresh reloads them from the start.",
+    "never merges a route across intervening routes, even at the same timestamp": "Verifies that routes are never merged across intervening routes, even when timestamps coincide.",
+    "offers retry on failure instead of presenting an empty or successful history": "Verifies that a load failure offers Retry instead of an empty or successful history, hiding the raw error.",
+    "opens event details in the shared modal, traps focus and closes with Escape": "Verifies that event details open in a focus-trapped modal closed by Escape or Close, restoring row focus.",
+    "orders the entire history before pagination and resets the page without refetching": "Verifies that the full history is ordered before pagination and reordering resets the page without refetching.",
+    "polls active history, reads late events after completion, then keeps the final history without polling": "Verifies that active history polls, catches late events after completion, then stops polling keeping final history.",
+    "retains the visible history on polling failures, recovers and stops requests when the tab is hidden": "Verifies that polling failures retain visible history, recover later, and stop with no requests once hidden.",
+    "reveals a route's events in batches of 20 and resets the batch when changing order": "Verifies that a route reveals events in batches of 20 and resets to the first batch when order changes.",
+    "shows an honest empty state for older audits and supports English": "Verifies that an audit without recorded events shows an honest English empty state noting no backfill.",
+    "shows real events with catalog names, parent paths and the event's own state and time": "Verifies that real events show catalog names, parent paths, and each event's own state and time.",
+    "shows unrecorded duration rather than assuming zero in the event modal": "Verifies that the event modal shows unrecorded duration instead of assuming zero seconds.",
+    "uses incident-style pagination above and below with synchronized page sizes": "Verifies that pagination appears above and below with synchronized page sizes and navigation."
+  },
+  "features/AuditConfigurationDetails.test.tsx": {
+    "audit configuration history allows retrying a failed history request": "Verifies that a failed configuration-history request shows an alert and Retry then loads the saved branch.",
+    "audit configuration history does not invent configurations for historical runs": "Verifies that historical runs without a saved configuration get no invented configuration and no request.",
+    "audit configuration history loads the saved revision and participants on demand without exposing editable settings": "Verifies that the saved revision and participants load on demand read-only, without editable controls."
+  },
+  "features/AuditEvidenceBrowser.test.tsx": {
+    "displays stored file content and highlights the recorded range without fetching anything": "Verifies that stored file content displays read-only with original numbering and the recorded range highlighted.",
+    "does not invent source positions when the content cannot be mapped reliably": "Verifies that unmappable content shows local numbering without inventing source positions or highlights.",
+    "does not mark an invalid or out-of-bounds source range": "Verifies that invalid or out-of-bounds source ranges produce no highlighted range.",
+    "does not retain the previous evidence content when selecting a record without content": "Verifies that selecting a content-less record clears previous content and shows the missing-content message.",
+    "independently collapses metadata without hiding the evidence or viewer and preserves it on updates": "Verifies that metadata collapses independently, preserving state on updates without hiding evidence or viewer.",
+    "initially selects evidence with code instead of the first metadata-only record": "Verifies that the initially selected evidence is the first containing code, not a metadata-only record.",
+    "keeps the read-only viewer visible even when no record includes source content": "Verifies that the read-only viewer stays visible with a missing-content note when no record has source.",
+    "keeps unsupported evidence kinds explicit instead of labelling them as code files": "Verifies that unsupported evidence kinds stay explicitly labelled instead of being called code files.",
+    "preserves an explicitly empty source file instead of treating it as missing content": "Verifies that an explicitly empty source file renders an empty viewer instead of a missing-content message.",
+    "selects stored symbol excerpts with original numbering and the matching language": "Verifies that stored symbol excerpts select with original numbering, matching language, and update on new content."
+  },
+  "features/AuditEvidenceCode.test.tsx": {
+    "automatically loads the selected complete file through the Files endpoint and marks evidence lines": "Verifies that the complete file auto-loads via the Files endpoint and marks the evidence lines.",
+    "does not attempt repository access for URI or absolute evidence sources": "Verifies that URI evidence sources get no repository access attempt and show an invalid-source message.",
+    "does not display a late file response after selecting a different evidence source": "Verifies that a late response for a previously selected source is never displayed over the new selection.",
+    "does not duplicate an in-flight read when selecting another evidence for the same path": "Verifies that selecting another evidence for the same path reuses the in-flight read without duplicating it.",
+    "does not reread the selected file on evidence polling updates or StrictMode effects": "Verifies that polling-style updates and StrictMode effects do not reread the selected file.",
+    "does not turn an invalid source into a file request: ../secret": "Verifies that a parent-traversal source ('../secret') is rejected and never becomes a file request.",
+    "does not turn an invalid source into a file request: .git/config": "Verifies that a '.git/config' source is rejected and never becomes a file request.",
+    "does not turn an invalid source into a file request: /absolute/file.ts": "Verifies that an absolute-path source is rejected and never becomes a file request.",
+    "does not turn an invalid source into a file request: C:\\workspace\\file.ts": "Verifies that a Windows absolute-path source is rejected and never becomes a file request.",
+    "does not turn an invalid source into a file request: https://scanner/result": "Verifies that a URL source is rejected and never becomes a file request.",
+    "does not turn an invalid source into a file request: src/./file.ts": "Verifies that a dot-segment source path is rejected and never becomes a file request.",
+    "does not turn an invalid source into a file request: src//file.ts": "Verifies that a double-slash source path is rejected and never becomes a file request.",
+    "keeps recorded evidence and allows retrying when the checkout file cannot be read": "Verifies that an unreadable checkout file keeps the recorded excerpt and Retry then loads the full file.",
+    "normalizes repository-prefixed relative paths like the Files section": "Verifies that repository-prefixed paths normalize to repository-relative paths like the Files section.",
+    "retains the viewport frame while loading and smoothly replaces its content": "Verifies that the viewport frame is retained while loading and its content is replaced in place.",
+    "reuses a loaded file when another evidence points to the same source and updates the marked range": "Verifies that another evidence for the same loaded source reuses it and updates the marked range."
+  },
+  "features/AuditEvidenceHistory.test.tsx": {
+    "allows selecting unavailable symbols without highlighting unrelated evidence lines": "Verifies that unavailable symbols stay selectable with an unresolved-location note and no unrelated highlighting.",
+    "does not invent symbol metadata when records are missing or contradictory": "Verifies that missing or contradictory symbol records show 'Not recorded' instead of invented metadata.",
+    "hides explicitly unverified evidence even if its declared commit matches": "Verifies that explicitly unverified evidence stays hidden even when its declared commit matches.",
+    "highlights only the recorded portion when a symbol extends beyond the excerpt": "Verifies that a symbol extending beyond the excerpt highlights only the recorded portion.",
+    "keeps recorded symbols in a compact dropdown with their type and source location": "Verifies that recorded symbols appear in a compact dropdown with type and location and select without fetching.",
+    "never loads current files or exposes content when the audit commit cannot match: ": "Verifies that an empty audit commit never loads current files or exposes recorded content.",
+    "never loads current files or exposes content when the audit commit cannot match: later-commit": "Verifies that a mismatched later audit commit never loads current files or exposes recorded content.",
+    "never loads current files or exposes content when the audit commit cannot match: null": "Verifies that a null audit commit never loads current files or exposes recorded content.",
+    "opens only findings that reference the selected evidence, including multiple links": "Verifies that only findings referencing the selected evidence open, including multi-link findings.",
+    "resets symbol selection when another evidence reuses the same source file": "Verifies that symbol selection resets when switching to another evidence reusing the same source.",
+    "scrolls internally and changes highlighting without remounting or requesting source files": "Verifies that symbol selection scrolls internally and re-highlights without remounting or fetching files."
+  },
+  "features/AuditEvidencePreview.test.tsx": {
+    "selects file, symbol and fragment examples in a read-only highlighted viewer without requests": "Verifies that file, symbol, and fragment examples select in a highlighted read-only viewer without requests.",
+    "supports keyboard selection and translates the mockup into Spanish": "Verifies that keyboard Enter selects an example and the mockup translates into Spanish."
+  },
+  "features/AuditEvidenceSource.test.tsx": {
+    "automatically loads audited full source even when evidence has no content, marks source lines and navigates symbols": "Verifies that audited full source auto-loads without recorded content, marks lines, and navigates symbols.",
+    "rejects a response for a different commit and ignores an obsolete audit response": "Verifies that responses for another commit or obsolete audit are rejected and the old request aborted.",
+    "resolves report reference labels and navigates symbols despite an invalid evidence range": "Verifies that reference-label symbols navigate and highlight despite an invalid recorded evidence range.",
+    "retains a valid recorded excerpt on historical read failure and supports retry without requesting current files": "Verifies that historical-read failure retains the recorded excerpt and Retry reloads only audited files.",
+    "reuses an in-flight historical read for another evidence at the same normalized path": "Verifies that another evidence at the same path reuses the in-flight historical read without a second request.",
+    "shows the historical file but never applies evidence ranges explicitly attributed to another version": "Verifies that the historical file shows but ranges attributed to another version are never highlighted."
+  },
+  "features/ExecutionEventDescription.test.tsx": {
+    "explains provider recovery and includes only allowlisted recorded metrics in detailed mode": "Verifies that detailed mode explains provider recovery and shows only allowlisted metrics, hiding private ones.",
+    "keeps the row compact with three priority metrics and no inline disclosure": "Verifies that the compact row shows three priority metrics with no inline disclosure or extra metrics.",
+    "preserves unknown identifiers without inventing information": "Verifies that unknown event types preserve their identifier with an explicit no-description note.",
+    "uses catalog names and translates phases and publication types": "Verifies that catalog names replace agent IDs and phase/publication titles translate correctly."
+  },
+  "features/PipelineResult.test.tsx": {
+    "OrientationResultView renders type, purpose, components and starting points": "Verifies that OrientationResultView renders type, purpose, components, starting points, and uncertainties.",
+    "PipelineRunStatus shows the run and its failure error": "Verifies that PipelineRunStatus shows the failed run while withholding unverified error details.",
+    "ProjectArchitectureResultView localizes only the fallback diagram title": "Verifies that only the fallback diagram title localizes, with the region name translating to Spanish.",
+    "ProjectArchitectureResultView renders independent diagram views with external color legends and deviation details": "Verifies that independent diagram views render with external color legends and deviation details each.",
+    "ProjectArchitectureResultView renders the merged mermaid diagram instead of the shape footnote": "Verifies that the merged mermaid diagram renders instead of the diagram shape footnote.",
+    "ProjectArchitectureResultView renders units, connections, pattern and diagram shape": "Verifies that ProjectArchitectureResultView renders units, connections, pattern, deviations, infrastructure, and shape.",
+    "ProjectArchitectureResultView shows the developed explanation, independent findings and pattern contrast": "Verifies that the view shows the explanation, relationship coverage, supporting findings, and pattern contrast.",
+    "SemanticValidationResultView renders verdict, findings and corrections": "Verifies that SemanticValidationResultView renders verdict, findings with reasons, and proposed corrections.",
+    "StageStatusView falls back to the run status when nothing parses": "Verifies that StageStatusView falls back to the run status when no stage result parses.",
+    "StageStatusView renders issues and limitations with a bare-status fallback": "Verifies that StageStatusView renders stage issues and limitations with the safe withheld-error fallback text.",
+    "parseOrientationResult parses the orientation verdict dropping empty entries": "Verifies that parseOrientationResult parses type, purpose, components, and starting points dropping empty entries.",
+    "parseOrientationResult rejects malformed payloads and missing orientation": "Verifies that parseOrientationResult returns null for malformed payloads or missing orientation.",
+    "parseProjectArchitectureResult parses the merged pipeline mermaid and ignores malformed diagram payloads": "Verifies that merged pipeline mermaid parses while malformed or blank diagram payloads are ignored.",
+    "parseProjectArchitectureResult parses units, connections, classification and diagram shape": "Verifies that parseProjectArchitectureResult parses units, connections, pattern, deviations, infrastructure, and diagram shape.",
+    "parseProjectArchitectureResult rejects malformed payloads and missing reports": "Verifies that parseProjectArchitectureResult returns null for malformed payloads or missing reports.",
+    "parseSemanticValidationResult parses verdict, findings and corrections": "Verifies that parseSemanticValidationResult parses verdict, findings, and their corrections.",
+    "parseSemanticValidationResult rejects unknown verdicts and malformed payloads": "Verifies that parseSemanticValidationResult returns null for unknown verdicts or malformed payloads.",
+    "parseStageStatus explains failed runs without a report": "Verifies that parseStageStatus explains failed report-less runs with issues and limitations, dropping empty ones.",
+    "parseStageStatus rejects payloads without a completion status": "Verifies that parseStageStatus returns null when no completion status is present."
+  },
+  "features/ProjectCard.test.tsx": {
+    "ProjectCard gates Inspect and the title link on status QUEUED": "Verifies that a QUEUED project disables both Inspect and the title link.",
+    "ProjectCard gates Inspect and the title link on status READY": "Verifies that a READY project enables both Inspect and the title link.",
+    "ProjectCard gates Inspect and the title link on status SYNCING": "Verifies that a SYNCING project disables both Inspect and the title link.",
+    "ProjectCard keeps the pin enabled for non-ready projects": "Verifies that the pin control stays enabled even for a non-ready QUEUED project.",
+    "ProjectCard links to the GitHub repository in a new tab": "Verifies that the GitHub link points to the repository in a new tab with noreferrer.",
+    "ProjectCard shows the HTTPS protocol badge": "Verifies that an HTTPS project shows the HTTPS protocol badge.",
+    "ProjectCard shows the SSH protocol badge": "Verifies that an SSH project shows the SSH protocol badge.",
+    "ProjectCard toggles the pin with pressed state and handler": "Verifies that clicking Pin calls the handler with the project id and pressed state reflects pinning."
+  },
+  "features/ProjectList.i18n.test.tsx": {
+    "ProjectList in Spanish translates the empty state": "Verifies that the empty state translates into Spanish with a zero registered-projects count.",
+    "ProjectList in Spanish translates the listing chrome while keeping repository names intact": "Verifies that Spanish translates the listing chrome and card controls while repository names stay intact.",
+    "ProjectList in Spanish translates the load error": "Verifies that a load failure shows the translated Spanish load-error message."
+  },
+  "features/ProjectList.test.tsx": {
+    "ProjectList filters by status tab": "Verifies that the status tab filters the list to projects of that status.",
+    "ProjectList narrows by search text": "Verifies that typing search text narrows the list to matching repository names.",
+    "ProjectList paginates ten projects per page": "Verifies that the list paginates ten projects per page with a next-page control.",
+    "ProjectList pins a project above the sorted rest from its card": "Verifies that pinning from a card moves that project above the sorted rest and persists the pin.",
+    "ProjectList shows a load error instead of the empty state": "Verifies that a load failure shows the load error instead of the empty state.",
+    "ProjectList shows skeletons while loading": "Verifies that three skeleton cards display while projects are loading.",
+    "ProjectList shows the empty state when none match": "Verifies that an empty project list shows the 'No projects yet' empty state.",
+    "ProjectList shows the registered count and every project": "Verifies that the list shows the registered count and every loaded project.",
+    "ProjectList sorts alphabetically and flips direction": "Verifies that alphabetical sorting flips direction with the sort-direction button.",
+    "ProjectList sorts by registration date": "Verifies that projects sort by registration date and the Date tab reverses the order."
+  },
+  "features/ProjectRegistrationForm.test.tsx": {
+    "ProjectRegistrationForm enables submit only with a url": "Verifies that Register submit stays disabled until a repository URL is typed.",
+    "ProjectRegistrationForm enters loading while registering": "Verifies that submitting enters the loading state while registration is in flight."
+  },
+  "features/ProjectSettingsSection.test.tsx": {
+    "ProjectSettingsSection keeps the user on the section when executions are still cancelling and allows a retry": "Verifies that a 202 cancelling response keeps the user on the settings section with a still-running status.",
+    "ProjectSettingsSection shows the danger zone with the exact repository slug and asks for it before deleting": "Verifies that deletion requires typing the exact repository slug before one DELETE request navigates home.",
+    "ProjectSettingsSection surfaces a backend refusal such as in-flight git operations": "Verifies that a backend refusal for in-flight git operations surfaces in an alert."
+  },
+  "features/QualityAuditEvidenceTab.test.tsx": {
+    "distinguishes findings without evidence references instead of inventing evidence links": "Verifies that a finding without evidence references shows that fact instead of invented evidence links.",
+    "does not substitute unrelated evidence for an unavailable or disallowed target: E-foreign": "Verifies that a foreign-evidence link shows an unavailable alert instead of substituting unrelated evidence.",
+    "does not substitute unrelated evidence for an unavailable or disallowed target: missing-evidence": "Verifies that a missing-evidence link shows an unavailable alert instead of substituting unrelated evidence.",
+    "embeds real selected-agent evidence without navigation, filtering configured participants by actual executions": "Verifies that the tab embeds selected-agent evidence filtered to executed agents, without navigation or foreign records.",
+    "encodes evidence identifiers as URL query values rather than route or parameter fragments": "Verifies that evidence identifiers encode as query values, never as route segments or URL fragments.",
+    "keeps legacy receipts usable without borrowing names or participants from today's catalog": "Verifies that legacy receipts list completed historical agents by their own id without today's catalog names.",
+    "links finding evidence to the exact evidence tab selection using inventory ownership, not the detecting agent": "Verifies that finding evidence links select the exact evidence by inventory ownership, not the detecting agent.",
+    "opens evidence links from the General Overview finding drawer and closes that drawer": "Verifies that an evidence link from the General Overview drawer opens Evidence and closes the drawer.",
+    "resolves a shared direct link after loading metadata and allows choosing another agent afterwards": "Verifies that a shared evidence link resolves after metadata loads and another agent can then be chosen.",
+    "restores exact evidence selections with browser back/forward without rereading the same source file": "Verifies that back/forward restores the exact evidence selection without rereading the same source file.",
+    "retains agent selection, source content and section caches when switching tabs": "Verifies that agent selection, source content, and section caches survive switching away from and back to Evidence.",
+    "retries configuration failures and distinguishes an audit with no executed participants": "Verifies that configuration failure retries into a distinct no-executed-participants state with no selector.",
+    "shows published evidence for the selected executed agent while the audit is running": "Verifies that published partial evidence shows for the selected agent while running and aborts when leaving the tab.",
+    "supports keyboard navigation and Spanish translations for the new tab and agent selector": "Verifies that keyboard End/arrows/Home navigate tabs and the Evidence tab and agent selector translate to Spanish.",
+    "transitions from published evidence to persisted evidence when completion is observed": "Verifies that observing completion transitions published evidence to persisted evidence, keeping the agent selection."
+  },
+  "features/QualityAuditFindings.test.tsx": {
+    "audit findings list allows 10, 20 or 50 findings per page and resets the current page when the size changes": "Verifies that page sizes 10, 20, and 50 are offered and changing size resets to the first page.",
+    "audit findings list allows ascending or descending severity, keeps unknown values last and resets the page on sort changes": "Verifies that ascending/descending severity sorts keep unknown values last and reset the page on change.",
+    "audit findings list distinguishes an empty list from missing report data": "Verifies that an empty findings list differs from missing report data, which shows 'Not recorded'.",
+    "audit findings list does not invent missing provenance, components or severity": "Verifies that missing provenance, components, and severity show 'Not recorded' instead of invented values.",
+    "audit findings list does not mark the reported discarded validation status as verified": "Verifies that a discarded validation status is shown without any Validation/Verified label.",
+    "audit findings list does not mark the reported inconclusive validation status as verified": "Verifies that an inconclusive validation status is shown without any Validation/Verified label.",
+    "audit findings list does not mark the reported pending_review validation status as verified": "Verifies that a pending-review validation status is shown without any Validation/Verified label.",
+    "audit findings list does not mark the reported unreviewed validation status as verified": "Verifies that an unreviewed validation status is shown without any Validation/Verified label.",
+    "audit findings list groups findings and shows their description, severity, components and original detecting agent": "Verifies that findings group by attribute showing description, severity, and detecting agent, with details in the drawer.",
+    "audit findings list opens a documentary reference in the shared evidence viewer and returns to the inspector": "Verifies that a documentary reference opens in the shared evidence viewer and Back returns to the finding inspector.",
+    "audit findings list sorts globally by severity and paginates ten findings at a time without modifying the original order": "Verifies that findings sort globally by severity, paginate ten per page, and never mutate the original order."
+  },
+  "features/QualityAudits.test.tsx": {
+    "project quality audits aborts history requests when leaving the page": "Verifies that leaving the page aborts the pending history page request.",
+    "project quality audits allows 10 records per page and resets to the first page": "Verifies that ten records per page can be selected and paging resets to the first page.",
+    "project quality audits allows 15 records per page and resets to the first page": "Verifies that fifteen records per page can be selected and paging resets to the first page.",
+    "project quality audits allows 20 records per page and resets to the first page": "Verifies that twenty records per page can be selected and paging resets to the first page.",
+    "project quality audits allows 5 records per page and resets to the first page": "Verifies that five records per page can be selected and paging resets to the first page.",
+    "project quality audits allows a ready selection even when all other agents are absent from the catalog": "Verifies that a ready selected agent starts even when all other agents are absent from the catalog.",
+    "project quality audits always starts exploratory functional adequacy (joint: false)": "Verifies that functional adequacy alone always starts as exploratory with empty requirements.",
+    "project quality audits always starts exploratory functional adequacy (joint: true)": "Verifies that functional adequacy in a joint start always starts as exploratory with empty requirements.",
+    "project quality audits blocks an unconfigured selection and allows starting after rechecking the catalog": "Verifies that an unconfigured selected agent blocks starting until rechecking the catalog enables it.",
+    "project quality audits blocks invalid run settings and can restore local defaults without saving global options": "Verifies that invalid run settings block Start and restoring defaults re-enables it without saving global options.",
+    "project quality audits blocks missing context and keeps security available without silently dropping maintainability": "Verifies that missing context disables start and maintainability while security stays available when explicitly selected.",
+    "project quality audits configures security and exploratory time limits without exposing requirements": "Verifies that security and exploratory time limits persist per run without exposing requirements or saving global options.",
+    "project quality audits disables maintainability when the last subcharacteristic loses its last investigator": "Verifies that removing a subcharacteristic's last investigator disables maintainability until re-enabled.",
+    "project quality audits disables restoring defaults when the registered agents cannot be loaded": "Verifies that Restore defaults is disabled when registered agents cannot be loaded.",
+    "project quality audits disables the Blackboard menu action while the run id is still starting": "Verifies that the Blackboard menu action is disabled while the run id is still starting.",
+    "project quality audits does not show paging controls for an empty history": "Verifies that an empty history shows no paging controls.",
+    "project quality audits does not start another audit while an existing audit is Running": "Verifies that no new audit can start while an existing audit is Running.",
+    "project quality audits does not start another audit while an existing audit is Waiting": "Verifies that no new audit can start while an existing audit is Waiting.",
+    "project quality audits explains the project or revision blocker": "Verifies that a missing branch/commit or not-ready project shows its blocker reason and disables Start.",
+    "project quality audits explains when no configured agent can be selected by default": "Verifies that no configured default agent shows an explanatory message and disables Start.",
+    "project quality audits filters evaluation runs by status before paginating and resets to the first page": "Verifies that status filtering applies before pagination and resets to the first page.",
+    "project quality audits groups the audit count with the history title and places refresh in the header": "Verifies that the audit count badge sits with the history title and Refresh in the header reloads.",
+    "project quality audits handles the final partial page and clamps the page after history shrinks": "Verifies that the final partial page works and shrinking history clamps paging without stale page controls.",
+    "project quality audits keeps View Details and Reuse Configuration visible while the audit is still running": "Verifies that View Details and Reuse Configuration stay visible while running, with Blackboard linked by run id.",
+    "project quality audits keeps activation controls visible while independently collapsing enabled attribute content": "Verifies that activation checkboxes stay visible while enabled attribute content collapses and expands independently.",
+    "project quality audits keeps configuration sections available when all attributes are disabled": "Verifies that all configuration sections remain available with an enable-one message when every attribute is off.",
+    "project quality audits keeps every attribute section visible and localizes the configuration without starting an audit": "Verifies that every attribute section stays visible, the drawer localizes to Spanish, and no audit starts.",
+    "project quality audits keeps historical functional audits generic instead of relabeling them as exploratory": "Verifies that historical functional audits stay generic without an exploratory relabel or extra fetches.",
+    "project quality audits keeps history refresh and load errors available without setup controls": "Verifies that history view keeps Refresh and load errors available without any setup controls.",
+    "project quality audits keeps the row menu keyboard accessible with the secondary actions": "Verifies that the row menu opens with Enter, exposes secondary actions, and Escape closes restoring trigger focus.",
+    "project quality audits links to dedicated results for a completed partial audit and permits downloading its report": "Verifies that a completed partial audit links to dedicated results and its Word report can be downloaded.",
+    "project quality audits loads only one summary page without fetching audit details or the agent catalog": "Verifies that history loads one summary page only, fetching no audit details or agent catalog.",
+    "project quality audits offers quality audits separately from Project Architecture in the Analyze menu": "Verifies that the Analyze menu offers Quality audit separately, invoking only the audit action.",
+    "project quality audits offers results for a finalized Completed audit without a report": "Verifies that a finalized Completed audit without a report still offers its details link.",
+    "project quality audits offers results for a finalized Failed audit without a report": "Verifies that a finalized Failed audit without a report still offers its details link.",
+    "project quality audits only exposes exploratory limits even when a functional model is configured (false)": "Verifies that with no functional model only exploratory timeout/wall-time limits are exposed and validated.",
+    "project quality audits only exposes exploratory limits even when a functional model is configured (true)": "Verifies that even with a configured functional model only exploratory timeout/wall-time limits are exposed.",
+    "project quality audits orders history newest first and starts with five records per page": "Verifies that history orders newest first with five per page and synchronized paging controls above and below.",
+    "project quality audits preserves hierarchy selections across drawer closes and submits only enabled investigators": "Verifies that hierarchy selections persist across drawer closes and only enabled investigators are submitted.",
+    "project quality audits rechecks readiness when no default agent was initially configured": "Verifies that rechecking after no configured default enables Start once a ready agent appears.",
+    "project quality audits refreshes history on confirmed cancellation events without refetching every usage update": "Verifies that a confirmed cancellation refreshes history once while mere usage updates do not refetch.",
+    "project quality audits relocalizes client errors but preserves server messages (client)": "Verifies that client-sourced load errors relocalize into Spanish without refetching.",
+    "project quality audits relocalizes client errors but preserves server messages (server)": "Verifies that server-sourced load errors keep their original message when the language changes.",
+    "project quality audits removes manual V2 JSON input and leaves saved context resolution to the backend": "Verifies that manual V2 JSON input is absent and starting sends only project, revision, and attributes to the backend.",
+    "project quality audits restores ready scope defaults locally without revealing the hidden LLM mode": "Verifies that restoring defaults locally re-enables ready scopes without revealing the hidden LLM mode or writing settings.",
+    "project quality audits retries unavailable parameter schemas and leaves inherited settings untouched": "Verifies that unavailable parameter schemas can be retried without altering inherited settings.",
+    "project quality audits reuses historical selections without changing the original audit (separate views: false)": "Verifies that reusing a historical selection in the combined view leaves the original audit unchanged.",
+    "project quality audits reuses historical selections without changing the original audit (separate views: true)": "Verifies that reusing a historical selection in the separate-views layout leaves the original audit unchanged.",
+    "project quality audits selects both attributes by default and starts them as one audit request": "Verifies that maintainability and security are selected by default and start as one audit request.",
+    "project quality audits shows a loading indicator before the empty history and while refreshing": "Verifies that a loading indicator replaces history before load and during refresh, hiding empty and existing rows.",
+    "project quality audits shows an empty state when a status filter has no matching runs": "Verifies that a status filter without matches shows its filtered empty state and no paging controls.",
+    "project quality audits shows the server's cancelled outcome instead of a successful execution label": "Verifies that a server 'cancelled' audit shows 'Cancelled' rather than a successful execution label.",
+    "project quality audits shows the server's cancelling outcome instead of a successful execution label": "Verifies that a server 'cancelling' audit shows 'Cancelling…' rather than a successful execution label.",
+    "project quality audits starts audits from the configuration view without rendering history": "Verifies that the configuration view starts an audit without rendering the history heading or list.",
+    "project quality audits starts exploration without a functional model and never exposes requirements": "Verifies that exploration starts without a functional model and requirements are never exposed.",
+    "project quality audits starts maintainability independently using the selected revision and attribute list": "Verifies that maintainability starts independently with the selected revision and attribute list.",
+    "project quality audits starts security independently with the selected revision": "Verifies that security starts independently with the selected revision.",
+    "project quality audits starts with only maintainability_manager ready, without requiring other agents": "Verifies that starting works with only maintainability_manager ready, requiring no other agents.",
+    "project quality audits starts with only security ready, without requiring other agents": "Verifies that starting works with only security ready, requiring no other agents.",
+    "project quality audits still blocks starting when a running audit is outside the visible page": "Verifies that a running audit outside the visible page still blocks starting a new audit.",
+    "project quality audits stops the loading indicator on failure without showing an empty history": "Verifies that a history load failure stops loading, shows an alert, and never shows the empty history.",
+    "project quality audits translates history links and the exploratory label without revealing LLM mode or making requests": "Verifies that history links and the exploratory label translate to Spanish without revealing LLM mode or new requests.",
+    "project quality audits uses the same secondary button style for the visible history actions and keeps secondary actions in the menu": "Verifies that visible history actions use the secondary style and secondary actions stay in the row menu."
+  },
+  "features/SecurityScanWorkspace.test.tsx": {
+    "filters and paginates large result sets without changing the scan total": "Verifies that rule filtering narrows 63 candidates to the matching subset while the scan total stays 63.",
+    "runs the deterministic SAST scan and offers the immutable result for download": "Verifies that running SAST shows finding detail and scanned-commit source, then offers the immutable result download."
+  },
+  "features/StructuralGraph.test.tsx": {
+    "structural graph always shows classes and functions without losing the graph": "Verifies that classes and functions always show alongside the graph canvas after loading.",
+    "structural graph loads the commit artifact and exposes the legend, filters and canvas": "Verifies that loading the commit artifact shows legend and canvas and requests the artifact for the project task.",
+    "structural graph shows a retryable state when the artifact cannot be loaded": "Verifies that a failed artifact load shows a retryable state and Retry reloads it successfully.",
+    "structural graph shows architectural explorer controls and allows searching nodes": "Verifies that explorer navigation and grouping controls show and searching finds the matching node."
+  },
+  "features/VersionSelector.test.tsx": {
+    "VersionSelector checks out a non-tip commit on select and shows detached": "Verifies that selecting a non-tip commit checks it out, shows detached HEAD, and disables commit search.",
+    "VersionSelector checks out a typed hash directly": "Verifies that typing a full hash and pressing Enter checks out that commit directly.",
+    "VersionSelector clears detached by selecting another branch": "Verifies that selecting a branch clears detached HEAD, re-attaches at its tip, and re-enables search.",
+    "VersionSelector defaults to the main branch and its latest commit": "Verifies that the selector defaults to main at its latest commit with commits listed in the dropdown.",
+    "VersionSelector does not check out when selecting the applied commit again": "Verifies that reselecting the applied commit performs no checkout and stays attached.",
+    "VersionSelector locks analyzed version selection through the disabled prop": "Verifies that the disabled prop locks analyzed-mode tabs and the analyzed-version selector.",
+    "VersionSelector locks git version selection through the disabled prop": "Verifies that the disabled prop locks git-mode tabs, branch button, and search input.",
+    "VersionSelector rejects invalid hashes without calling checkout": "Verifies that an invalid typed hash shows the 7-to-40-hex error without calling checkout.",
+    "VersionSelector restores a detached HEAD on load and blocks commits": "Verifies that a detached HEAD is restored on load with commit selection blocked.",
+    "VersionSelector selects the latest commit when the branch changes": "Verifies that changing branch selects its latest commit via checkout-branch.",
+    "VersionSelector shows a spinner and message while the version is loading": "Verifies that a loading version shows the loading message and spinner.",
+    "VersionSelector shows checkout errors": "Verifies that a failed checkout surfaces its error message."
+  },
+  "features/architectureContextApi.test.ts": {
+    "architecture context launch does not call other 422 responses a credential problem": "Verifies that a non-credential 422 preflight response is not labelled a credential problem and stays a client-sourced error.",
+    "architecture context launch identifies model/credential configuration rejection without displaying backend/provider details": "Verifies that a 422 missing model/credential preflight rejection surfaces as a configuration error without backend details.",
+    "architecture context launch keeps the preflight token out of query parameters and sends it with the bound project target": "Verifies that the preflight token is sent in the start request body with the bound project and never in query parameters."
+  },
+  "features/auditEvidenceSymbols.test.ts": {
+    "does not invent coordinates for an unresolved label: Service.run": "Verifies that a bare-name reference label yields no invented coordinates or source.",
+    "does not invent coordinates for an unresolved label: Service.run — https://example.test:20–22": "Verifies that a URL reference label yields no invented coordinates or source.",
+    "does not invent coordinates for an unresolved label: Service.run — src/service.ts": "Verifies that a reference label without a line range yields no invented coordinates.",
+    "does not invent coordinates for an unresolved label: Service.run — src/service.ts:22–20": "Verifies that a reversed-range reference label yields no invented coordinates or source.",
+    "does not use reference labels to override conflicting structured declarations": "Verifies that reference labels never override conflicting structured symbol declarations.",
+    "reads explicit canonical reference-label coordinates, without guessing symbol kinds": "Verifies that canonical reference-label coordinates resolve name, source, and lines without guessing the kind.",
+    "reads structured symbol metadata retained as tool results": "Verifies that structured symbol metadata retained in tool results resolves name, kind, source, and lines.",
+    "uses audit-wide symbol metadata and resolves file IDs without adding other agents' evidence": "Verifies that audit-wide symbol metadata resolves file IDs while other agents' evidence stays excluded."
+  },
+  "features/auditReadiness.test.ts": {
+    "audit readiness checks only selected roots and accepts model access that will be verified on start": "Verifies that readiness checks only selected roots and accepts model access to be verified at start.",
+    "audit readiness reports missing, unavailable, unconfigured and failed model access": "Verifies that missing, unavailable, unconfigured, and failed model access each report their specific reason.",
+    "audit readiness resolves inherited model ownership without requiring models for deterministic participants": "Verifies that inherited model ownership passes and deterministic participants need no model."
+  },
+  "features/executionEventsApi.test.ts": {
+    "fetches all pages, sorts by occurrence (not reception), and preserves repeated actions": "Verifies that all pages are fetched and events sorted by occurrence with the offset/limit pagination calls.",
+    "rejects incomplete pagination and aborted responses": "Verifies that incomplete pagination and aborted signals reject instead of returning partial events."
+  },
+  "features/functionalAuditUi.test.ts": {
+    "filters stale LLM drafts and can clear a visible limit without deleting hidden configuration": "Verifies that stale LLM drafts filter out and clearing a visible limit preserves hidden configuration values.",
+    "keeps requirements-based mode explicitly hidden without removing its identity": "Verifies that requirements-based mode stays explicitly hidden while keeping its distinct identity."
+  },
+  "features/github.test.ts": {
+    "githubRepoUrl builds the public repository url": "Verifies that githubRepoUrl builds https://github.com/acme/Demo from owner and repository.",
+    "githubRepoUrl encodes unsafe characters": "Verifies that githubRepoUrl URL-encodes spaces and ampersands in owner and repository segments."
+  },
+  "features/graphAdapter.test.ts": {
+    "architecture graph adapter aggregates module dependencies with traceability to original relations": "Verifies that module dependencies aggregate with weight equal to their traced original relation IDs.",
+    "architecture graph adapter builds module hierarchy and synthetic modules for missing file nodes": "Verifies that module hierarchy assigns nodes to modules, creating synthetic modules for missing files.",
+    "architecture graph adapter computes incoming/outgoing module degrees from dependency relations": "Verifies that incoming and outgoing module degrees are computed from dependency relations.",
+    "architecture graph adapter detects cycles and accepts graphs with cycles": "Verifies that cycles are detected and cyclic graphs still build module edges.",
+    "architecture graph adapter groups modules by directories (structural) and communities (computed) when available": "Verifies that modules group by directory and by community when available, covering every module once.",
+    "architecture graph adapter handles isolated nodes and incomplete data": "Verifies that isolated nodes and incomplete links are tolerated without inventing relations.",
+    "architecture graph adapter keeps moduleIdFor compatible with Graphify-style IDs": "Verifies that moduleIdFor produces Graphify-style IDs from file paths.",
+    "architecture graph adapter maps module edges to active directory groups at different depths (System Overview)": "Verifies that module edges map onto directory groups at depths 1 and 2 while retaining relation traceability.",
+    "architecture graph adapter preserves IDs and never invents relations": "Verifies that node and relation IDs are preserved exactly and no relations are invented.",
+    "architecture graph adapter reads the real Graphify JSON shape and preserves original data": "Verifies that the real Graphify shape indexes with original raw data and module/class/function counts preserved.",
+    "architecture graph adapter rejects payloads that are not graph artifacts": "Verifies that empty or null payloads are rejected as invalid structural graphs.",
+    "architecture graph adapter traverses impact with configurable depth and separates directions": "Verifies that impact traversal respects configurable depth and reports observed directional hits."
+  },
+  "features/projectPins.test.ts": {
+    "projectPins falls back on corrupt json": "Verifies that corrupt stored JSON falls back to an empty pinned list.",
+    "projectPins ignores non-array payloads": "Verifies that a non-array stored payload is ignored and loads as an empty list.",
+    "projectPins keeps only integer ids": "Verifies that only integer ids survive loading, dropping strings, floats, and nulls.",
+    "projectPins roundtrips pinned ids": "Verifies that saved pinned ids roundtrip through localStorage unchanged.",
+    "projectPins starts empty without stored pins": "Verifies that loadPinnedProjects returns an empty list when nothing is stored."
+  },
+  "features/projectPipeline.test.ts": {
+    "project pipeline aborts architecture-context tracking without another poll or subsequent step": "Verifies that aborting architecture-context tracking stops polling and never runs a subsequent step.",
+    "project pipeline aborts waiting and never starts subsequent steps": "Verifies that aborting while waiting for the graph prevents further polls and subsequent steps.",
+    "project pipeline blocks before graph extraction when context model access is missing": "Verifies that missing context model access blocks the pipeline before any graph extraction or context start.",
+    "project pipeline does not continue with failed, missing, stale or replaced artifacts: {\"projectId\":2,\"branch\":\"main\",\"commitHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"taskId\":8,\"status\":\"Failed\",\"phase\":\"extracting\",\"graphAvailable\":true,\"error\":null,\"previousGraphTaskId\":7}": "Verifies that a failed graph artifact stops the pipeline without running the next step.",
+    "project pipeline does not continue with failed, missing, stale or replaced artifacts: {\"projectId\":2,\"branch\":\"main\",\"commitHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"taskId\":8,\"status\":\"Succeded\",\"phase\":\"completed\",\"graphAvailable\":false,\"error\":null}": "Verifies that a completed-status artifact without an available graph stops the pipeline before the next step.",
+    "project pipeline does not continue with failed, missing, stale or replaced artifacts: {\"projectId\":2,\"branch\":\"main\",\"commitHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"taskId\":9,\"status\":\"Succeded\",\"phase\":\"completed\",\"graphAvailable\":true,\"error\":null}": "Verifies that a replaced graph task artifact stops the pipeline without running the next step.",
+    "project pipeline does not continue with failed, missing, stale or replaced artifacts: {\"projectId\":2,\"branch\":\"main\",\"commitHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"taskId\":8,\"status\":\"Succeded\",\"phase\":\"completed\",\"graphAvailable\":true,\"error\":null}": "Verifies that a stale graph artifact for another commit stops the pipeline without running the next step.",
+    "project pipeline passes results in order using a fixed revision, without starting later steps early": "Verifies that steps pass results in order under a fixed revision and later steps never start early.",
+    "project pipeline preflights before the graph, then runs context after graph completion using the preflight token": "Verifies that preflight precedes the graph and context starts only after graph completion using the preflight token.",
+    "project pipeline reuses a saved artifact and adopts running tasks without submitting duplicates": "Verifies that saved completed artifacts are reused and running tasks adopted without duplicate submissions.",
+    "project pipeline stops on errors and rejects duplicate step IDs before any work": "Verifies that a step error stops the pipeline and duplicate step IDs are rejected before any work.",
+    "project pipeline stops without another step for failed or invalid context output: {\"id\":42,\"agentType\":\"architecture\",\"evaluationId\":10,\"status\":\"Completed\",\"result\":\"{\\\"schema_version\\\":\\\"1\\\",\\\"execution_status\\\":\\\"partial\\\",\\\"document_index\\\":{\\\"commit\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\"}}\"}": "Verifies that a context result from the wrong agent type stops the pipeline without running the next step.",
+    "project pipeline stops without another step for failed or invalid context output: {\"id\":42,\"agentType\":\"architecture_context\",\"evaluationId\":10,\"status\":\"Completed\",\"result\":\"{\\\"schema_version\\\":\\\"1\\\",\\\"execution_status\\\":\\\"failed\\\",\\\"document_index\\\":{\\\"commit\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\"}}\"}": "Verifies that a failed context execution_status stops the pipeline without running the next step.",
+    "project pipeline stops without another step for failed or invalid context output: {\"id\":42,\"agentType\":\"architecture_context\",\"evaluationId\":10,\"status\":\"Completed\",\"result\":\"{\\\"schema_version\\\":\\\"1\\\",\\\"execution_status\\\":\\\"partial\\\",\\\"document_index\\\":{\\\"commit\\\":\\\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\\"}}\"}": "Verifies that a context output for a different commit stops the pipeline without running the next step.",
+    "project pipeline stops without another step for failed or invalid context output: {\"id\":42,\"agentType\":\"architecture_context\",\"evaluationId\":10,\"status\":\"Completed\",\"result\":null}": "Verifies that a null architecture-context result stops the pipeline without running the next step.",
+    "project pipeline stops without another step for failed or invalid context output: {\"id\":42,\"agentType\":\"architecture_context\",\"evaluationId\":10,\"status\":\"Failed\",\"result\":\"{\\\"schema_version\\\":\\\"1\\\",\\\"execution_status\\\":\\\"partial\\\",\\\"document_index\\\":{\\\"commit\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\"}}\"}": "Verifies that a Failed context execution stops the pipeline without running the next step.",
+    "project pipeline stops without another step for failed or invalid context output: {\"id\":42,\"agentType\":\"architecture_context\",\"evaluationId\":null,\"status\":\"Completed\",\"result\":\"{\\\"schema_version\\\":\\\"1\\\",\\\"execution_status\\\":\\\"partial\\\",\\\"document_index\\\":{\\\"commit\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\"}}\"}": "Verifies that a context execution without an evaluation id stops the pipeline without running the next step.",
+    "project pipeline waits for a completed artifact, not the graph submission": "Verifies that the pipeline waits for the completed graph artifact, not merely its submission."
+  },
+  "features/reuseAuditSelection.test.ts": {
+    "reuse audit selections copies the original selection without adding newly registered investigators or mutating history": "Verifies that reuse copies the original selection exactly, ignoring new investigators and never mutating history.",
+    "reuse audit selections drops unavailable investigators and incompatible techniques rather than silently replacing them": "Verifies that unavailable investigators and incompatible techniques are dropped and flagged adjusted, never replaced."
+  },
+  "features/structuralGraphModel.test.ts": {
+    "structural graph model aggregates cross-module relations and keeps intra-module relations node to node": "Verifies that cross-module relations aggregate with weights while intra-module relations stay node-to-node.",
+    "structural graph model builds modules, classes and functions with synthetic modules for missing files": "Verifies that the model builds modules with class/function children and synthetic modules for missing files.",
+    "structural graph model classifies graphify nodes from their real markers": "Verifies that nodes classify as module, class, function, or other from their real Graphify markers.",
+    "structural graph model lays every node inside its module cluster and produces finite bounds": "Verifies that every node lays out inside its module cluster with finite overall bounds.",
+    "structural graph model rejects payloads that are not graph artifacts": "Verifies that empty or null payloads are rejected as invalid structural graphs."
+  },
+  "features/useAiProviders.test.ts": {
+    "useAiProviders adds a model and refreshes the list": "Verifies that adding a model posts it and refreshes the provider list with the new model.",
+    "useAiProviders adds and removes a credential refreshing each time": "Verifies that adding and removing a credential each refresh the provider list, showing the masked preview.",
+    "useAiProviders loads the providers on mount": "Verifies that providers load on mount, clearing loading with the fetched list and no error.",
+    "useAiProviders propagates backend errors without refreshing": "Verifies that backend add-model errors propagate to the caller without refreshing the list.",
+    "useAiProviders removes a model and refreshes the list": "Verifies that removing a model deletes it and refreshes the provider list.",
+    "useAiProviders reports the backend message when loading fails": "Verifies that a failed provider load leaves an empty list and a generic load-error message."
+  },
+  "features/useAnalysis.test.tsx": {
+    "useAnalysis displays a stored run without requesting": "Verifies that show() displays a stored run immediately without requesting it.",
+    "useAnalysis does nothing without a project": "Verifies that starting without a project makes no request and stays idle.",
+    "useAnalysis lands the result through polling when the socket stays silent": "Verifies that polling lands the completed result when no WebSocket event arrives.",
+    "useAnalysis reopens the last run after a reload": "Verifies that the last run stored in localStorage reopens as done after reload.",
+    "useAnalysis reports a failed start with the backend message": "Verifies that a failed analysis start enters error phase with the backend message and no execution.",
+    "useAnalysis starts a project-architecture run against its endpoint tracking validation": "Verifies that a project-architecture start hits its endpoint and tracks the semantic-validation execution.",
+    "useAnalysis starts tracking and completes when the socket reports back": "Verifies that starting tracks the validation execution and a socket completion completes it with result and configuration.",
+    "useAnalysis tracks launched runs but not shown ones": "Verifies that launched runs are tracked while shown runs are not, both ending done."
+  },
+  "features/useAnalyzedVersions.test.ts": {
+    "useAnalyzedVersions drops the versions when the project changes": "Verifies that changing to no project drops the previously loaded versions.",
+    "useAnalyzedVersions labels versions with branch, short hash and status": "Verifies that analyzedLabel formats branch, seven-character hash, and status, with '?' fallbacks.",
+    "useAnalyzedVersions loads the versions on refresh": "Verifies that refresh loads the analyzed versions with no error.",
+    "useAnalyzedVersions reports load failures": "Verifies that a load failure reports the analyzed-versions error and leaves the list empty.",
+    "useAnalyzedVersions stays empty without a project and without fetching": "Verifies that without a project refresh fetches nothing and versions stay empty."
+  },
+  "features/useArchitectureContext.test.ts": {
+    "useArchitectureContext aborts a late response on unmount": "Verifies that unmount aborts the in-flight request and a late response changes nothing.",
+    "useArchitectureContext loads once and refetches only when the completion revision changes": "Verifies that context loads once and refetches only when the completion revision changes.",
+    "useArchitectureContext stays idle for an invalid commit and never fetches": "Verifies that an invalid commit hash keeps the hook idle and never fetches."
+  },
+  "features/useArchitectureContextAvailability.test.ts": {
+    "architecture context availability fails closed during loading and ignores late responses from another version": "Verifies that availability fails closed while loading and ignores late responses from another version.",
+    "architecture context availability keeps failed or mismatched checks disabled and does not query history-only views": "Verifies that mismatched availability checks fail disabled and disabled history-only views are never queried.",
+    "architecture context availability rechecks after pipeline completion and after missing context becomes available": "Verifies that availability rechecks until missing context appears and rechecks again after pipeline completion."
+  },
+  "features/useAuditEvidenceAgents.test.tsx": {
+    "does not overlap reads and aborts obsolete audit requests": "Verifies that reads never overlap and switching audit aborts the obsolete request.",
+    "polls only while the running audit's evidence tab is active and retains receipts on failures": "Verifies that receipts poll only while the tab is active and are retained when a poll fails.",
+    "refreshes receipts on completion then caches final configuration across tab switches": "Verifies that completion refreshes receipts once, then the final configuration is cached across tab switches."
+  },
+  "features/useProjectFile.test.tsx": {
+    "useProjectFile clears the preview and invalidates in-flight loads": "Verifies that clear() empties the preview and invalidates the in-flight load.",
+    "useProjectFile clears the preview when the project changes": "Verifies that changing project clears the loaded preview and any error.",
+    "useProjectFile does nothing without a project": "Verifies that opening a file without a project fetches nothing.",
+    "useProjectFile fetches nothing until a file is opened": "Verifies that no file is fetched and preview stays null until a file is opened.",
+    "useProjectFile ignores a stale response when opening twice": "Verifies that a stale first response is ignored when opening a second file.",
+    "useProjectFile loads the file content on open": "Verifies that opening a file loads its content through the project file endpoint.",
+    "useProjectFile surfaces backend errors without content": "Verifies that backend file errors surface as the error message with no content."
+  },
+  "features/useProjectGraph.test.ts": {
+    "useProjectGraph does not attach a late launch response to a newly selected commit": "Verifies that a late launch response is not attached after the selected commit changes.",
+    "useProjectGraph polls while running when no WebSocket callback is received": "Verifies that the hook polls while running when no WebSocket callback arrives, reaching the failed result.",
+    "useProjectGraph refreshes progress on same-status WebSocket updates and restores persisted results": "Verifies that same-status task updates refresh graph progress and persisted completed results restore.",
+    "useProjectGraph reuses completed graphs without POST and only regenerates explicitly": "Verifies that completed graphs are reused without POST and only explicit regeneration submits.",
+    "useProjectGraph submits once without blocking rendering and exposes safe launch errors": "Verifies that start submits once non-blocking and launch failures expose only a safe 'startError'.",
+    "useProjectGraph watches tasks launched by a pipeline even after a previous terminal result": "Verifies that pipeline-launched tasks are watched even after a previous terminal result, until completion."
+  },
+  "features/useProjectPipeline.test.ts": {
+    "useProjectPipeline aborts on project change and unmount, ignoring late outputs": "Verifies that project change and unmount abort the run and late outputs are ignored.",
+    "useProjectPipeline blocks duplicate starts, keeps progress until completion and supports another run": "Verifies that duplicate starts are blocked, progress persists until completion, and another run can start.",
+    "useProjectPipeline exposes a safe failure and allows retry": "Verifies that pipeline failure exposes a safe status without private error detail and allows retry.",
+    "useProjectPipeline retains partial documentary coverage without representing it as complete": "Verifies that partial documentary coverage is retained as partial while the pipeline completes."
+  },
+  "features/useProjectTree.test.tsx": {
+    "useProjectTree builds the tree from the listed files": "Verifies that refresh builds the directory tree from the listed files.",
+    "useProjectTree does nothing until the caller refreshes": "Verifies that the hook fetches nothing and shows no tree until refresh() is called.",
+    "useProjectTree does nothing without a project": "Verifies that without a project refresh fetches nothing and the tree stays null.",
+    "useProjectTree hides a tree that belongs to another project": "Verifies that a tree from another project is hidden after the project changes.",
+    "useProjectTree inside a view ignores a late response after the view unmounts": "Verifies that a late response after view unmount causes no errors or state updates.",
+    "useProjectTree inside a view lets the auditor filter the loaded tree": "Verifies that the loaded tree can be filtered by file or folder name inside a view.",
+    "useProjectTree keeps the tree visible while refreshing": "Verifies that the existing tree stays visible while a refresh is in flight.",
+    "useProjectTree surfaces the backend error and clears the tree": "Verifies that backend listing errors surface as the message with the tree cleared.",
+    "useProjectTree tolerates a malformed payload": "Verifies that a malformed files payload tolerates into an empty tree."
+  },
+  "features/useProjects.test.ts": {
+    "useProjects filters by status with counts": "Verifies that status filtering applies with correct per-status counts.",
+    "useProjects filters by title text": "Verifies that title search filters projects case-insensitively by owner/name text.",
+    "useProjects lists pinned projects first regardless of the sort": "Verifies that pinned projects list first under any sort and unpinning restores pure sorting.",
+    "useProjects loads every project": "Verifies that all projects load with the correct total.",
+    "useProjects paginates ten projects per page": "Verifies that pagination shows ten projects per page across two pages.",
+    "useProjects persists pins across mounts": "Verifies that pins persist across hook remounts via localStorage.",
+    "useProjects prunes pins of missing projects on load": "Verifies that pins for missing projects are pruned on load and storage is rewritten.",
+    "useProjects reloads on refresh": "Verifies that refresh reloads projects from the backend.",
+    "useProjects resets to the first page when the search changes": "Verifies that changing the search resets pagination to the first page."
+  },
+  "features/usePublishedAuditEvidence.test.tsx": {
+    "does not poll inactive views and discards data on a change of audit": "Verifies that inactive views never poll and changing audit discards loaded data.",
+    "never overlaps requests and aborts pending work when the view closes": "Verifies that requests never overlap and pending work aborts when the view closes.",
+    "polls published records, retains them on failure, and stops after the terminal response": "Verifies that published records poll, survive a transient failure, and stop after the terminal response."
+  },
+  "features/useRegisterProject.test.tsx": {
+    "useRegisterProject clears the input on submit and cools down for 2s": "Verifies that submit clears the input and cools down for exactly two seconds.",
+    "useRegisterProject does nothing without a url": "Verifies that registering with an empty URL does nothing and stays idle.",
+    "useRegisterProject queues a second submit while the first is still running": "Verifies that a second submit queued during the first run executes afterwards and reports its result.",
+    "useRegisterProject registers and reports success": "Verifies that registering a URL reports success with the project and one onRegistered call.",
+    "useRegisterProject reports the backend message on error": "Verifies that backend registration errors report the backend message with no project.",
+    "useRegisterProject reports timeouts from browsers and node": "Verifies that AbortError and TimeoutError both report the request-took-too-long error.",
+    "useRegisterProject resets back to idle": "Verifies that reset() returns the hook to idle with an empty message."
+  },
+  "i18n/format.test.ts": {
+    "format applies caller-provided number options in both locales": "Verifies that formatNumber applies maximumFractionDigits:1 as 12.3 in en and 12,3 in es.",
+    "format follows the active language": "Verifies that getLocale returns en initially and es after initializeI18n('es').",
+    "format groups numbers per locale": "Verifies that formatNumber groups 1234567.891 as 1,234,567.891 in en and 1.234.567,891 in es.",
+    "format renders date and time per locale": "Verifies that formatDateTime renders different en/es strings for the same datetime, both containing 2026.",
+    "format renders dates per locale": "Verifies that formatDate renders different en/es strings for the same date, both containing 2026."
+  },
+  "i18n/i18n.providers.test.tsx": {
+    "AppProviders i18n wiring exposes translations and reacts to language changes": "Verifies that AppProviders shows the settings title in Spanish, then in English after changeLanguage('en')."
+  },
+  "i18n/i18n.test.ts": {
+    "i18n resources falls back to English for unsupported stored and browser languages": "Verifies that initializeI18n falls back to en and document lang en when stored fr and browser de are unsupported.",
+    "i18n resources interpolates values and selects plural forms in both languages": "Verifies that i18n interpolates values and picks correct singular/plural forms in en and es, including formatted counts.",
+    "i18n resources keeps matching translation keys across languages": "Verifies that the flattened sorted translation keys of resources.es equal those of resources.en.",
+    "i18n resources persists explicit choices and syncs the document language": "Verifies that changeLanguage persists es then en in localStorage, syncs document lang, and translates correctly.",
+    "i18n resources prefers the stored language over the browser language on initialize": "Verifies that initializeI18n uses stored es over browser en-US and sets document lang to es.",
+    "i18n resources resolves regional variants and falls back to English for unsupported languages": "Verifies that es-CL resolves to Spanish, en-US to English, and unsupported fr falls back to English."
+  },
+  "i18n/language.test.ts": {
+    "normalizeLanguageTag normalizes  es  to es": "Verifies that normalizeLanguageTag(' es ') trims whitespace and returns 'es'.",
+    "normalizeLanguageTag normalizes EN to en": "Verifies that normalizeLanguageTag('EN') returns 'en'.",
+    "normalizeLanguageTag normalizes en to en": "Verifies that normalizeLanguageTag('en') returns 'en'.",
+    "normalizeLanguageTag normalizes en-US to en": "Verifies that normalizeLanguageTag('en-US') returns 'en'.",
+    "normalizeLanguageTag normalizes es to es": "Verifies that normalizeLanguageTag('es') returns 'es'.",
+    "normalizeLanguageTag normalizes es-CL to es": "Verifies that normalizeLanguageTag('es-CL') returns 'es'.",
+    "normalizeLanguageTag normalizes es_AR to es": "Verifies that normalizeLanguageTag('es_AR') returns 'es'.",
+    "normalizeLanguageTag rejects ": "Verifies that normalizeLanguageTag('') returns null.",
+    "normalizeLanguageTag rejects   ": "Verifies that normalizeLanguageTag('  ') returns null.",
+    "normalizeLanguageTag rejects de-DE": "Verifies that normalizeLanguageTag('de-DE') returns null.",
+    "normalizeLanguageTag rejects fr": "Verifies that normalizeLanguageTag('fr') returns null.",
+    "normalizeLanguageTag rejects null": "Verifies that normalizeLanguageTag(null) returns null.",
+    "normalizeLanguageTag rejects undefined": "Verifies that normalizeLanguageTag(undefined) returns null.",
+    "normalizeLanguageTag validates supported languages": "Verifies that isSupportedLanguage accepts es/en and rejects fr, null, and non-string objects.",
+    "resolveInitialLanguage discards an unsupported stored value and uses the browser language": "Verifies that resolveInitialLanguage ignores stored fr and returns browser es.",
+    "resolveInitialLanguage falls back to English when nothing is supported": "Verifies that resolveInitialLanguage returns en when browser languages are fr/de.",
+    "resolveInitialLanguage falls back to English without browser information": "Verifies that resolveInitialLanguage returns en when navigator languages/language are undefined.",
+    "resolveInitialLanguage prefers the stored language over the browser language": "Verifies that resolveInitialLanguage returns stored es instead of browser en-US.",
+    "resolveInitialLanguage uses the first supported browser language": "Verifies that resolveInitialLanguage skips fr and returns es from browser list [fr, es-CL, en-US].",
+    "setDocumentLanguage maps en-US to <html lang=en>": "Verifies that setDocumentLanguage('en-US') sets document.documentElement.lang to en.",
+    "setDocumentLanguage maps es to <html lang=es>": "Verifies that setDocumentLanguage('es') sets document.documentElement.lang to es.",
+    "setDocumentLanguage maps es-CL to <html lang=es>": "Verifies that setDocumentLanguage('es-CL') sets document.documentElement.lang to es.",
+    "setDocumentLanguage maps fr to <html lang=en>": "Verifies that setDocumentLanguage('fr') falls back to document.documentElement.lang en.",
+    "stored language discards non-string and broken stored values": "Verifies that getStoredLanguage returns null for object JSON and for broken '{broken' stored values.",
+    "stored language discards unsupported stored value ": "Verifies that getStoredLanguage returns null for stored empty string.",
+    "stored language discards unsupported stored value es-CL": "Verifies that getStoredLanguage returns null for stored 'es-CL'.",
+    "stored language discards unsupported stored value fr": "Verifies that getStoredLanguage returns null for stored 'fr'.",
+    "stored language round-trips through infrastructure storage": "Verifies that setStoredLanguage('es') round-trips via getStoredLanguage and JSON localStorage value."
+  },
+  "infrastructure/LocalStorage.test.ts": {
+    "LocalStorage falls back on corrupt values": "Verifies that LocalStorage.get returns the fallback when the stored value is corrupt non-JSON.",
+    "LocalStorage removes stored values": "Verifies that LocalStorage.remove deletes a value so get returns the fallback again.",
+    "LocalStorage returns the fallback for missing keys": "Verifies that LocalStorage.get returns the provided fallback for a missing key.",
+    "LocalStorage round-trips stored values": "Verifies that LocalStorage.set/get round-trips false for sidebar.expanded instead of the true fallback."
+  },
+  "pages/AgentAccessVerification.test.tsx": {
+    "requires saved assignments before verifying": "Verifies that Verify access stays disabled with a prompt to save changes before verifying access.",
+    "shows failed access and can retry to verified": "Verifies that a failed verification shows its alert and Needs attention state, then a retry shows Verified and clears it.",
+    "shows the persisted access_denied category in the current language and clears it after retry": "Verifies that a persisted access_denied failure shows in English and Spanish and is cleared after a successful retry.",
+    "shows the persisted provider_unavailable category in the current language and clears it after retry": "Verifies that a persisted provider_unavailable failure shows in English and Spanish and is cleared after a successful retry.",
+    "shows the persisted timeout category in the current language and clears it after retry": "Verifies that a persisted timeout failure shows in English and Spanish and is cleared after a successful retry.",
+    "translates verification chrome to Spanish": "Verifies that the disabled verify button, unverified status and save-before-verifying hint render in Spanish.",
+    "translates verification failures to Spanish keeping backend details": "Verifies that a Spanish verification failure alert keeps the backend detail after the translated prefix."
+  },
+  "pages/AuditSettingsDrawer.test.tsx": {
+    "cancels without saving loaded settings": "Verifies that Cancel closes the drawer without issuing a save request for the loaded settings.",
+    "does not present the generic 4000 as the maintainability output default": "Verifies that maintainability output shows a generic placeholder and 32,000 tooltip limit, not a 4,000 default.",
+    "hides generic call limits for maintainability but saves them unchanged": "Verifies that generic per-agent call limits stay hidden for maintainability while other edited values save unchanged.",
+    "hides the call limits section for maintainability but saves its values unchanged": "Verifies that maintainability hides hierarchy call limits yet saves them unchanged alongside the edited token budget.",
+    "offers one output control when the legacy security schema also declares it": "Verifies that a duplicated max-output setting in the legacy security schema appears as one control with the saved value.",
+    "only edits exploratory time limits and preserves every hidden LLM setting on save": "Verifies that only exploratory time limits are editable and saving preserves hidden LLM and other settings unchanged.",
+    "translates known field labels without discarding edits": "Verifies that switching field labels to Spanish keeps the edited budget value and enabled save button without refetching."
+  },
+  "pages/CredentialListItem.test.tsx": {
+    "CredentialListItem edits without toggling the row": "Verifies that clicking Edit calls onEdit once without triggering the surrounding row toggle handler.",
+    "CredentialListItem removes without toggling the row": "Verifies that clicking Remove calls onRemove once without triggering the surrounding row toggle handler.",
+    "CredentialListItem shows the name, provider, key preview and usage": "Verifies that the item shows name, provider, masked API key preview, In use badge and a disabled remove button when in use.",
+    "CredentialListItem translates chrome to Spanish": "Verifies that Spanish renders the API key label, En uso badge and Spanish edit/remove names, keeping name and provider."
+  },
+  "pages/DrawerExamples.test.tsx": {
+    "Drawer playground examples discards cancelled edits and retains locally saved values on reopening": "Verifies that cancelling discards drawer edits, while a saved name is shown on the page and retained when reopened.",
+    "Drawer playground examples translates the form drawer": "Verifies that Spanish translates the open button, dialog title, agent-name field and save button of the form drawer."
+  },
+  "pages/HelpModal.test.tsx": {
+    "HelpModal filtra por título y contenido, y permite ocultar el índice": "Verifies that searching filters index entries by title/content and the index can be hidden and shown again.",
+    "HelpModal muestra las figuras con texto alternativo y captión en el explorador": "Verifies that the first figure shows its alt text, SVG source and caption, plus the styled important notice.",
+    "HelpModal muestra una sola sección y permite navegar por el índice": "Verifies that only one manual section is shown and the index navigates to it, marking it current and updating the count.",
+    "HelpModal navega con Anterior/Siguiente y abre el manual completo": "Verifies that Next/Previous move between sections and Open full manual closes the modal and opens the full page."
+  },
+  "pages/HelpPage.test.tsx": {
+    "HelpPage muestra el manual en español con índice y secciones": "Verifies that Spanish HelpPage shows the manual heading, index anchors, sections and figures without internal agent names.",
+    "HelpPage muestra el mismo manual en inglés": "Verifies that English HelpPage shows the translated User manual heading and Verification suite section."
+  },
+  "pages/HomePage.i18n.test.tsx": {
+    "HomePage in Spanish toasts the translated registration success": "Verifies that registering a project in Spanish shows the translated success toast naming acme/Demo.",
+    "HomePage in Spanish translates the home chrome while keeping repository content intact": "Verifies that Spanish home chrome is translated while the repository URL placeholder stays verbatim and the empty state shows."
+  },
+  "pages/LanguageSelector.test.tsx": {
+    "LanguageSelector applies the change immediately, persists it and keeps sibling state": "Verifies that selecting Español applies and persists it, sets document lang, and preserves sibling checkbox state.",
+    "LanguageSelector marks the current language": "Verifies that English is initially checked and Español is unchecked in the language selector.",
+    "LanguageSelector reflects a stored preference on initialize": "Verifies that a stored Spanish preference is reflected on initialization with Idioma label and Español checked."
+  },
+  "pages/ModelListItem.test.tsx": {
+    "ModelListItem edits without toggling the row": "Verifies that clicking Edit calls onEdit once without triggering the surrounding row toggle handler.",
+    "ModelListItem removes without toggling the row": "Verifies that clicking Remove calls onRemove once without triggering the surrounding row toggle handler.",
+    "ModelListItem shows the name, provider and usage": "Verifies that the item shows model name, provider, In use badge and a remove button.",
+    "ModelListItem translates chrome to Spanish": "Verifies that Spanish shows En uso and Spanish edit/remove names while keeping model name and provider."
+  },
+  "pages/ProjectAuditSummary.test.tsx": {
+    "ProjectAuditSummary aborts on project changes and ignores stale responses": "Verifies that changing project aborts the stale request signal and a late stale response does not overwrite the new count.",
+    "ProjectAuditSummary counts audit runs across all statuses and distinguishes the selected commit from the project total": "Verifies that counts include all statuses, distinguishing selected-commit audits from the project total and updating on selection change.",
+    "ProjectAuditSummary does not show a false zero while loading or when the request fails, and allows retry": "Verifies that loading/failure shows no false zero or private error detail, and Refresh retries to a successful count.",
+    "ProjectAuditSummary refreshes while an audit is running and stops polling once it finishes": "Verifies that the summary polls while an audit runs and stops fetching once it finishes.",
+    "ProjectAuditSummary renders concise Spanish labels": "Verifies that Spanish selected/total labels, counts and the Auditorías link render correctly.",
+    "ProjectAuditSummary shows zero for an empty history, but not for an unknown selection": "Verifies that empty history shows zero counts, while an unknown selection shows a dash instead of the short commit hash."
+  },
+  "pages/ProjectDetailPage.i18n.test.tsx": {
+    "ProjectDetailPage in Spanish opens the structural graph as a separate translated section": "Verifies that /graph in Spanish shows the structural graph placeholder as current section, separate from audit setup.",
+    "ProjectDetailPage in Spanish separates audit setup in Analysis from history in Audits in Spanish": "Verifies that in Spanish, Analysis shows quality-audit setup while Audits shows history/empty state, without mixing the graph.",
+    "ProjectDetailPage in Spanish translates the header, sections and registered/synced labels": "Verifies that Spanish translates header status, Sync/Analyze actions, section tabs and registered/last-synced labels.",
+    "ProjectDetailPage in Spanish translates the not-found message for unknown projects": "Verifies that an unknown project in Spanish shows the translated not-found message."
+  },
+  "pages/ProjectDetailPage.test.tsx": {
+    "ProjectDetailPage applies the selected version from the selectors above the header": "Verifies that entering a full commit hash in the header search applies that version, with no Apply version button.",
+    "ProjectDetailPage checks out an analyzed version and shows its stored run": "Verifies that selecting an analyzed version checks it out detached and shows its stored run in Analysis.",
+    "ProjectDetailPage clears the file preview after a sync": "Verifies that Sync clears the open README preview to the select-a-file prompt and refetches the tree.",
+    "ProjectDetailPage clears the file preview when the version changes": "Verifies that applying a new commit version clears the open file preview back to the select-a-file prompt.",
+    "ProjectDetailPage does not toast when showing a stored analysis": "Verifies that selecting a completed analyzed version shows its stored analyzer run without an Analysis completed toast.",
+    "ProjectDetailPage embeds configured executed-agent evidence in the audit results tab while keeping the project context": "Verifies that the Evidence tab embeds the selected executed agent evidence and finding navigation keeps project context.",
+    "ProjectDetailPage enables only the structural graph tile when only the selected commit has a graph": "Verifies that only the Structural Graph tile links to the graph route while Architecture Context remains disabled when only a graph exists.",
+    "ProjectDetailPage explains a failed architecture run with its issues": "Verifies that a failed architecture run shows its issue code, hidden error message and snapshot-capped note.",
+    "ProjectDetailPage explains missing context model settings before starting graph extraction": "Verifies that missing Architecture Context model/credential shows a step-1 alert and no graph request is posted.",
+    "ProjectDetailPage keeps distinct section icons and named destinations when the sidebar is collapsed": "Verifies that the collapsed sidebar keeps distinct section icons with accessible names and Escape-dismissible hover tooltips.",
+    "ProjectDetailPage keeps graph extraction enabled after a completed sync task arrives over WebSocket": "Verifies that Analyze disables during a sync task event then re-enables after the completed task.updated WebSocket event.",
+    "ProjectDetailPage keeps the contextual header and version selection mounted across project sections": "Verifies that the same contextual header and version controls stay mounted and enabled across sections while content swaps.",
+    "ProjectDetailPage locks revision controls and audit start for project graph tasks until Failed": "Verifies that revision controls and Start audit stay locked during a graph task and unlock only after it ends Failed.",
+    "ProjectDetailPage locks revision controls and audit start for project graph tasks until Succeded": "Verifies that revision controls and Start audit stay locked during a graph task and unlock only after it ends Succeded.",
+    "ProjectDetailPage opens dedicated audit results and keeps the Audits sidebar selected (direct: false)": "Verifies that following View details opens Audit results #8 with Audits selected, then Back to audits returns to the list.",
+    "ProjectDetailPage opens dedicated audit results and keeps the Audits sidebar selected (direct: true)": "Verifies that direct audit-results URLs show saved result #8 without requesting the audits list, keeping Audits selected.",
+    "ProjectDetailPage places audit setup in Analysis and keeps Audits for history": "Verifies that Analysis holds audit setup/configure/start while Audits holds history, and enabling an attribute persists in Analysis.",
+    "ProjectDetailPage prevents starting graph extraction during sync while audit setup remains separate": "Verifies that starting Sync disables Analyze, while Analysis still shows the Quality audit heading with Start audit disabled.",
+    "ProjectDetailPage previews a file right of the directories when selected": "Verifies that selecting README.md shows its content in a code viewer pane to the right of the directory tree.",
+    "ProjectDetailPage redirects unknown sections to overview": "Verifies that an unknown section URL loads the project overview instead of file-preview or no-analysis placeholders.",
+    "ProjectDetailPage refreshes the files after a sync": "Verifies that clicking Sync in Files triggers a new tree request after the initial file listing.",
+    "ProjectDetailPage renders historical evidence and findings inside project details without reading the working copy": "Verifies that historical evidence/findings render from recorded audit data in a read-only viewer, without working-copy requests.",
+    "ProjectDetailPage renders parsed orientation content once its run completes": "Verifies that a completed orientation run renders the Orientation heading and its parsed project-type description.",
+    "ProjectDetailPage renders the full analysis at the analysis subpage": "Verifies that the analysis subpage renders distinct Orientation, Architecture and Semantic validation cards without a Summary.",
+    "ProjectDetailPage restores the last validation run without starting another pipeline": "Verifies that the last semantic_validation run is restored on load without posting a new pipeline request.",
+    "ProjectDetailPage reuses saved graphs, regenerates explicitly, retries descriptive failures and confirms completion once": "Verifies that a saved graph is reused, completion confirms once, and explicit regeneration retries a descriptive failure then succeeds.",
+    "ProjectDetailPage shows SSH for a repository registered over SSH": "Verifies that an SSH-registered repository shows the SSH badge instead of HTTPS in the header.",
+    "ProjectDetailPage shows a loading state and then the project files in the files section": "Verifies that Files first shows Loading project files, then lists src and README.md, and expanding src reveals index.ts.",
+    "ProjectDetailPage shows a stored pipeline and its captured configuration in Analysis": "Verifies that selecting a waiting analyzed version shows its stored pipeline run and captured model/credential configuration in Analysis.",
+    "ProjectDetailPage shows an Analyzing badge while the run is open": "Verifies that an open analysis run shows Analyzing the project text and an Analyzing badge in the header row.",
+    "ProjectDetailPage shows an empty structural graph in its own section, separate from audit setup": "Verifies that the graph section shows its empty state for the selected branch/commit separately from audit setup.",
+    "ProjectDetailPage shows not found for unknown projects": "Verifies that an unknown project id shows Project not found.",
+    "ProjectDetailPage shows project insight links only when their data exists for the selected commit": "Verifies that insight tiles and section buttons stay disabled with a not-analyzed message when no data exists for the commit.",
+    "ProjectDetailPage shows running sync tasks in the menu": "Verifies that a running sync task pulling acme/Demo is displayed.",
+    "ProjectDetailPage shows the analysis verdict in Overview": "Verifies that Overview shows the completed analysis Summary with project type/description and no Analyzing label.",
+    "ProjectDetailPage shows the pipeline summary in overview with a button to the analysis": "Verifies that Overview shows the pipeline Summary and View full analysis opens Orientation, Architecture and Semantic validation runs.",
+    "ProjectDetailPage shows the project header with sidebar": "Verifies that the header shows repository name, READY/HTTPS badges, last-synced date, Sync button and external GitHub link.",
+    "ProjectDetailPage shows the sync error and re-enables the button": "Verifies that a failed sync shows a Could not sync alert and the Sync button becomes enabled again.",
+    "ProjectDetailPage starts an audit on a detached commit with its reference branch (initial detached: false)": "Verifies that starting an audit on a detached commit sends branch main and the historical hash when initially not detached.",
+    "ProjectDetailPage starts an audit on a detached commit with its reference branch (initial detached: true)": "Verifies that starting an audit on a detached commit sends branch main and the historical hash when initially detached.",
+    "ProjectDetailPage starts the extensible pipeline from the header and waits for its graph step without invoking auditors": "Verifies that Analyze starts pipeline steps 1-2, disables header controls, posts graph extraction and runs no agent executions.",
+    "ProjectDetailPage syncs on demand and refreshes the header": "Verifies that clicking Sync updates the last-synced date, shows the synced toast and refetches branch data."
+  },
+  "pages/ProjectSidebar.test.tsx": {
+    "ProjectSidebar retains named controls and keyboard documentation access after persisted collapse": "Verifies that after persisted collapse, controls stay named with tooltips, and API docs supports ArrowDown focus and Escape close.",
+    "ProjectSidebar separates page links, project sections, documentation and shared service status": "Verifies that the sidebar separates home/settings and project sections from API docs links and backend/agent statuses, wiring selection."
+  },
+  "pages/SettingsPage.test.tsx": {
+    "SettingsPage edits a credential with an empty API key and keeps add mode clean": "Verifies that editing a credential starts with an empty key, PATCHes name/new key, and Add credential reopens blank.",
+    "SettingsPage edits a model through its existing modal, keeping the provider fixed": "Verifies that editing a model keeps the provider disabled, PATCHes the new name to the model endpoint and closes the dialog.",
+    "SettingsPage explains missing category metadata and loads all quality cards through catalog synchronization": "Verifies that missing category metadata is explained until catalog sync loads all quality cards, with exploratory offering Configure only.",
+    "SettingsPage falls back to Models & credentials for an unknown stored tab": "Verifies that an unknown stored tab value falls back to Models & credentials as the selected tab.",
+    "SettingsPage loads models and credentials from the backend": "Verifies that backend model/credential load with provider, key preview, In use state and correct remove-disabled states.",
+    "SettingsPage opens the audit configuration tab and restores it after a reload": "Verifies that clicking Audit persists the audit tab, shows Quality audit models, and restores it selected after reload.",
+    "SettingsPage persists muted read tasks as visible": "Verifies that checking a muted read-task visibility toggle persists list-branches true in tasks.visibility storage.",
+    "SettingsPage registers a model toasting success": "Verifies that adding model o1 via the modal closes it, lists o1 and toasts Model o1 registered.",
+    "SettingsPage removes a credential toasting success": "Verifies that removing credential prod calls its endpoint, removes its row and toasts Credential prod deleted.",
+    "SettingsPage reports backend failures while loading": "Verifies that a backend load failure shows Could not load AI providers.",
+    "SettingsPage restores the stored tab and persists mouse and keyboard selection": "Verifies that the stored Preferences tab is restored and mouse or ArrowRight selection persists the active tab.",
+    "SettingsPage reuses the agent card in Audit to save common maintainability model access": "Verifies that the Maintainability all-agents card saves the selected model/credential and shows Configuration saved.",
+    "SettingsPage shows a separate Architecture Context card in Audit and saves its own model assignment": "Verifies that Audit shows a separate Architecture Context card and saving PUTs its model/credential without category calls.",
+    "SettingsPage shows skeleton rows while loading": "Verifies that loading displays six item-list skeleton rows.",
+    "SettingsPage shows the title and separates agent, model and preference settings": "Verifies that Settings starts on Models & credentials, Agents drawer disables save until configured, and Preferences shows toggles.",
+    "SettingsPage switches language immediately while keeping the tab and form state": "Verifies that switching to Español persists language, sets html lang, translates UI and keeps tab and checked toggle.",
+    "SettingsPage toasts deletion failures": "Verifies that a failed credential removal toasts the assigned-model error and leaves the Remove prod button in place.",
+    "SettingsPage toasts registration failures keeping the modal open": "Verifies that a duplicate model registration shows the already-registered message and keeps the Add a model dialog open.",
+    "SettingsPage translates model registration errors to Spanish keeping backend details": "Verifies that a Spanish duplicate-model error keeps the backend detail after the translated prefix and keeps the dialog open.",
+    "SettingsPage translates the credential deletion toast to Spanish": "Verifies that deleting prod in Spanish removes its button and toasts the translated credential-deleted message.",
+    "SettingsPage translates the model registration toast to Spanish": "Verifies that registering o1 in Spanish closes the dialog and toasts the translated registered-model message.",
+    "SettingsPage translates the settings title and tabs to Spanish and back": "Verifies that Spanish translates the Settings heading and tabs, and switching back restores English heading and Agents tab."
+  },
+  "pages/TestPages.i18n.test.tsx": {
+    "test pages translates dropdown chrome": "Verifies that Spanish translates the dropdown test page heading and Analyze button chrome.",
+    "test pages translates showcase copy, plural counts, and annotations but keeps sample content": "Verifies that Spanish translates showcase copy, plural model counts and annotations while keeping the sample code content.",
+    "test pages translates the index and keeps playground links": "Verifies that switching the test index to Spanish translates its heading while keeping the stage-showcase playground link."
+  },
+  "pages/dock.test.tsx": {
+    "Dock shows agent runs arriving over the socket": "Verifies that an agent-execution.opened socket event adds the run to the Dock audit-status panel when expanded.",
+    "Dock shows live tasks and pushed toasts together": "Verifies that Dock displays a running task from fetch and a toast pushed through ToastProvider at the same time."
+  },
+  "pages/project-navigation.test.tsx": {
+    "project route navigation keeps global navigation available for a nonexistent project": "Verifies that a nonexistent project shows Project not found while Home and API docs navigation remain available.",
+    "project route navigation keeps sidebar navigation available while loading and when project loading fails": "Verifies that Home/Settings navigation stays available while loading and after a load failure replaces project context.",
+    "project route navigation opens Settings over the current project and retains sidebar collapse": "Verifies that Settings opens as a dialog over the project route and the collapsed sidebar is retained after closing it.",
+    "project route navigation renders direct detail URLs and restores the sidebar after a fresh route mount": "Verifies that opening /projects/2 directly renders the project and restores the persisted collapsed sidebar after remount."
+  },
+  "pages/toasts.test.tsx": {
+    "ToastProvider pushes and dismisses toasts": "Verifies that pushToast increments the toast count to one and dismissToast returns it to zero.",
+    "ToastProvider throws outside the provider": "Verifies that useToasts throws its provider-required error when rendered without ToastProvider."
+  },
+  "pages/useBackendStatus.test.ts": {
+    "useBackendStatus recovers when the backend comes back": "Verifies that after an initial 500 the hook polls and reports backend online once responses return 200.",
+    "useBackendStatus reports both offline when the backend is down": "Verifies that a 500 backend response reports backend offline and agent unknown.",
+    "useBackendStatus reports both services online": "Verifies that a 200 status response with agentServer online reports backend and agent both online.",
+    "useBackendStatus reports the agent offline while the backend is up": "Verifies that a 200 response with agentServer offline reports backend online and agent offline."
+  },
+  "task-manager/TaskMenu.test.tsx": {
+    "TaskMenu Spanish labels Graphify as a service in Spanish": "Verifies that Spanish Graphify details label it 'Servicio' with its Spanish description and no Git/unavailable text.",
+    "TaskMenu Spanish resolves every task-kind option through its label and hint keys": "Verifies that every TASK_KIND_OPTIONS label/hint key resolves to real text in English and Spanish (clone spot-checked).",
+    "TaskMenu Spanish translates menu chrome and keeps language state consistent": "Verifies that Spanish chrome labels translate, backend task text stays, and html lang/localStorage record 'es'.",
+    "TaskMenu closes through its X button and reopens on new tasks": "Verifies that the X button closes the menu and adding a new task reopens it.",
+    "TaskMenu collapsed shows only the running task": "Verifies that collapsed menu shows only the running task and hides the queued one.",
+    "TaskMenu collapsed shows the last task when all are done": "Verifies that collapsed menu with no running task shows only the last (failed) task.",
+    "TaskMenu describes Graphify service tasks instead of showing an unavailable Git command": "Verifies that a Graphify task shows its Service label and description/kind instead of an unavailable Git command.",
+    "TaskMenu expanded shows newest first": "Verifies that the expanded list shows the Demo task card first and the Other card second.",
+    "TaskMenu expands tasks independently and preserves them when toggling the whole menu": "Verifies that per-task command expansion is independent and preserved across collapsing and re-expanding the whole menu.",
+    "TaskMenu keeps finished tasks with their final status": "Verifies that a task rerendered as succeeded stays listed with Succeded status and Done label and no loading status.",
+    "TaskMenu opens a task with the keyboard and keeps it open after status updates": "Verifies that Enter opens a task's command, keeps it open after a status rerender and command click, and the toggle closes it.",
+    "TaskMenu renders nothing before any task": "Verifies that TaskMenu renders empty output when given no tasks."
+  },
+  "task-manager/taskVisibility.test.ts": {
+    "taskVisibility always shows failed tasks even when muted": "Verifies that failed tasks remain visible even when their kind is muted, while non-failed muted tasks stay hidden.",
+    "taskVisibility detects an active sync for the project": "Verifies that isSyncActive matches pull/clone/fetch for the same project and rejects other/null projects or empty lists.",
+    "taskVisibility hides read tasks but shows mutating ones by default": "Verifies that defaults show mutating kinds (clone/pull/fetch/checkouts) and hide read-only kinds (list-branches/rev-parse/log).",
+    "taskVisibility ignores read-only tasks when detecting a sync": "Verifies that read-only list-branches and rev-parse tasks do not count as an active sync.",
+    "taskVisibility keeps stable kind ids for persisted visibility": "Verifies that TASK_KIND_OPTIONS keeps the stable ordered list of eight kind IDs used for persisted visibility.",
+    "taskVisibility persists overrides in localStorage": "Verifies that saved visibility overrides persist to localStorage and reload with other defaults intact.",
+    "taskVisibility shows unknown kinds instead of hiding them": "Verifies that an unknown future task kind is visible by default with empty visibility overrides.",
+    "taskVisibility updates every subscriber when toggling": "Verifies that toggling visibility updates all hook subscribers and persists the change."
+  },
+  "task-manager/useTasks.test.ts": {
+    "useTasks loads initial tasks and follows ws updates": "Verifies that useTasks loads initial fetched tasks and adds/updates them from task.updated websocket messages.",
+    "useTasks reconnects and reloads after the socket closes": "Verifies that closing the task socket creates a reconnect socket (second instance).",
+    "useTasks starts empty when the backend is down": "Verifies that useTasks stays empty when the initial fetch throws because the backend is down."
+  },
+  "ui-kit/Accordion.test.tsx": {
+    "Accordion blocks disclosure when disabled without disabling or nesting header actions": "Verifies that a disabled Accordion stays collapsed and unexpanded while its header checkbox still works and is not nested.",
+    "Accordion supports keyboard disclosure, connected ARIA state, and preserves content when collapsed": "Verifies that Enter/Space toggles aria-expanded, aria-controls links the region, and edited input survives collapse/reopen."
+  },
+  "ui-kit/Badge.test.tsx": {
+    "Badge applies the shared highlighted state": "Verifies that a highlighted neutral Badge gets ui-badge-highlightable and ui-badge-highlighted classes.",
+    "Badge renders a decorative dot and preserves the complete accessible label in compact mode": "Verifies that compact Badge keeps title/aria-label and full content, with an aria-hidden decorative dot.",
+    "Badge renders its full content and supports the shared status tones": "Verifies that Badge renders full text with ui-badge-danger, and unknown tone class on rerender."
+  },
+  "ui-kit/Button.test.tsx": {
+    "Button calls onClick when enabled": "Verifies that clicking an enabled Button calls onClick exactly once.",
+    "Button disables and shows a spinner while loading": "Verifies that a loading Button is disabled and shows a status spinner named Loading.",
+    "Button shows loadingText instead of spinner when provided": "Verifies that loadingText replaces the spinner: button is named Wait and no Loading status appears."
+  },
+  "ui-kit/CodeExplanations.test.tsx": {
+    "CodeExplanations pairs every box with its mark reference and tone": "Verifies that each explanation shows title/body with its A/B reference and distinct tone classes per item.",
+    "CodeExplanations renders nothing without items": "Verifies that CodeExplanations with empty items renders an empty container."
+  },
+  "ui-kit/CodeViewer.scroll.test.tsx": {
+    "does not scroll when no source target is available": "Verifies that CodeViewer does not scroll when scrollToLine 999 has no matching line.",
+    "smoothly scrolls the viewer to the highlighted source line without moving the page": "Verifies that CodeViewer smooth-scrolls only its viewport to scrollToLine (1380, then 580 on change) without window scroll.",
+    "uses instant internal scrolling when reduced motion is requested": "Verifies that with matchMedia reduced-motion, CodeViewer scrolls its viewport instantly with behavior auto.",
+    "waits for the requested line in a progressively rendered large file": "Verifies that CodeViewer scrolls once to line 1100 after progressive rendering makes that line available."
+  },
+  "ui-kit/CodeViewer.test.tsx": {
+    "CodeViewer combines marks with highlighting": "Verifies that a marked highlighted line keeps both the danger mark class and hljs-keyword spans.",
+    "CodeViewer does not count a single trailing newline as a line": "Verifies that code ending in one trailing newline renders only 1 line.",
+    "CodeViewer groups disjoint ranges under one reference": "Verifies that two disjoint ranges with id D both show D refs and only their lines get the warning class.",
+    "CodeViewer highlights JSON literals by extension": "Verifies that JSON code with highlight shows hljs-literal spans for literals.",
+    "CodeViewer highlights JavaScript with its own grammar": "Verifies that JavaScript code with highlight shows hljs-keyword spans.",
+    "CodeViewer highlights Python keywords by extension": "Verifies that Python code with highlight shows hljs-keyword and hljs-literal spans.",
+    "CodeViewer highlights TypeScript keywords only when enabled": "Verifies that TypeScript keywords are not highlighted by default but appear with language='ts' and highlight.",
+    "CodeViewer highlights shell keywords": "Verifies that shell code with highlight shows hljs-keyword spans.",
+    "CodeViewer ignores unknown languages and casing": "Verifies that language 'TS' still highlights, while unknown 'rs' produces no hljs spans.",
+    "CodeViewer keeps blank lines selectable": "Verifies that an interior blank line is kept as a rendered code line (3 lines for first/blank/third).",
+    "CodeViewer keeps the first mark on overlapping lines": "Verifies that on an overlapping line the first mark tone (danger) wins over the later warning mark.",
+    "CodeViewer numbers excerpts and their marks using original source lines": "Verifies that with startLine 18, CodeViewer numbers lines 18-20 and applies the info mark class to line 19.",
+    "CodeViewer paints marked ranges by tone and ignores invalid marks": "Verifies that marks paint rows by tone with refs/notes, while out-of-range, zero-start, and reversed marks are ignored.",
+    "CodeViewer renders every line with its number": "Verifies that CodeViewer renders 3 lines numbered 1 to 3 with the expected source text.",
+    "CodeViewer renders large files in chunks showing progress": "Verifies that a 1200-line file first shows progress with fewer lines, then reaches 1200 lines and clears progress.",
+    "CodeViewer renders small files at once without progress": "Verifies that a 100-line file renders all 100 lines at once with no progress element.",
+    "CodeViewer shows a single line and kilobytes for bigger files": "Verifies that a 2048-char single line shows 2.0 KB, 1 line, and Plain text in the bar.",
+    "CodeViewer shows plain text syntax and zero counts for an empty file": "Verifies that an empty file shows 0 B, 0 lines, Plain text, and 'No content to show'.",
+    "CodeViewer shows the file bar with size, lines, syntax, encoding and read-only": "Verifies that the file bar shows 5 B, 2 lines, Python, UTF-8, Read-only, and an icon.",
+    "CodeViewer starts wrapped when the caller requests it": "Verifies that initialWrapLines starts CodeViewer wrapped with the Wrap lines button aria-pressed true.",
+    "CodeViewer toggles wrapped lines from the shared viewer toolbar": "Verifies that clicking Wrap lines toggles the wrapped class and aria-pressed on and back off."
+  },
+  "ui-kit/Controls.test.tsx": {
+    "RefreshButton notifies clicks when idle": "Verifies that clicking an idle RefreshButton calls onClick once.",
+    "RefreshButton spins and disables while loading": "Verifies that a loading RefreshButton is disabled and shows a Loading status spinner.",
+    "SortButton toggles direction on click": "Verifies that clicking SortButton toggles its accessible name from Sort descending to Sort ascending.",
+    "Spinner announces loading": "Verifies that Spinner exposes a status role named Loading."
+  },
+  "ui-kit/DirectoryTree.test.tsx": {
+    "DirectoryTree colours every grouped path, folders included": "Verifies that grouped folder and file paths show their group labels while ungrouped src shows none.",
+    "DirectoryTree expands folders and selects files": "Verifies that clicking nested reveals b.ts and clicking b.ts selects it with breadcrumb repo/src/nested/b.ts.",
+    "DirectoryTree filters clears the filters when nothing matches": "Verifies that a no-match filter shows 'No entries match the filter' and Clear resets the input and rows.",
+    "DirectoryTree filters closes the overflow menu with escape": "Verifies that Escape closes the More filters overflow menu.",
+    "DirectoryTree filters combines name and extension filters": "Verifies that combining name 'helper' with .py extension keeps only helper.py.",
+    "DirectoryTree filters filters by extension": "Verifies that selecting .py keeps app.py/helper.py and excludes settings.json and extensionless Makefile.",
+    "DirectoryTree filters lists the extensions found in the tree": "Verifies that the extension filter lists .json and .py options found in the tree, with no empty extension.",
+    "DirectoryTree filters opens an overflow menu with working filter controls": "Verifies that More filters opens a menu whose name input filters the tree to helper.py only.",
+    "DirectoryTree filters reveals name matches and their ancestors inside collapsed folders": "Verifies that typing 'helper' reveals helper.py with src/nested ancestors and hides non-matching files.",
+    "DirectoryTree first group wins when a path belongs to two groups": "Verifies that a path in two groups shows only the first group's label.",
+    "DirectoryTree ignores groups and flags that do not exist": "Verifies that ghost group and flagged paths not in the tree show no labels.",
+    "DirectoryTree keeps collapsing folders when no filter is active": "Verifies that clicking src collapses its children and clicking again re-expands a.ts without filters.",
+    "DirectoryTree keeps selection orthogonal to both axes": "Verifies that selecting a grouped file keeps its group label and a flagged file elsewhere keeps flagged.",
+    "DirectoryTree notifies the selected file without notifying folders": "Verifies that onSelectFile is not called for a folder click but is called with repo/src/a.ts for a file.",
+    "DirectoryTree refresh blocks filters and duplicate refreshes until reloading finishes": "Verifies that during refresh the tree is aria-busy, filter/refresh are disabled, duplicates are blocked, then re-enabled.",
+    "DirectoryTree refresh hides the refresh control without a handler": "Verifies that DirectoryTree shows no Refresh button when no onRefresh handler is provided.",
+    "DirectoryTree refresh re-enables the controls when the refresh fails": "Verifies that after onRefresh rejects, the Refresh button and name filter are enabled again.",
+    "DirectoryTree shows flagged on top of the group colour": "Verifies that a flagged grouped path shows both critical and flagged, while other grouped files show no flagged.",
+    "DirectoryTree shows the group legend at the bottom only when groups are provided": "Verifies that without groups no legend/tags show, and with groups row tags appear plus one legend entry per group.",
+    "DirectoryTree starts with only the root expanded and nothing selected": "Verifies that DirectoryTree initially shows only root repo, hides src children, and reports no file selected.",
+    "grouped and flagged trees keeps selection independent per instance": "Verifies that selecting README.md in one DirectoryTree does not change the other instance's engine.ts selection.",
+    "grouped and flagged trees reloads the directory and shows the new entry": "Verifies that Refresh reloads the harness tree, shows generated-1.ts at revision 1, and keeps flagged markers.",
+    "grouped and flagged trees shows flagged markers without any group": "Verifies that with only flaggedPaths, exactly the two flagged files show flagged markers."
+  },
+  "ui-kit/Drawer.test.tsx": {
+    "Drawer can disable backdrop closing while still allowing Escape": "Verifies that with closeOnOverlay false, backdrop click does not close but Escape does.",
+    "Drawer closes with the cross or backdrop, but not when clicking content": "Verifies that clicking content does not close, while the Close cross and backdrop each call onClose.",
+    "Drawer finishes closing after the slide animation and cancels cleanup on reopening": "Verifies that reopening during slide-out cancels cleanup, and only the final animationEnd removes the dialog.",
+    "Drawer isolates the background, locks scroll and restores both state and opener focus": "Verifies that opening makes background inert and locks scroll, and closing after Escape restores both and opener focus.",
+    "Drawer keeps Tab focus inside and does not reset focus while editing": "Verifies that Tab wraps inside the Drawer and typing in the Name input does not reset focus.",
+    "Drawer renders nothing when closed and exposes its content when opened": "Verifies that a closed Drawer renders no dialog, and an open one is aria-modal with description, wide class, and footer.",
+    "Drawer restores scroll and background interaction when unmounted while open": "Verifies that unmounting an open Drawer removes inert and restores the original body overflow.",
+    "Drawer reverses native animation timelines without recreating or resetting them": "Verifies that Drawer reverses panel/backdrop WAAPI playbackRate without recreating animations, then cancels them on finish."
+  },
+  "ui-kit/DropdownLinks.test.tsx": {
+    "DropdownLinks closes when tabbing out or clicking outside and navigates internally": "Verifies that tabbing out or clicking outside closes the menu, and an internal link navigates to the Settings page.",
+    "DropdownLinks navigates by keyboard, skips unavailable items and restores focus with Escape": "Verifies that ArrowDown/Home/End move between available links skipping disabled Reports, and Escape closes restoring trigger focus.",
+    "DropdownLinks provides real external links and closes without changing the trigger label": "Verifies that an external link has href, target _blank and rel noopener, disabled items are absent, and click closes restoring focus.",
+    "DropdownLinks supports an empty menu and a disabled trigger": "Verifies that a disabled trigger does not open, and an empty menu shows its empty text."
+  },
+  "ui-kit/DropdownMenu.test.tsx": {
+    "DropdownMenu closes when tabbing out or clicking outside and supports empty and loading states": "Verifies that tab-out/outside click closes, empty menu shows text, and loading trigger is disabled without opening.",
+    "DropdownMenu marks the selected option and navigates by keyboard skipping disabled items": "Verifies that the selected item has aria-current, arrows/Home/End skip disabled items, and Escape closes restoring focus.",
+    "DropdownMenu reports the chosen option and closes restoring focus": "Verifies that selecting Classic audit reports 'classic', disables Deep review, closes, and restores trigger focus."
+  },
+  "ui-kit/FilterTabs.test.tsx": {
+    "FilterTabs blocks click and keyboard selection while disabled": "Verifies that disabled FilterTabs render disabled tabs and neither click nor ArrowRight calls onChange.",
+    "FilterTabs moves focus and selection with arrows, Home and End": "Verifies that ArrowRight/Home/End move focus and aria-selected between tabs with roving tabindex wrapping to All.",
+    "FilterTabs switches tabs on click": "Verifies that clicking the Running tab calls onChange with 'running'."
+  },
+  "ui-kit/FormControls.test.tsx": {
+    "form controls keeps disabled controls unchanged and associates validation messages": "Verifies that disabled Checkbox/Switch clicks do not call onChange, and the Switch error is its accessible description with aria-invalid.",
+    "form controls navigates the combobox, skips disabled options, and commits only on Enter": "Verifies that Combobox arrows skip the disabled option without calling onChange, and Enter commits 'three' and closes.",
+    "form controls supports type-ahead, Escape, outside dismissal, and clicking combobox options": "Verifies that typing 'g' highlights Google, Escape/outside click dismiss without committing, and clicking Anthropic commits 'a'.",
+    "form controls toggles a switch and moves between radio choices using arrow keys": "Verifies that Space checks the Switch and ArrowRight moves radio selection from HTTPS to SSH.",
+    "form controls toggles an indeterminate checkbox with the keyboard": "Verifies that an indeterminate Checkbox reports true on Space via keyboard."
+  },
+  "ui-kit/IconButton.test.tsx": {
+    "IconButton applies explicit compact ghost and pagination variants": "Verifies that compact ghost and pagination IconButtons get their sm, ghost, and pagination variant classes.",
+    "IconButton requires and exposes its accessible label while forwarding button props": "Verifies that IconButton exposes its ariaLabel as accessible name, forwards title/onClick, and defaults to outline md classes."
+  },
+  "ui-kit/ItemList.test.tsx": {
+    "ItemList accepts a custom template instead of the default one": "Verifies that a custom renderItem replaces the default name/description template.",
+    "ItemList keeps a single selection in single mode": "Verifies that single mode is not multiselectable and clicking another option replaces the selection.",
+    "ItemList renders the default name and description template": "Verifies that ItemList renders each entry's name and description as options by default.",
+    "ItemList shows skeletons while loading instead of options": "Verifies that a loading ItemList shows skeleton elements and no options.",
+    "ItemList shows the empty text without options": "Verifies that an empty ItemList shows emptyText and renders no options.",
+    "ItemList toggles from the keyboard": "Verifies that pressing Enter on a focused option toggles its id into the selection.",
+    "ItemList toggles ids in multiple mode": "Verifies that in multiple mode aria-selected reflects selection and clicking claude-3 adds it to selected ids.",
+    "ItemListItem hides the description when it is missing": "Verifies that ItemListItem shows name and description when present, and only the name when description is omitted."
+  },
+  "ui-kit/ItemSearcher.test.tsx": {
+    "ItemSearcher blocks already-open options and blur commits when disabled during editing": "Verifies that disabling mid-edit disables input/options and blocks click and blur commits until re-enabled.",
+    "ItemSearcher clears the input restoring every item": "Verifies that Clear search empties the input, restores all items, and removes the clear button.",
+    "ItemSearcher disables the input and toggle when disabled": "Verifies that a disabled ItemSearcher disables both the search input and the Open items toggle.",
+    "ItemSearcher filters the list while typing": "Verifies that typing 'feature' filters options to feature-a and hides main.",
+    "ItemSearcher keeps loading more while searching": "Verifies that Load more calls onLoadMore once while the search list remains available.",
+    "ItemSearcher marks the compact density while preserving the search control": "Verifies that size compact sets data-size compact on the searcher while keeping the search input.",
+    "ItemSearcher renders the floating label and loading state": "Verifies that loading ItemSearcher shows the Commit label and Loading, disables its button, and hides search/empty text.",
+    "ItemSearcher selects a typed id directly with Enter": "Verifies that typing a new id and pressing Enter calls onSelect with that id and closes options.",
+    "ItemSearcher selects an item from the filtered list": "Verifies that clicking filtered feature-a calls onSelect, closes options, and sets input value to feature-a.",
+    "ItemSearcher shows every item when opening with staged text": "Verifies that opening with staged selected text 'main' still shows both main and feature-a options.",
+    "ItemSearcher shows the empty text without matches": "Verifies that typing a non-matching query shows 'No matches'.",
+    "ItemSearcher stages a typed id on blur without Enter": "Verifies that blurring after typing hotfix-9 calls onSelect with it and keeps the input value."
+  },
+  "ui-kit/ItemSelector.test.tsx": {
+    "ItemSelector appends more items through load more without closing": "Verifies that Load more calls onLoadMore once and the options list stays open.",
+    "ItemSelector disables load more while loading": "Verifies that while loadingMore, Load more shows Loading and clicking it does not call onLoadMore.",
+    "ItemSelector marks the compact density without changing the selected value": "Verifies that size compact sets data-size compact while the trigger still shows main.",
+    "ItemSelector opens the list on button press and closes on select": "Verifies that opening shows the selected main option with its detail, and clicking feature-a selects it and closes.",
+    "ItemSelector refreshes the list when the dropdown opens": "Verifies that onOpen is called once when the dropdown opens and not again on selection.",
+    "ItemSelector renders the floating label and loading state": "Verifies that loading ItemSelector shows the Branch label and Loading with a disabled button.",
+    "ItemSelector shows the empty text without items": "Verifies that opening with no items shows 'No items yet'.",
+    "ItemSelector shows the placeholder without selection": "Verifies that without a selection the trigger button is named 'Select an item'.",
+    "ItemSelector supports arrow-key selection, Escape focus restoration and tabbing out": "Verifies that ArrowDown/Enter selects feature-a restoring trigger focus, Escape closes, and shift-tabbing out closes."
+  },
+  "ui-kit/MermaidDiagram.test.tsx": {
+    "MermaidDiagram falls back to the source when rendering fails": "Verifies that when mermaid.render rejects, the raw chart source is shown and no img is rendered.",
+    "MermaidDiagram re-renders when the chart changes": "Verifies that rerendering with a new chart calls mermaid.render again with the new source.",
+    "MermaidDiagram renders the SVG on success": "Verifies that on mocked mermaid.render success, MermaidDiagram shows an img with the label from the returned SVG."
+  },
+  "ui-kit/Modal.test.tsx": {
+    "Modal closes on Escape": "Verifies that pressing Escape calls onClose once for an open Modal.",
+    "Modal closes on overlay click but not on dialog click": "Verifies that clicking dialog content does not close, but clicking the overlay calls onClose once.",
+    "Modal only closes with the cross when backdrop and Escape dismissal are disabled": "Verifies that with backdrop/Escape dismissal disabled, only the Close cross calls onClose.",
+    "Modal renders its content as a dialog when open": "Verifies that an open Modal shows its content inside a dialog named by its label.",
+    "Modal renders nothing when closed": "Verifies that a closed Modal renders no dialog and none of its content.",
+    "Modal renders the title with a closing cross": "Verifies that Modal shows its title and the Close cross calls onClose once."
+  },
+  "ui-kit/Pagination.test.tsx": {
+    "Pagination disables the edges": "Verifies that Previous is disabled on page 1 and Next is disabled on the last page.",
+    "Pagination renders nothing on a single page": "Verifies that Pagination with pageCount 1 renders an empty container.",
+    "Pagination shows the current page and navigates": "Verifies that Pagination shows 'Page 2 of 3' and Next/Previous call onChange with 3 and 1."
+  },
+  "ui-kit/Sidebar.test.tsx": {
+    "Sidebar animates resizing and reverses from the visible width on a rapid toggle": "Verifies that collapsing animates 220px to 48px, a rapid expand cancels and reverses from the visible 140px to 220px.",
+    "Sidebar hides details when collapsed": "Verifies that collapsing hides the title and item labels and shows the Expand sidebar button.",
+    "Sidebar notifies the selected item": "Verifies that clicking Settings calls onSelect with 'settings'.",
+    "Sidebar persists the collapsed state through storage": "Verifies that collapsed state persists via storageKey across unmount/remount, staying collapsed.",
+    "Sidebar shows details while expanded": "Verifies that an expanded Sidebar shows its title and item labels Home and Settings.",
+    "Sidebar translates the accessible toggle names and section label": "Verifies that in Spanish the navigation is 'Secciones de Menu' and toggle names are Contraer/Expandir barra lateral."
+  },
+  "ui-kit/SplitView.test.tsx": {
+    "SplitView clamps the initial ratio to the minimum": "Verifies that initialRatio 0.99 is clamped to aria-valuenow 80.",
+    "SplitView drags the handle with the pointer inside the limits": "Verifies that dragging the SplitView handle clamps aria-valuenow to 80 then 20 at the edges.",
+    "SplitView ignores moves without a drag and non-primary buttons": "Verifies that pointer moves without a drag or with a non-primary button do not move the SplitView separator.",
+    "SplitView jumps to the edges with home and end": "Verifies that End jumps the separator to 80 and Home jumps it to 20.",
+    "SplitView moves with the arrow keys within the limits": "Verifies that ArrowRight/Left move the SplitView separator from 50 to 55 then to 45.",
+    "SplitView renders both panes with the initial ratio": "Verifies that SplitView renders both panes with aria-valuenow 40 for initialRatio 0.4."
+  },
+  "ui-kit/Surface.test.tsx": {
+    "shared surfaces applies explicit layout, spacing, alignment, padding and Panel tone variants": "Verifies that Card layout/gap/align/padding variants and Panel subtle tone plus custom class are applied.",
+    "shared surfaces preserves Card and Panel classes and default surface tones": "Verifies that Card keeps ui-card/ui-surface-card and Panel replaces it with ui-panel/ui-surface-tinted."
+  },
+  "ui-kit/TextInput.test.tsx": {
+    "TextInput can be disabled": "Verifies that a disabled TextInput renders a disabled textbox.",
+    "TextInput hides password values": "Verifies that type=password TextInput renders an input of type password.",
+    "TextInput renders a floating legend only when labeled": "Verifies that no legend shows without a label, and with label the legend text and label association appear.",
+    "TextInput reports typed text through onChange": "Verifies that typing into a controlled TextInput updates its value through onChange."
+  },
+  "ui-kit/Toast.test.tsx": {
+    "Toast announces errors as alerts": "Verifies that an error Toast shows its message in an alert role.",
+    "Toast closes through its button": "Verifies that clicking the Toast Close button calls onClose once.",
+    "Toast dismisses itself after its duration": "Verifies that Toast auto-calls onClose after its durationMs elapses.",
+    "Toast hides the close button when onClose is missing": "Verifies that without onClose, Toast renders no Close button.",
+    "Toast offers an expander for long messages": "Verifies that a long Toast message offers Show more, which toggles to Show less when expanded.",
+    "Toast pauses dismissal while hovered": "Verifies that hovering pauses Toast auto-dismissal, and mouse-out lets the timer call onClose.",
+    "Toast shows a success message": "Verifies that a success Toast shows its message in a status role."
+  },
+  "ui-kit/Tooltip.test.tsx": {
+    "Tooltip cancels disappearance when the pointer returns during the exit": "Verifies that returning the pointer during exit cancels closing (data-closing false), then leaving hides it.",
+    "Tooltip does not display when disabled": "Verifies that a disabled Tooltip shows nothing on hover/focus and sets no aria-describedby.",
+    "Tooltip positions the tooltip to the left when requested": "Verifies that with placement left and mocked bounds, the tooltip is positioned at left 192px on hover.",
+    "Tooltip shows a linked tooltip on hover and hides it on leave": "Verifies that hover shows the tooltip linked via aria-describedby, and leaving hides it.",
+    "Tooltip stays visible while hovering the tooltip itself": "Verifies that moving the pointer onto the tooltip keeps it visible until leaving the tooltip.",
+    "Tooltip supports keyboard focus, Escape and blur without stealing focus": "Verifies that tab focus shows the tooltip, Escape dismisses it keeping focus, and tabbing away hides it."
+  },
+  "ui-kit/codeViewer.test.ts": {
+    "buildMarkIndex expands ranges and keeps the first mark on overlap": "Verifies that buildMarkIndex expands ranges, keeps first mark A on overlap, and ignores bad/reversed ranges.",
+    "formatSize uses bytes below a kilobyte": "Verifies that formatSize shows bytes below 1024 and KB (1.0/2.0) at and above 1024.",
+    "highlightLine returns html only for known grammars and non-empty lines": "Verifies that highlightLine returns null for empty/null/unknown grammar and highlighted HTML for TypeScript.",
+    "resolveGrammar labels grammars for humans": "Verifies that languageLabel returns Plain text for null, Python for python, and the raw name for unknown grammars.",
+    "resolveGrammar maps extensions case-insensitively when highlighting": "Verifies that resolveGrammar maps ts/TS to typescript only when highlighting, and rs to null.",
+    "rowClassName combines the mark tone or falls back to plain": "Verifies that rowClassName returns plain ui-code-line without a mark and adds the tone class with one.",
+    "splitLines drops a single trailing newline but keeps blank lines": "Verifies that splitLines returns [] for empty, drops one trailing newline, and keeps interior blank lines."
+  },
+  "ui-kit/contrast.test.ts": {
+    "semantic color contrast tokens keeps --color-border-control distinguishable at 3:1 on --color-canvas": "Verifies that --color-border-control is distinguishable at 3:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-border-control distinguishable at 3:1 on --color-selection-soft": "Verifies that --color-border-control is distinguishable at 3:1 contrast on --color-selection-soft.",
+    "semantic color contrast tokens keeps --color-border-control distinguishable at 3:1 on --color-surface": "Verifies that --color-border-control is distinguishable at 3:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-border-control distinguishable at 3:1 on --color-surface-active": "Verifies that --color-border-control is distinguishable at 3:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-border-control distinguishable at 3:1 on --color-surface-hover": "Verifies that --color-border-control is distinguishable at 3:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-border-control distinguishable at 3:1 on --color-surface-tint": "Verifies that --color-border-control is distinguishable at 3:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-focus distinguishable at 3:1 on --color-canvas": "Verifies that --color-focus is distinguishable at 3:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-focus distinguishable at 3:1 on --color-selection-soft": "Verifies that --color-focus is distinguishable at 3:1 contrast on --color-selection-soft.",
+    "semantic color contrast tokens keeps --color-focus distinguishable at 3:1 on --color-surface": "Verifies that --color-focus is distinguishable at 3:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-focus distinguishable at 3:1 on --color-surface-active": "Verifies that --color-focus is distinguishable at 3:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-focus distinguishable at 3:1 on --color-surface-hover": "Verifies that --color-focus is distinguishable at 3:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-focus distinguishable at 3:1 on --color-surface-tint": "Verifies that --color-focus is distinguishable at 3:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-highlight-text at WCAG AA normal-text contrast on --color-highlight-bg": "Verifies that --color-highlight-text reaches WCAG AA 4.5:1 contrast on --color-highlight-bg.",
+    "semantic color contrast tokens keeps --color-on-brand at WCAG AA normal-text contrast on --color-brand": "Verifies that --color-on-brand reaches WCAG AA 4.5:1 contrast on --color-brand.",
+    "semantic color contrast tokens keeps --color-on-brand at WCAG AA normal-text contrast on --color-brand-active": "Verifies that --color-on-brand reaches WCAG AA 4.5:1 contrast on --color-brand-active.",
+    "semantic color contrast tokens keeps --color-on-brand at WCAG AA normal-text contrast on --color-brand-hover": "Verifies that --color-on-brand reaches WCAG AA 4.5:1 contrast on --color-brand-hover.",
+    "semantic color contrast tokens keeps --color-selection-border distinguishable at 3:1 on --color-canvas": "Verifies that --color-selection-border is distinguishable at 3:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-selection-border distinguishable at 3:1 on --color-selection-soft": "Verifies that --color-selection-border is distinguishable at 3:1 contrast on --color-selection-soft.",
+    "semantic color contrast tokens keeps --color-selection-border distinguishable at 3:1 on --color-surface": "Verifies that --color-selection-border is distinguishable at 3:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-selection-border distinguishable at 3:1 on --color-surface-active": "Verifies that --color-selection-border is distinguishable at 3:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-selection-border distinguishable at 3:1 on --color-surface-hover": "Verifies that --color-selection-border is distinguishable at 3:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-selection-border distinguishable at 3:1 on --color-surface-tint": "Verifies that --color-selection-border is distinguishable at 3:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-text at WCAG AA normal-text contrast on --color-canvas": "Verifies that --color-text reaches WCAG AA 4.5:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-text at WCAG AA normal-text contrast on --color-surface": "Verifies that --color-text reaches WCAG AA 4.5:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-text at WCAG AA normal-text contrast on --color-surface-active": "Verifies that --color-text reaches WCAG AA 4.5:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-text at WCAG AA normal-text contrast on --color-surface-hover": "Verifies that --color-text reaches WCAG AA 4.5:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-text at WCAG AA normal-text contrast on --color-surface-tint": "Verifies that --color-text reaches WCAG AA 4.5:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-text-description at WCAG AA normal-text contrast on --color-canvas": "Verifies that --color-text-description reaches WCAG AA 4.5:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-text-description at WCAG AA normal-text contrast on --color-surface": "Verifies that --color-text-description reaches WCAG AA 4.5:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-text-description at WCAG AA normal-text contrast on --color-surface-active": "Verifies that --color-text-description reaches WCAG AA 4.5:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-text-description at WCAG AA normal-text contrast on --color-surface-hover": "Verifies that --color-text-description reaches WCAG AA 4.5:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-text-description at WCAG AA normal-text contrast on --color-surface-tint": "Verifies that --color-text-description reaches WCAG AA 4.5:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --color-brand": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --color-brand.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --color-brand-active": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --color-brand-active.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --color-brand-hover": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --color-brand-hover.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --color-text": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --color-text.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --status-danger-solid": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --status-danger-solid.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --status-info-solid": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --status-info-solid.",
+    "semantic color contrast tokens keeps --color-text-inverse at WCAG AA normal-text contrast on --status-warning-solid": "Verifies that --color-text-inverse reaches WCAG AA 4.5:1 contrast on --status-warning-solid.",
+    "semantic color contrast tokens keeps --color-text-muted at WCAG AA normal-text contrast on --color-canvas": "Verifies that --color-text-muted reaches WCAG AA 4.5:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-text-muted at WCAG AA normal-text contrast on --color-surface": "Verifies that --color-text-muted reaches WCAG AA 4.5:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-text-muted at WCAG AA normal-text contrast on --color-surface-active": "Verifies that --color-text-muted reaches WCAG AA 4.5:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-text-muted at WCAG AA normal-text contrast on --color-surface-hover": "Verifies that --color-text-muted reaches WCAG AA 4.5:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-text-muted at WCAG AA normal-text contrast on --color-surface-tint": "Verifies that --color-text-muted reaches WCAG AA 4.5:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-text-placeholder at WCAG AA normal-text contrast on --color-canvas": "Verifies that --color-text-placeholder reaches WCAG AA 4.5:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-text-placeholder at WCAG AA normal-text contrast on --color-surface": "Verifies that --color-text-placeholder reaches WCAG AA 4.5:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-text-placeholder at WCAG AA normal-text contrast on --color-surface-active": "Verifies that --color-text-placeholder reaches WCAG AA 4.5:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-text-placeholder at WCAG AA normal-text contrast on --color-surface-hover": "Verifies that --color-text-placeholder reaches WCAG AA 4.5:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-text-placeholder at WCAG AA normal-text contrast on --color-surface-tint": "Verifies that --color-text-placeholder reaches WCAG AA 4.5:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --color-text-secondary at WCAG AA normal-text contrast on --color-canvas": "Verifies that --color-text-secondary reaches WCAG AA 4.5:1 contrast on --color-canvas.",
+    "semantic color contrast tokens keeps --color-text-secondary at WCAG AA normal-text contrast on --color-surface": "Verifies that --color-text-secondary reaches WCAG AA 4.5:1 contrast on --color-surface.",
+    "semantic color contrast tokens keeps --color-text-secondary at WCAG AA normal-text contrast on --color-surface-active": "Verifies that --color-text-secondary reaches WCAG AA 4.5:1 contrast on --color-surface-active.",
+    "semantic color contrast tokens keeps --color-text-secondary at WCAG AA normal-text contrast on --color-surface-hover": "Verifies that --color-text-secondary reaches WCAG AA 4.5:1 contrast on --color-surface-hover.",
+    "semantic color contrast tokens keeps --color-text-secondary at WCAG AA normal-text contrast on --color-surface-tint": "Verifies that --color-text-secondary reaches WCAG AA 4.5:1 contrast on --color-surface-tint.",
+    "semantic color contrast tokens keeps --status-danger-dot distinguishable at 3:1 on --status-danger-bg": "Verifies that --status-danger-dot is distinguishable at 3:1 contrast on --status-danger-bg.",
+    "semantic color contrast tokens keeps --status-danger-text at WCAG AA normal-text contrast on --status-danger-bg": "Verifies that --status-danger-text reaches WCAG AA 4.5:1 contrast on --status-danger-bg.",
+    "semantic color contrast tokens keeps --status-failed-accent distinguishable at 3:1 on --status-danger-bg": "Verifies that --status-failed-accent is distinguishable at 3:1 contrast on --status-danger-bg.",
+    "semantic color contrast tokens keeps --status-info-accent distinguishable at 3:1 on --status-info-bg": "Verifies that --status-info-accent is distinguishable at 3:1 contrast on --status-info-bg.",
+    "semantic color contrast tokens keeps --status-info-text at WCAG AA normal-text contrast on --status-info-bg": "Verifies that --status-info-text reaches WCAG AA 4.5:1 contrast on --status-info-bg.",
+    "semantic color contrast tokens keeps --status-neutral-text at WCAG AA normal-text contrast on --status-neutral-bg": "Verifies that --status-neutral-text reaches WCAG AA 4.5:1 contrast on --status-neutral-bg.",
+    "semantic color contrast tokens keeps --status-partial-accent distinguishable at 3:1 on --status-warning-bg": "Verifies that --status-partial-accent is distinguishable at 3:1 on --status-warning-bg.",
+    "semantic color contrast tokens keeps --status-running-accent distinguishable at 3:1 on --status-info-bg": "Verifies that --status-running-accent is distinguishable at 3:1 contrast on --status-info-bg.",
+    "semantic color contrast tokens keeps --status-success-accent distinguishable at 3:1 on --status-success-bg": "Verifies that --status-success-accent is distinguishable at 3:1 on --status-success-bg.",
+    "semantic color contrast tokens keeps --status-success-dot distinguishable at 3:1 on --status-success-bg": "Verifies that --status-success-dot is distinguishable at 3:1 contrast on --status-success-bg.",
+    "semantic color contrast tokens keeps --status-success-text at WCAG AA normal-text contrast on --status-success-bg": "Verifies that --status-success-text reaches WCAG AA 4.5:1 contrast on --status-success-bg.",
+    "semantic color contrast tokens keeps --status-unknown-dot distinguishable at 3:1 on --status-unknown-bg": "Verifies that --status-unknown-dot is distinguishable at 3:1 contrast on --status-unknown-bg.",
+    "semantic color contrast tokens keeps --status-unknown-text at WCAG AA normal-text contrast on --status-unknown-bg": "Verifies that --status-unknown-text reaches WCAG AA 4.5:1 contrast on --status-unknown-bg.",
+    "semantic color contrast tokens keeps --status-warning-text at WCAG AA normal-text contrast on --status-warning-bg": "Verifies that --status-warning-text reaches WCAG AA 4.5:1 contrast on --status-warning-bg."
+  },
+  "ui-kit/directoryTree.test.ts": {
+    "activeGroupsOf keeps only the groups touching a real path": "Verifies that activeGroupsOf drops a ghost group with no real path and returns [] for no groups.",
+    "breadcrumbOf splits the path or returns nothing": "Verifies that breadcrumbOf splits a path into segments and returns [] for null.",
+    "extensionOf lowercases the extension and ignores dotfiles": "Verifies that extensionOf lowercases .JSON to .json and returns empty for Makefile and .gitignore.",
+    "flattenDirectory keeps the full path of every descendant": "Verifies that flattenDirectory yields every descendant with its full cumulative path in order.",
+    "flattenDirectory stores cumulative parent paths and depth": "Verifies that a nested row stores parent paths [repo, repo/src], depth 2, and correct folder flags.",
+    "groupOf returns the first group holding the path": "Verifies that groupOf returns the first overlapping group for a path and null when ungrouped.",
+    "isFiltering is false only when nothing is set": "Verifies that isFiltering is false only with empty query and ALL_EXTENSIONS, true otherwise.",
+    "listExtensions lists unique lowercased extensions of files only, sorted": "Verifies that listExtensions returns sorted unique [.json, .py] from files only.",
+    "listExtensions returns nothing for a tree without extensions": "Verifies that listExtensions returns [] for a tree containing only the extensionless Makefile.",
+    "matchRows combines query and extension": "Verifies that matchRows combines query and extension, returning settings.JSON for settings+.json and [] for app+.json.",
+    "matchRows keeps the matches and their ancestors, forcing them open": "Verifies that matchRows for 'helper' keeps the match plus ancestors and forces ancestor folders open.",
+    "matchRows never matches extensionless files or folders by extension": "Verifies that matchRows excludes extensionless files/folders from extension filtering, while ALL_EXTENSIONS keeps all rows.",
+    "rowClassName combines group, selection and flag independently": "Verifies that directory rowClassName combines base, active, flagged, and group-tone classes independently.",
+    "treeFromPaths ignores blank, dot and trailing slash segments": "Verifies that treeFromPaths ignores blank, './', and trailing-slash segments when building paths.",
+    "treeFromPaths merges a folder that also appears as a file": "Verifies that treeFromPaths merges a path listed as both folder and file into one folder node.",
+    "treeFromPaths nests the paths under the given root": "Verifies that treeFromPaths nests src/lib/util.ts and README.md under the given root in order.",
+    "treeFromPaths returns a root with no children for an empty list": "Verifies that treeFromPaths with [] returns a root node with empty children.",
+    "treeFromPaths sorts folders before files, each alphabetically": "Verifies that treeFromPaths sorts folders before files alphabetically at each level.",
+    "visibleRows hides rows whose parents are closed": "Verifies that visibleRows hides descendants of closed folders, leaving only root when all closed.",
+    "visibleRows returns everything without a match": "Verifies that visibleRows with null match returns all rows when folders are open."
+  },
+  "ui-kit/useAsyncAction.test.ts": {
+    "useAsyncAction ignores a second run while busy": "Verifies that a second concurrent run() while busy does not invoke the action again (called once).",
+    "useAsyncAction is loading while the action runs": "Verifies that useAsyncAction loading is false before, true while the deferred action runs, and false after it resolves.",
+    "useAsyncAction settles quietly after unmount": "Verifies that resolving after unmount produces no console.error output.",
+    "useAsyncAction surfaces action errors and stops loading": "Verifies that a throwing action sets error to 'Clone failed' and loading back to false.",
+    "useAsyncAction times out instead of blocking forever and allows retry": "Verifies that timeoutMs 20 yields a localized timeout error, stops loading, and a later retry succeeds clearing the error."
+  }
+}

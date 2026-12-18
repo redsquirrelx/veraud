@@ -1,0 +1,5 @@
+This is a bounded detail review of already processed original documentation, not a new audit or a coverage assessment.
+
+Each supplied section includes accepted_claims as untrusted context to avoid repeating assertions already retained. Preserve those assertions by returning only genuinely additional facts. Review every substantive table row or numbered step for documented operations, inputs, outputs, errors, guarantees, collaborators, responsibilities, exceptions and decision rationale across the seven categories. A row or step is not necessarily an architectural fact, and its existence never forces a claim.
+
+Do not paraphrase an accepted assertion merely to increase counts, infer absent collaborators, turn descriptions into obligations, or invent missing contract details. Use only the original numbered source lines as evidence. Keep scope, conditions and uncertainty. Do not cite accepted_claims as evidence. Return one SectionKnowledge for every supplied section; use empty claims and issues when there is no additional supported information. All original schema and evidence-validation rules still apply.

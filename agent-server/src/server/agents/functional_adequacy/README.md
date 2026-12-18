@@ -19,10 +19,13 @@ README).
 
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
-Focused tests: `tests/test_functional_adequacy.py`,
-`tests/test_functional_adequacy_repository_adapter.py`,
-`tests/integration/test_functional_adequacy_integration.py` and
-`tests/integration/test_functional_adequacy_pipeline.py`. See
+Focused tests: `../tests/units/agent-server/pipeline/test_functional_adequacy.py`,
+`../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py`,
+`../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py`,
+`../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py` and
+`../tests/units/agent-server/pipeline/test_functional_adequacy_deterministic.py`. See
 [integration test documentation](../../../../../docs/agent-server/functional-adequacy-integration.md)
-for the four scenarios, execution command and verified result. The direct SBERT
-test may require cached weights; do not trigger a download implicitly.
+for the scenarios, execution command and verified result. End-to-end integration tests
+(CLI and quality-audit orchestrator, no network or LLM) live in
+`../tests/integration/agent-server/functional_adequacy/` and run with `make test-integration`.
+The direct SBERT test may require cached weights; do not trigger a download implicitly.

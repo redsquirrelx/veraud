@@ -1,0 +1,1796 @@
+{
+  "ok": true,
+  "termination_reason": "artifacts_exported",
+  "llm_tokens": 475676,
+  "suite_id": "audit-1-bcf59618",
+  "audit_id": 1,
+  "source_commit": "b516646312b44b24c42b608fa9d379922b34ee08",
+  "output_dir": "tests\\agents\\finding-test-generation\\artifacts\\ftg\\finding-test-20261216T011254031074Z-f6e444d4",
+  "specs": [
+    {
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "verification_id": "verification-001",
+      "title": "Prohibited Import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "17efc828-5de3-52e7-85ba-228568dafe9a",
+          "retrieval:b6e63655a5df5f4428708693"
+        ]
+      },
+      "target_components": [
+        "app/api/journal-entries/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/journal-entries/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/journal-entries/route.ts",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "verification_id": "verification-002",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "727ea5d3-fac4-592d-8d34-822e9ac965eb",
+          "29c60a39-cd91-5ffa-b1f6-f7370227650b",
+          "retrieval:4f9113193eaaa7f67da4873c",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ]
+      },
+      "target_components": [
+        "app/api/cash-flow-statement/route.ts",
+        "lib/prisma.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer)."
+      ],
+      "violation_oracle": "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer).",
+      "fixed_oracle": "No module in scope imports 'lib.prisma' or any module beneath it.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "source_scope": "app/api",
+      "test_scenario_scope": "All Python files under app/api; the layer is scanned, not only the cited file.",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": "layer_import",
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "verification_id": "verification-003",
+      "title": "Prohibited direct dependency on Prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "89bea767-90fd-5529-afd1-609dc148eacb",
+          "29c60a39-cd91-5ffa-b1f6-f7370227650b",
+          "retrieval:5484f120294dc68bebd21744",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ]
+      },
+      "target_components": [
+        "app/api/accounts/route.ts",
+        "lib/prisma.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer)."
+      ],
+      "violation_oracle": "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer).",
+      "fixed_oracle": "No module in scope imports 'lib.prisma' or any module beneath it.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "source_scope": "app/api",
+      "test_scenario_scope": "All Python files under app/api; the layer is scanned, not only the cited file.",
+      "test_path": "tests/test_prohibited_direct_dependency_on_prisma_in_route.test.tsx",
+      "test_name": "test_prohibited_direct_dependency_on_prisma_in_route",
+      "rule_kind": "layer_import",
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "verification_id": "verification-004",
+      "title": "Violation of Route layer import restriction",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "9a3a233a-eb2b-5be4-b4fb-f1b688639070",
+          "29c60a39-cd91-5ffa-b1f6-f7370227650b",
+          "retrieval:c1b83e72263a65ed681d3188",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ]
+      },
+      "target_components": [
+        "app/api/journal-entries/[id]/route.ts",
+        "lib/prisma.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer)."
+      ],
+      "violation_oracle": "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer).",
+      "fixed_oracle": "No module in scope imports 'lib.prisma' or any module beneath it.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "source_scope": "app/api",
+      "test_scenario_scope": "All Python files under app/api; the layer is scanned, not only the cited file.",
+      "test_path": "tests/test_violation_of_route_layer_import_restriction.test.tsx",
+      "test_name": "test_violation_of_route_layer_import_restriction",
+      "rule_kind": "layer_import",
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "verification_id": "verification-005",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "67317ffb-2b79-52c2-8608-e9726ee8e49b",
+          "retrieval:6fe8c597f777ed92202ce8d9"
+        ]
+      },
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/accounting-periods/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/accounting-periods/route.ts",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "verification_id": "verification-006",
+      "title": "Prohibited Import of @/lib/prisma in Route Layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "17783266-7bdf-55a9-b2fe-9ac8b22e1348",
+          "retrieval:d6df44a7a0aa63f0486916a0"
+        ]
+      },
+      "target_components": [
+        "app/api/journal-entries/accounts/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/journal-entries/accounts/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/journal-entries/accounts/route.ts",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "verification_id": "verification-007",
+      "title": "Route layer imports prohibited Prisma client",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "716c32a9-6d3f-5a05-be3c-fd0112a64bd5",
+          "retrieval:f2ba8b93fc2572b701a1a0d7"
+        ]
+      },
+      "target_components": [
+        "app/api/leaves/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/leaves/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/leaves/route.ts",
+      "test_path": "tests/test_route_layer_imports_prohibited_prisma_client.test.tsx",
+      "test_name": "test_route_layer_imports_prohibited_prisma_client",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "verification_id": "verification-008",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "a52cc37c-95cd-5f2a-9b86-8ceb0c7ebea5",
+          "retrieval:0c070dd254147357e655ee37"
+        ]
+      },
+      "target_components": [
+        "app/api/executive-summary/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/executive-summary/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/executive-summary/route.ts",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "verification_id": "verification-009",
+      "title": "Unauthorized import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "f26652d1-803e-5505-9d68-588a7a893c8d",
+          "retrieval:67b5ddb0e410839e6163fe0f"
+        ]
+      },
+      "target_components": [
+        "app/api/daily-book/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/daily-book/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/daily-book/route.ts",
+      "test_path": "tests/test_unauthorized_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_unauthorized_import_of_lib_prisma_in_route_layer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "verification_id": "verification-010",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "641eef16-2225-57b0-a4ea-1c14ff909a91",
+          "retrieval:79428a4caf9ef254f82b1b58"
+        ]
+      },
+      "target_components": [
+        "app/api/orders/route.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/orders/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/orders/route.ts",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "verification_id": "verification-011",
+      "title": "Prohibited import of @/lib/prisma in Route layer",
+      "rule_source": {
+        "document_claim_ids": [
+          "document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b",
+          "document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13"
+        ],
+        "evidence_ids": [
+          "41ed32fc-3cde-50e6-8202-28198761b709",
+          "29c60a39-cd91-5ffa-b1f6-f7370227650b",
+          "retrieval:7a38a9481e313ce9abe7f61c",
+          "retrieval:48ac65d0dd1446fd4f98848b"
+        ]
+      },
+      "target_components": [
+        "app/api/accounting/dashboard/route.ts",
+        "lib/prisma.ts"
+      ],
+      "property": "The Route layer is prohibited from importing @/lib/prisma or executing queries. | The Route layer is strictly restricted from importing @/lib/prisma under any circumstances.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer)."
+      ],
+      "violation_oracle": "A module under the layer scope 'app/api' imports 'lib.prisma' (api layer).",
+      "fixed_oracle": "No module in scope imports 'lib.prisma' or any module beneath it.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference document_claim_40bb9bdf6e7c3c3d0309ae9e85baa4db0d5ba64803167387427b408bf72ff72b is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "Documentary reference document_claim_8522a8c4611ff591c3d9bde5fa92e954ef1d06bd290e708f2076175e19e3db13 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "AST analysis does not detect dynamic imports (importlib) or conditional imports built at runtime.",
+        "The documented exception for the composition root (bootstrap.py) is honoured within this scope."
+      ],
+      "source_scope": "app/api",
+      "test_scenario_scope": "All Python files under app/api; the layer is scanned, not only the cited file.",
+      "test_path": "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx",
+      "test_name": "test_prohibited_import_of_lib_prisma_in_route_layer",
+      "rule_kind": "layer_import",
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+      "verification_id": "verification-012",
+      "title": "Uncontrollable Date Logic",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "14d14e8a-4722-5cd8-860b-65108c3be01e",
+          "retrieval:f6a9aaf22c4da97005272675"
+        ]
+      },
+      "target_components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "property": "The 'todayIsoUtc' function is called when the 'hasta' query parameter is missing. Because it instantiates 'new Date()' internally, tests cannot simulate different 'today' dates to verify the balance sheet logic for past or future periods.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The 'todayIsoUtc' function is called when the 'hasta' query parameter is missing. Because it instantiates 'new Date()' internally, tests cannot simulate different 'today' dates to verify the balance sheet logic for past or future periods."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/balance-sheet/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/balance-sheet/route.ts",
+      "test_path": "tests/test_uncontrollable_date_logic.test.tsx",
+      "test_name": "test_uncontrollable_date_logic",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "verification_id": "verification-013",
+      "title": "Uncontrollable ambient clock and timer",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+          "74f6d5ad-989c-5e6d-88e7-205f98a9a74b",
+          "retrieval:621ff2e90026c24c6658d277",
+          "retrieval:9f8a591743a897abb9cbcc4f"
+        ]
+      },
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "property": "The component directly instantiates 'new Date()' in its state initializers and uses a hard-coded 'setTimeout' in 'useEffect'. There is no constructor or prop-based injection for a clock or a scheduler, preventing tests from controlling the 'from'/'to' date range or the timing of the 'load' execution.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The component directly instantiates 'new Date()' in its state initializers and uses a hard-coded 'setTimeout' in 'useEffect'. There is no constructor or prop-based injection for a clock or a scheduler, preventing tests from controlling the 'from'/'to' date range or the timing of the 'load' execution."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/accounting/reports/cash-flow/page.tsx",
+      "test_scenario_scope": "Focused check of the described component(s): app/accounting/reports/cash-flow/page.tsx",
+      "test_path": "tests/test_uncontrollable_ambient_clock_and_timer.test.tsx",
+      "test_name": "test_uncontrollable_ambient_clock_and_timer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+      "verification_id": "verification-014",
+      "title": "Hard-coded Database Dependency",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "03afde6e-30b1-591d-a639-46233ed357a2",
+          "retrieval:e311e845bfbcca777f4953f9"
+        ]
+      },
+      "target_components": [
+        "app/api/balance-sheet/route.ts"
+      ],
+      "property": "The 'GET' function performs database queries using the imported 'prisma' object. Since this object is a singleton/module-level instance, it cannot be swapped for a test-specific database or mock during unit testing.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The 'GET' function performs database queries using the imported 'prisma' object. Since this object is a singleton/module-level instance, it cannot be swapped for a test-specific database or mock during unit testing."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/balance-sheet/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/balance-sheet/route.ts",
+      "test_path": "tests/test_hard_coded_database_dependency.test.tsx",
+      "test_name": "test_hard_coded_database_dependency",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "verification_id": "verification-015",
+      "title": "Direct dependency on API-coupled logic",
+      "rule_source": {
+        "document_claim_ids": [
+          "claim-107"
+        ],
+        "evidence_ids": [
+          "dd4f7498-0041-5334-a57b-8e0f8dab8210",
+          "retrieval:cd6100684c0ad3c57bb3ef82"
+        ]
+      },
+      "target_components": [
+        "app/sales/kitchen/products/page.tsx"
+      ],
+      "property": "lib/services/products.service.ts exposes methods for listing products by filter, getting product by ID with recipe and inputs, creating products with validation rules, updating products, setting product active state, and logical deletion.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "lib/services/products.service.ts exposes methods for listing products by filter, getting product by ID with recipe and inputs, creating products with validation rules, updating products, setting product active state, and logical deletion."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "Documentary reference claim-107 is pinned to commit b516646312b44b24c42b608fa9d379922b34ee08.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/sales/kitchen/products/page.tsx",
+      "test_scenario_scope": "Focused check of the described component(s): app/sales/kitchen/products/page.tsx",
+      "test_path": "tests/test_direct_dependency_on_api_coupled_logic.test.tsx",
+      "test_name": "test_direct_dependency_on_api_coupled_logic",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "verification_id": "verification-016",
+      "title": "Uncontrollable ambient clock usage",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "4d582b4a-6516-52cb-873b-b54913c18f23",
+          "retrieval:416975268d151a788467ab2d"
+        ]
+      },
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "property": "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The stream generation logic relies on the system's ambient clock via `new Date()`. There is no mechanism to inject a mock clock or provide a fixed reference time, making it impossible to verify stream behavior at specific, reproducible timestamps."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/realtime/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/realtime/route.ts",
+      "test_path": "tests/test_uncontrollable_ambient_clock_usage.test.tsx",
+      "test_name": "test_uncontrollable_ambient_clock_usage",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+      "verification_id": "verification-017",
+      "title": "Uncontrolled system clock dependency",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "39b48386-9d7e-56ea-948c-4a9e0a6b8e91",
+          "retrieval:40b1dcac276cf730a3232adf"
+        ]
+      },
+      "target_components": [
+        "app/api/accounting-periods/route.ts"
+      ],
+      "property": "The code reads the ambient system clock directly. Because there is no injected clock or time-provider parameter, tests cannot simulate different years to verify the logic for period boundaries, making the behavior non-deterministic relative to the test environment.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The code reads the ambient system clock directly. Because there is no injected clock or time-provider parameter, tests cannot simulate different years to verify the logic for period boundaries, making the behavior non-deterministic relative to the test environment."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/accounting-periods/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/accounting-periods/route.ts",
+      "test_path": "tests/test_uncontrolled_system_clock_dependency.test.tsx",
+      "test_name": "test_uncontrolled_system_clock_dependency",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+      "verification_id": "verification-018",
+      "title": "Uncontrolled global fetch dependency",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "cce3d21a-3f85-589d-a1ce-36a5bdd22c16",
+          "1d436dc2-ed1e-5a75-89d2-3814f419d271",
+          "retrieval:6befc92a904e85331a7504f3",
+          "retrieval:17d07fc82782f5d481ffa508"
+        ]
+      },
+      "target_components": [
+        "app/hr/schedules/ScheduleDialogs.tsx"
+      ],
+      "property": "The 'send' function is defined locally and calls 'fetch' directly. There is no mechanism to inject a custom fetcher or transport, meaning tests cannot isolate the dialog logic from the network layer without global side effects.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The 'send' function is defined locally and calls 'fetch' directly. There is no mechanism to inject a custom fetcher or transport, meaning tests cannot isolate the dialog logic from the network layer without global side effects."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/hr/schedules/ScheduleDialogs.tsx",
+      "test_scenario_scope": "Focused check of the described component(s): app/hr/schedules/ScheduleDialogs.tsx",
+      "test_path": "tests/test_uncontrolled_global_fetch_dependency.test.tsx",
+      "test_name": "test_uncontrolled_global_fetch_dependency",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+      "verification_id": "verification-019",
+      "title": "Uncontrollable Time Dependency",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "e3d31ac6-4149-5104-8cb0-d435a4ec40c4",
+          "retrieval:72d092caa9c5e3a50e195069"
+        ]
+      },
+      "target_components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "property": "The component reads the ambient system clock via 'new Date()' during initialization. There is no parameter or context provider to inject a specific date, making it impossible to test behavior for different fiscal periods deterministically.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The component reads the ambient system clock via 'new Date()' during initialization. There is no parameter or context provider to inject a specific date, making it impossible to test behavior for different fiscal periods deterministically."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/accounting/(records)/periods/page.tsx",
+      "test_scenario_scope": "Focused check of the described component(s): app/accounting/(records)/periods/page.tsx",
+      "test_path": "tests/test_uncontrollable_time_dependency.test.tsx",
+      "test_name": "test_uncontrollable_time_dependency",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+      "verification_id": "verification-020",
+      "title": "Hardcoded Environment and Filesystem Dependencies",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "2b03c7c0-dc77-59f3-8c67-3352727eeff8",
+          "retrieval:b210a97ac613ac818535d75e"
+        ]
+      },
+      "target_components": [
+        "ai-service/scripts/extract_erp_modules.py"
+      ],
+      "property": "The 'main' function reads 'READONLY_DSN_VAR' from 'os.environ' and writes to the path provided in 'sys.argv[1]' using 'Path(out).write_text()'. Because these are hardcoded interactions with the host environment, a test cannot redirect the output to a memory buffer or provide a mock database connection without modifying the global environment or the filesystem.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The 'main' function reads 'READONLY_DSN_VAR' from 'os.environ' and writes to the path provided in 'sys.argv[1]' using 'Path(out).write_text()'. Because these are hardcoded interactions with the host environment, a test cannot redirect the output to a memory buffer or provide a mock database connection without modifying the global environment or the filesystem."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "ai-service/scripts/extract_erp_modules.py",
+      "test_scenario_scope": "Focused check of the described component(s): ai-service/scripts/extract_erp_modules.py",
+      "test_path": "tests/test_hardcoded_environment_and_filesystem_dependencie.py",
+      "test_name": "test_hardcoded_environment_and_filesystem_dependencie",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "b645d244-846f-5525-978c-74420ad55905",
+      "verification_id": "verification-021",
+      "title": "Hard-coded dependency on system clock",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "77f715a5-339d-5ad8-95d3-ab9218f99888",
+          "retrieval:a04690a360ed6dbb69a787d5"
+        ]
+      },
+      "target_components": [
+        "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+      ],
+      "property": "The function relies on the ambient system clock by calling 'new Date()' at the start of its execution. Because it does not accept a date parameter or a clock interface, it is impossible to exercise the logic for historical dates in a deterministic way.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The function relies on the ambient system clock by calling 'new Date()' at the start of its execution. Because it does not accept a date parameter or a clock interface, it is impossible to exercise the logic for historical dates in a deterministic way."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/accounting/reports/dashboard/components/dashboard-utils.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/accounting/reports/dashboard/components/dashboard-utils.ts",
+      "test_path": "tests/test_hard_coded_dependency_on_system_clock.test.tsx",
+      "test_name": "test_hard_coded_dependency_on_system_clock",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+      "verification_id": "verification-022",
+      "title": "Hard-coded threading primitives in ModelState",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "6953746b-80f9-5e70-9bf4-d96ccdf628dc",
+          "retrieval:a6c9627643db496428c67580"
+        ]
+      },
+      "target_components": [
+        "ai-service/inference_server/app.py"
+      ],
+      "property": "The component lacks injection points for its concurrency primitives. The constructor creates a threading.Lock, and the lifespan manager creates a threading.Thread, both of which are private to the instance and not configurable by the test suite.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The component lacks injection points for its concurrency primitives. The constructor creates a threading.Lock, and the lifespan manager creates a threading.Thread, both of which are private to the instance and not configurable by the test suite."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "ai-service/inference_server/app.py",
+      "test_scenario_scope": "Focused check of the described component(s): ai-service/inference_server/app.py",
+      "test_path": "tests/test_hard_coded_threading_primitives_in_modelstate.py",
+      "test_name": "test_hard_coded_threading_primitives_in_modelstate",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+      "verification_id": "verification-023",
+      "title": "Uncontrollable time dependency via hardcoded new Date()",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "5b6ffd0a-4a00-5390-a0b4-5631b1ce53d5",
+          "retrieval:910e534e6616b24342bcd772"
+        ]
+      },
+      "target_components": [
+        "lib/services/purchases/transformation.ts"
+      ],
+      "property": "The `executeTransformation` function performs a direct call to `new Date()` inside a database transaction. Because this is a module-level function without any dependency injection or clock provider parameter, the time of the transaction is fixed to the system clock at the moment of execution, preventing deterministic testing of historical records.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The `executeTransformation` function performs a direct call to `new Date()` inside a database transaction. Because this is a module-level function without any dependency injection or clock provider parameter, the time of the transaction is fixed to the system clock at the moment of execution, preventing deterministic testing of historical records."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "lib/services/purchases/transformation.ts",
+      "test_scenario_scope": "Focused check of the described component(s): lib/services/purchases/transformation.ts",
+      "test_path": "tests/test_uncontrollable_time_dependency_via_hardcoded_new.test.tsx",
+      "test_name": "test_uncontrollable_time_dependency_via_hardcoded_new",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+      "verification_id": "verification-024",
+      "title": "Uncontrollable heartbeat timer",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "4d582b4a-6516-52cb-873b-b54913c18f23",
+          "45419c3f-17f4-5f09-8255-be251ee17942",
+          "retrieval:416975268d151a788467ab2d",
+          "retrieval:a9cbfb4df31273a69e095a54"
+        ]
+      },
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "property": "The component initiates a `setInterval` within the request handler. Because this timer is not injected or managed by a test-aware scheduler, tests cannot trigger heartbeats or observe their timing behavior without waiting for real-time intervals.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The component initiates a `setInterval` within the request handler. Because this timer is not injected or managed by a test-aware scheduler, tests cannot trigger heartbeats or observe their timing behavior without waiting for real-time intervals."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/realtime/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/realtime/route.ts",
+      "test_path": "tests/test_uncontrollable_heartbeat_timer.test.tsx",
+      "test_name": "test_uncontrollable_heartbeat_timer",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+      "verification_id": "verification-025",
+      "title": "Uninjectable HTTP client",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "87f03087-a1da-5562-8d8c-1277d123a237",
+          "retrieval:9e6b9be9d6c087e83a739cb2"
+        ]
+      },
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "property": "While the constructor accepts a transport, the client itself is instantiated inside the constructor. This limits the ability to easily swap the entire client for a mock or a test-specific instance.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "While the constructor accepts a transport, the client itself is instantiated inside the constructor. This limits the ability to easily swap the entire client for a mock or a test-specific instance."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "agents-service/src/agents_service/agent_sql/client.py",
+      "test_scenario_scope": "Focused check of the described component(s): agents-service/src/agents_service/agent_sql/client.py",
+      "test_path": "tests/test_uninjectable_http_client.py",
+      "test_name": "test_uninjectable_http_client",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+      "verification_id": "verification-026",
+      "title": "Hard-coded filesystem and environment dependencies",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "97a68797-af94-5ccd-93ad-73e8d5cf60f8",
+          "retrieval:5896e67c684c71b74629e84b"
+        ]
+      },
+      "target_components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "property": "The 'load' method forces 'HF_HUB_OFFLINE' and 'TRANSFORMERS_OFFLINE' to '1' and reads 'adapter_config.json' from a path derived from 'self._settings.adapter_dir'. There is no mechanism to inject a mock filesystem or override these environment settings, locking the component to the local environment.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The 'load' method forces 'HF_HUB_OFFLINE' and 'TRANSFORMERS_OFFLINE' to '1' and reads 'adapter_config.json' from a path derived from 'self._settings.adapter_dir'. There is no mechanism to inject a mock filesystem or override these environment settings, locking the component to the local environment."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "ai-service/inference_server/engine.py",
+      "test_scenario_scope": "Focused check of the described component(s): ai-service/inference_server/engine.py",
+      "test_path": "tests/test_hard_coded_filesystem_and_environment_dependenci.py",
+      "test_name": "test_hard_coded_filesystem_and_environment_dependenci",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+      "verification_id": "verification-027",
+      "title": "Uncontrollable retry delay",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "87f03087-a1da-5562-8d8c-1277d123a237",
+          "retrieval:9e6b9be9d6c087e83a739cb2"
+        ]
+      },
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "property": "The _post_with_retry function calls time.sleep directly. There is no mechanism to inject a sleeper or scheduler, making tests that exercise retry logic slow and non-deterministic.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The _post_with_retry function calls time.sleep directly. There is no mechanism to inject a sleeper or scheduler, making tests that exercise retry logic slow and non-deterministic."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "agents-service/src/agents_service/agent_sql/client.py",
+      "test_scenario_scope": "Focused check of the described component(s): agents-service/src/agents_service/agent_sql/client.py",
+      "test_path": "tests/test_uncontrollable_retry_delay.py",
+      "test_name": "test_uncontrollable_retry_delay",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+      "verification_id": "verification-028",
+      "title": "Hard-coded Network Dependency",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "c10e5a82-3d0d-5711-ba46-4d16ea807e7d",
+          "6cd24106-f6e7-5a51-bee8-c7eabd6df5d3",
+          "retrieval:893d867ce6f85ed622021ff6",
+          "retrieval:7ca7be710fdb495cbc692830"
+        ]
+      },
+      "target_components": [
+        "app/accounting/(records)/periods/page.tsx"
+      ],
+      "property": "The component encapsulates its data fetching logic internally. Without an injected service or repository, tests cannot mock the network response or simulate failure conditions (e.g., 500 errors, timeouts).",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The component encapsulates its data fetching logic internally. Without an injected service or repository, tests cannot mock the network response or simulate failure conditions (e.g., 500 errors, timeouts)."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/accounting/(records)/periods/page.tsx",
+      "test_scenario_scope": "Focused check of the described component(s): app/accounting/(records)/periods/page.tsx",
+      "test_path": "tests/test_hard_coded_network_dependency.test.tsx",
+      "test_name": "test_hard_coded_network_dependency",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+      "verification_id": "verification-029",
+      "title": "Direct dependency on httpx and time.sleep",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "355663ac-02d8-5245-8cd3-c7c91d20e6e1",
+          "retrieval:d9b64a7d19a16ac431b03a9d"
+        ]
+      },
+      "target_components": [
+        "agents-service/src/agents_service/agent_sql/client.py"
+      ],
+      "property": "The function _post_with_retry uses httpx.Client and time.sleep directly. These are hard-coded dependencies that cannot be substituted per-instance.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The function _post_with_retry uses httpx.Client and time.sleep directly. These are hard-coded dependencies that cannot be substituted per-instance."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "agents-service/src/agents_service/agent_sql/client.py",
+      "test_scenario_scope": "Focused check of the described component(s): agents-service/src/agents_service/agent_sql/client.py",
+      "test_path": "tests/test_direct_dependency_on_httpx_and_time_sleep.py",
+      "test_name": "test_direct_dependency_on_httpx_and_time_sleep",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "verification_id": "verification-030",
+      "title": "Hard-coded environment and filesystem dependencies",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "319d1b04-f455-5355-9c2c-9541a86e5ff8",
+          "retrieval:680267f6aac5a79ab17521bd"
+        ]
+      },
+      "target_components": [
+        "ai-service/inference_server/engine.py"
+      ],
+      "property": "The load() method hard-codes environment variable assignments (HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE) and uses Path objects to read local configuration files. These actions are performed directly on the global environment and local disk, preventing test isolation.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The load() method hard-codes environment variable assignments (HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE) and uses Path objects to read local configuration files. These actions are performed directly on the global environment and local disk, preventing test isolation."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "ai-service/inference_server/engine.py",
+      "test_scenario_scope": "Focused check of the described component(s): ai-service/inference_server/engine.py",
+      "test_path": "tests/test_hard_coded_environment_and_filesystem_dependenci.py",
+      "test_name": "test_hard_coded_environment_and_filesystem_dependenci",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "python"
+    },
+    {
+      "finding_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+      "verification_id": "verification-031",
+      "title": "Direct use of uncontrolled time and timer dependencies",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "9df4fdec-2089-5d35-9eb3-b8aa08faaa0a",
+          "retrieval:0b9abe8d9f6d3a0da0f5beba"
+        ]
+      },
+      "target_components": [
+        "app/api/realtime/route.ts"
+      ],
+      "property": "The component relies on global browser/Node.js APIs (setInterval, Date.now) for its core heartbeat functionality. Because these are invoked directly within the stream's start method without any abstraction or injection, they cannot be mocked or controlled by a test suite.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The component relies on global browser/Node.js APIs (setInterval, Date.now) for its core heartbeat functionality. Because these are invoked directly within the stream's start method without any abstraction or injection, they cannot be mocked or controlled by a test suite."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/api/realtime/route.ts",
+      "test_scenario_scope": "Focused check of the described component(s): app/api/realtime/route.ts",
+      "test_path": "tests/test_direct_use_of_uncontrolled_time_and_timer_depend.test.tsx",
+      "test_name": "test_direct_use_of_uncontrolled_time_and_timer_depend",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    },
+    {
+      "finding_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+      "verification_id": "verification-032",
+      "title": "Direct dependency on system clock via new Date()",
+      "rule_source": {
+        "document_claim_ids": [],
+        "evidence_ids": [
+          "e1ec2e9a-59e3-5e61-8aea-a7a9b3a8db63",
+          "30ac30e9-1a49-5c23-a13e-a5f0370e492b",
+          "retrieval:018c90f3996fdaf47ef96cd7",
+          "retrieval:0a9c8cf0bdd8b5407a87dee2"
+        ]
+      },
+      "target_components": [
+        "app/accounting/reports/cash-flow/page.tsx"
+      ],
+      "property": "The functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' are used as initializers for React state hooks. Since they are hard-coded to call 'new Date()', the component cannot be tested with a fixed or mocked date without global monkeypatching of the Date object.",
+      "strategy": "static_ast",
+      "scenarios": [
+        "The functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' are used as initializers for React state hooks. Since they are hard-coded to call 'new Date()', the component cannot be tested with a fixed or mocked date without global monkeypatching of the Date object."
+      ],
+      "violation_oracle": "The check fails when the described property does not hold.",
+      "fixed_oracle": "The check passes when the described property holds.",
+      "limits": [
+        "The test demonstrates the declared condition only within the declared scope; it does not certify the architecture globally.",
+        "The original verification_status of the finding is preserved and is not changed by this test.",
+        "The LLM-authored test may be underconstrained; verify the assertion matches the finding before relying on it.",
+        "Without a green control, a passing test indicates only that absence of the property could not be demonstrated in scope."
+      ],
+      "source_scope": "app/accounting/reports/cash-flow/page.tsx",
+      "test_scenario_scope": "Focused check of the described component(s): app/accounting/reports/cash-flow/page.tsx",
+      "test_path": "tests/test_direct_dependency_on_system_clock_via_new_date.test.tsx",
+      "test_name": "test_direct_dependency_on_system_clock_via_new_date",
+      "rule_kind": null,
+      "rule_params": {},
+      "language": "typescript"
+    }
+  ],
+  "validation_records": [
+    {
+      "verification_id": "verification-001",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-002",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-003",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-004",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-005",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-006",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-007",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-008",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-009",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-010",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-011",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-012",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-013",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-014",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-015",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-016",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-017",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-018",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-019",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-020",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-021",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-022",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-023",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-024",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-025",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-026",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-027",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-028",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-029",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-030",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-031",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    },
+    {
+      "verification_id": "verification-032",
+      "status": "environment_blocked",
+      "notes": [
+        "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures."
+      ]
+    }
+  ],
+  "limitations": [
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 05d00f01-702a-5471-810f-bfec0a5684e0: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 0e9cdece-c5df-5909-a428-9967c3649cbf: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 30ec4048-ca91-5480-b743-19f3b0e1be59: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding da382520-8739-5a54-95d5-2ace59ade95c: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding b645d244-846f-5525-978c-74420ad55905: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: 2 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: 4 evidence reference(s) point to audit-internal artifacts not shipped in the exported audit; their contents were not inspected.",
+    "finding 048c42df-1e95-5fe2-a765-5448b9ff03e8: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 36ef754a-bcfc-566b-ad5c-396ab709fd2e: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 68410e01-ab41-5454-a4b6-b8c51fd8067f: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 79153b3d-2b27-5d64-8cbc-3a2b16136b04: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 95f29391-1da6-5d71-a3e1-aaa2bc43bf00: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding aa0c0fd3-cf6f-558c-8489-206f250f1b5e: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding d2329243-7ead-5b6c-a710-f7afdc9a54a7: no deterministic verification rule applies (criterion='architectural-boundaries', components=1); LLM will attempt a typescript verification.",
+    "finding 0b28531c-db24-5a38-bd04-0c9c8f2ad2bf: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 1139f919-9efe-59e3-b65b-e5dc975ac79f: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 19cb3766-4fa2-5d01-a4d6-5807e52e0412: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 244fd479-3b73-5f07-861e-d4640c59b771: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 4d2ee017-72a5-57b8-b46c-8127cf3c5f3f: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 5e52c6b6-7372-53af-9d60-faec9406833b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 5fcf45ff-cd4b-54e8-be35-c4a44f732fb5: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding adc77723-ccde-5cbd-984e-30f8a0b2aaf7: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding b645d244-846f-5525-978c-74420ad55905: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding bb8e0cc9-6982-5416-8247-2513d915b8af: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding bdf7c55c-947c-5536-9d43-e047e32a3184: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding cea55745-41c9-5f06-8eff-3338bf4eced1: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding def21daa-2f49-5a8b-baf1-942bb6639f67: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding e8a17931-ab81-5fda-9165-af9176f5f40b: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding eab17b12-52d6-592e-b4e5-728cd8f89759: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a python verification.",
+    "finding f09adba5-be68-55a3-a575-4d711e2d5092: no deterministic verification rule applies (criterion='test-controllability', components=1); LLM will attempt a typescript verification.",
+    "finding 2dfbfa8c-bbc8-5409-8531-2d196fa01b69: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a python verification.",
+    "finding b06c9b34-f049-5d85-bbcc-9bb056a93fe0: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a python verification.",
+    "finding da735c1f-0928-5eff-9b0b-94c7876cc593: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a typescript verification.",
+    "finding e14e7f51-db12-555f-b142-32b2a4f5a24d: no deterministic verification rule applies (criterion='test-isolation', components=1); LLM will attempt a typescript verification.",
+    "Local execution is disabled; the suite is packaged without in-loop validation. Run it on the target machine with .tallercito/run.bat (or run.sh)."
+  ],
+  "warnings": [
+    "Duplicate technical_details id: cand-1"
+  ],
+  "errors": [],
+  "baseline_available": true,
+  "verification_results": [
+    {
+      "verification_id": "verification-001",
+      "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-002",
+      "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-003",
+      "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_direct_dependency_on_prisma_in_route.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-004",
+      "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_violation_of_route_layer_import_restriction.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-005",
+      "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-006",
+      "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-007",
+      "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_route_layer_imports_prohibited_prisma_client.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-008",
+      "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-009",
+      "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_unauthorized_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-010",
+      "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-011",
+      "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_prohibited_import_of_lib_prisma_in_route_layer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-012",
+      "finding_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_date_logic.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-013",
+      "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_ambient_clock_and_timer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-014",
+      "finding_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hard_coded_database_dependency.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-015",
+      "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_direct_dependency_on_api_coupled_logic.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-016",
+      "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_ambient_clock_usage.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-017",
+      "finding_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrolled_system_clock_dependency.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-018",
+      "finding_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrolled_global_fetch_dependency.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-019",
+      "finding_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_time_dependency.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-020",
+      "finding_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hardcoded_environment_and_filesystem_dependencie.py"
+      ]
+    },
+    {
+      "verification_id": "verification-021",
+      "finding_id": "b645d244-846f-5525-978c-74420ad55905",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hard_coded_dependency_on_system_clock.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-022",
+      "finding_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hard_coded_threading_primitives_in_modelstate.py"
+      ]
+    },
+    {
+      "verification_id": "verification-023",
+      "finding_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_time_dependency_via_hardcoded_new.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-024",
+      "finding_id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_heartbeat_timer.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-025",
+      "finding_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uninjectable_http_client.py"
+      ]
+    },
+    {
+      "verification_id": "verification-026",
+      "finding_id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hard_coded_filesystem_and_environment_dependenci.py"
+      ]
+    },
+    {
+      "verification_id": "verification-027",
+      "finding_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_uncontrollable_retry_delay.py"
+      ]
+    },
+    {
+      "verification_id": "verification-028",
+      "finding_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hard_coded_network_dependency.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-029",
+      "finding_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_direct_dependency_on_httpx_and_time_sleep.py"
+      ]
+    },
+    {
+      "verification_id": "verification-030",
+      "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_hard_coded_environment_and_filesystem_dependenci.py"
+      ]
+    },
+    {
+      "verification_id": "verification-031",
+      "finding_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_direct_use_of_uncontrolled_time_and_timer_depend.test.tsx"
+      ]
+    },
+    {
+      "verification_id": "verification-032",
+      "finding_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+      "status": "EXECUTION_ERROR",
+      "summary": "No local execution backend is configured; set allow_local_unsafe_execution=True for trusted fixtures.",
+      "evidence": [
+        "tests/test_direct_dependency_on_system_clock_via_new_date.test.tsx"
+      ]
+    }
+  ],
+  "validation_status": "environment_blocked"
+}

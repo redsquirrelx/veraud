@@ -1,4 +1,5 @@
 import type { PrismaClient } from "../../generated/prisma/client.js"
+import { credentialCipherFor } from "../../infrastructure/security/credential-cipher.js"
 
 export interface StoredAiProvider {
   id: number
@@ -36,6 +37,7 @@ export interface AiProviderStore {
   countSettingsForModel(modelId: number): Promise<number>
   countSettingsForCredential(credentialId: number): Promise<number>
   ensureSeeded(names: Array<string>): Promise<void>
+  ensureModelsSeeded(modelsByProvider: Readonly<Record<string, readonly string[]>>): Promise<void>
 }
 
 export class AiProviderRepository implements AiProviderStore {
@@ -111,12 +113,21 @@ export class AiProviderRepository implements AiProviderStore {
   }
 
   async createCredential(aiProviderId: number, name: string, apiKey: string): Promise<StoredAiCredential> {
-    const credential = await this.db.aiCredential.create({ data: { aiProviderId, name, apiKey } })
+    const credential = await this.db.$transaction(async (tx) => {
+      // Allocate the identity before sealing; plaintext is never sent to SQLite.
+      const row = await tx.aiCredential.create({ data: { aiProviderId, name, apiKey: "" } })
+      return tx.aiCredential.update({ where: { id: row.id }, data: { apiKey: credentialCipherFor(this.db).encrypt(apiKey, row) } })
+    })
     return { id: credential.id, aiProviderId: credential.aiProviderId, name: credential.name, apiKey: credential.apiKey }
   }
 
   async updateCredential(id: number, name: string, apiKey?: string): Promise<StoredAiCredential> {
-    const credential = await this.db.aiCredential.update({ where: { id }, data: { name, ...(apiKey === undefined ? {} : { apiKey, revision: { increment: 1 } }) } })
+    const credential = await this.db.$transaction(async (tx) => {
+      const row = await tx.aiCredential.findUniqueOrThrow({ where: { id } })
+      return tx.aiCredential.update({ where: { id }, data: { name, ...(apiKey === undefined ? {} : {
+        apiKey: credentialCipherFor(this.db).encrypt(apiKey, row), revision: { increment: 1 },
+      }) } })
+    })
     return { id: credential.id, aiProviderId: credential.aiProviderId, name: credential.name, apiKey: credential.apiKey }
   }
 
@@ -151,6 +162,22 @@ export class AiProviderRepository implements AiProviderStore {
       }
 
       await this.db.aiProvider.create({ data: { name } })
+    }
+  }
+
+  async ensureModelsSeeded(modelsByProvider: Readonly<Record<string, readonly string[]>>): Promise<void> {
+    for (const [providerName, modelNames] of Object.entries(modelsByProvider)) {
+      const provider = await this.db.aiProvider.findFirst({ where: { name: providerName } })
+      if (provider === null) {
+        throw new Error(`Cannot seed models: AI provider '${providerName}' does not exist`)
+      }
+
+      for (const name of modelNames) {
+        const existing = await this.db.aiModel.findFirst({ where: { aiProviderId: provider.id, name } })
+        if (existing === null) {
+          await this.db.aiModel.create({ data: { aiProviderId: provider.id, name } })
+        }
+      }
     }
   }
 }

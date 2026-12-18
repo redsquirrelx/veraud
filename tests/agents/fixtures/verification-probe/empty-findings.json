@@ -1,0 +1,11 @@
+{
+  "repository_id": "synthetic-repo",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "snapshot_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "objective": "Investigate test controllability",
+  "findings": [],
+  "hypotheses": [],
+  "missing_information": [],
+  "limitations": [],
+  "termination_reason": "investigations_completed"
+}

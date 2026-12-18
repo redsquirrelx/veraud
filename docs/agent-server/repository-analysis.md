@@ -105,7 +105,7 @@ execution coverage. Text search is literal, in memory, and paginated.
 ## Verification
 
 ```bash
-uv run pytest tests/repository_analysis -q
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
 uv run ruff check src/server/services/repository_analysis tests/repository_analysis
 ```
 

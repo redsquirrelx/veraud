@@ -24,8 +24,13 @@ import {
 import { ProjectRepository } from "./modules/project/project.repository.js"
 import { ProjectService } from "./modules/project/project.service.js"
 import { registerProjectRoutes } from "./modules/project/project.controller.js"
+import { registerProjectDeletionRoutes } from "./modules/project/project-deletion.controller.js"
+import { ProjectDeletionService } from "./modules/project/project-deletion.service.js"
 import { QualityAuditRepository } from "./modules/quality-audit/quality-audit.repository.js"
 import { QualityAuditService } from "./modules/quality-audit/quality-audit.service.js"
+import { join } from "node:path"
+import { configureTraceRoot } from "./infrastructure/trace-writer.js"
+import { AuditArtifactStore } from "./modules/quality-audit/audit-artifacts.js"
 import { AuditSettingsService } from "./modules/quality-audit/audit-settings.service.js"
 import { registerAuditSettingsRoutes } from "./modules/quality-audit/audit-settings.controller.js"
 import { registerQualityAuditRoutes } from "./modules/quality-audit/quality-audit.controller.js"
@@ -34,8 +39,9 @@ import { AgentExecutionService } from "./modules/agent-execution/agent-execution
 import { registerAgentExecutionRoutes } from "./modules/agent-execution/agent-execution.controller.js"
 import { ExecutionEventRepository, registerExecutionEventRoutes } from "./modules/agent-execution/execution-events.js"
 import { AiProviderRepository } from "./modules/ai-provider/ai-provider.repository.js"
-import { AiProviderService, SEEDED_AI_PROVIDERS } from "./modules/ai-provider/ai-provider.service.js"
+import { AiProviderService, SEEDED_AI_MODELS, SEEDED_AI_PROVIDERS } from "./modules/ai-provider/ai-provider.service.js"
 import { registerAiProviderRoutes } from "./modules/ai-provider/ai-provider.controller.js"
+import { registerSecurityScanRoutes, SecurityScanService } from "./modules/security-scan/security-scan.controller.js"
 import { AgentSettingsRepository } from "./modules/agent-settings/agent-settings.repository.js"
 import { AgentSettingsService } from "./modules/agent-settings/agent-settings.service.js"
 import { registerAgentSettingsRoutes } from "./modules/agent-settings/agent-settings.controller.js"
@@ -46,6 +52,9 @@ import { TaskService } from "./modules/task/task.service.js"
 import { registerTaskRoutes } from "./modules/task/task.controller.js"
 import { ProjectGraphService } from "./modules/project-graph/project-graph.service.js"
 import { registerProjectGraphRoutes } from "./modules/project-graph/project-graph.controller.js"
+import { configureCredentialCipher, isEncryptedCredential, type CredentialCipher } from "./infrastructure/security/credential-cipher.js"
+import { loadLocalCredentialCipher } from "./infrastructure/security/local-credential-key.js"
+import { migrateCredentials } from "./infrastructure/security/credential-migration.js"
 
 export interface BuildAppOptions {
   databaseUrl: string
@@ -60,7 +69,13 @@ export interface BuildAppOptions {
   makeAgentInvoker?: (agentServerUrl: string | undefined) => AgentInvoker
   makeAgentTargets?: (workspaceDir: string) => AgentTargetResolver
   makeModelAccessVerifier?: () => ModelAccessVerifier
-  makeAgentCatalogSource?: () => AgentCatalogSource
+  makeAgentCatalogSource?: () => AgentCatalogSource,
+  corsOrigins?: readonly string[]
+  /** Trusted injection for tests/non-Windows hosts; never exposed over HTTP. */
+  credentialCipher?: CredentialCipher
+  /** Test overrides for the project-deletion module; production keeps the defaults. */
+  projectDeletionTimeoutMs?: number
+  projectDeletionPollMs?: number
 }
 
 export async function buildApp(options: BuildAppOptions) {
@@ -72,7 +87,20 @@ export async function buildApp(options: BuildAppOptions) {
     adapter: new PrismaBetterSqlite3({ url: options.databaseUrl }),
   })
 
+  try {
+    const secretDirectory = join(options.workspaceDir, ".secrets")
+    const stored = await db.aiCredential.findMany({ select: { apiKey: true } })
+    const cipher = options.credentialCipher ?? loadLocalCredentialCipher(secretDirectory, stored.some((row) => isEncryptedCredential(row.apiKey)))
+    configureCredentialCipher(db, cipher)
+    const migrated = await migrateCredentials(db, cipher)
+    if (migrated) app.log.info({ migrated }, "LLM credentials encrypted locally; IDs and assignments preserved")
+  } catch (error) {
+    await db.$disconnect()
+    throw error // Fail closed, never silently generate a replacement master key.
+  }
+
   mkdirSync(options.workspaceDir, { recursive: true })
+  configureTraceRoot(process.env.VERAUD_TRACE_DIR ?? join(options.workspaceDir, "logs"))
 
   const gateway = new RealtimeGateway()
   const github = new GithubClient()
@@ -117,6 +145,7 @@ export async function buildApp(options: BuildAppOptions) {
   app.addHook("onClose", async () => { await agentExecutionService.stopAuditCancellations() })
   const aiProviderRepository = new AiProviderRepository(db)
   await aiProviderRepository.ensureSeeded(SEEDED_AI_PROVIDERS)
+  await aiProviderRepository.ensureModelsSeeded(SEEDED_AI_MODELS)
   const aiProviderService = new AiProviderService(aiProviderRepository)
 
   await registerOpenApi(app)
@@ -124,15 +153,17 @@ export async function buildApp(options: BuildAppOptions) {
   registerApiSchemas(app)
   await app.register(websocket)
   await app.register(cors, {
-    origin: [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/],
+    origin: [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/, ...(options.corsOrigins ?? [])],
     methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   })
-  
+
   gateway.register(app)
   registerProjectRoutes(app, projectService)
+  registerProjectDeletionRoutes(app, new ProjectDeletionService(db, agentExecutionService, options.workspaceDir, process.env.VERAUD_ARTIFACT_DIR, { timeoutMs: options.projectDeletionTimeoutMs, pollMs: options.projectDeletionPollMs }))
   const auditSettings = new AuditSettingsService(db, options.agentServerUrl)
   registerAuditSettingsRoutes(app, auditSettings)
-  registerQualityAuditRoutes(app, new QualityAuditService(new QualityAuditRepository(db), projectService, agentExecutionService, auditSettings, agentInvoker))
+  registerQualityAuditRoutes(app, new QualityAuditService(new QualityAuditRepository(db), projectService, agentExecutionService, auditSettings, agentInvoker, new AuditArtifactStore(options.workspaceDir), agentSettingsService))
+  registerSecurityScanRoutes(app, new SecurityScanService(db, options.agentServerUrl, options.workspaceDir))
   registerAiProviderRoutes(app, aiProviderService)
   registerAgentSettingsRoutes(app, agentSettingsService)
   registerTaskRoutes(app, taskService)
