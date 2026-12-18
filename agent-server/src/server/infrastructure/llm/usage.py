@@ -1,13 +1,15 @@
 """Observe model calls, including shared pacing and retry attempts."""
 
+from collections.abc import Mapping
 from typing import Any
 
 
 def response_usage(response: Any) -> dict[str, int | None]:
     usage = getattr(response, "usage_metadata", None) or {}
     metadata = getattr(response, "response_metadata", None) or {}
-    if hasattr(usage, "prompt_token_count"):
-        return {
+    if not isinstance(usage, Mapping):
+        # Gemini puede informar solo una parte del consumo. No repartir el total.
+        usage = {
             "input_tokens": getattr(usage, "prompt_token_count", None),
             "output_tokens": getattr(usage, "candidates_token_count", None),
         }
@@ -22,8 +24,8 @@ def response_usage(response: Any) -> dict[str, int | None]:
         return None
 
     return {
-        "input_tokens": count("input_tokens", "prompt_tokens"),
-        "output_tokens": count("output_tokens", "completion_tokens"),
+        "input_tokens": count("input_tokens", "prompt_tokens", "prompt_token_count"),
+        "output_tokens": count("output_tokens", "completion_tokens", "candidates_token_count"),
     }
 
 

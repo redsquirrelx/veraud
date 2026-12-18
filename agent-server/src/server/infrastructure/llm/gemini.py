@@ -5,8 +5,16 @@ from ...config.logs import get_logger
 from ...config.schemas import ModelCredentials, ModelSettings
 from .base import Model
 from .quota import quota_generate
+from .usage import response_usage
 
 logger = get_logger("model.gemini")
+
+
+class _GeminiText(str):
+    """Conserva el consumo de cada respuesta sin cambiar su uso como texto."""
+
+    usage_metadata: types.GenerateContentResponseUsageMetadata | None
+
 
 class GeminiModel(Model):
     def __init__(self, settings: ModelSettings, credentials: ModelCredentials):
@@ -27,5 +35,11 @@ class GeminiModel(Model):
             seed=0 if self.settings.temperature == 0 else None,
         ))
         response = await quota_generate(self, message, lambda: chat.send_message(message))
-        logger.info("generate done: response_chars=%d", len(response.text or ""))
-        return response.text
+        text = _GeminiText(response.text or "")
+        text.usage_metadata = getattr(response, "usage_metadata", None)
+        counts = response_usage(text)
+        logger.info(
+            "generate done: response_chars=%d input_tokens=%s output_tokens=%s",
+            len(text), counts["input_tokens"], counts["output_tokens"],
+        )
+        return text

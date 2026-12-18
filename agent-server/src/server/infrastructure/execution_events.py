@@ -32,7 +32,7 @@ def record_event(kind, *, action_id=None, parent_action_id=None, source_id=None,
         return None
     target = _target.get() if execution_id is _unset else execution_id
     if target is None:
-        return None  # History requires a backend-owned execution; do not retain standalone runs.
+        return None  # Solo se conserva el historial con un destino explícito.
     context = dict((_identity.get() or {}) if identity is None else identity)
     return session[1].append(target, str(uuid5(session[0], str(target))), kind=kind,
         action_id=str(action_id or uuid4()), parent_action_id=str(parent_action_id) if parent_action_id else None,
@@ -42,11 +42,11 @@ def record_event(kind, *, action_id=None, parent_action_id=None, source_id=None,
 @contextmanager
 def action_event(category, *, name=None, source_id=None):
     action = str(uuid4())
-    parent = _action.get()
+    parent = current_action_id()
     started = monotonic()
-    state = {"status": "completed", "metadata": {}}
+    state = {"action_id": action, "status": "completed", "metadata": {}}
     record_event(category + ".started", action_id=action, parent_action_id=parent, source_id=source_id, name=name, status="running")
-    token = _action.set(action)
+    token = _action.set(state)
     try:
         yield state
     except BaseException as error:
@@ -58,11 +58,24 @@ def action_event(category, *, name=None, source_id=None):
             status=state["status"], metadata={**state["metadata"], "seconds": monotonic() - started})
 
 
-def record_action(category, *, name=None):
+def current_action_id():
+    action = _action.get()
+    return action["action_id"] if action is not None else None
+
+
+def record_model_usage(**counts):
+    """Adjunta solo el consumo de la llamada actual, incluso si falla."""
+    action = _action.get()
+    if action is not None and action.get("capture_usage"):
+        action["metadata"].update({key: value for key, value in counts.items() if value is not None})
+
+
+def record_action(category, *, name=None, capture_usage=False):
     def decorate(operation):
         @wraps(operation)
         async def observed(*args, **kwargs):
-            with action_event(category, name=name):
+            with action_event(category, name=name) as action:
+                action["capture_usage"] = capture_usage
                 return await operation(*args, **kwargs)
         return observed
     return decorate
@@ -72,7 +85,7 @@ def provider_event(event, values):
     kinds = {"provider_request": "provider.request", "provider_wait": "provider.wait",
         "provider_error": "provider.error", "provider_retry_skipped": "provider.retry_skipped"}
     if event in kinds:
-        record_event(kinds[event], action_id=_action.get(), metadata=values)
+        record_event(kinds[event], action_id=current_action_id(), metadata=values)
 
 
 def bind_execution(execution_id):
@@ -156,14 +169,19 @@ class ExecutionHistoryCallback(BaseCallbackHandler):
 
     def start(self, category, run_id, parent_run_id=None, name=None, metadata=None):
         identity = dict(_identity.get() or {})
-        self.runs[str(run_id)] = (category, name, identity, _target.get(), monotonic())
+        action = _action.get()
+        # Conservar el padre de LangChain y vincular ambas observaciones de la llamada.
+        source_id = action["action_id"] if category == "model" and action and action.get("capture_usage") else None
+        self.runs[str(run_id)] = (category, name, identity, _target.get(), monotonic(), source_id)
         record_event(category + ".started", action_id=run_id, parent_action_id=parent_run_id,
-            name=name, status="running", identity=identity)
+            name=name, status="running", identity=identity, source_id=source_id)
 
     def finish(self, run_id, status, parent_run_id=None, metadata=None):
-        category, name, identity, target, started = self.runs.pop(str(run_id), ("node", None, dict(_identity.get() or {}), _target.get(), monotonic()))
+        category, name, identity, target, started, source_id = self.runs.pop(
+            str(run_id), ("node", None, dict(_identity.get() or {}), _target.get(), monotonic(), None))
         record_event(category + ".finished", action_id=run_id, parent_action_id=parent_run_id,
-            name=name, status=status, identity=identity, execution_id=target, metadata={**(metadata or {}), "seconds": monotonic() - started})
+            name=name, status=status, identity=identity, execution_id=target, source_id=source_id,
+            metadata={**(metadata or {}), "seconds": monotonic() - started})
 
     def on_chain_start(self, serialized, inputs, *, run_id, parent_run_id=None, **kwargs):
         self.start("node", run_id, parent_run_id, kwargs.get("name"))
@@ -206,7 +224,8 @@ class ExecutionHistoryCallback(BaseCallbackHandler):
 @contextmanager
 def execution_event_scope(execution_id=None, *, buffer=None):
     """Independent audit contexts are inherited by child tasks and tool threads."""
-    if _session.get() is not None:
+    session = _session.get()
+    if session is not None and (buffer is None or buffer is session[1]):
         yield
         return
     tokens = (_session.set((uuid4(), buffer or execution_event_buffer())),
@@ -217,7 +236,7 @@ def execution_event_scope(execution_id=None, *, buffer=None):
         yield
     except BaseException as error:
         record_event("execution.finished", action_id=action, execution_id=execution_id,
-            status="cancelled" if isinstance(error, asyncio.CancelledError) else "timeout" if isinstance(error, TimeoutError) else "failed")
+            status="cancelled" if isinstance(error, (asyncio.CancelledError, KeyboardInterrupt)) else "timeout" if isinstance(error, TimeoutError) else "failed")
         raise
     else:
         record_event("execution.finished", action_id=action, status="completed", execution_id=execution_id)

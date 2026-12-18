@@ -1,0 +1,327 @@
+Preparación automática completada: modo basado en requisitos, 3 requisitos, 277 fragmentos, 362 capacidades.
+2026-12-15 01:45:11,337 [INFO] [server.agent-registry] Registering agent 'dummy'
+2026-12-15 01:45:11,337 [INFO] [server.agent-registry] Registering agent 'functional_adequacy'
+2026-12-15 01:45:11,337 [INFO] [server.dev-agents-config] Loading base agent config from /home/melanio_avalos/proyectos/veraud/agent-server/config/dev-agents.yaml
+2026-12-15 01:45:11,338 [INFO] [server.dev-agents-config] Loaded agents: []
+2026-12-15 01:45:11,341 [INFO] [server.tracing] tracing on: project='verაუდ-ep004-functional-adequacy' endpoint='https://api.smith.langchain.com'
+2026-12-15 01:45:11,383 [INFO] [server.execution-service] Instantiating agent 'functional_adequacy'
+2026-12-15 01:45:11,383 [INFO] [server.model-factory] Building model provider='gemini' name='gemini-3.8-flash'
+2026-12-15 01:45:11,646 [INFO] [server.execution-service] Instantiated agent 'functional_adequacy' model='gemini-3.8-flash' timeout=240s
+2026-12-15 01:45:11,651 [INFO] [server.execution-service] Running agent 'functional_adequacy' (timeout=240s input=FunctionalAdequacyInput execution=None)
+2026-12-15 01:45:11,655 [INFO] [server.functional-adequacy-agent] Preparing audit mode=requirements_based with 3 requirements and 277 fragments
+2026-12-15 01:45:20,332 [INFO] [sentence_transformers.base.model] No device provided, using cuda:0
+2026-12-15 01:45:20,492 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-15 01:45:20,492 [WARNING] [huggingface_hub.utils._http] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-15 01:45:20,511 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:20,635 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-15 01:45:20,654 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%22fd1b291129c607e5d49799f87cb219b27f98acdf%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:20,655 [INFO] [sentence_transformers.base.model] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-15 01:45:20,769 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-15 01:45:20,785 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%22fd1b291129c607e5d49799f87cb219b27f98acdf%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:20,898 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-15 01:45:20,913 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2FREADME.md=&etag=%2244af2e3b0fa3a0b6239e48422972bf755f28fde0%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:21,033 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-15 01:45:21,047 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:21,164 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-15 01:45:21,178 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2Fsentence_bert_config.json=&etag=%2259d594003bf59880a884c574bf88ef7555bb0202%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:21,297 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 01:45:21,414 [INFO] [httpx2] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-15 01:45:21,549 [INFO] [httpx2] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1754.13it/s]
+2026-12-15 01:45:21,843 [INFO] [httpx2] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-15 01:45:21,970 [INFO] [httpx2] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-15 01:45:22,089 [INFO] [httpx2] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-15 01:45:22,257 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-15 01:45:22,272 [INFO] [httpx2] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22d1514c3162bbe87b343f565fadc62e6c06f04f03%22 "HTTP/1.1 200 OK"
+2026-12-15 01:45:22,394 [INFO] [httpx2] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]
+Batches:   0%|          | 0/9 [00:00<?, ?it/s]Batches:  33%|███▎      | 3/9 [00:00<00:00, 19.06it/s]Batches:  67%|██████▋   | 6/9 [00:00<00:00, 19.92it/s]Batches: 100%|██████████| 9/9 [00:00<00:00, 20.66it/s]Batches: 100%|██████████| 9/9 [00:00<00:00, 20.35it/s]
+2026-12-15 01:45:24,189 [INFO] [server.model.gemini] generate: model='gemini-3.8-flash' prompt_chars=15083
+2026-12-15 01:45:24,213 [INFO] [google_genai.chats] AFC is enabled with max remote calls: 10.
+2026-12-15 01:45:54,166 [INFO] [httpx] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-15 01:45:54,180 [INFO] [server.model.gemini] generate done: response_chars=721
+2026-12-15 01:45:54,182 [INFO] [server.model.gemini] generate: model='gemini-3.8-flash' prompt_chars=10615
+2026-12-15 01:45:54,189 [INFO] [google_genai.chats] AFC is enabled with max remote calls: 10.
+2026-12-15 01:49:11,424 [ERROR] [server.pipeline-service] Pipeline 'functional-adequacy' timed out after 240s
+Traceback (most recent call last):
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/app/functional_adequacy_definition.py", line 58, in run_functional_pipeline
+    result = await pipeline["service"].run(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/app/execution_service.py", line 204, in run
+    return await self._run_built_agent(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        agent, timeout, agent_type, payload, execution_id, blackboard
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/execution_events.py", line 242, in observed
+    return await operation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/app/execution_service.py", line 238, in _run_built_agent
+    result = await self._tracing.wrap_stage(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/tracing.py", line 37, in wrap_stage
+    return await traced_agent_run(coro, name=name, **metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/config/tracing.py", line 130, in traced_agent_run
+    return await _run()
+           ^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/config/tracing.py", line 128, in _run
+    return await coro
+           ^^^^^^^^^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/agents/functional_adequacy/agent.py", line 630, in run
+    final_state = await self._graph.ainvoke({
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "input_data": input_data,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/langgraph/pregel/main.py", line 4178, in ainvoke
+    async for chunk in self.astream(
+    ...<30 lines>...
+            chunks.append(chunk)
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/langgraph/pregel/main.py", line 3529, in astream
+    async for _ in runner.atick(
+    ...<16 lines>...
+            yield o
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/langgraph/pregel/_runner.py", line 397, in atick
+    await arun_with_retry(
+    ...<15 lines>...
+    )
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/langgraph/pregel/_retry.py", line 737, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/langgraph/_internal/_runnable.py", line 756, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step.ainvoke(input, config, **kwargs), context=context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/langgraph/_internal/_runnable.py", line 522, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/runtimes/invocation_reporting.py", line 79, in node
+    return await result if inspect.isawaitable(result) else result
+           ^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/agents/functional_adequacy/agent.py", line 446, in _verify
+    response = await traced_generate(self.model, prompt)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/config/tracing.py", line 157, in traced_generate
+    return await _generate()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/config/tracing.py", line 155, in _generate
+    return await model.generate(prompt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/execution_events.py", line 66, in observed
+    return await operation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/app/usage_reporting.py", line 52, in generate
+    response = await self.delegate.generate(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/llm/gemini.py", line 26, in generate
+    response = await quota_generate(self, message, lambda: chat.send_message(message))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/llm/quota.py", line 190, in quota_generate
+    response = await operation()
+               ^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/chats.py", line 827, in send_message
+    response = await self._modules.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/models.py", line 8595, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/models.py", line 8394, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=call_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/models.py", line 6992, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'post', path, request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1870, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        http_request=http_request, http_options=http_options, stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1803, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._async_request_once, http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ~~~~~~~~~~~~~~~~~^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 1776, in _async_request_once
+    client_response = await self._async_httpx_client.request(  # type: ignore[union-attr]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 136, in handle_async_request
+    raise exc
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.READ_NUM_BYTES, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/httpcore/_backends/anyio.py", line 35, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/anyio/streams/tls.py", line 254, in receive
+    data = await self._call_sslobject_method(self._ssl_object.read, max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/anyio/streams/tls.py", line 194, in _call_sslobject_method
+    data = await self.transport_stream.receive()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1407, in receive
+    await self._protocol.read_event.wait()
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/run_functional_adequacy.py", line 137, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/run_functional_adequacy.py", line 101, in main
+    result = asyncio.run(execute())
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/run_functional_adequacy.py", line 94, in execute
+    return await GenericPipelineService().run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/app/pipeline_service.py", line 226, in run
+    return await self._execute_prepared(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/execution_events.py", line 242, in observed
+    return await operation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/app/pipeline_service.py", line 267, in _execute_prepared
+    return await self._tracing.wrap_pipeline(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/infrastructure/tracing.py", line 42, in wrap_pipeline
+    return await traced_agent_run(coro, name=name, **metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/config/tracing.py", line 130, in traced_agent_run
+    return await _run()
+           ^^^^^^^^^^^^
+  File "/home/melanio_avalos/proyectos/veraud/agent-server/src/server/config/tracing.py", line 128, in _run
+    return await coro
+           ^^^^^^^^^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py", line 513, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/melanio_avalos/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/timeouts.py", line 117, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError

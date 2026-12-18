@@ -13,6 +13,7 @@ from .agents.functional_adequacy.repository_adapter import (
     prepare_repository_input,
 )
 from .agents.functional_adequacy.schemas import FunctionalRequirement
+from .app.local_execution_metrics import local_execution_metrics
 from .app.pipeline_service import GenericPipelineService
 
 
@@ -41,6 +42,11 @@ def main(argv=None):
         required=True,
         help="Archivo JSON donde se guardará el resultado.",
     )
+    parser.add_argument(
+        "--metrics-output",
+        type=Path,
+        help="Archivo JSON de métricas locales. Por defecto, <nombre de salida>.metrics.json.",
+    )
     parser.add_argument("--provider", default="gemini")
     parser.add_argument("--model", default="gemini-3.8-flash")
     parser.add_argument("--timeout", type=int, default=120)
@@ -52,6 +58,14 @@ def main(argv=None):
             "Debe proporcionar un repositorio (--repository) o un archivo "
             "JSON de entrada."
         )
+
+    metrics_path = args.metrics_output or args.output.with_suffix(".metrics.json")
+    for path in (args.input, args.output):
+        if path is not None and (
+            metrics_path.resolve() == path.resolve()
+            or (metrics_path.exists() and path.exists() and metrics_path.samefile(path))
+        ):
+            parser.error("Las métricas deben guardarse en un archivo distinto de la entrada y del resultado.")
 
     async def execute():
         payload = (
@@ -101,13 +115,13 @@ def main(argv=None):
             timeout_seconds=args.timeout,
         )
 
-    result = asyncio.run(execute())
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    with local_execution_metrics(metrics_path):
+        result = asyncio.run(execute())
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
 
     print("Auditoría de Adecuación Funcional finalizada.")
 
@@ -133,6 +147,7 @@ def main(argv=None):
             )
 
     print(f"Resultado guardado: {args.output}")
+    print(f"Métricas guardadas: {metrics_path}")
     return 0
 
 

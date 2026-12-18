@@ -1,11 +1,15 @@
 import asyncio
+import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import httpx
 import pytest
+from google.genai import types
 from pydantic import BaseModel
 
+from server.agents.functional_adequacy.agent import FunctionalAdequacyAgent
+from server.agents.functional_adequacy.schemas import CodeEvidence
 from server.api.schemas import ExecutionConfig
 from server.app import execution_service as execution_module
 from server.app.agent_registry import AgentRegistry
@@ -19,6 +23,8 @@ from server.infrastructure.callback.schemas import (
     ExecutionOutcome,
     ExecutionProgress,
 )
+from server.infrastructure.llm import gemini
+from server.infrastructure.llm.usage import response_usage
 from server.infrastructure.tracing import NoOpTracingBackend
 from server.runtimes.repository.model_runtime import ModelGateway
 from server.runtimes.repository.schemas import ExecutionBudget
@@ -52,11 +58,96 @@ class Model:
         return SimpleNamespace(content="response", usage_metadata={"input_tokens": 100, "output_tokens": 20})
 
 
+@pytest.fixture
+def gemini_chat(monkeypatch):
+    monkeypatch.setattr(execution_module.tracing, "setup", lambda: None)
+    chat = SimpleNamespace(send_message=AsyncMock())
+    client = SimpleNamespace(aio=SimpleNamespace(chats=SimpleNamespace(create=Mock(return_value=chat))))
+    monkeypatch.setattr(gemini.genai, "Client", Mock(return_value=client))
+    return chat
+
+
+def gemini_response(text, usage):
+    return types.GenerateContentResponse(
+        candidates=[types.Candidate(content=types.Content(parts=[types.Part(text=text)]))],
+        usage_metadata=usage,
+    )
+
+
+def test_gemini_usage_handles_partial_metadata_without_inferring_from_total():
+    assert response_usage(SimpleNamespace(usage_metadata=SimpleNamespace(total_token_count=20))) == {
+        "input_tokens": None, "output_tokens": None,
+    }
+    assert response_usage(SimpleNamespace(usage_metadata={"prompt_token_count": 0, "candidates_token_count": 9})) == {
+        "input_tokens": 0, "output_tokens": 9,
+    }
+
+
+@pytest.mark.parametrize(("usage", "expected"), [
+    (None, (None, None, 3)),
+    ({"prompt_token_count": 0, "candidates_token_count": 0}, (0, 0, 0)),
+    ({"prompt_token_count": 17}, (17, None, 1)),
+    ({"candidates_token_count": 6}, (None, 6, 2)),
+    ({"total_token_count": 30}, (None, None, 3)),
+])
+def test_gemini_text_preserves_reported_counts_and_estimates_only_missing_fields(gemini_chat, usage, expected):
+    gemini_chat.send_message.return_value = gemini_response('"ok"', usage)
+    model = gemini.GeminiModel(
+        gemini.ModelSettings(provider="gemini", name="offline", temperature=0, max_tokens=100),
+        gemini.ModelCredentials(api_key="offline"),
+    )
+    sink = Recorder()
+    response = asyncio.run(ReportingModel(model, sink, 42).generate("input"))
+    assert isinstance(response, str) and json.loads(response) == "ok"
+    assert response_usage(response) == {"input_tokens": expected[0], "output_tokens": expected[1]}
+    [(event, execution_id, progress)] = sink.events
+    assert (event, execution_id) == ("progress", 42)
+    assert (progress.input_tokens, progress.output_tokens, progress.estimated_tokens) == expected
+
+
+@pytest.mark.parametrize("via_pipeline", [False, True])
+def test_functional_gemini_reports_cumulative_usage_once(gemini_chat, monkeypatch, via_pipeline, caplog):
+    caplog.set_level("INFO", logger="server.model.gemini")
+    text = '{"status":"cumple","justification":"Evidencia de prueba."}'
+    gemini_chat.send_message.side_effect = [
+        gemini_response(text, {"prompt_token_count": 31, "candidates_token_count": 7,
+                               "thoughts_token_count": 5, "total_token_count": 43}),
+        gemini_response(text, {"prompt_token_count": 20, "candidates_token_count": 4}),
+    ]
+    evidence = CodeEvidence(fragment_id="f", file_path="test.py", similarity=0.5)
+    monkeypatch.setattr(FunctionalAdequacyAgent, "_retrieve_candidates",
+                        lambda self, state: {"candidates": {"r1": [evidence], "r2": [evidence]}})
+    payload = {
+        "requirements": [{"requirement_id": key, "description": key} for key in ("r1", "r2")],
+        "code_fragments": [{"fragment_id": "f", "file_path": "test.py", "code": "pass"}],
+    }
+    config = ExecutionConfig(model={"provider": "gemini", "name": "offline"}, api_key="offline")
+    sink = Recorder()
+    executor = AgentExecutionService(callbacks_factory=lambda: sink, tracing_backend=NoOpTracingBackend())
+    if via_pipeline:
+        pipeline = GenericPipelineService(execution_service=executor, callbacks_factory=lambda: sink,
+                                          tracing_backend=NoOpTracingBackend())
+        result = asyncio.run(pipeline.run("functional-adequacy", payload, config,
+                                         execution_ids={"functional_adequacy": 42}))
+    else:
+        result = asyncio.run(executor.run("functional_adequacy", config, payload, execution_id=42)).model_dump()
+
+    assert [row["status"] for row in result["results"]] == ["cumple", "cumple"]
+    assert gemini_chat.send_message.await_count == 2
+    assert "input_tokens=31 output_tokens=7" in caplog.text
+    assert text not in caplog.text
+    assert [(event, key) for event, key, _ in sink.events] == [
+        ("running", 42), ("progress", 42), ("progress", 42), ("complete", 42), ("close", None),
+    ]
+    assert [(u.input_tokens, u.output_tokens, u.estimated_tokens) for _, _, u in sink.events[1:4]] == [
+        (31, 7, 0), (51, 11, 0), (51, 11, 0),
+    ]
+
+
 def test_callback_client_sends_cumulative_camel_case_usage():
     requests = []
 
     def respond(request):
-        import json
         requests.append((request.url.path, json.loads(request.content)))
         return httpx.Response(200, json={"status": "Running"})
 

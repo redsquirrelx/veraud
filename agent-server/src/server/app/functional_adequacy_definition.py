@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from server.app.pipeline_contracts import PipelineDefinition, bind_no_context
+from server.app.usage_reporting import stage_usage
 
 from ..agents.functional_adequacy.agent import FunctionalAdequacyAgent
 from ..agents.functional_adequacy.config import FunctionalAdequacyConfig
@@ -55,12 +56,13 @@ async def run_functional_pipeline(
 
     prepared = FunctionalAdequacyInput.model_validate(parsed)
     if prepared.requirements:
-        result = await pipeline["service"].run(
-            agent_type=STAGE,
-            config=ctx["config"],
-            payload=prepared.model_dump(),
-            blackboard=ctx.get("blackboard"),
-        )
+        with stage_usage(hooks, STAGE):
+            result = await pipeline["service"].run(
+                agent_type=STAGE,
+                config=ctx["config"],
+                payload=prepared.model_dump(),
+                blackboard=ctx.get("blackboard"),
+            )
     else:
         # Deterministic domain path: do not alter the shared executor's model contract.
         agent = FunctionalAdequacyAgent(AgentSettings(agent_id=STAGE,
