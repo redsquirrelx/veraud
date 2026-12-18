@@ -53,13 +53,11 @@ Opciones del runner real: `--findings`, `--architecture-context`, `--output`,
 
 ## Resultados
 
-Últimos resultados registrados: **5 corridas `ok` nuevas con modelo real**
-(2026-12-17): latencia 175,8–742,0 s (p50 187,7 s), 410.078 tokens y $0,117716 en
-total. El proveedor devolvió 429 en varias llamadas; el pacer reintentó y las
-corridas terminaron `ok`, aunque algunas planificaron menos verificaciones de
-las esperadas por esa cuota. Todas quedaron `environment_blocked` (ejecución
-local deshabilitada). El ledger conserva además 4 corridas `ok` históricas del
-formato anterior. Detalle por corrida y agregado en
+Últimos resultados registrados: **6 corridas `ok` con modelo real**
+(2026-12-17): latencia 886,4–909,0 s (p50 897,3 s), 4.633.292 tokens y $1,262520
+en total, con 34–35 verificaciones por corrida y 571 spans de tools trazados.
+Todas quedaron `environment_blocked` porque la ejecución local está
+deshabilitada. Detalle por corrida y agregado en
 [artifacts/agent-tests-report.md](artifacts/agent-tests-report.md) y presentación
 en [reports.pdf](reports.pdf).
 

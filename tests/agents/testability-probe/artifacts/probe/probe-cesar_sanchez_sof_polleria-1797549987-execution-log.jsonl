@@ -1,0 +1,1 @@
+{"ts": "2026-12-17T23:26:27", "kind": "suspicion", "verification_id": "probe-029", "flags": ["uses mock.patch/patch.object: review whether it isolates a collaborator or substitutes the subject under verification (patches the target)", "asserts only mock behaviour; the code under test is never observed"]}

@@ -67,6 +67,18 @@ def _truncate(text: str, budget: int = _MAX_TOOL_REPLY) -> str:
     return text if len(text) <= budget else text[:budget] + "\n... [truncated]"
 
 
+def _traced(func, name: str):
+    """Envuelve una tool con un span de LangSmith (run_type='tool').
+
+    Sin tracing configurado el decorador es un no-op; la tool se ejecuta igual.
+    """
+    try:
+        from langsmith import traceable
+    except ImportError:  # pragma: no cover - langsmith es dependencia del servidor
+        return func
+    return traceable(name=name, run_type="tool")(func)
+
+
 def build_tools(reader: RepoReader, searcher: CodeSearch, counters: dict) -> list[StructuredTool]:
     def _charge(tool: str) -> None:
         counters["tool_calls"] = counters.get("tool_calls", 0) + 1
@@ -106,13 +118,13 @@ def build_tools(reader: RepoReader, searcher: CodeSearch, counters: dict) -> lis
         return _truncate(json.dumps(hits, ensure_ascii=False, default=str))
 
     return [
-        StructuredTool.from_function(func=list_files, name="list_files", args_schema=ListFilesArgs,
+        StructuredTool.from_function(func=_traced(list_files, "list_files"), name="list_files", args_schema=ListFilesArgs,
                                      description="List repository files under a relative directory."),
-        StructuredTool.from_function(func=read_file, name="read_file", args_schema=ReadFileArgs,
+        StructuredTool.from_function(func=_traced(read_file, "read_file"), name="read_file", args_schema=ReadFileArgs,
                                      description="Read a bounded excerpt of a repository-relative file."),
-        StructuredTool.from_function(func=search_text, name="search_text", args_schema=SearchTextArgs,
+        StructuredTool.from_function(func=_traced(search_text, "search_text"), name="search_text", args_schema=SearchTextArgs,
                                      description="Search the repository for literal text."),
-        StructuredTool.from_function(func=search_imports, name="search_imports", args_schema=SearchImportsArgs,
+        StructuredTool.from_function(func=_traced(search_imports, "search_imports"), name="search_imports", args_schema=SearchImportsArgs,
                                      description="List imports of a module prefix across the repository."),
     ]
 

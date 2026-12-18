@@ -1,1 +1,927 @@
-[]
+[
+  {
+    "verification_id": "probe-001",
+    "finding_id": "048c42df-1e95-5fe2-a765-5448b9ff03e8",
+    "title": "Prohibit direct prisma import in API route layer",
+    "condition": "The file app/api/journal-entries/route.ts imports the prisma instance from @/lib/prisma, violating the architectural boundary layer constraint.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/journal-entries/route.ts"
+    ],
+    "property": "Ensure that the Route layer (app/api/...) does not contain direct imports from the persistence layer (@/lib/prisma).",
+    "scenarios": [
+      "Parse the AST of app/api/journal-entries/route.ts and identify all import declarations."
+    ],
+    "violation_oracle": "The test fails because the AST contains an ImportDeclaration targeting '@/lib/prisma', confirming the prohibited dependency exists.",
+    "fixed_oracle": "The test passes because no ImportDeclaration or dynamic require statement targeting '@/lib/prisma' is found in the AST of the target file.",
+    "limits": [
+      "This check relies on static source analysis and assumes standard ESM import syntax as observed in the file."
+    ],
+    "test_path": "tests/test_048c42df_1e95_5fe2_a765_5448b9ff03e8_1.test.tsx",
+    "test_name": "test_no_direct_prisma_import_in_route",
+    "evidence_refs": [
+      "17efc828-5de3-52e7-85ba-228568dafe9a"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-002",
+    "finding_id": "05d00f01-702a-5471-810f-bfec0a5684e0",
+    "title": "Check for direct Prisma import in Route layer",
+    "condition": "The file app/api/cash-flow-statement/route.ts contains an import statement that directly references the path @/lib/prisma.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/cash-flow-statement/route.ts"
+    ],
+    "property": "Enforce architectural boundary by forbidding direct coupling between API route handlers and the persistence layer (Prisma client).",
+    "scenarios": [
+      "Scanning the route file for import declarations matching @/lib/prisma."
+    ],
+    "violation_oracle": "The assertion fails because the Abstract Syntax Tree (AST) of the route file contains an ImportDeclaration node with the value '@/lib/prisma', confirming the dependency violation.",
+    "fixed_oracle": "The assertion passes because the static analysis finds no import declarations referencing '@/lib/prisma', indicating the route layer is decoupled from the direct database client.",
+    "limits": [
+      "This check only detects direct imports of the forbidden path and does not prevent transitive dependencies if they were somehow proxied."
+    ],
+    "test_path": "tests/test_05d00f01_702a_5471_810f_bfec0a5684e0_2.test.tsx",
+    "test_name": "test_route_no_direct_prisma_import",
+    "evidence_refs": [
+      "727ea5d3-fac4-592d-8d34-822e9ac965eb",
+      "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-003",
+    "finding_id": "0e9cdece-c5df-5909-a428-9967c3649cbf",
+    "title": "Prohibit direct prisma import in API route",
+    "condition": "The file app/api/accounts/route.ts contains an 'import { prisma } from \"@/lib/prisma\"' statement.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/accounts/route.ts"
+    ],
+    "property": "Enforces architectural boundary by preventing the Route layer from direct database coupling.",
+    "scenarios": [
+      "Read app/api/accounts/route.ts source file and check for forbidden import path."
+    ],
+    "violation_oracle": "The check FAILS because the source file contains an explicit import of @/lib/prisma, confirming the prohibited coupling exists.",
+    "fixed_oracle": "The check PASSES because the import statement has been removed and replaced with an abstraction layer dependency, adhering to architectural boundaries.",
+    "limits": [
+      "This check relies on exact import string matching; it will not detect aliases or dynamic imports if they were to exist."
+    ],
+    "test_path": "tests/test_0e9cdece_c5df_5909_a428_9967c3649cbf_3.test.tsx",
+    "test_name": "test_api_route_no_direct_prisma_import",
+    "evidence_refs": [
+      "89bea767-90fd-5529-afd1-609dc148eacb",
+      "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-004",
+    "finding_id": "30ec4048-ca91-5480-b743-19f3b0e1be59",
+    "title": "Enforce architectural boundary: Route layer import restriction",
+    "condition": "The file app/api/journal-entries/[id]/route.ts imports the Prisma client directly from @/lib/prisma.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/journal-entries/[id]/route.ts"
+    ],
+    "property": "Static analysis of the route file's AST must not contain an ImportDeclaration where the source value is '@/lib/prisma'.",
+    "scenarios": [
+      "Check imports in app/api/journal-entries/[id]/route.ts during build/test pipeline"
+    ],
+    "violation_oracle": "The oracle fails because an AST search for 'import { ... } from \"@/lib/prisma\"' returns a match in the route file, confirming forbidden coupling.",
+    "fixed_oracle": "The oracle passes because the import statement has been removed or replaced with an abstraction, resulting in no matches for the forbidden path.",
+    "limits": [
+      "Only detects imports matching the specific alias path; does not detect indirect imports or Prisma access via other routes."
+    ],
+    "test_path": "tests/test_30ec4048_ca91_5480_b743_19f3b0e1be59_4.test.tsx",
+    "test_name": "test_route_does_not_import_prisma",
+    "evidence_refs": [
+      "9a3a233a-eb2b-5be4-b4fb-f1b688639070",
+      "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-005",
+    "finding_id": "36ef754a-bcfc-566b-ad5c-396ab709fd2e",
+    "title": "Check for prohibited Prisma import in Route layer",
+    "condition": "The file app/api/accounting-periods/route.ts imports the '@/lib/prisma' module directly.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/accounting-periods/route.ts"
+    ],
+    "property": "Enforcement of architectural boundary between the Route layer and the Persistence layer.",
+    "scenarios": [
+      "Static analysis of imports in route.ts"
+    ],
+    "violation_oracle": "The test fails because it finds a 'from \"@/lib/prisma\"' import declaration in the file's AST, confirming direct coupling.",
+    "fixed_oracle": "The test passes because no import statement matching '@/lib/prisma' is present in the file's AST, indicating compliance with the service-oriented architectural constraint.",
+    "limits": [
+      "Only checks for this specific file; does not analyze if Prisma is transitively accessed through other non-service modules."
+    ],
+    "test_path": "tests/test_36ef754a_bcfc_566b_ad5c_396ab709fd2e_5.test.tsx",
+    "test_name": "test_route_layer_does_not_import_prisma",
+    "evidence_refs": [
+      "67317ffb-2b79-52c2-8608-e9726ee8e49b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-006",
+    "finding_id": "68410e01-ab41-5454-a4b6-b8c51fd8067f",
+    "title": "Prohibit direct prisma dependency in Route layer",
+    "condition": "The file 'app/api/journal-entries/accounts/route.ts' must not import from '@/lib/prisma'.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/journal-entries/accounts/route.ts"
+    ],
+    "property": "Architectural boundary enforcement prevents direct leakage of persistence layer details into API route handlers.",
+    "scenarios": [
+      "Parse the AST of the target route file and verify no import declaration points to '@/lib/prisma'."
+    ],
+    "violation_oracle": "The test fails because the AST contains an import statement where the source string matches '@/lib/prisma', confirming the architectural violation.",
+    "fixed_oracle": "The test passes because no import declaration in the file targets the prohibited persistence module path.",
+    "limits": [
+      "Does not verify if an alternative abstraction is used, only that the direct prohibited dependency is removed."
+    ],
+    "test_path": "tests/test_68410e01_ab41_5454_a4b6_b8c51fd8067f_6.test.tsx",
+    "test_name": "test_route_layer_does_not_import_prisma_2",
+    "evidence_refs": [
+      "17783266-7bdf-55a9-b2fe-9ac8b22e1348"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-007",
+    "finding_id": "79153b3d-2b27-5d64-8cbc-3a2b16136b04",
+    "title": "Prohibit direct Prisma client imports in API route layer",
+    "condition": "The file app/api/leaves/route.ts imports the '@lib/prisma' module, violating the architectural isolation boundary.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/leaves/route.ts"
+    ],
+    "property": "Enforces that the API layer communicates only through service/domain abstractions, preventing direct database access dependencies.",
+    "scenarios": [
+      "Check imports in app/api/leaves/route.ts for the presence of '@/lib/prisma'"
+    ],
+    "violation_oracle": "The assertion fails when the AST analysis finds an ImportDeclaration statement pointing to '@/lib/prisma' inside the route file.",
+    "fixed_oracle": "The assertion passes when no ImportDeclaration or Require statement targeting '@/lib/prisma' is present in the file's AST.",
+    "limits": [
+      "Does not prevent indirect imports if the prisma client is re-exported from an allowed service layer module.",
+      "Requires static analysis of TypeScript source code."
+    ],
+    "test_path": "tests/test_79153b3d_2b27_5d64_8cbc_3a2b16136b04_7.test.tsx",
+    "test_name": "test_api_route_no_direct_prisma_import_2",
+    "evidence_refs": [
+      "716c32a9-6d3f-5a05-be3c-fd0112a64bd5"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-008",
+    "finding_id": "95f29391-1da6-5d71-a3e1-aaa2bc43bf00",
+    "title": "Prohibit direct prisma import in Route layer",
+    "condition": "The file app/api/executive-summary/route.ts contains an import statement referencing @/lib/prisma.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/executive-summary/route.ts"
+    ],
+    "property": "Enforce architectural boundary by ensuring database client access is not imported directly into the API route file.",
+    "scenarios": [
+      "Check imports in app/api/executive-summary/route.ts"
+    ],
+    "violation_oracle": "The static analysis finds an import declaration for '@/lib/prisma' within the file, failing the check.",
+    "fixed_oracle": "The import statement is removed from the file, allowing the static analysis to pass.",
+    "limits": [
+      "Only covers the file specified; does not prevent other files from violating the boundary unless applied broadly."
+    ],
+    "test_path": "tests/test_95f29391_1da6_5d71_a3e1_aaa2bc43bf00_8.test.tsx",
+    "test_name": "test_route_layer_does_not_import_prisma_3",
+    "evidence_refs": [
+      "a52cc37c-95cd-5f2a-9b86-8ceb0c7ebea5"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-009",
+    "finding_id": "aa0c0fd3-cf6f-558c-8489-206f250f1b5e",
+    "title": "Prohibit direct prisma import in route layer",
+    "condition": "The file 'app/api/daily-book/route.ts' contains an import declaration for '@/lib/prisma'.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/daily-book/route.ts"
+    ],
+    "property": "Enforces strict architectural layering by ensuring API routes do not directly couple with database clients.",
+    "scenarios": [
+      "Check imports in app/api/daily-book/route.ts"
+    ],
+    "violation_oracle": "The static analysis finds an 'import { prisma } from \"@/lib/prisma\"' statement in the AST, failing the assertion.",
+    "fixed_oracle": "The import statement for '@/lib/prisma' is absent or replaced by an allowed service/repository import, causing the assertion to pass.",
+    "limits": [
+      "Does not verify if the replacement service correctly implements business logic.",
+      "Static check relies on path-based import matching."
+    ],
+    "test_path": "tests/test_aa0c0fd3_cf6f_558c_8489_206f250f1b5e_9.test.tsx",
+    "test_name": "test_route_layer_no_direct_prisma_access",
+    "evidence_refs": [
+      "f26652d1-803e-5505-9d68-588a7a893c8d"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-010",
+    "finding_id": "d2329243-7ead-5b6c-a710-f7afdc9a54a7",
+    "title": "Prohibited Import of Prisma in API Route",
+    "condition": "The file app/api/orders/route.ts directly imports @/lib/prisma, which violates the architectural constraint against direct database access in the Route layer.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/orders/route.ts"
+    ],
+    "property": "Static analysis of imports in the target file to ensure the prisma client is not directly imported.",
+    "scenarios": [
+      "Scan the AST of the file for any 'import' statement where the source matches '@/lib/prisma'."
+    ],
+    "violation_oracle": "The check fails because an import statement containing '@/lib/prisma' is found within the AST of app/api/orders/route.ts.",
+    "fixed_oracle": "The check passes because no 'import' node in the AST resolves to the prohibited path '@/lib/prisma'.",
+    "limits": [
+      "Only checks for direct ES module imports. Does not detect dynamic require() calls or indirect dependency injection via globals."
+    ],
+    "test_path": "tests/test_d2329243_7ead_5b6c_a710_f7afdc9a54a7_10.test.tsx",
+    "test_name": "test_no_prisma_import_in_route",
+    "evidence_refs": [
+      "641eef16-2225-57b0-a4ea-1c14ff909a91"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-011",
+    "finding_id": "da382520-8739-5a54-95d5-2ace59ade95c",
+    "title": "Prohibited import of Prisma client in Route layer",
+    "condition": "The file app/api/accounting/dashboard/route.ts contains an import statement for @/lib/prisma.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/accounting/dashboard/route.ts"
+    ],
+    "property": "Architectural constraint validation: The route layer must communicate with the data layer only via service or domain abstractions, not by directly invoking the Prisma client instance.",
+    "scenarios": [
+      "Check AST of app/api/accounting/dashboard/route.ts for any ImportDeclaration or ImportExpression matching '@/lib/prisma'"
+    ],
+    "violation_oracle": "The test fails because it finds an import declaration matching '@/lib/prisma' inside the route file, confirming the violation of the architectural boundary.",
+    "fixed_oracle": "The test passes because the import of '@/lib/prisma' is absent or removed, and the route interacts only with authorized service layer modules.",
+    "limits": [
+      "This check only verifies the existence of the import statement; it does not verify that the refactored solution is actually correct or functional."
+    ],
+    "test_path": "tests/test_da382520_8739_5a54_95d5_2ace59ade95c_11.test.tsx",
+    "test_name": "test_no_prisma_import_in_route_layer",
+    "evidence_refs": [
+      "41ed32fc-3cde-50e6-8202-28198761b709",
+      "29c60a39-cd91-5ffa-b1f6-f7370227650b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-012",
+    "finding_id": "0b28531c-db24-5a38-bd04-0c9c8f2ad2bf",
+    "title": "Enforce date-provider injection in API route",
+    "condition": "The `todayIsoUtc` helper function relies on a global `new Date()` instantiation and cannot be controlled via parameters.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/balance-sheet/route.ts"
+    ],
+    "property": "The code must permit an external clock or date source injection, ensuring the logic is not bound to the execution-time wall-clock.",
+    "scenarios": [
+      "Static inspection for absence of parameter in `todayIsoUtc`"
+    ],
+    "violation_oracle": "The oracle fails because `todayIsoUtc` is a parameterless function explicitly calling `new Date()`, making it impossible to inject a test-time date.",
+    "fixed_oracle": "The oracle passes because `todayIsoUtc` (or the downstream calling logic) has been refactored to accept a date provider or parameter, allowing deterministic testing of past/future dates.",
+    "limits": [
+      "This static analysis verifies the interface design, not the behavior of the date injection itself."
+    ],
+    "test_path": "tests/test_0b28531c_db24_5a38_bd04_0c9c8f2ad2bf_12.test.tsx",
+    "test_name": "test_today_iso_utc_is_controllable",
+    "evidence_refs": [
+      "14d14e8a-4722-5cd8-860b-65108c3be01e"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-013",
+    "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+    "title": "Ambient clock usage check",
+    "condition": "The component imports and invokes 'new Date()' in top-level functions instead of relying on injectable providers.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/accounting/reports/cash-flow/page.tsx"
+    ],
+    "property": "Top-level instantiation of 'new Date()' creates implicit dependencies on the system clock that cannot be swapped in tests.",
+    "scenarios": [
+      "Search for 'new Date()' constructors in global or module scope of the component file."
+    ],
+    "violation_oracle": "The assertion fails because the AST scan finds 'new Date()' invocations within the module, confirming reliance on ambient environment state.",
+    "fixed_oracle": "The assertion passes because the component has been refactored to use a clock provider or dependency injection, removing direct 'new Date()' instantiation from the module scope.",
+    "limits": [
+      "Only detects direct instantiation; does not verify the architectural quality of the replacement."
+    ],
+    "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_13.test.tsx",
+    "test_name": "test_no_ambient_date_instantiation",
+    "evidence_refs": [
+      "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+      "74f6d5ad-989c-5e6d-88e7-205f98a9a74b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-014",
+    "finding_id": "1139f919-9efe-59e3-b65b-e5dc975ac79f",
+    "title": "Implicit timer usage check",
+    "condition": "The component uses 'setTimeout' directly within 'useEffect' for asynchronous orchestration.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/accounting/reports/cash-flow/page.tsx"
+    ],
+    "property": "Direct use of 'setTimeout' binds the component to real-time execution, preventing test environments from controlling or fast-forwarding asynchronous loading state.",
+    "scenarios": [
+      "Check for the presence of 'setTimeout' in the 'useEffect' hooks."
+    ],
+    "violation_oracle": "The assertion fails because 'setTimeout' is found in the component body, indicating an uncontrollable async boundary.",
+    "fixed_oracle": "The assertion passes because the component has been refactored to remove hardcoded 'setTimeout' in favor of an injected scheduler or immediate execution, allowing tests to manipulate the timing.",
+    "limits": [
+      "Detection is based on presence; assumes all 'setTimeout' uses in this context are for uncontrolled delays."
+    ],
+    "test_path": "tests/test_1139f919_9efe_59e3_b65b_e5dc975ac79f_14.test.tsx",
+    "test_name": "test_no_uncontrolled_set_timeout",
+    "evidence_refs": [
+      "db184be2-d8bf-5457-9ef8-0b2c44ccbcdd",
+      "74f6d5ad-989c-5e6d-88e7-205f98a9a74b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-015",
+    "finding_id": "19cb3766-4fa2-5d01-a4d6-5807e52e0412",
+    "title": "Detect Direct Import of Prisma Singleton",
+    "condition": "The file imports the 'prisma' singleton from '@/lib/prisma' instead of receiving an injected client.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/balance-sheet/route.ts"
+    ],
+    "property": "Enforces that the module does not rely on a globally instantiated database client that precludes test isolation.",
+    "scenarios": [
+      "Check for presence of 'import { prisma } from \"@/lib/prisma\"'."
+    ],
+    "violation_oracle": "The assertion fails because the AST contains a static import declaration for the global 'prisma' instance, confirming the dependency is hard-coded.",
+    "fixed_oracle": "The assertion passes because the import is absent, implying the dependency is injected through an exported handler factory or a passed context, allowing test-time substitution.",
+    "limits": [
+      "This check identifies the violation via static analysis and cannot confirm the architectural quality of the replacement DI mechanism."
+    ],
+    "test_path": "tests/test_19cb3766_4fa2_5d01_a4d6_5807e52e0412_15.test.tsx",
+    "test_name": "test_no_direct_prisma_import",
+    "evidence_refs": [
+      "03afde6e-30b1-591d-a639-46233ed357a2"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-016",
+    "finding_id": "244fd479-3b73-5f07-861e-d4640c59b771",
+    "title": "Ensure product service injection via component props",
+    "condition": "The component directly invokes global 'fetch' to perform domain operations instead of consuming a dependency-injected product service.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/sales/kitchen/products/page.tsx"
+    ],
+    "property": "Component implementation uses 'fetch' internally within event handlers like 'handleSaveProduct' and 'loadData', preventing external orchestration or mocking of the network boundary.",
+    "scenarios": [
+      "Verify presence of global fetch calls within the module"
+    ],
+    "violation_oracle": "The assertion fails because global 'fetch' usage is detected within component methods (e.g., inside 'handleSaveProduct'), indicating a hard-coded dependency on the environment/network.",
+    "fixed_oracle": "The assertion passes when the component signature is refactored to accept a service interface (or the component is wrapped in a provider) and global 'fetch' is removed in favor of calling dependency-injected methods.",
+    "limits": [
+      "Static analysis detects the presence of the network call but cannot distinguish between 'fetch' and a potential wrapper if they are both global.",
+      "Does not verify the specific design of the replacement service interface."
+    ],
+    "test_path": "tests/test_244fd479_3b73_5f07_861e_d4640c59b771_16.test.tsx",
+    "test_name": "test_component_lacks_injected_service_dependency",
+    "evidence_refs": [
+      "dd4f7498-0041-5334-a57b-8e0f8dab8210"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-017",
+    "finding_id": "4d2ee017-72a5-57b8-b46c-8127cf3c5f3f",
+    "title": "Detect hardcoded ambient Date dependency in SSE stream handler",
+    "condition": "The `start` method in the `ReadableStream` within `app/api/realtime/route.ts` contains direct references to `new Date()` or `Date.now()` which cannot be substituted by the caller.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/realtime/route.ts"
+    ],
+    "property": "The code uses global `Date` directly instead of a test-controllable time provider, which is identifiable via AST inspection of the `start` function scope.",
+    "scenarios": [
+      "Static analysis of the route.ts file looking for unmasked usage of Date constructor or Date.now() within the ReadableStream start block."
+    ],
+    "violation_oracle": "The test fails because the AST contains 'new Date()' or 'Date.now()' expressions inside the ReadableStream's start callback, confirming the component is coupled to the system wall clock.",
+    "fixed_oracle": "The test passes because those calls are either removed or replaced by a parameter/provider that can be injected, indicating the component is no longer dependent on the global clock.",
+    "limits": [
+      "Static analysis may flag benign uses of Date if they exist outside the stream context; this check is scoped to the stream logic."
+    ],
+    "test_path": "tests/test_4d2ee017_72a5_57b8_b46c_8127cf3c5f3f_17.test.tsx",
+    "test_name": "test_no_ambient_date_in_stream",
+    "evidence_refs": [
+      "4d582b4a-6516-52cb-873b-b54913c18f23"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-018",
+    "finding_id": "5e52c6b6-7372-53af-9d60-faec9406833b",
+    "title": "Check for ambient Date usage in GET handler",
+    "condition": "The GET handler directly calls 'new Date().getFullYear()' to determine the default year parameter.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/accounting-periods/route.ts"
+    ],
+    "property": "The code uses a hardcoded dependency on the system clock rather than injecting a time provider or accepting an explicit parameter.",
+    "scenarios": [
+      "Scan the source code for the presence of the 'new Date().getFullYear()' expression within the GET function body."
+    ],
+    "violation_oracle": "The assertion fails because an AST node matches the pattern for direct global Date usage, indicating a lack of time-dependency injection.",
+    "fixed_oracle": "The assertion passes because the direct 'new Date().getFullYear()' call has been removed in favor of a parameter, environment variable, or service injection.",
+    "limits": [
+      "This check is static and confirms existence of the dependency; it does not verify how other modules might mitigate it."
+    ],
+    "test_path": "tests/test_5e52c6b6_7372_53af_9d60_faec9406833b_18.test.tsx",
+    "test_name": "test_uncontrolled_date_usage",
+    "evidence_refs": [
+      "39b48386-9d7e-56ea-948c-4a9e0a6b8e91"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-019",
+    "finding_id": "5fcf45ff-cd4b-54e8-be35-c4a44f732fb5",
+    "title": "Module-level fetch function presence",
+    "condition": "The component contains an hard-coded 'send' function at the module scope that invokes the global 'fetch' API directly.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/hr/schedules/ScheduleDialogs.tsx"
+    ],
+    "property": "The presence of a private, module-scoped 'send' function prevents injection and couples the component to the global browser network environment.",
+    "scenarios": [
+      "Checking for the definition and usage of 'send' inside the component file."
+    ],
+    "violation_oracle": "The assertion fails because an AST lookup confirms the 'send' function exists and invokes the global 'fetch', confirming the lack of an injectable dependency seam.",
+    "fixed_oracle": "The assertion passes because the 'send' logic has been moved to a prop or external service, removing the tight coupling and allowing for mock implementation injection.",
+    "limits": [
+      "This check only identifies the current design; it does not verify how a future injected implementation is handled, only that the hard-coded dependency is removed."
+    ],
+    "test_path": "tests/test_5fcf45ff_cd4b_54e8_be35_c4a44f732fb5_19.test.tsx",
+    "test_name": "test_no_module_level_send_dependency",
+    "evidence_refs": [
+      "cce3d21a-3f85-589d-a1ce-36a5bdd22c16",
+      "1d436dc2-ed1e-5a75-89d2-3814f419d271"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-020",
+    "finding_id": "7dc9e7c2-cd7b-53aa-92ab-37ef8b83296b",
+    "title": "Detect direct instantiation of Date",
+    "condition": "The component uses 'new Date()' to set initial state values, preventing time manipulation during tests.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/accounting/(records)/periods/page.tsx"
+    ],
+    "property": "Direct usage of the global Date constructor makes the component's fiscal period initialization dependent on the system clock.",
+    "scenarios": [
+      "Check if the module scope or render function calls new Date()"
+    ],
+    "violation_oracle": "The test fails because the AST inspection detects a 'new Date()' instantiation in the component source, confirming the lack of a time abstraction/seam.",
+    "fixed_oracle": "The test passes because 'new Date()' is replaced by a passed-in clock provider or prop, making the module's behavior deterministic.",
+    "limits": [
+      "Static analysis may flag other legitimate uses of Date, but in this specific React component, it is used for local state initializers which are the target."
+    ],
+    "test_path": "tests/test_7dc9e7c2_cd7b_53aa_92ab_37ef8b83296b_20.test.tsx",
+    "test_name": "test_no_ambient_date_instantiation_2",
+    "evidence_refs": [
+      "e3d31ac6-4149-5104-8cb0-d435a4ec40c4"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-021",
+    "finding_id": "adc77723-ccde-5cbd-984e-30f8a0b2aaf7",
+    "title": "Detect hardcoded environment and filesystem access in script",
+    "condition": "The script uses global os.environ and sys.argv directly inside the module-level execution flow or main function.",
+    "strategy": "static_ast",
+    "target_components": [
+      "ai-service/scripts/extract_erp_modules.py"
+    ],
+    "property": "A testable module should accept configuration via dependency injection (arguments) rather than relying on global state (os.environ, sys.argv).",
+    "scenarios": [
+      "Static inspection of the script's entry point and reliance on global environment state."
+    ],
+    "violation_oracle": "The test fails if the script's main execution path (or global scope) performs direct calls to os.environ.get or accesses sys.argv[1] for configuration or output paths instead of accepting them as function arguments.",
+    "fixed_oracle": "The test passes if the script refactors its main logic into a function that receives database credentials and output paths as parameters, moving os.environ and sys.argv access to a thin shell that calls that function.",
+    "limits": [
+      "Static analysis checks for the presence of global calls; it does not guarantee the logic is perfectly decoupled, but flags the structural violation."
+    ],
+    "test_path": "tests/test_adc77723_ccde_5cbd_984e_30f8a0b2aaf7_21.py",
+    "test_name": "test_script_dependencies_decoupled",
+    "evidence_refs": [
+      "2b03c7c0-dc77-59f3-8c67-3352727eeff8"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-022",
+    "finding_id": "b645d244-846f-5525-978c-74420ad55905",
+    "title": "Ensure getPresetRange supports dependency injection of reference date",
+    "condition": "The function getPresetRange constructs 'new Date()' internally without an option to pass a custom reference date.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/accounting/reports/dashboard/components/dashboard-utils.ts"
+    ],
+    "property": "The function signature of getPresetRange should accept an optional Date parameter to override the ambient system clock.",
+    "scenarios": [
+      "Inspect the parameter list of getPresetRange."
+    ],
+    "violation_oracle": "The assertion fails because getPresetRange has a fixed arity of one (the preset string), indicating it does not accept a clock/date override, forcing reliance on global system time.",
+    "fixed_oracle": "The assertion passes because the signature is updated to accept an optional second argument (e.g., 'now?: Date'), which allows callers to inject a deterministic time for testing.",
+    "limits": [
+      "Only checks the function signature; does not enforce the internal implementation of the injection."
+    ],
+    "test_path": "tests/test_b645d244_846f_5525_978c_74420ad55905_22.test.tsx",
+    "test_name": "test_get_preset_range_signature_allows_injection",
+    "evidence_refs": [
+      "77f715a5-339d-5ad8-95d3-ab9218f99888"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-023",
+    "finding_id": "bb8e0cc9-6982-5416-8247-2513d915b8af",
+    "title": "Injectability of concurrency primitives in ModelState",
+    "condition": "The ModelState class hard-codes threading.Lock and does not allow external injection of synchronization primitives or thread-like factories.",
+    "strategy": "static_ast",
+    "target_components": [
+      "ai-service/inference_server/app.py"
+    ],
+    "property": "The constructor of ModelState initializes 'self.generation_lock' as 'threading.Lock()' directly instead of accepting a lock-like object or factory through parameters.",
+    "scenarios": [
+      "Static inspection of the ModelState.__init__ method."
+    ],
+    "violation_oracle": "The test fails because the AST reveals a direct instantiation of threading.Lock inside __init__, preventing a test-provided mock object from being used.",
+    "fixed_oracle": "The test passes because the __init__ method has been refactored to accept an optional 'lock' parameter (defaulting to threading.Lock() if None), enabling dependency injection.",
+    "limits": [
+      "Only checks for hard-coding in the constructor; does not verify if the injection mechanism is fully functional or compatible with all required threading methods."
+    ],
+    "test_path": "tests/test_bb8e0cc9_6982_5416_8247_2513d915b8af_23.py",
+    "test_name": "test_model_state_concurrency_injection_seam",
+    "evidence_refs": [
+      "6953746b-80f9-5e70-9bf4-d96ccdf628dc"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-024",
+    "finding_id": "bdf7c55c-947c-5536-9d43-e047e32a3184",
+    "title": "Ensure time dependency is injectable in executeTransformation",
+    "condition": "The function `executeTransformation` relies on a hardcoded `new Date()` within the Prisma transaction instead of an injected clock or an optional parameter.",
+    "strategy": "static_ast",
+    "target_components": [
+      "lib/services/purchases/transformation.ts"
+    ],
+    "property": "The presence of `new Date()` within the `executeTransformation` body, which is not provided as an argument, confirms the inability to control the transformation date during testing.",
+    "scenarios": [
+      "Search the AST of `executeTransformation` for `new Date()` expressions that are not derived from function arguments."
+    ],
+    "violation_oracle": "The assertion fails because an AST traversal identifies a `new Date()` call inside the `executeTransformation` transaction block that is strictly local and cannot be overridden by the caller.",
+    "fixed_oracle": "The assertion passes because the `new Date()` call is removed or replaced with an argument-supplied `date` (e.g., `date ?? new Date()`), allowing callers to provide a fixed timestamp.",
+    "limits": [
+      "Static analysis can only verify the syntactic presence of the hardcoded call, not the runtime behavior.",
+      "Requires access to the source file; check assumes valid TypeScript AST."
+    ],
+    "test_path": "tests/test_bdf7c55c_947c_5536_9d43_e047e32a3184_24.test.tsx",
+    "test_name": "test_transformation_time_dependency_is_injectable",
+    "evidence_refs": [
+      "5b6ffd0a-4a00-5390-a0b4-5631b1ce53d5"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-025",
+    "finding_id": "cea55745-41c9-5f06-8eff-3338bf4eced1",
+    "title": "Check for hard-coded timer invocation",
+    "condition": "The `GET` request handler in `app/api/realtime/route.ts` calls `setInterval` directly to manage heartbeat intervals.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/realtime/route.ts"
+    ],
+    "property": "The presence of a direct `setInterval` call prevents injection of a mockable scheduler, forcing reliance on real-time execution in tests.",
+    "scenarios": [
+      "Scan the source file for expressions involving `setInterval` within the `start` function scope."
+    ],
+    "violation_oracle": "The oracle finds an explicit call to `setInterval` inside the `ReadableStream` constructor. This fails because the heartbeat logic is hard-wired to the global timer, making it impossible to control in a deterministic test environment.",
+    "fixed_oracle": "The oracle finds that the code uses an injected timer factory or scheduler (e.g., passed via context or registry) instead of the global `setInterval`. It passes because the heartbeat logic is now decoupled from the node/browser global event loop.",
+    "limits": [
+      "Static analysis cannot guarantee the replacement is a 'good' scheduler, only that the direct coupling to the global timer is removed.",
+      "False negatives may occur if the implementation uses dynamic property access (e.g., `global['set' + 'Interval']`) which is rare in this context."
+    ],
+    "test_path": "tests/test_cea55745_41c9_5f06_8eff_3338bf4eced1_25.test.tsx",
+    "test_name": "test_no_hardcoded_set_interval",
+    "evidence_refs": [
+      "4d582b4a-6516-52cb-873b-b54913c18f23",
+      "45419c3f-17f4-5f09-8255-be251ee17942"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-026",
+    "finding_id": "def21daa-2f49-5a8b-baf1-942bb6639f67",
+    "title": "Ensure injection of httpx.Client dependency",
+    "condition": "GeminiHttpClient hardcodes its own httpx.Client instance in the constructor, preventing full client substitution.",
+    "strategy": "static_ast",
+    "target_components": [
+      "agents-service/src/agents_service/agent_sql/client.py"
+    ],
+    "property": "The client constructor should accept an optional `httpx.Client` instance to allow dependency injection of mocked clients.",
+    "scenarios": [
+      "Analyze the __init__ method of GeminiHttpClient to verify if it accepts an optional 'client' or 'http_client' parameter instead of exclusively creating one internally."
+    ],
+    "violation_oracle": "The assertion fails because the AST shows the __init__ method unconditionally instantiates 'httpx.Client()' within its body without allowing an injected alternative.",
+    "fixed_oracle": "The assertion passes because the constructor signature includes an optional parameter for the client, allowing the caller to pass a pre-configured or mock instance.",
+    "limits": [
+      "This check only verifies the presence of an injection seam in the constructor signature; it does not enforce the specific DI framework or usage style."
+    ],
+    "test_path": "tests/test_def21daa_2f49_5a8b_baf1_942bb6639f67_26.py",
+    "test_name": "test_gemini_http_client_allows_injection",
+    "evidence_refs": [
+      "87f03087-a1da-5562-8d8c-1277d123a237"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-027",
+    "finding_id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+    "title": "Enforce filesystem abstraction via Path usage check",
+    "condition": "The load method uses pathlib.Path directly on the filesystem instead of an injected abstraction.",
+    "strategy": "static_ast",
+    "target_components": [
+      "ai-service/inference_server/engine.py"
+    ],
+    "property": "Direct use of Path() within load() prevents substituting a virtual filesystem for unit testing.",
+    "scenarios": [
+      "Analyze source code for constructor-injected filesystem dependency"
+    ],
+    "violation_oracle": "The AST of TransformersEngine.load contains calls to Path() to read files, indicating hard-coded reliance on the local disk.",
+    "fixed_oracle": "The load method depends on a FileSystem abstraction (e.g., a protocol or interface) provided via constructor, removing the hard-coded Path instantiation.",
+    "limits": [
+      "Only checks for presence of Path instantiation, not if the interface is well-designed."
+    ],
+    "test_path": "tests/test_e8a17931_ab81_5fda_9165_af9176f5f40b_27.py",
+    "test_name": "test_engine_avoids_direct_filesystem_access",
+    "evidence_refs": [
+      "97a68797-af94-5ccd-93ad-73e8d5cf60f8"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-028",
+    "finding_id": "e8a17931-ab81-5fda-9165-af9176f5f40b",
+    "title": "Prevent global environment variable mutation",
+    "condition": "The load method writes directly to os.environ to control transformer behavior.",
+    "strategy": "static_ast",
+    "target_components": [
+      "ai-service/inference_server/engine.py"
+    ],
+    "property": "Global environment modification prevents parallel test execution and clean isolation.",
+    "scenarios": [
+      "Scan load method for os.environ assignments"
+    ],
+    "violation_oracle": "The AST shows explicit assignments to os.environ (e.g., os.environ['HF_HUB_OFFLINE'] = '1'), indicating cross-test interference.",
+    "fixed_oracle": "The configuration settings are passed via the object instance (settings) and used as flags in library calls, avoiding global environment mutations.",
+    "limits": [
+      "Does not verify if the underlying library actually respects the non-environment way of setting these flags."
+    ],
+    "test_path": "tests/test_e8a17931_ab81_5fda_9165_af9176f5f40b_28.py",
+    "test_name": "test_engine_no_global_env_mutation",
+    "evidence_refs": [
+      "97a68797-af94-5ccd-93ad-73e8d5cf60f8"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-029",
+    "finding_id": "eab17b12-52d6-592e-b4e5-728cd8f89759",
+    "title": "Ensure retry mechanism does not rely on hard-coded time.sleep",
+    "condition": "The _post_with_retry function calls time.sleep directly for retry delays.",
+    "strategy": "static_ast",
+    "target_components": [
+      "agents-service/src/agents_service/agent_sql/client.py"
+    ],
+    "property": "The presence of a direct time.sleep() call inside the retry logic indicates a lack of injectable clock/sleeper dependency.",
+    "scenarios": [
+      "Verify _post_with_retry source code AST does not contain 'time.sleep'"
+    ],
+    "violation_oracle": "The test fails because the AST inspection finds an explicit 'time.sleep' call within the _post_with_retry function scope, confirming the delay is hard-coded.",
+    "fixed_oracle": "The test passes because the code has been refactored to use a provided sleeper or clock interface, removing the direct dependency on the 'time' module for delays.",
+    "limits": [
+      "Static analysis only detects the presence of the call; it does not verify if the injected sleeper actually functions correctly in a runtime test."
+    ],
+    "test_path": "tests/test_eab17b12_52d6_592e_b4e5_728cd8f89759_29.py",
+    "test_name": "test_retry_logic_no_hardcoded_sleep",
+    "evidence_refs": [
+      "87f03087-a1da-5562-8d8c-1277d123a237"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-030",
+    "finding_id": "f09adba5-be68-55a3-a575-4d711e2d5092",
+    "title": "Detect hard-coded network calls in component",
+    "condition": "The component contains direct, non-injectable 'fetch' calls to internal API routes within its body or effect hooks.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/accounting/(records)/periods/page.tsx"
+    ],
+    "property": "The presence of 'fetch' calls (hard-coded endpoints) inside the component prevents testability through DI.",
+    "scenarios": [
+      "Scan the component source for unparametrized 'fetch' calls pointing to '/api/accounting-periods'."
+    ],
+    "violation_oracle": "The check FAILS because the source code explicitly invokes global 'fetch' inside component methods like 'fetchPeriods' and 'handleCreate', confirming a hard-coded network dependency.",
+    "fixed_oracle": "The check PASSES because the 'fetch' logic has been refactored out of the component into an injectable service or repository interface, removing the direct global dependency.",
+    "limits": [
+      "This static analysis detects the presence of hard-coded calls but cannot infer the quality of a hypothetical DI implementation."
+    ],
+    "test_path": "tests/test_f09adba5_be68_55a3_a575_4d711e2d5092_30.test.tsx",
+    "test_name": "test_no_hardcoded_fetch_in_accounting_periods",
+    "evidence_refs": [
+      "c10e5a82-3d0d-5711-ba46-4d16ea807e7d",
+      "6cd24106-f6e7-5a51-bee8-c7eabd6df5d3"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-031",
+    "finding_id": "2dfbfa8c-bbc8-5409-8531-2d196fa01b69",
+    "title": "Enforce interface-based sleeping in retry logic",
+    "condition": "The `_post_with_retry` function directly calls `time.sleep`, preventing injection of a deterministic clock/waiter during testing.",
+    "strategy": "static_ast",
+    "target_components": [
+      "agents-service/src/agents_service/agent_sql/client.py"
+    ],
+    "property": "The implementation must delegate sleeping to an injected provider or use an abstraction rather than the global `time` module, allowing tests to verify retry intervals without blocking execution.",
+    "scenarios": [
+      "Static analysis of `_post_with_retry` body for `time.sleep` calls."
+    ],
+    "violation_oracle": "The assertion fails because an AST lookup for `time.sleep` within the `_post_with_retry` function returns a positive match, confirming a hard-coded dependency.",
+    "fixed_oracle": "The assertion passes because the direct dependency on `time.sleep` has been replaced by a call to an injected service or interface, and the code contains no remaining references to the `time.sleep` function.",
+    "limits": [
+      "Does not verify the quality of the injected sleeper, only the removal of the hard-coded dependency."
+    ],
+    "test_path": "tests/test_2dfbfa8c_bbc8_5409_8531_2d196fa01b69_31.py",
+    "test_name": "test_no_direct_time_sleep_usage",
+    "evidence_refs": [
+      "355663ac-02d8-5245-8cd3-c7c91d20e6e1"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-032",
+    "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+    "title": "Enforce isolated environment access",
+    "condition": "Direct modification of os.environ within load()",
+    "strategy": "static_ast",
+    "target_components": [
+      "ai-service/inference_server/engine.py"
+    ],
+    "property": "The load() method must not mutate global process state (os.environ).",
+    "scenarios": [
+      "Check for assignments to os.environ inside the load method body."
+    ],
+    "violation_oracle": "The test fails because the AST contains 'os.environ' assignment nodes within the 'load' method scope, indicating hard-coded global state pollution.",
+    "fixed_oracle": "The test passes because no assignment to 'os.environ' exists in the 'load' method, implying environment configuration is passed via the constructor.",
+    "limits": [
+      "Only checks for static assignments; cannot detect dynamic 'exec' or 'eval' based mutations."
+    ],
+    "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_32.py",
+    "test_name": "test_transformers_engine_no_global_env_mutation",
+    "evidence_refs": [
+      "319d1b04-f455-5355-9c2c-9541a86e5ff8"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-033",
+    "finding_id": "b06c9b34-f049-5d85-bbcc-9bb056a93fe0",
+    "title": "Enforce filesystem abstraction",
+    "condition": "Usage of Path objects to interact with local disk",
+    "strategy": "static_ast",
+    "target_components": [
+      "ai-service/inference_server/engine.py"
+    ],
+    "property": "The engine should interact with a filesystem gateway or path-abstraction interface rather than instantiating Path objects directly for file operations.",
+    "scenarios": [
+      "Search for direct instantiation of pathlib.Path within the load() method."
+    ],
+    "violation_oracle": "The test fails because direct calls to 'Path(...)' are found in load(), preventing the use of in-memory or virtual filesystem implementations.",
+    "fixed_oracle": "The test passes because load() accesses files through an injected abstraction layer (e.g., a gateway interface) instead of raw path objects.",
+    "limits": [
+      "Doesn't account for imported aliases of Path."
+    ],
+    "test_path": "tests/test_b06c9b34_f049_5d85_bbcc_9bb056a93fe0_33.py",
+    "test_name": "test_transformers_engine_no_direct_path_instantiation",
+    "evidence_refs": [
+      "319d1b04-f455-5355-9c2c-9541a86e5ff8"
+    ],
+    "language": "python",
+    "framework": "pytest"
+  },
+  {
+    "verification_id": "probe-034",
+    "finding_id": "da735c1f-0928-5eff-9b0b-94c7876cc593",
+    "title": "Static analysis for hardcoded timer usage",
+    "condition": "Direct calls to setInterval and Date.now within ReadableStream context",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/api/realtime/route.ts"
+    ],
+    "property": "Detects the presence of globals 'setInterval' and 'Date.now' in the file, which prevents time injection.",
+    "scenarios": [
+      "Analyze the source code for direct calls to timer globals"
+    ],
+    "violation_oracle": "The test fails if the AST traversal identifies 'setInterval' or 'Date.now' being called within the 'start' method scope of the ReadableStream constructor.",
+    "fixed_oracle": "The test passes if the code is refactored to use an injected clock/timer interface (e.g., 'clock.setInterval', 'clock.now'), rendering the global searches empty.",
+    "limits": [
+      "Only catches usage of global names; assumes the developer will use an interface/injected object instead of hardcoded globals."
+    ],
+    "test_path": "tests/test_da735c1f_0928_5eff_9b0b_94c7876cc593_34.test.tsx",
+    "test_name": "test_realtime_route_timer_abstraction",
+    "evidence_refs": [
+      "9df4fdec-2089-5d35-9eb3-b8aa08faaa0a"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  },
+  {
+    "verification_id": "probe-035",
+    "finding_id": "e14e7f51-db12-555f-b142-32b2a4f5a24d",
+    "title": "Module-level clock dependency check",
+    "condition": "Functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' instantiate 'new Date()' internally without dependency injection or clock parameterization.",
+    "strategy": "static_ast",
+    "target_components": [
+      "app/accounting/reports/cash-flow/page.tsx"
+    ],
+    "property": "Presence of 'new Date()' call within helper functions that define component state initialization implies hard-coded time dependencies that cannot be substituted in test environments.",
+    "scenarios": [
+      "Static code analysis of 'page.tsx' looking for top-level or module-scope 'new Date()' inside functions used by 'useState' initializers."
+    ],
+    "violation_oracle": "The check FAILS because the helper functions 'todayIso', 'startOfYearIso', and 'startOfMonthIso' invoke 'new Date()' directly, creating a hard coupling to the system clock that prevents setting deterministic test dates.",
+    "fixed_oracle": "The check PASSES because the helper functions are refactored to accept a clock provider (e.g., 'date: Date') or the state is initialized via props passed from a controlled test environment, eliminating direct 'new Date()' calls in the logic.",
+    "limits": [
+      "This check relies on structural analysis of the component. It does not verify the effectiveness of any specific DI pattern, only the absence of direct system clock instantiation in these specific helpers."
+    ],
+    "test_path": "tests/test_e14e7f51_db12_555f_b142_32b2a4f5a24d_35.test.tsx",
+    "test_name": "test_no_direct_date_instantiation",
+    "evidence_refs": [
+      "e1ec2e9a-59e3-5e61-8aea-a7a9b3a8db63",
+      "30ac30e9-1a49-5c23-a13e-a5f0370e492b"
+    ],
+    "language": "typescript",
+    "framework": "vitest"
+  }
+]
