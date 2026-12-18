@@ -38,3 +38,45 @@ def test_pipeline_requirements_mode_uses_main_executor_contract_and_blackboard()
     assert set(kwargs) == {"agent_type", "config", "payload", "blackboard"}
     assert kwargs["config"] is config and kwargs["blackboard"] is board
     assert kwargs["payload"]["requirements"][0]["requirement_id"] == "REQ-001"
+
+
+def _exploratory_run(config, monkeypatch, delay=0.0):
+    seen = {}
+    original = definition.FunctionalAdequacyAgent.run
+
+    async def run(self, prepared):
+        seen["timeout"] = self.settings.timeout_seconds
+        seen["model"] = self.model
+        await asyncio.sleep(delay)
+        return await original(self, prepared)
+
+    monkeypatch.setattr(definition.FunctionalAdequacyAgent, "run", run)
+    parsed = definition.parse_functional_input({"code_fragments": [
+        {"fragment_id": "1", "file_path": "app.py:1-2", "code": "def items():\n    return []"}]})
+    pipeline = definition.create_functional_pipeline({"functional_adequacy": None}, None, {"config": config})
+    result = asyncio.run(definition.run_functional_pipeline(pipeline, parsed, {"config": config}))
+    return result, seen
+
+
+def test_exploratory_mode_uses_the_stage_timeout_without_a_model(monkeypatch):
+    result, seen = _exploratory_run(ExecutionConfig(timeout_seconds=7), monkeypatch)
+    assert result["audit_mode"] == "exploratory"
+    assert seen == {"timeout": 7, "model": None}
+
+
+def test_exploratory_mode_defaults_to_the_agent_timeout(monkeypatch):
+    from server.agents.functional_adequacy.config import FunctionalAdequacyConfig
+
+    _, seen = _exploratory_run(ExecutionConfig(), monkeypatch)
+    assert seen["timeout"] == FunctionalAdequacyConfig().timeout_seconds
+
+
+def test_exploratory_mode_rejects_non_positive_timeouts_and_enforces_the_limit(monkeypatch):
+    import pytest
+
+    from server.app.errors import InvalidConfigError
+
+    with pytest.raises(InvalidConfigError, match="timeout_seconds must be positive"):
+        definition.exploratory_timeout(ExecutionConfig(timeout_seconds=0))
+    with pytest.raises(TimeoutError):
+        _exploratory_run(ExecutionConfig(timeout_seconds=1), monkeypatch, delay=5)

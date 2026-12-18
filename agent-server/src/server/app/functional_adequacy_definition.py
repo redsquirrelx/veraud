@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
+from server.app.errors import InvalidConfigError
 from server.app.pipeline_contracts import PipelineDefinition, bind_no_context
 
 from ..agents.functional_adequacy.agent import FunctionalAdequacyAgent
@@ -29,6 +31,21 @@ async def build_functional_agents(
     # Reutilizar el servicio compartido sin instanciar otro agente.
     selected_config = (stage_configs or {}).get(STAGE) or config
     return {STAGE: exec_service}, {"config": selected_config}
+
+
+def exploratory_timeout(config: Any) -> int:
+    """Timeout de la etapa para el modo exploratorio, con la regla del servicio compartido.
+
+    El modo exploratorio no construye modelo, pero respeta ``timeout_seconds``
+    de la configuración de etapa igual que la ruta con requisitos; sin valor
+    usa el de ``FunctionalAdequacyConfig``.
+    """
+    timeout = getattr(config, "timeout_seconds", None)
+    if timeout is None:
+        timeout = FunctionalAdequacyConfig().timeout_seconds
+    if timeout <= 0:
+        raise InvalidConfigError("timeout_seconds must be positive")
+    return timeout
 
 
 def adapt_functional_hooks(generic: Any) -> Any:
@@ -63,10 +80,10 @@ async def run_functional_pipeline(
         )
     else:
         # Deterministic domain path: do not alter the shared executor's model contract.
-        agent = FunctionalAdequacyAgent(AgentSettings(agent_id=STAGE,
-            timeout_seconds=FunctionalAdequacyConfig().timeout_seconds), model=None)
+        timeout = exploratory_timeout(ctx["config"])
+        agent = FunctionalAdequacyAgent(AgentSettings(agent_id=STAGE, timeout_seconds=timeout), model=None)
         agent.blackboard = ctx.get("blackboard")
-        result = await agent.run(prepared)
+        result = await asyncio.wait_for(agent.run(prepared), timeout)
 
     if hooks is not None:
         await hooks.on_stage_result(STAGE, result)

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ...config.logs import get_logger
 from ...services.repository_analysis import RepositoryAnalysisService
+from .config import FunctionalAdequacyConfig
 from .exploratory import (
     extract_document_references,
     extract_repository_capabilities,
@@ -20,7 +21,7 @@ logger = get_logger("functional-adequacy-repository-adapter")
 
 SUPPORTED_LANGUAGES = frozenset({"python", "javascript", "typescript"})
 MAX_FRAGMENT_LINES = 80
-MAX_FRAGMENTS = 500
+MAX_FRAGMENTS = FunctionalAdequacyConfig.model_fields["max_fragments"].default
 
 
 def build_code_fragments(snapshot, max_fragments: int = MAX_FRAGMENTS) -> list[CodeFragment]:

@@ -66,6 +66,50 @@ def requirement_details(result):
     return impact, f"{result.requirement_id}: {action}"
 
 
+# Severidad de un hallazgo funcional (misma escala que las métricas de la entrega
+# EP-004, scripts/functional_adequacy/fa_metrics.py) y su valor en el contrato
+# compartido Finding.severity.
+REQUIREMENT_SEVERITY = {"no_cumple": "alta", "evidencia_insuficiente": "media", "cumple": "informativa"}
+EXPLORATORY_SEVERITY = {"no_verificado": "media", "probable": "baja", "confirmado": "informativa"}
+SHARED_SEVERITY = {"alta": "high", "media": "medium", "baja": "low", "informativa": "info"}
+
+
+def requirement_severity(status):
+    """(etiqueta de la entrega, severidad del contrato compartido) de un requisito."""
+    label = REQUIREMENT_SEVERITY[status]
+    return label, SHARED_SEVERITY[label]
+
+
+def exploratory_severity(classification):
+    """(etiqueta de la entrega, severidad del contrato compartido) de un hallazgo exploratorio."""
+    label = EXPLORATORY_SEVERITY[classification]
+    return label, SHARED_SEVERITY[label]
+
+
+def validation_status(positive, evidence_ids):
+    """Solo una conclusión positiva con evidencia publicada queda respaldada por el código.
+
+    Un incumplimiento o una clasificación parcial se basan en la ausencia de
+    evidencia, que el análisis estático no puede demostrar.
+    """
+    return "source_backed" if positive and evidence_ids else "insufficient_evidence"
+
+
+def common_details(audit_mode, subcharacteristic, functional_status, severity_label, validation,
+        references, limitations):
+    """Claves comunes a los dos modos; cada modo añade su carga propia."""
+    return {
+        "quality_attribute": "functional_adequacy",
+        "subcharacteristic": subcharacteristic,
+        "audit_mode": audit_mode,
+        "functional_status": functional_status,
+        "severity_basis": severity_label,
+        "validation_status": validation,
+        "documentary_references": references,
+        "limitations": limitations,
+    }
+
+
 LABELS = {"definition": "Definición", "mapping": "Correspondencia", "mention": "Mención"}
 
 

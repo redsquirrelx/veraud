@@ -1,43 +1,43 @@
-2026-12-17 18:09:11,841 [INFO] [functional-adequacy-run] === Adecuación Funcional: ejecución reproducible ===
-2026-12-17 18:09:11,842 [INFO] [functional-adequacy-run] Caso: requests-2.32.3 — requests 2.32.3 (psf/requests), commit fijo de la etiqueta v2.32.3. Repositorio Python pequeño (131 archivos): límite de fragmentos por defecto y sin exclusiones.
-2026-12-17 18:09:11,842 [INFO] [functional-adequacy-run] Parámetros CLI: case=requests-2.32.3 output_dir=. cache_dir=.cache/functional_adequacy threads=1 log_level=INFO
-2026-12-17 18:09:11,842 [INFO] [functional-adequacy-run] Parámetros del agente: {'verifier': 'deterministic', 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'include_exploratory': True}
-2026-12-17 18:09:11,852 [INFO] [functional-adequacy-run] VERAUD commit: 09d659539b3e48e9955aaa3a041fe0f9ce2327f4 (con cambios sin commit)
-2026-12-17 18:09:11,858 [INFO] [functional-adequacy-run] Python: 3.13.16 (CPython) | Plataforma: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
-2026-12-17 18:09:11,872 [INFO] [functional-adequacy-run] Versiones: {'agent-server': '0.0.0', 'torch': '2.14.1', 'sentence-transformers': '5.7.0', 'transformers': '5.20.2', 'huggingface-hub': '2.2.0', 'langgraph': '1.2.15', 'pydantic': '2.14.1', 'numpy': '2.5.4'}
-2026-12-17 18:09:11,872 [INFO] [functional-adequacy-run] PYTHONHASHSEED=(aleatoria) | semilla=0
-2026-12-17 18:09:13,968 [INFO] [functional-adequacy-run] Repositorio en caché reutilizado: commit 0e322af87745eff34caffe4df68456ebc20d9068
-2026-12-17 18:09:14,001 [INFO] [functional-adequacy-run] Repositorio: https://github.com/psf/requests @ 0e322af87745eff34caffe4df68456ebc20d9068 (129 archivos versionados)
-2026-12-17 18:09:14,001 [INFO] [functional-adequacy-run] SHA256 entrada [case]: a19026de261dbde88e3c553515f77909cd781a3c318900bcb5480fb7219da886
-2026-12-17 18:09:14,001 [INFO] [functional-adequacy-run] SHA256 entrada [combined]: 2ba6c9622d280d34f931cf02450c6eb9f9cb415963daf4113965d6f6bc61df20
-2026-12-17 18:09:14,001 [INFO] [functional-adequacy-run] SHA256 entrada [repository_tree]: 04a7b68a994ed4f36e78b4213cad0b02600dbed32ee0e1aa07f53d5cb56a37ae
-2026-12-17 18:09:14,001 [INFO] [functional-adequacy-run] SHA256 entrada [requirements]: 8401a220437862b6cff23f3bb52d239e68dcba233b01fa5bae923c6cbad5b421
-2026-12-17 18:09:14,675 [INFO] [functional-adequacy-run] Configuración efectiva del agente: {'provider_request_timeout_seconds': 90.0, 'max_provider_retries': 4, 'provider_request_interval_seconds': 0.0, 'provider_retry_backoff_seconds': 2.0, 'provider_max_retry_wait_seconds': 120.0, 'provider_recovery_budget_seconds': 60.0, 'max_wall_time_seconds': 1800.0, 'cancellation_grace_seconds': 2.0, 'max_model_calls': 16, 'max_tool_calls': 24, 'max_schema_retries': 1, 'max_schema_recovery_attempts': 2, 'max_context_characters': 100000, 'max_output_tokens': 4000, 'tools': ['list_files', 'find_symbols', 'list_relationships', 'get_source_excerpt', 'search_repository_text', 'get_evidence', 'get_infrastructure'], 'prompts': {}, 'timeout_seconds': 300.0, 'max_total_tokens': 100000, 'provider_rate_limits': {'requests_per_minute': 14, 'tokens_per_minute': 250000}, 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'verifier': 'deterministic', 'deterministic_fulfilled_similarity': 0.5, 'deterministic_partial_similarity': 0.3}
-2026-12-17 18:09:15,077 [INFO] [functional-adequacy-run] Análisis del repositorio: 129 archivos (0.40s, no determinista)
-2026-12-17 18:09:15,368 [INFO] [functional-adequacy-run] Entrada preparada: 9 requisitos, 159 fragmentos (límite 500), 64 capacidades
-2026-12-17 18:09:15,379 [INFO] [server.functional-adequacy-agent] Preparing audit mode=requirements_based with 9 requirements and 159 fragments
-2026-12-17 18:09:17,621 [INFO] [sentence_transformers.base.model] No device provided, using cuda:0
-2026-12-17 18:09:17,623 [INFO] [sentence_transformers.base.model] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
-2026-12-17 18:09:33,587 [INFO] [server.functional-adequacy-agent] Functional adequacy completed: 66.67% (6/9)
-2026-12-17 18:09:33,587 [INFO] [functional-adequacy-run] Modo basado en requisitos completado (18.51s, no determinista)
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-001 => cumple | evidencias: src/requests/sessions.py:1-80
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-002 => cumple | evidencias: src/requests/auth.py:81-160
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-003 => cumple | evidencias: src/requests/sessions.py:161-240, src/requests/sessions.py:721-800
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-004 => cumple | evidencias: src/requests/adapters.py:161-240
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-005 => cumple | evidencias: src/requests/utils.py:1-80, src/requests/adapters.py:561-640
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-006 => cumple | evidencias: src/requests/utils.py:801-880
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-007 => no_cumple | evidencias: src/requests/__init__.py:1-80, src/requests/models.py:1-80, src/requests/adapters.py:1-80, src/requests/exceptions.py:81-151, src/requests/adapters.py:641-719
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-008 => no_cumple | evidencias: src/requests/__init__.py:1-80, src/requests/__version__.py:1-14, src/requests/exceptions.py:81-151, src/requests/api.py:1-80, src/requests/utils.py:1-80
-2026-12-17 18:09:33,588 [INFO] [functional-adequacy-run] Requisito REQ-RQ-009 => evidencia_insuficiente | evidencias: src/requests/models.py:561-640
-2026-12-17 18:09:34,186 [INFO] [server.functional-adequacy-agent] Preparing audit mode=exploratory with 0 requirements and 159 fragments
-2026-12-17 18:09:34,192 [INFO] [server.functional-adequacy-agent] Exploratory analysis detected 64 capabilities and 192 findings
-2026-12-17 18:09:34,192 [INFO] [server.functional-adequacy-agent] Exploratory functional adequacy completed: 64 capabilities
-2026-12-17 18:09:34,193 [INFO] [functional-adequacy-run] Modo exploratorio completado: 64 capacidades, 192 hallazgos (0.60s, no determinista)
-2026-12-17 18:09:34,208 [INFO] [functional-adequacy-run] Cobertura: 6 implementados, 1 parciales, 2 no implementados (de 9)
-2026-12-17 18:09:34,208 [INFO] [functional-adequacy-run] Hallazgos por severidad: {'alta': 2, 'media': 15, 'baja': 63, 'informativa': 115}
-2026-12-17 18:09:34,208 [INFO] [functional-adequacy-run] Trazabilidad archivo:línea: 189/195 = 0.9692
-2026-12-17 18:09:34,208 [INFO] [functional-adequacy-run] Ground truth: accuracy=1.0 precision=1.0 recall=1.0 f1=1.0 (clase positiva: implementado)
-2026-12-17 18:09:34,208 [INFO] [functional-adequacy-run] SHA256 salida [result] results/requests-2.32.3.json: 427ba94efd6443ffe63f5f687fae2c8f328e907d23e856fd61e595ee4381f287
-2026-12-17 18:09:34,209 [INFO] [functional-adequacy-run] SHA256 salida [metrics] results/requests-2.32.3_metrics.json: c64297916a3727cdbb68b5298ff6c8968baaca57bb41befc8d95036a04d53f36
-2026-12-17 18:09:34,209 [INFO] [functional-adequacy-run] Duración total: 22.37s (no determinista)
-2026-12-17 18:09:34,209 [INFO] [functional-adequacy-run] === Fin ===
+2026-12-18 03:27:18,051 [INFO] [functional-adequacy-run] === Adecuación Funcional: ejecución reproducible ===
+2026-12-18 03:27:18,051 [INFO] [functional-adequacy-run] Caso: requests-2.32.3 — requests 2.32.3 (psf/requests), commit fijo de la etiqueta v2.32.3. Repositorio Python pequeño (131 archivos): límite de fragmentos por defecto y sin exclusiones.
+2026-12-18 03:27:18,052 [INFO] [functional-adequacy-run] Parámetros CLI: case=requests-2.32.3 output_dir=. cache_dir=.cache/functional_adequacy threads=1 log_level=INFO
+2026-12-18 03:27:18,052 [INFO] [functional-adequacy-run] Parámetros del agente: {'verifier': 'deterministic', 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'include_exploratory': True}
+2026-12-18 03:27:18,062 [INFO] [functional-adequacy-run] VERAUD commit: b876f5fdedac0f2b20c1daf512e3a9e20b24652c (con cambios sin commit)
+2026-12-18 03:27:18,067 [INFO] [functional-adequacy-run] Python: 3.13.16 (CPython) | Plataforma: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-12-18 03:27:18,081 [INFO] [functional-adequacy-run] Versiones: {'agent-server': '0.0.0', 'torch': '2.14.1', 'sentence-transformers': '5.7.0', 'transformers': '5.20.2', 'huggingface-hub': '2.2.0', 'langgraph': '1.2.15', 'pydantic': '2.14.1', 'numpy': '2.5.4'}
+2026-12-18 03:27:18,081 [INFO] [functional-adequacy-run] PYTHONHASHSEED=(aleatoria) | semilla=0
+2026-12-18 03:27:19,924 [INFO] [functional-adequacy-run] Repositorio en caché reutilizado: commit 0e322af87745eff34caffe4df68456ebc20d9068
+2026-12-18 03:27:19,950 [INFO] [functional-adequacy-run] Repositorio: https://github.com/psf/requests @ 0e322af87745eff34caffe4df68456ebc20d9068 (129 archivos versionados)
+2026-12-18 03:27:19,951 [INFO] [functional-adequacy-run] SHA256 entrada [case]: a19026de261dbde88e3c553515f77909cd781a3c318900bcb5480fb7219da886
+2026-12-18 03:27:19,951 [INFO] [functional-adequacy-run] SHA256 entrada [combined]: 2ba6c9622d280d34f931cf02450c6eb9f9cb415963daf4113965d6f6bc61df20
+2026-12-18 03:27:19,951 [INFO] [functional-adequacy-run] SHA256 entrada [repository_tree]: 04a7b68a994ed4f36e78b4213cad0b02600dbed32ee0e1aa07f53d5cb56a37ae
+2026-12-18 03:27:19,951 [INFO] [functional-adequacy-run] SHA256 entrada [requirements]: 8401a220437862b6cff23f3bb52d239e68dcba233b01fa5bae923c6cbad5b421
+2026-12-18 03:27:20,575 [INFO] [functional-adequacy-run] Configuración efectiva del agente: {'provider_request_timeout_seconds': 90.0, 'max_provider_retries': 4, 'provider_request_interval_seconds': 0.0, 'provider_retry_backoff_seconds': 2.0, 'provider_max_retry_wait_seconds': 120.0, 'provider_recovery_budget_seconds': 60.0, 'max_wall_time_seconds': 1800.0, 'cancellation_grace_seconds': 2.0, 'max_model_calls': 16, 'max_tool_calls': 24, 'max_schema_retries': 1, 'max_schema_recovery_attempts': 2, 'max_context_characters': 100000, 'max_output_tokens': 4000, 'tools': ['list_files', 'find_symbols', 'list_relationships', 'get_source_excerpt', 'search_repository_text', 'get_evidence', 'get_infrastructure'], 'prompts': {}, 'timeout_seconds': 300.0, 'max_total_tokens': 100000, 'provider_rate_limits': {'requests_per_minute': 14, 'tokens_per_minute': 250000}, 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'verifier': 'deterministic', 'deterministic_fulfilled_similarity': 0.5, 'deterministic_partial_similarity': 0.3, 'max_fragments': 500}
+2026-12-18 03:27:20,939 [INFO] [functional-adequacy-run] Análisis del repositorio: 129 archivos (0.36s, no determinista)
+2026-12-18 03:27:21,226 [INFO] [functional-adequacy-run] Entrada preparada: 9 requisitos, 159 fragmentos (límite 500), 64 capacidades
+2026-12-18 03:27:21,243 [INFO] [server.functional-adequacy-agent] Preparing audit mode=requirements_based with 9 requirements and 159 fragments
+2026-12-18 03:27:23,387 [INFO] [sentence_transformers.base.model] No device provided, using cuda:0
+2026-12-18 03:27:23,388 [INFO] [sentence_transformers.base.model] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-18 03:27:39,214 [INFO] [server.functional-adequacy-agent] Functional adequacy completed: 66.67% (6/9)
+2026-12-18 03:27:39,214 [INFO] [functional-adequacy-run] Modo basado en requisitos completado (18.28s, no determinista)
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-001 => cumple | evidencias: src/requests/sessions.py:1-80
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-002 => cumple | evidencias: src/requests/auth.py:81-160
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-003 => cumple | evidencias: src/requests/sessions.py:161-240, src/requests/sessions.py:721-800
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-004 => cumple | evidencias: src/requests/adapters.py:161-240
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-005 => cumple | evidencias: src/requests/utils.py:1-80, src/requests/adapters.py:561-640
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-006 => cumple | evidencias: src/requests/utils.py:801-880
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-007 => no_cumple | evidencias: src/requests/__init__.py:1-80, src/requests/models.py:1-80, src/requests/adapters.py:1-80, src/requests/exceptions.py:81-151, src/requests/adapters.py:641-719
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-008 => no_cumple | evidencias: src/requests/__init__.py:1-80, src/requests/__version__.py:1-14, src/requests/exceptions.py:81-151, src/requests/api.py:1-80, src/requests/utils.py:1-80
+2026-12-18 03:27:39,215 [INFO] [functional-adequacy-run] Requisito REQ-RQ-009 => evidencia_insuficiente | evidencias: src/requests/models.py:561-640
+2026-12-18 03:27:39,688 [INFO] [server.functional-adequacy-agent] Preparing audit mode=exploratory with 0 requirements and 159 fragments
+2026-12-18 03:27:39,694 [INFO] [server.functional-adequacy-agent] Exploratory analysis detected 64 capabilities and 192 findings
+2026-12-18 03:27:39,695 [INFO] [server.functional-adequacy-agent] Exploratory functional adequacy completed: 64 capabilities
+2026-12-18 03:27:39,696 [INFO] [functional-adequacy-run] Modo exploratorio completado: 64 capacidades, 192 hallazgos (0.48s, no determinista)
+2026-12-18 03:27:39,709 [INFO] [functional-adequacy-run] Cobertura: 6 implementados, 1 parciales, 2 no implementados (de 9)
+2026-12-18 03:27:39,709 [INFO] [functional-adequacy-run] Hallazgos por severidad: {'alta': 2, 'media': 15, 'baja': 63, 'informativa': 115}
+2026-12-18 03:27:39,709 [INFO] [functional-adequacy-run] Trazabilidad archivo:línea: 195/195 = 1.0
+2026-12-18 03:27:39,709 [INFO] [functional-adequacy-run] Ground truth: accuracy=1.0 precision=1.0 recall=1.0 f1=1.0 (clase positiva: implementado)
+2026-12-18 03:27:39,709 [INFO] [functional-adequacy-run] SHA256 salida [result] results/requests-2.32.3.json: a91433b87651ea137fba3c5c1b7c88cef0ddd02e83f01f8da00fac5937ed8640
+2026-12-18 03:27:39,710 [INFO] [functional-adequacy-run] SHA256 salida [metrics] results/requests-2.32.3_metrics.json: 94aee5b6fac9e9ebd9fe9419508ebd2e8acc6d0457e92be734469fa4cfe51a06
+2026-12-18 03:27:39,710 [INFO] [functional-adequacy-run] Duración total: 21.66s (no determinista)
+2026-12-18 03:27:39,710 [INFO] [functional-adequacy-run] === Fin ===

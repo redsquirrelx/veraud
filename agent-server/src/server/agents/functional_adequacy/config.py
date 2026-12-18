@@ -26,3 +26,7 @@ class FunctionalAdequacyConfig(AgentExecutionConfig):
     # términos de aceptación.
     deterministic_fulfilled_similarity: float = Field(default=0.5, ge=-1.0, le=1.0)
     deterministic_partial_similarity: float = Field(default=0.3, ge=-1.0, le=1.0)
+    # Máximo de fragmentos de 80 líneas que se extraen del snapshot. Los
+    # repositorios grandes necesitan más para que el código del paquete no quede
+    # fuera; el valor por defecto conserva el comportamiento anterior.
+    max_fragments: int = Field(default=500, ge=1)

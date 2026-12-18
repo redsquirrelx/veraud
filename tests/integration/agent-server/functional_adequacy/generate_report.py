@@ -26,6 +26,7 @@ SCOPE = {
     "test_cli_pipeline": "CLI → orquestador (pipeline functional-adequacy) → FunctionalAdequacyAgent → JSON de salida",
     "test_quality_audit_report": "Orquestador quality-audit → FunctionalAdequacyAgent (verificador determinista) → reporte consolidado",
     "test_multi_agent": "Auditoría conjunta Seguridad + Adecuación Funcional",
+    "test_shared_report_contract": "Salida homogénea para el sistema compartido de reportes (ambos modos)",
 }
 REQUIREMENTS = [
     ("Flujo CLI → orquestador → agente → reporte",
@@ -43,6 +44,12 @@ REQUIREMENTS = [
     ("Integración con otro agente (multi-agente)",
      ["test_security_and_functional_adequacy_share_one_consolidated_report",
       "test_functional_result_does_not_depend_on_the_other_agents"]),
+    ("Salida estandarizada: severidad, validación y claves comunes en ambos modos",
+     ["test_requirement_findings_carry_severity_and_real_validation_status",
+      "test_exploratory_findings_share_the_same_detail_keys_and_severity_scale",
+      "test_every_exploratory_finding_publishes_file_and_line_evidence",
+      "test_published_evidence_declares_its_role",
+      "test_fragment_limit_is_configurable_in_the_shared_audit"]),
 ]
 
 

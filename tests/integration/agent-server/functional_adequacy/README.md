@@ -26,6 +26,7 @@ comando termina con error si falla alguna prueba, pero el informe se genera igua
 | Los hallazgos tienen evidencia archivo:línea | `test_cli_findings_cite_existing_file_and_line_evidence`, `test_every_functional_finding_has_file_and_line_evidence` |
 | Dos ejecuciones dan la misma salida | `test_two_cli_runs_produce_byte_identical_output`, `test_two_orchestrator_runs_produce_the_same_report` |
 | Integración con otro agente | `test_security_and_functional_adequacy_share_one_consolidated_report`, `test_functional_result_does_not_depend_on_the_other_agents` |
+| Salida estandarizada para reportes | `test_requirement_findings_carry_severity_and_real_validation_status`, `test_exploratory_findings_share_the_same_detail_keys_and_severity_scale`, `test_every_exploratory_finding_publishes_file_and_line_evidence`, `test_published_evidence_declares_its_role`, `test_fragment_limit_is_configurable_in_the_shared_audit` |
 
 - **CLI** (`test_cli_pipeline.py`): ejecuta `main()` de `server/run_functional_adequacy.py`
   como proceso aparte. Sin requisitos, el pipeline `functional-adequacy` de
@@ -38,6 +39,10 @@ comando termina con error si falla alguna prueba, pero el informe se genera igua
   `SoftwareAuditReport`, el blackboard (`Finding`, `Evidence`, `Assessment`) y el DOCX.
 - **Multi-agente** (`test_multi_agent.py`): `security` + `functional_adequacy`
   en la misma auditoría, sobre la misma revisión y con un único informe.
+- **Salida estandarizada** (`test_shared_report_contract.py`): en los dos modos,
+  cada hallazgo publica `severity` (escala de la entrega EP-004), un
+  `validation_status` coherente con su estado y las mismas claves comunes en
+  `details`; `functional_config.max_fragments` llega al agente.
 
 ## Entorno controlado
 

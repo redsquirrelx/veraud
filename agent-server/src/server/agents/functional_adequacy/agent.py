@@ -455,6 +455,7 @@ class FunctionalAdequacyAgent(
                 {
                     "fragment_id": item.fragment_id,
                     "file_path": item.file_path,
+                    "evidence_role": item.evidence_role,
                     "code": fragment_lookup[item.fragment_id].code,
                     "similarity": item.similarity,
                 }

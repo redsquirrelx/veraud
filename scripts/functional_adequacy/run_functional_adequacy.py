@@ -139,6 +139,7 @@ async def _run_agent(repository: Path, requirements_payload: dict, agent_setting
         embedding_device=agent_settings["embedding_device"],
         retrieval_top_k=agent_settings["retrieval_top_k"],
         similarity_decimals=agent_settings["similarity_decimals"],
+        max_fragments=agent_settings.get("max_fragments", MAX_FRAGMENTS),
     )
     logger.info("Configuración efectiva del agente: %s", config.model_dump(mode="json"))
 
@@ -160,7 +161,7 @@ async def _run_agent(repository: Path, requirements_payload: dict, agent_setting
 
     output = {}
     started = time.perf_counter()
-    max_fragments = agent_settings.get("max_fragments", MAX_FRAGMENTS)
+    max_fragments = config.max_fragments
     prepared = prepare_snapshot_input(snapshot, requirements, max_fragments)
     logger.info(
         "Entrada preparada: %d requisitos, %d fragmentos (límite %d), %d capacidades",

@@ -21,7 +21,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from .exploratory import _is_test_path
+from .evidence_roles import is_test_path
 from .schemas import CodeFragment, ComplianceStatus, FunctionalRequirement
 
 DETERMINISTIC_LIMITATION = (
@@ -70,7 +70,7 @@ def verify_requirement(
 ) -> DeterministicVerdict:
     implementation = [
         index for index, fragment in enumerate(fragments)
-        if not _is_test_path(fragment.file_path.rsplit(":", 1)[0])
+        if not is_test_path(fragment.file_path.rsplit(":", 1)[0])
     ]
     if not implementation:
         return DeterministicVerdict(
