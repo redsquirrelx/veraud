@@ -165,19 +165,23 @@ def audit_workspace(tmp_path, monkeypatch, offline_embeddings):
     return SimpleNamespace(root=root, commit=commit, model=model, artifacts=artifacts)
 
 
-def run_quality_audit(workspace, attributes: list[str]) -> dict:
+def run_quality_audit(workspace, attributes: list[str], *, with_requirements: bool = True,
+                      functional_config: dict | None = None) -> dict:
     """Ejecuta el pipeline orquestador ``quality-audit`` y devuelve su carga ``audit``.
 
-    Añade ``report`` (report.json) y ``docx`` (report.docx), leídos de los
-    artefactos que publica el pipeline para esa ejecución.
+    Sin requisitos, el agente funcional ejecuta el modo exploratorio. Añade
+    ``report`` (report.json) y ``docx`` (report.docx), leídos de los artefactos
+    que publica el pipeline para esa ejecución.
     """
     from server.api.schemas import ExecutionConfig
     from server.app.pipeline_service import GenericPipelineService
     from server.infrastructure.tracing import NoOpTracingBackend
 
-    options = {"functional_adequacy": {"functional_config": {"verifier": "deterministic"}}}
+    options = {"functional_adequacy": {"functional_config": {"verifier": "deterministic", **(functional_config or {})}}}
+    # Sin requisitos, el agente funcional no usa modelo y no admite configuración de modelo.
+    model_attributes = [name for name in attributes if name != "functional_adequacy" or with_requirements]
     stage_configs = {name: ExecutionConfig(model={"provider": "openai", "name": name}, api_key="offline-key")
-                     for name in attributes}
+                     for name in model_attributes}
 
     async def execute():
         service = GenericPipelineService(callbacks_factory=lambda: None, tracing_backend=NoOpTracingBackend())
@@ -186,7 +190,7 @@ def run_quality_audit(workspace, attributes: list[str]) -> dict:
             "commit_hash": workspace.commit,
             "attributes": attributes,
             "attribute_options": options,
-            "functional_requirements": load_requirements(),
+            "functional_requirements": load_requirements() if with_requirements else None,
             "include_blackboard": True,
         }, ExecutionConfig(), stage_configs=stage_configs)
 

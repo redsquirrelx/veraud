@@ -17,6 +17,23 @@ rounded before ranking and ties break by fragment position, so the same input yi
 bytes. The reproducible delivery command lives in `scripts/functional_adequacy/` (see the root
 README).
 
+`max_fragments` (default 500) bounds the 80-line fragments taken from the snapshot; raise it
+through `functional_config` for large repositories so package code is not left out.
+
+Both modes publish the same Blackboard shape for the shared report (`finding_details.py`):
+
+| | Requirements mode | Exploratory mode |
+|---|---|---|
+| `Finding.severity` | `no_cumple`→`high`, `evidencia_insuficiente`→`medium`, `cumple`→`info` | `no_verificado`→`medium`, `probable`→`low`, `confirmado`→`info` |
+| `details.validation_status` | `source_backed` only for `cumple` with published evidence | `source_backed` only for `confirmado` with published evidence |
+| Mode payload | `details.functional_requirement` | `details.functional_finding` |
+
+Common `details` keys: `quality_attribute`, `subcharacteristic`, `audit_mode`,
+`functional_status`, `severity_basis` (EP-004 label: alta/media/baja/informativa),
+`validation_status`, `documentary_references`, `limitations`. A noncompliance or partial
+classification rests on missing evidence, which static analysis cannot prove, so it stays
+`insufficient_evidence`.
+
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
 Focused tests: `../tests/units/agent-server/pipeline/test_functional_adequacy.py`,
