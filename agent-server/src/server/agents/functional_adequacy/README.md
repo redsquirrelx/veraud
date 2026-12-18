@@ -34,6 +34,22 @@ Common `details` keys: `quality_attribute`, `subcharacteristic`, `audit_mode`,
 classification rests on missing evidence, which static analysis cannot prove, so it stays
 `insufficient_evidence`.
 
+## Known errors in the reference cases
+
+The deterministic verifier misclassifies 2 of the 45 labeled requirements
+(`expected/summary_metrics.json`). Both requirements were kept on purpose as hard cases,
+and neither their ground-truth labels nor their acceptance terms were tuned to make them
+pass: that would fit the rules to the dataset instead of measuring them.
+
+| Requirement | Expected | Predicted | Cause |
+|---|---|---|---|
+| `REQ-FL-009` (Flask: serve static files from the `static` folder) | `implementado` | `parcial` (`evidencia_insuficiente`) | The only requirement in the dataset without `acceptance_terms`, so it falls back to SBERT similarity. The best fragment, `src/flask/blueprints.py:81-128` (`send_static_file`), scores 0.4084: above the partial threshold (0.3) but below the fulfilled threshold (0.5). Similarity alone does not prove compliance, which is why the verifier refuses to report `cumple`. |
+| `REQ-ITS-009` (itsdangerous: sign JWS tokens and reject invalid headers) | `no_implementado` | `parcial` (`evidencia_insuficiente`) | 1 of 3 acceptance terms found: `BadHeader`, a leftover exception in `src/itsdangerous/exc.py:66`. JWS support was removed in 2.1.0 (`CHANGES.rst:37-45`); `JSONWebSignatureSerializer` and `alg` are absent. Term matching cannot tell a residual symbol from a partial implementation. |
+
+Both errors come from static verification without an LLM: the first from a missing explicit
+criterion, the second from term matching. Neither affects the deterministic guarantees, and
+both reproduce byte for byte across runs.
+
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
 Focused tests: `../tests/units/agent-server/pipeline/test_functional_adequacy.py`,
