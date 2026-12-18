@@ -43,11 +43,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 184,
             "file_path": "src/requests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f40e17fa6f1d6fe1bfda012d:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -73,11 +73,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:001e61d97d9dee27d0c5aa1f:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2101,16 +2101,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 184,
             "file_path": "src/requests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f40e17fa6f1d6fe1bfda012d:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:225ce00ffd849b05778f5447:completitud",
-        "justification": "La capacidad 'src/requests' está declarada en src/requests/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'src/requests' está declarada en src/requests/__init__.py:1-184, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -2121,16 +2121,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 184,
             "file_path": "src/requests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f40e17fa6f1d6fe1bfda012d:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:225ce00ffd849b05778f5447:correccion",
-        "justification": "La implementación de 'src/requests' en src/requests/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'src/requests' en src/requests/__init__.py:1-184 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -2141,16 +2141,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 184,
             "file_path": "src/requests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f40e17fa6f1d6fe1bfda012d:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:225ce00ffd849b05778f5447:pertinencia",
-        "justification": "La capacidad 'src/requests' está respaldada por evidencia en src/requests/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'src/requests' está respaldada por evidencia en src/requests/__init__.py:1-184, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -2161,16 +2161,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:001e61d97d9dee27d0c5aa1f:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5aa61c0fe3df41abb3167e3e:completitud",
-        "justification": "La capacidad 'tests' está declarada en tests/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'tests' está declarada en tests/__init__.py:1-14, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -2181,16 +2181,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:001e61d97d9dee27d0c5aa1f:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5aa61c0fe3df41abb3167e3e:correccion",
-        "justification": "La implementación de 'tests' en tests/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'tests' en tests/__init__.py:1-14 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -2201,16 +2201,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:001e61d97d9dee27d0c5aa1f:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5aa61c0fe3df41abb3167e3e:pertinencia",
-        "justification": "La capacidad 'tests' está respaldada por evidencia en tests/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'tests' está respaldada por evidencia en tests/__init__.py:1-14, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",

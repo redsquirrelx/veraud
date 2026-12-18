@@ -321,11 +321,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/middleware/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f6306a52f5cb254b80e268f:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1201,11 +1201,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 36,
             "file_path": "docs_src/app_testing/app_b_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:4956aee1327a35c8314508e6:1-36",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1297,11 +1297,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app03_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:178987b33061a42ba1a3d7bf:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -7493,11 +7493,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/async_tests/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:250a680e861c9f1b63ecfeef:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -11436,11 +11436,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 23,
             "file_path": "docs_src/bigger_applications/app_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:cc336c90e71144730998e63a:1-23",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -11842,11 +11842,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "tests/test_modules_same_name_body/app/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2f010e0491d5dbb83cc41c13:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -19188,11 +19188,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "docs_src/app_testing/app_b_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:5ee18db3c6d5d77dc1407e45:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -23545,11 +23545,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "fastapi/middleware/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:8446ed7afe8faf323999aceb:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -30768,11 +30768,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/app_testing/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e8b0c51db4604d4775d2341:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -32025,11 +32025,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 208,
             "file_path": "tests/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:b2ea600a6b04be0c003df4f4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -32334,11 +32334,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app03_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf2c28519c85973c785d8866:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -44887,11 +44887,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6d03d1088396b74b79431cf2:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -45785,11 +45785,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 15,
             "file_path": "fastapi/security/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:90d57d4460c4e83f31b26a4a:1-15",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -50767,11 +50767,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app02_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:d5f4e932f3d1ebcd598a2fdd:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -51660,11 +51660,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "fastapi/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5de95860eb3dde7b4b64ae5f:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -53045,11 +53045,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app02_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:daf1c3ad454bd0d0c836d9ba:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -63400,11 +63400,11 @@
         "detection": "declared",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 131,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 131,
             "symbol": null
           }
         ],
@@ -64720,11 +64720,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "docs_src/settings/app01_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2329f9211cc1704d8cf5570b:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -68722,11 +68722,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/telemetry/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:279154d0264e28ba0546d1a3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -70294,11 +70294,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 40,
             "file_path": "fastapi/_compat/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:3691508ac72fe3061bf26300:1-40",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -72856,16 +72856,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/middleware/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f6306a52f5cb254b80e268f:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:012aee1ae331b850544b3966:completitud",
-        "justification": "La capacidad 'wsgi.py' está declarada en fastapi/middleware/wsgi.py, pero la detección es inferida."
+        "justification": "La capacidad 'wsgi.py' está declarada en fastapi/middleware/wsgi.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -72876,16 +72876,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/middleware/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f6306a52f5cb254b80e268f:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:012aee1ae331b850544b3966:correccion",
-        "justification": "La implementación de 'wsgi.py' en fastapi/middleware/wsgi.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'wsgi.py' en fastapi/middleware/wsgi.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -72896,16 +72896,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/middleware/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f6306a52f5cb254b80e268f:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:012aee1ae331b850544b3966:pertinencia",
-        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en fastapi/middleware/wsgi.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en fastapi/middleware/wsgi.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -74968,16 +74968,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 36,
             "file_path": "docs_src/app_testing/app_b_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:4956aee1327a35c8314508e6:1-36",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:057cd56ebd46e66fac3c385b:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/app_testing/app_b_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/app_testing/app_b_py310/main.py:1-36, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -74988,16 +74988,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 36,
             "file_path": "docs_src/app_testing/app_b_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:4956aee1327a35c8314508e6:1-36",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:057cd56ebd46e66fac3c385b:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/app_testing/app_b_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/app_testing/app_b_py310/main.py:1-36 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -75008,16 +75008,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 36,
             "file_path": "docs_src/app_testing/app_b_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:4956aee1327a35c8314508e6:1-36",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:057cd56ebd46e66fac3c385b:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/app_testing/app_b_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/app_testing/app_b_py310/main.py:1-36, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -75196,16 +75196,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app03_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:178987b33061a42ba1a3d7bf:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:05c3fb2b4358025d3bc1a256:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app03_an_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app03_an_py310/main.py:1-22, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -75216,16 +75216,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app03_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:178987b33061a42ba1a3d7bf:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:05c3fb2b4358025d3bc1a256:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/settings/app03_an_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/settings/app03_an_py310/main.py:1-22 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -75236,16 +75236,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app03_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:178987b33061a42ba1a3d7bf:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:05c3fb2b4358025d3bc1a256:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app03_an_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app03_an_py310/main.py:1-22, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -89776,16 +89776,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/async_tests/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:250a680e861c9f1b63ecfeef:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1989ad69239442dfcf305f83:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/async_tests/app_a_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/async_tests/app_a_py310/main.py:1-8, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -89796,16 +89796,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/async_tests/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:250a680e861c9f1b63ecfeef:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1989ad69239442dfcf305f83:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/async_tests/app_a_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/async_tests/app_a_py310/main.py:1-8 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -89816,16 +89816,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/async_tests/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:250a680e861c9f1b63ecfeef:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1989ad69239442dfcf305f83:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/async_tests/app_a_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/async_tests/app_a_py310/main.py:1-8, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -99040,16 +99040,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 23,
             "file_path": "docs_src/bigger_applications/app_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:cc336c90e71144730998e63a:1-23",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:26ae983788a9f6a195038452:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/bigger_applications/app_an_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/bigger_applications/app_an_py310/main.py:1-23, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -99060,16 +99060,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 23,
             "file_path": "docs_src/bigger_applications/app_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:cc336c90e71144730998e63a:1-23",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:26ae983788a9f6a195038452:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/bigger_applications/app_an_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/bigger_applications/app_an_py310/main.py:1-23 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -99080,16 +99080,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 23,
             "file_path": "docs_src/bigger_applications/app_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:cc336c90e71144730998e63a:1-23",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:26ae983788a9f6a195038452:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/bigger_applications/app_an_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/bigger_applications/app_an_py310/main.py:1-23, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -99916,16 +99916,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "tests/test_modules_same_name_body/app/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2f010e0491d5dbb83cc41c13:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:279985710fec1acd24657066:completitud",
-        "justification": "La capacidad 'main.py' está declarada en tests/test_modules_same_name_body/app/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en tests/test_modules_same_name_body/app/main.py:1-8, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -99936,16 +99936,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "tests/test_modules_same_name_body/app/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2f010e0491d5dbb83cc41c13:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:279985710fec1acd24657066:correccion",
-        "justification": "La implementación de 'main.py' en tests/test_modules_same_name_body/app/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en tests/test_modules_same_name_body/app/main.py:1-8 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -99956,16 +99956,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "tests/test_modules_same_name_body/app/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2f010e0491d5dbb83cc41c13:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:279985710fec1acd24657066:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en tests/test_modules_same_name_body/app/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en tests/test_modules_same_name_body/app/main.py:1-8, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -117352,16 +117352,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "docs_src/app_testing/app_b_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:5ee18db3c6d5d77dc1407e45:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:4156efccadca5cf1141ff45e:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/app_testing/app_b_an_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/app_testing/app_b_an_py310/main.py:1-38, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -117372,16 +117372,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "docs_src/app_testing/app_b_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:5ee18db3c6d5d77dc1407e45:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:4156efccadca5cf1141ff45e:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/app_testing/app_b_an_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/app_testing/app_b_an_py310/main.py:1-38 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -117392,16 +117392,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "docs_src/app_testing/app_b_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:5ee18db3c6d5d77dc1407e45:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:4156efccadca5cf1141ff45e:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/app_testing/app_b_an_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/app_testing/app_b_an_py310/main.py:1-38, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -127612,16 +127612,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "fastapi/middleware/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:8446ed7afe8faf323999aceb:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:52cc2e5cde872da8785e4a06:completitud",
-        "justification": "La capacidad 'fastapi/middleware' está declarada en fastapi/middleware/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'fastapi/middleware' está declarada en fastapi/middleware/__init__.py:1-1, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -127632,16 +127632,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "fastapi/middleware/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:8446ed7afe8faf323999aceb:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:52cc2e5cde872da8785e4a06:correccion",
-        "justification": "La implementación de 'fastapi/middleware' en fastapi/middleware/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'fastapi/middleware' en fastapi/middleware/__init__.py:1-1 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -127652,16 +127652,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "fastapi/middleware/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:8446ed7afe8faf323999aceb:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:52cc2e5cde872da8785e4a06:pertinencia",
-        "justification": "La capacidad 'fastapi/middleware' está respaldada por evidencia en fastapi/middleware/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'fastapi/middleware' está respaldada por evidencia en fastapi/middleware/__init__.py:1-1, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -144664,16 +144664,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/app_testing/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e8b0c51db4604d4775d2341:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6d147638201cfa72cc667fd6:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/app_testing/app_a_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/app_testing/app_a_py310/main.py:1-8, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -144684,16 +144684,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/app_testing/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e8b0c51db4604d4775d2341:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6d147638201cfa72cc667fd6:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/app_testing/app_a_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/app_testing/app_a_py310/main.py:1-8 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -144704,16 +144704,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 8,
             "file_path": "docs_src/app_testing/app_a_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e8b0c51db4604d4775d2341:1-8",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6d147638201cfa72cc667fd6:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/app_testing/app_a_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/app_testing/app_a_py310/main.py:1-8, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -147652,16 +147652,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 208,
             "file_path": "tests/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:b2ea600a6b04be0c003df4f4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:724fd08ec7f0435493ddc752:completitud",
-        "justification": "La capacidad 'main.py' está declarada en tests/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en tests/main.py:1-208, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -147672,16 +147672,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 208,
             "file_path": "tests/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:b2ea600a6b04be0c003df4f4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:724fd08ec7f0435493ddc752:correccion",
-        "justification": "La implementación de 'main.py' en tests/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en tests/main.py:1-208 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -147692,16 +147692,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 208,
             "file_path": "tests/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:b2ea600a6b04be0c003df4f4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:724fd08ec7f0435493ddc752:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en tests/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en tests/main.py:1-208, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -148396,16 +148396,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app03_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf2c28519c85973c785d8866:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:72c7ec2729f64a0e4214bd2f:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app03_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app03_py310/main.py:1-21, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -148416,16 +148416,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app03_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf2c28519c85973c785d8866:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:72c7ec2729f64a0e4214bd2f:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/settings/app03_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/settings/app03_py310/main.py:1-21 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -148436,16 +148436,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app03_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf2c28519c85973c785d8866:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:72c7ec2729f64a0e4214bd2f:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app03_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app03_py310/main.py:1-21, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -178108,16 +178108,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6d03d1088396b74b79431cf2:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a0f15f67122d3ddfbf0441a4:completitud",
-        "justification": "La capacidad '__main__.py' está declarada en fastapi/__main__.py, pero la detección es inferida."
+        "justification": "La capacidad '__main__.py' está declarada en fastapi/__main__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -178128,16 +178128,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6d03d1088396b74b79431cf2:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a0f15f67122d3ddfbf0441a4:correccion",
-        "justification": "La implementación de '__main__.py' en fastapi/__main__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de '__main__.py' en fastapi/__main__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -178148,16 +178148,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6d03d1088396b74b79431cf2:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a0f15f67122d3ddfbf0441a4:pertinencia",
-        "justification": "La capacidad '__main__.py' está respaldada por evidencia en fastapi/__main__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad '__main__.py' está respaldada por evidencia en fastapi/__main__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -180244,16 +180244,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 15,
             "file_path": "fastapi/security/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:90d57d4460c4e83f31b26a4a:1-15",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a38e4a424cacf8347a8da352:completitud",
-        "justification": "La capacidad 'fastapi/security' está declarada en fastapi/security/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'fastapi/security' está declarada en fastapi/security/__init__.py:1-15, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -180264,16 +180264,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 15,
             "file_path": "fastapi/security/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:90d57d4460c4e83f31b26a4a:1-15",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a38e4a424cacf8347a8da352:correccion",
-        "justification": "La implementación de 'fastapi/security' en fastapi/security/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'fastapi/security' en fastapi/security/__init__.py:1-15 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -180284,16 +180284,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 15,
             "file_path": "fastapi/security/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:90d57d4460c4e83f31b26a4a:1-15",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a38e4a424cacf8347a8da352:pertinencia",
-        "justification": "La capacidad 'fastapi/security' está respaldada por evidencia en fastapi/security/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'fastapi/security' está respaldada por evidencia en fastapi/security/__init__.py:1-15, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -192016,16 +192016,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app02_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:d5f4e932f3d1ebcd598a2fdd:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b6f98668a410a5ae8fc71618:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app02_an_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app02_an_py310/main.py:1-22, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -192036,16 +192036,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app02_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:d5f4e932f3d1ebcd598a2fdd:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b6f98668a410a5ae8fc71618:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/settings/app02_an_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/settings/app02_an_py310/main.py:1-22 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -192056,16 +192056,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 22,
             "file_path": "docs_src/settings/app02_an_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:d5f4e932f3d1ebcd598a2fdd:1-22",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b6f98668a410a5ae8fc71618:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app02_an_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app02_an_py310/main.py:1-22, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -194140,16 +194140,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "fastapi/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5de95860eb3dde7b4b64ae5f:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:bb2097cb00e3028d7dfb8982:completitud",
-        "justification": "La capacidad 'fastapi' está declarada en fastapi/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'fastapi' está declarada en fastapi/__init__.py:1-25, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -194160,16 +194160,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "fastapi/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5de95860eb3dde7b4b64ae5f:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:bb2097cb00e3028d7dfb8982:correccion",
-        "justification": "La implementación de 'fastapi' en fastapi/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'fastapi' en fastapi/__init__.py:1-25 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -194180,16 +194180,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "fastapi/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5de95860eb3dde7b4b64ae5f:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:bb2097cb00e3028d7dfb8982:pertinencia",
-        "justification": "La capacidad 'fastapi' está respaldada por evidencia en fastapi/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'fastapi' está respaldada por evidencia en fastapi/__init__.py:1-25, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -197392,16 +197392,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app02_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:daf1c3ad454bd0d0c836d9ba:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:c154ea4d90a2aadf7f2c9af0:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app02_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app02_py310/main.py:1-21, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -197412,16 +197412,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app02_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:daf1c3ad454bd0d0c836d9ba:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:c154ea4d90a2aadf7f2c9af0:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/settings/app02_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/settings/app02_py310/main.py:1-21 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -197432,16 +197432,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 21,
             "file_path": "docs_src/settings/app02_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:daf1c3ad454bd0d0c836d9ba:1-21",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:c154ea4d90a2aadf7f2c9af0:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app02_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app02_py310/main.py:1-21, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -221776,16 +221776,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 131,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 131,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e4ca8b6d82f2cb256ef810cc:completitud",
-        "justification": "La capacidad 'fastapi' está declarada en pyproject.toml, pero el punto de entrada no expone un símbolo de implementación resoluble."
+        "justification": "La capacidad 'fastapi' está declarada en pyproject.toml:131-131, pero el punto de entrada no expone un símbolo de implementación resoluble."
       },
       {
         "attribute": "correccion",
@@ -221796,16 +221796,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 131,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 131,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e4ca8b6d82f2cb256ef810cc:correccion",
-        "justification": "La implementación de 'fastapi' en pyproject.toml es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'fastapi' en pyproject.toml:131-131 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -221816,11 +221816,11 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 131,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 131,
             "symbol": null
           }
         ],
@@ -224848,16 +224848,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "docs_src/settings/app01_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2329f9211cc1704d8cf5570b:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e896a85ea3e26f7e7edc441b:completitud",
-        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app01_py310/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en docs_src/settings/app01_py310/main.py:1-14, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -224868,16 +224868,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "docs_src/settings/app01_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2329f9211cc1704d8cf5570b:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e896a85ea3e26f7e7edc441b:correccion",
-        "justification": "La implementación de 'main.py' en docs_src/settings/app01_py310/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en docs_src/settings/app01_py310/main.py:1-14 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -224888,16 +224888,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "docs_src/settings/app01_py310/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:2329f9211cc1704d8cf5570b:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e896a85ea3e26f7e7edc441b:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app01_py310/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en docs_src/settings/app01_py310/main.py:1-14, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -234208,16 +234208,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/telemetry/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:279154d0264e28ba0546d1a3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:f9fbed35237b4376b0d6b4ac:completitud",
-        "justification": "La capacidad 'fastapi/telemetry' está declarada en fastapi/telemetry/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'fastapi/telemetry' está declarada en fastapi/telemetry/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -234228,16 +234228,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/telemetry/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:279154d0264e28ba0546d1a3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:f9fbed35237b4376b0d6b4ac:correccion",
-        "justification": "La implementación de 'fastapi/telemetry' en fastapi/telemetry/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'fastapi/telemetry' en fastapi/telemetry/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -234248,16 +234248,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "fastapi/telemetry/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:279154d0264e28ba0546d1a3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:f9fbed35237b4376b0d6b4ac:pertinencia",
-        "justification": "La capacidad 'fastapi/telemetry' está respaldada por evidencia en fastapi/telemetry/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'fastapi/telemetry' está respaldada por evidencia en fastapi/telemetry/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -237892,16 +237892,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 40,
             "file_path": "fastapi/_compat/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:3691508ac72fe3061bf26300:1-40",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:fe7f536337cd0ba0a2a23fc2:completitud",
-        "justification": "La capacidad 'fastapi/_compat' está declarada en fastapi/_compat/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'fastapi/_compat' está declarada en fastapi/_compat/__init__.py:1-40, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -237912,16 +237912,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 40,
             "file_path": "fastapi/_compat/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:3691508ac72fe3061bf26300:1-40",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:fe7f536337cd0ba0a2a23fc2:correccion",
-        "justification": "La implementación de 'fastapi/_compat' en fastapi/_compat/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'fastapi/_compat' en fastapi/_compat/__init__.py:1-40 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -237932,16 +237932,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 40,
             "file_path": "fastapi/_compat/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:3691508ac72fe3061bf26300:1-40",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:fe7f536337cd0ba0a2a23fc2:pertinencia",
-        "justification": "La capacidad 'fastapi/_compat' está respaldada por evidencia en fastapi/_compat/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'fastapi/_compat' está respaldada por evidencia en fastapi/_compat/__init__.py:1-40, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",

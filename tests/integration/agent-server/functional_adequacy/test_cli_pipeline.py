@@ -96,7 +96,7 @@ def test_cli_output_conforms_to_the_agent_output_schema(tmp_path):
 
 
 def test_cli_findings_cite_existing_file_and_line_evidence(tmp_path):
-    """Cada hallazgo exploratorio cita un archivo del repositorio; las evidencias con línea apuntan a un rango válido cuyo fragmento coincide con el código. Solo los puntos de entrada de paquete citan el archivo completo sin línea."""
+    """Cada hallazgo exploratorio cita un archivo del repositorio con un rango de líneas válido, incluidos los puntos de entrada de paquete (rango completo del archivo); si hay fragmento, coincide con el código de ese rango."""
     output = tmp_path / "salida.json"
     done = _run_cli(output, "0")
     assert done.returncode == 0, done.stderr[-2000:]
@@ -109,9 +109,7 @@ def test_cli_findings_cite_existing_file_and_line_evidence(tmp_path):
             path = evidence["file_path"].rsplit(":", 1)[0] if ":" in evidence["file_path"] else evidence["file_path"]
             source = FIXTURE_REPO / path
             assert source.is_file(), evidence["file_path"]
-            if evidence["start_line"] is None:
-                assert finding["capability_id"].startswith("entrypoint:"), finding["finding_id"]
-                continue
+            assert evidence["start_line"] is not None, finding["finding_id"]
             with_lines += 1
             lines = source.read_text(encoding="utf-8").splitlines()
             assert 1 <= evidence["start_line"] <= evidence["end_line"] <= len(lines)

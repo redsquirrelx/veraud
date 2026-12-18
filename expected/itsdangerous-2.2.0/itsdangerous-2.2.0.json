@@ -19,11 +19,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "src/itsdangerous/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:da5963cc4161439382e422e8:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2134,16 +2134,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "src/itsdangerous/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:da5963cc4161439382e422e8:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2c0d3dc2e9b095ec8b6aa964:completitud",
-        "justification": "La capacidad 'src/itsdangerous' está declarada en src/itsdangerous/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'src/itsdangerous' está declarada en src/itsdangerous/__init__.py:1-38, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -2154,16 +2154,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "src/itsdangerous/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:da5963cc4161439382e422e8:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2c0d3dc2e9b095ec8b6aa964:correccion",
-        "justification": "La implementación de 'src/itsdangerous' en src/itsdangerous/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'src/itsdangerous' en src/itsdangerous/__init__.py:1-38 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -2174,16 +2174,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "src/itsdangerous/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:da5963cc4161439382e422e8:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2c0d3dc2e9b095ec8b6aa964:pertinencia",
-        "justification": "La capacidad 'src/itsdangerous' está respaldada por evidencia en src/itsdangerous/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'src/itsdangerous' está respaldada por evidencia en src/itsdangerous/__init__.py:1-38, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",

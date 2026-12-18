@@ -1,43 +1,43 @@
-2026-12-17 17:20:38,631 [INFO] [functional-adequacy-run] === Adecuación Funcional: ejecución reproducible ===
-2026-12-17 17:20:38,631 [INFO] [functional-adequacy-run] Caso: flask-3.1.0 — Flask 3.1.0 (pallets/flask), commit fijo de la etiqueta 3.1.0. Auditoría de Adecuación Funcional basada en requisitos con verificador determinista, más el análisis exploratorio del mismo snapshot.
-2026-12-17 17:20:38,632 [INFO] [functional-adequacy-run] Parámetros CLI: case=flask-3.1.0 output_dir=. cache_dir=.cache/functional_adequacy threads=1 log_level=INFO
-2026-12-17 17:20:38,632 [INFO] [functional-adequacy-run] Parámetros del agente: {'verifier': 'deterministic', 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'include_exploratory': True}
-2026-12-17 17:20:38,645 [INFO] [functional-adequacy-run] VERAUD commit: e0bd27a61f7fd7889efdd2cce3eca2c8dcad1ef0 (con cambios sin commit)
-2026-12-17 17:20:38,651 [INFO] [functional-adequacy-run] Python: 3.13.16 (CPython) | Plataforma: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
-2026-12-17 17:20:38,667 [INFO] [functional-adequacy-run] Versiones: {'agent-server': '0.0.0', 'torch': '2.14.1', 'sentence-transformers': '5.7.0', 'transformers': '5.20.2', 'huggingface-hub': '2.2.0', 'langgraph': '1.2.15', 'pydantic': '2.14.1', 'numpy': '2.5.4'}
-2026-12-17 17:20:38,667 [INFO] [functional-adequacy-run] PYTHONHASHSEED=(aleatoria) | semilla=0
-2026-12-17 17:20:41,414 [INFO] [functional-adequacy-run] Repositorio en caché reutilizado: commit ab8149664182b662453a563161aa89013c806dc9
-2026-12-17 17:20:41,468 [INFO] [functional-adequacy-run] Repositorio: https://github.com/pallets/flask @ ab8149664182b662453a563161aa89013c806dc9 (249 archivos versionados)
-2026-12-17 17:20:41,469 [INFO] [functional-adequacy-run] SHA256 entrada [case]: bc4d379fa4e14e1c63290a46bdbe32ac4facd730955471b68edef6124aafcd8d
-2026-12-17 17:20:41,469 [INFO] [functional-adequacy-run] SHA256 entrada [combined]: ab089ec513d9632d27ef2ed33e4bc4add5bcabb38b947f2d30b5c568dd548951
-2026-12-17 17:20:41,469 [INFO] [functional-adequacy-run] SHA256 entrada [repository_tree]: 41d8c3220839c6c20006059b7ec8b70267b9e63e95eb81039ba3b4ef3bca8d06
-2026-12-17 17:20:41,469 [INFO] [functional-adequacy-run] SHA256 entrada [requirements]: 2ce8d3af5ab1e667b9eb454d10e3249ebb028214456fedc83b049afbe8d141b7
-2026-12-17 17:20:42,244 [INFO] [functional-adequacy-run] Configuración efectiva del agente: {'provider_request_timeout_seconds': 90.0, 'max_provider_retries': 4, 'provider_request_interval_seconds': 0.0, 'provider_retry_backoff_seconds': 2.0, 'provider_max_retry_wait_seconds': 120.0, 'provider_recovery_budget_seconds': 60.0, 'max_wall_time_seconds': 1800.0, 'cancellation_grace_seconds': 2.0, 'max_model_calls': 16, 'max_tool_calls': 24, 'max_schema_retries': 1, 'max_schema_recovery_attempts': 2, 'max_context_characters': 100000, 'max_output_tokens': 4000, 'tools': ['list_files', 'find_symbols', 'list_relationships', 'get_source_excerpt', 'search_repository_text', 'get_evidence', 'get_infrastructure'], 'prompts': {}, 'timeout_seconds': 300.0, 'max_total_tokens': 100000, 'provider_rate_limits': {'requests_per_minute': 14, 'tokens_per_minute': 250000}, 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'verifier': 'deterministic', 'deterministic_fulfilled_similarity': 0.5, 'deterministic_partial_similarity': 0.3}
-2026-12-17 17:20:42,946 [INFO] [functional-adequacy-run] Análisis del repositorio: 249 archivos (0.70s, no determinista)
-2026-12-17 17:20:43,563 [INFO] [functional-adequacy-run] Entrada preparada: 9 requisitos, 272 fragmentos (límite 500), 380 capacidades
-2026-12-17 17:20:43,574 [INFO] [server.functional-adequacy-agent] Preparing audit mode=requirements_based with 9 requirements and 272 fragments
-2026-12-17 17:20:46,006 [INFO] [sentence_transformers.base.model] No device provided, using cuda:0
-2026-12-17 17:20:46,007 [INFO] [sentence_transformers.base.model] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
-2026-12-17 17:21:11,163 [INFO] [server.functional-adequacy-agent] Functional adequacy completed: 55.56% (5/9)
-2026-12-17 17:21:11,164 [INFO] [functional-adequacy-run] Modo basado en requisitos completado (28.22s, no determinista)
-2026-12-17 17:21:11,164 [INFO] [functional-adequacy-run] Requisito REQ-FL-001 => cumple | evidencias: src/flask/sessions.py:321-398
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-002 => cumple | evidencias: src/flask/sansio/scaffold.py:241-320
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-003 => cumple | evidencias: src/flask/wrappers.py:1-80
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-004 => cumple | evidencias: src/flask/json/__init__.py:81-160
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-005 => cumple | evidencias: src/flask/__init__.py:1-60, src/flask/helpers.py:321-400
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-006 => evidencia_insuficiente | evidencias: src/flask/wrappers.py:161-240
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-007 => no_cumple | evidencias: src/flask/app.py:81-160, src/flask/sansio/app.py:561-640, src/flask/templating.py:1-80, src/flask/sansio/app.py:161-240, src/flask/sansio/blueprints.py:241-320
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-008 => no_cumple | evidencias: examples/tutorial/flaskr/auth.py:1-80, src/flask/sessions.py:321-398, src/flask/__init__.py:1-60, src/flask/app.py:81-160, src/flask/sessions.py:241-320
-2026-12-17 17:21:11,165 [INFO] [functional-adequacy-run] Requisito REQ-FL-009 => evidencia_insuficiente | evidencias: src/flask/blueprints.py:81-128, src/flask/app.py:241-320, src/flask/app.py:81-160, src/flask/sansio/blueprints.py:161-240, src/flask/app.py:321-400
-2026-12-17 17:21:11,645 [INFO] [server.functional-adequacy-agent] Preparing audit mode=exploratory with 0 requirements and 272 fragments
-2026-12-17 17:21:11,657 [INFO] [server.functional-adequacy-agent] Exploratory analysis detected 380 capabilities and 1140 findings
-2026-12-17 17:21:11,657 [INFO] [server.functional-adequacy-agent] Exploratory functional adequacy completed: 380 capabilities
-2026-12-17 17:21:11,661 [INFO] [functional-adequacy-run] Modo exploratorio completado: 380 capacidades, 1140 hallazgos (0.50s, no determinista)
-2026-12-17 17:21:11,717 [INFO] [functional-adequacy-run] Cobertura: 5 implementados, 2 parciales, 2 no implementados (de 9)
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] Hallazgos por severidad: {'alta': 2, 'media': 11, 'baja': 276, 'informativa': 855}
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] Trazabilidad archivo:línea: 1105/1144 = 0.9659
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] Ground truth: accuracy=0.8889 precision=1.0 recall=0.8333 f1=0.9091 (clase positiva: implementado)
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] SHA256 salida [result] results/flask-3.1.0.json: 7cf8d93362a65c9792eb07c9cf9bc3d689af13c439b832bdf6d46fbff546f314
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] SHA256 salida [metrics] results/flask-3.1.0_metrics.json: c3c70d6d9c03298ecfa068323d6f5b496f13728b045e9e1f65bd89bb460ecba2
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] Duración total: 33.09s (no determinista)
-2026-12-17 17:21:11,718 [INFO] [functional-adequacy-run] === Fin ===
+2026-12-18 02:34:52,443 [INFO] [functional-adequacy-run] === Adecuación Funcional: ejecución reproducible ===
+2026-12-18 02:34:52,443 [INFO] [functional-adequacy-run] Caso: flask-3.1.0 — Flask 3.1.0 (pallets/flask), commit fijo de la etiqueta 3.1.0. Auditoría de Adecuación Funcional basada en requisitos con verificador determinista, más el análisis exploratorio del mismo snapshot.
+2026-12-18 02:34:52,443 [INFO] [functional-adequacy-run] Parámetros CLI: case=flask-3.1.0 output_dir=. cache_dir=.cache/functional_adequacy threads=1 log_level=INFO
+2026-12-18 02:34:52,443 [INFO] [functional-adequacy-run] Parámetros del agente: {'verifier': 'deterministic', 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'include_exploratory': True}
+2026-12-18 02:34:52,454 [INFO] [functional-adequacy-run] VERAUD commit: c4e4870f73dbecd08f9ad44021c697226cb00066 (con cambios sin commit)
+2026-12-18 02:34:52,459 [INFO] [functional-adequacy-run] Python: 3.13.16 (CPython) | Plataforma: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-12-18 02:34:52,474 [INFO] [functional-adequacy-run] Versiones: {'agent-server': '0.0.0', 'torch': '2.14.1', 'sentence-transformers': '5.7.0', 'transformers': '5.20.2', 'huggingface-hub': '2.2.0', 'langgraph': '1.2.15', 'pydantic': '2.14.1', 'numpy': '2.5.4'}
+2026-12-18 02:34:52,474 [INFO] [functional-adequacy-run] PYTHONHASHSEED=(aleatoria) | semilla=0
+2026-12-18 02:34:54,493 [INFO] [functional-adequacy-run] Repositorio en caché reutilizado: commit ab8149664182b662453a563161aa89013c806dc9
+2026-12-18 02:34:54,519 [INFO] [functional-adequacy-run] Repositorio: https://github.com/pallets/flask @ ab8149664182b662453a563161aa89013c806dc9 (249 archivos versionados)
+2026-12-18 02:34:54,519 [INFO] [functional-adequacy-run] SHA256 entrada [case]: bc4d379fa4e14e1c63290a46bdbe32ac4facd730955471b68edef6124aafcd8d
+2026-12-18 02:34:54,519 [INFO] [functional-adequacy-run] SHA256 entrada [combined]: ab089ec513d9632d27ef2ed33e4bc4add5bcabb38b947f2d30b5c568dd548951
+2026-12-18 02:34:54,519 [INFO] [functional-adequacy-run] SHA256 entrada [repository_tree]: 41d8c3220839c6c20006059b7ec8b70267b9e63e95eb81039ba3b4ef3bca8d06
+2026-12-18 02:34:54,519 [INFO] [functional-adequacy-run] SHA256 entrada [requirements]: 2ce8d3af5ab1e667b9eb454d10e3249ebb028214456fedc83b049afbe8d141b7
+2026-12-18 02:34:55,190 [INFO] [functional-adequacy-run] Configuración efectiva del agente: {'provider_request_timeout_seconds': 90.0, 'max_provider_retries': 4, 'provider_request_interval_seconds': 0.0, 'provider_retry_backoff_seconds': 2.0, 'provider_max_retry_wait_seconds': 120.0, 'provider_recovery_budget_seconds': 60.0, 'max_wall_time_seconds': 1800.0, 'cancellation_grace_seconds': 2.0, 'max_model_calls': 16, 'max_tool_calls': 24, 'max_schema_retries': 1, 'max_schema_recovery_attempts': 2, 'max_context_characters': 100000, 'max_output_tokens': 4000, 'tools': ['list_files', 'find_symbols', 'list_relationships', 'get_source_excerpt', 'search_repository_text', 'get_evidence', 'get_infrastructure'], 'prompts': {}, 'timeout_seconds': 300.0, 'max_total_tokens': 100000, 'provider_rate_limits': {'requests_per_minute': 14, 'tokens_per_minute': 250000}, 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'verifier': 'deterministic', 'deterministic_fulfilled_similarity': 0.5, 'deterministic_partial_similarity': 0.3, 'max_fragments': 500}
+2026-12-18 02:34:55,886 [INFO] [functional-adequacy-run] Análisis del repositorio: 249 archivos (0.70s, no determinista)
+2026-12-18 02:34:56,487 [INFO] [functional-adequacy-run] Entrada preparada: 9 requisitos, 272 fragmentos (límite 500), 380 capacidades
+2026-12-18 02:34:56,505 [INFO] [server.functional-adequacy-agent] Preparing audit mode=requirements_based with 9 requirements and 272 fragments
+2026-12-18 02:34:58,771 [INFO] [sentence_transformers.base.model] No device provided, using cuda:0
+2026-12-18 02:34:58,773 [INFO] [sentence_transformers.base.model] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-18 02:35:23,646 [INFO] [server.functional-adequacy-agent] Functional adequacy completed: 55.56% (5/9)
+2026-12-18 02:35:23,646 [INFO] [functional-adequacy-run] Modo basado en requisitos completado (27.76s, no determinista)
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-001 => cumple | evidencias: src/flask/sessions.py:321-398
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-002 => cumple | evidencias: src/flask/sansio/scaffold.py:241-320
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-003 => cumple | evidencias: src/flask/wrappers.py:1-80
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-004 => cumple | evidencias: src/flask/json/__init__.py:81-160
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-005 => cumple | evidencias: src/flask/__init__.py:1-60, src/flask/helpers.py:321-400
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-006 => evidencia_insuficiente | evidencias: src/flask/wrappers.py:161-240
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-007 => no_cumple | evidencias: src/flask/app.py:81-160, src/flask/sansio/app.py:561-640, src/flask/templating.py:1-80, src/flask/sansio/app.py:161-240, src/flask/sansio/blueprints.py:241-320
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-008 => no_cumple | evidencias: examples/tutorial/flaskr/auth.py:1-80, src/flask/sessions.py:321-398, src/flask/__init__.py:1-60, src/flask/app.py:81-160, src/flask/sessions.py:241-320
+2026-12-18 02:35:23,647 [INFO] [functional-adequacy-run] Requisito REQ-FL-009 => evidencia_insuficiente | evidencias: src/flask/blueprints.py:81-128, src/flask/app.py:241-320, src/flask/app.py:81-160, src/flask/sansio/blueprints.py:161-240, src/flask/app.py:321-400
+2026-12-18 02:35:24,161 [INFO] [server.functional-adequacy-agent] Preparing audit mode=exploratory with 0 requirements and 272 fragments
+2026-12-18 02:35:24,173 [INFO] [server.functional-adequacy-agent] Exploratory analysis detected 380 capabilities and 1140 findings
+2026-12-18 02:35:24,174 [INFO] [server.functional-adequacy-agent] Exploratory functional adequacy completed: 380 capabilities
+2026-12-18 02:35:24,178 [INFO] [functional-adequacy-run] Modo exploratorio completado: 380 capacidades, 1140 hallazgos (0.53s, no determinista)
+2026-12-18 02:35:24,234 [INFO] [functional-adequacy-run] Cobertura: 5 implementados, 2 parciales, 2 no implementados (de 9)
+2026-12-18 02:35:24,234 [INFO] [functional-adequacy-run] Hallazgos por severidad: {'alta': 2, 'media': 11, 'baja': 276, 'informativa': 855}
+2026-12-18 02:35:24,235 [INFO] [functional-adequacy-run] Trazabilidad archivo:línea: 1144/1144 = 1.0
+2026-12-18 02:35:24,235 [INFO] [functional-adequacy-run] Ground truth: accuracy=0.8889 precision=1.0 recall=0.8333 f1=0.9091 (clase positiva: implementado)
+2026-12-18 02:35:24,235 [INFO] [functional-adequacy-run] SHA256 salida [result] results/flask-3.1.0.json: 82e5911ad14e8e55df134dcdd70fe9b59f00c50f5bfbe17995d3e480df75c28d
+2026-12-18 02:35:24,235 [INFO] [functional-adequacy-run] SHA256 salida [metrics] results/flask-3.1.0_metrics.json: ca916b21ced284e5b4ef97e0109d261c08454d4935ed34b66ebeb614642e1ba7
+2026-12-18 02:35:24,235 [INFO] [functional-adequacy-run] Duración total: 31.79s (no determinista)
+2026-12-18 02:35:24,235 [INFO] [functional-adequacy-run] === Fin ===

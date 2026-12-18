@@ -181,12 +181,12 @@ ejecución de referencia (copiados de `expected/`):
 
 | Caso | Accuracy | P / R / F1 (`implementado`) | Macro-F1 | Trazabilidad | Hallazgos alta / media / baja / informativa |
 |---|---|---|---|---|---|
-| `django-5.1.4` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.6392 | 2 / 5 / 283 / 184 |
-| `fastapi-0.143.0` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.9913 | 2 / 46 / 1817 / 4999 |
-| `flask-3.1.0` | 0.8889 | 1.0 / 0.8333 / 0.9091 | 0.8586 | 0.9659 | 2 / 11 / 276 / 855 |
-| `itsdangerous-2.2.0` | 0.8889 | 1.0 / 1.0 / 1.0 | 0.7778 | 0.9839 | 1 / 9 / 45 / 131 |
-| `requests-2.32.3` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 0.9692 | 2 / 15 / 63 / 115 |
-| **Agregado (45 req.)** | 0.9556 | 1.0 / 0.9667 / 0.9831 | 0.9213 | 0.9685 | 9 / 86 / 2484 / 6284 |
+| `django-5.1.4` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 1.0 | 2 / 5 / 283 / 184 |
+| `fastapi-0.143.0` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 1.0 | 2 / 46 / 1817 / 4999 |
+| `flask-3.1.0` | 0.8889 | 1.0 / 0.8333 / 0.9091 | 0.8586 | 1.0 | 2 / 11 / 276 / 855 |
+| `itsdangerous-2.2.0` | 0.8889 | 1.0 / 1.0 / 1.0 | 0.7778 | 1.0 | 1 / 9 / 45 / 131 |
+| `requests-2.32.3` | 1.0 | 1.0 / 1.0 / 1.0 | 1.0 | 1.0 | 2 / 15 / 63 / 115 |
+| **Agregado (45 req.)** | 0.9556 | 1.0 / 0.9667 / 0.9831 | 0.9213 | 1.0 | 9 / 86 / 2484 / 6284 |
 
 Hay dos errores, los dos en requisitos difíciles conservados a propósito:
 `REQ-FL-009` (Flask) no declara términos de aceptación y se clasifica solo por
@@ -194,9 +194,10 @@ similitud (implementado ⇒ parcial), y `REQ-ITS-009` (itsdangerous) encuentra l
 excepción residual `BadHeader` de la antigua JWS, eliminada en 2.1.0
 (no implementado ⇒ parcial).
 
-La trazabilidad de Django es menor porque 57 de sus capacidades exploratorias son
-puntos de entrada de paquete o módulo (`public_api`, `application`, `cli`) que el
-analizador registra solo con el archivo, sin línea: 171 de sus 474 hallazgos.
+Todos los hallazgos citan archivo y línea. Los puntos de entrada de paquete o
+módulo (`public_api`, `application`, `cli`), que el analizador registra solo con el
+archivo, citan el archivo completo (`1-N`) o, en un manifiesto (`pyproject.toml`,
+`package.json`), la línea que declara el punto de entrada.
 
 ### 6. Comparar con los resultados entregados
 
@@ -216,17 +217,17 @@ No depende de la carpeta `tests/`.
 SHA256 de referencia:
 
 ```text
-expected/django-5.1.4/django-5.1.4.json              bae841983afe4ce92979401e9393c543bdb949a8da485a8a18505706a8fcc01b
-expected/django-5.1.4/django-5.1.4_metrics.json      ddadbacbc9b688b3ca1382eb6b4aaa2c33ccf41104bf366b8e765db4ee22d3a4
-expected/fastapi-0.143.0/fastapi-0.143.0.json        cba3b21a00030b7094214cc3a191c7e826fbdf64a1616134adaf2124dbfe1228
-expected/fastapi-0.143.0/fastapi-0.143.0_metrics.json 84fbbcb76445690edc1a1fa350fa546ebd5751865a417c67f825e0132c2dcb38
-expected/flask-3.1.0/flask-3.1.0.json                7cf8d93362a65c9792eb07c9cf9bc3d689af13c439b832bdf6d46fbff546f314
-expected/flask-3.1.0/flask-3.1.0_metrics.json        c3c70d6d9c03298ecfa068323d6f5b496f13728b045e9e1f65bd89bb460ecba2
-expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  249f76fc0f5493f0efcb52ce523aea6a53597000d6b41aac6ba8e0a00c6f227d
-expected/itsdangerous-2.2.0/itsdangerous-2.2.0_metrics.json 6eae06b7d192c27e32066049d917649a06850379ae6e3c101add2bca765c1a0e
-expected/requests-2.32.3/requests-2.32.3.json        427ba94efd6443ffe63f5f687fae2c8f328e907d23e856fd61e595ee4381f287
-expected/requests-2.32.3/requests-2.32.3_metrics.json c64297916a3727cdbb68b5298ff6c8968baaca57bb41befc8d95036a04d53f36
-expected/summary_metrics.json                        1123f97b4c3e62f6e3fca7bd0e68fd68e79f29d00b450f5906d0d95239e8bda0
+expected/django-5.1.4/django-5.1.4.json              cccf50c7e82141549e316e45eb03f616438f11f0c8c4b3b273be86daed5940d9
+expected/django-5.1.4/django-5.1.4_metrics.json      33d43ed5d490f755064f43d7ef589a91954b0143427fb5add6e13623065d6a9f
+expected/fastapi-0.143.0/fastapi-0.143.0.json        afe5fbbfc65d6ed4d40613e4f1c7ed364b2a76f78e754404bd093dcfffb07276
+expected/fastapi-0.143.0/fastapi-0.143.0_metrics.json d4450bf3602ffa9b92551df799acf7d9a33b1feadc27f17d6fc7b996718e94d0
+expected/flask-3.1.0/flask-3.1.0.json                82e5911ad14e8e55df134dcdd70fe9b59f00c50f5bfbe17995d3e480df75c28d
+expected/flask-3.1.0/flask-3.1.0_metrics.json        ca916b21ced284e5b4ef97e0109d261c08454d4935ed34b66ebeb614642e1ba7
+expected/itsdangerous-2.2.0/itsdangerous-2.2.0.json  df91b67f4aaff6e644a4bd7e0e210354213bfb9841f765f555bc596d0d411691
+expected/itsdangerous-2.2.0/itsdangerous-2.2.0_metrics.json 185a68e5da3970b56ea3eb6bbd37547c85bc0e42cfb6d8fe35fdd05d591cc237
+expected/requests-2.32.3/requests-2.32.3.json        3e64ac926027fee8e5402ba6f2a12ba545a488220180e89aa1a336e9498023c2
+expected/requests-2.32.3/requests-2.32.3_metrics.json 94aee5b6fac9e9ebd9fe9419508ebd2e8acc6d0457e92be734469fa4cfe51a06
+expected/summary_metrics.json                        6ebef510d919e6309f233986ce848ca3d6e68ade32438a8ccf57b7dbc73a56ac
 ```
 
 ### 7. Verificar el determinismo

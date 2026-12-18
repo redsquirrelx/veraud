@@ -20,11 +20,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 19,
             "file_path": "django/contrib/gis/geos/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7f000b740b60d488cb453b4e:1-19",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -50,11 +50,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/conf/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:318c25772a3e40b833969d2d:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -78,11 +78,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/contrib/postgres/aggregates/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:c792d1107d3d1aa8bfac9eec:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -105,11 +105,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 75,
             "file_path": "django/template/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:0206ea332169d41adeb0b1c1:1-75",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -135,11 +135,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/contrib/gis/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f2d8911a271a5d2c83aad68a:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -161,11 +161,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "django/test/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:01a91b76c21de543923f0206:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -217,11 +217,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/contrib/gis/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dba7aa412df458c428625a31:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -243,11 +243,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 125,
             "file_path": "django/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d22c58f89c0014452ccc0dd5:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -273,11 +273,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 11,
             "file_path": "django/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:912cde502bc2788ec6d730d5:1-11",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -303,11 +303,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/views/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:fda0c4255674a89a2b180ea3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -329,11 +329,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 254,
             "file_path": "django/core/serializers/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec18b1028082976cc15281b4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -385,11 +385,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/messages/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e4f16a7eabf88a6f758eca1:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -413,11 +413,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 442,
             "file_path": "django/core/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:245d53f8ea5739a37b3392e6:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -501,11 +501,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 47,
             "file_path": "django/core/checks/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:93c62f2653ac8323c16fc664:1-47",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -559,11 +559,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 200,
             "file_path": "django/contrib/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0316d5baddb3fd017c4a17a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -647,11 +647,11 @@
         "detection": "declared",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 5,
             "symbol": null
           }
         ],
@@ -669,11 +669,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 63,
             "file_path": "django/db/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a9489a86dd7534a02cafb3a4:1-63",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -698,11 +698,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/contrib/gis/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9d4fb4259f2629c6de918723:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -726,11 +726,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 145,
             "file_path": "django/contrib/contenttypes/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2ca1925090f84d3f1e6fad6b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -755,11 +755,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/contrib/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7748bd5505aa29c1aa28ee93:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -931,11 +931,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 24,
             "file_path": "django/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e002e48191aaa7bf2301eb69:1-24",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -989,11 +989,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 59,
             "file_path": "django/contrib/gis/gdal/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d66dd80bc9f1b693c3dddcc0:1-59",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1165,11 +1165,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 174,
             "file_path": "django/contrib/auth/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:39fe96638ccc97dd61790c12:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1283,11 +1283,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 10,
             "file_path": "django/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5303c85b853151ce3dc2de41:1-10",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1336,11 +1336,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/apps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5489ed4153636ce562ba312e:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1393,11 +1393,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/postgres/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec42dd805e28f5e87eab98fc:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1421,11 +1421,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "django/db/migrations/operations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b5c7e40390d2ddc0991e78d9:1-44",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1479,11 +1479,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "django/core/mail/backends/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ad2ea3008f1d311708dfe7ca:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1503,11 +1503,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 629,
             "file_path": "django/conf/locale/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2bcc79ffbf91f7c97425dc30:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1527,11 +1527,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/http/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:92796de8458beaf0208e7feb:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1555,11 +1555,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6f9b8749fa8ad6ccd93c655f:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1614,11 +1614,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 190,
             "file_path": "django/db/models/functions/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f8d5544d70eaa293cd182a2a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1644,11 +1644,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "django/views/generic/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:43b9f46c1629abee588ab2de:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1674,11 +1674,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "django/contrib/gis/utils/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e6cf263855d91f4c9bc774c4:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1704,11 +1704,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 274,
             "file_path": "django/contrib/auth/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a8d076a62a7452cc01bac06c:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1734,11 +1734,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/db/migrations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:696a1e3034d0ab70a8a63b6f:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1761,11 +1761,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 207,
             "file_path": "django/core/handlers/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf1a37e9e47cb1fab2822fbe:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1791,11 +1791,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:d61fdaa9e06b49106604014b:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1874,11 +1874,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/dispatch/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a0960b16cc34c860c1e4e599:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1900,11 +1900,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 53,
             "file_path": "django/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dcd9d0298c45272d8064ae8d:1-53",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1930,11 +1930,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 30,
             "file_path": "django/contrib/gis/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6db8e2cb5bb3756bd256fe84:1-30",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1960,11 +1960,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 372,
             "file_path": "django/core/handlers/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:36b4f64c7520b4980156f634:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -1990,11 +1990,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/core/files/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:73585498561d34f187d85fae:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2046,11 +2046,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 12,
             "file_path": "django/contrib/messages/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ca8b3dec2ea38c63f4cddce3:1-12",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2101,11 +2101,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 27,
             "file_path": "django/core/files/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:1b93e15f4df5fb7c35906986:1-27",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2131,11 +2131,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 302,
             "file_path": "django/utils/translation/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6a1f8a87341202bd63f33426:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2214,11 +2214,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 631,
             "file_path": "django/contrib/admin/views/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:a044a13d53c3e8b341ee73f2:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2244,11 +2244,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 155,
             "file_path": "django/core/mail/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a4a410070ddd9a2614dbf983:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2273,11 +2273,11 @@
         "detection": "declared",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 46,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 46,
             "symbol": null
           }
         ],
@@ -2295,11 +2295,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:39445b8d38e83611d39e3e9d:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2381,11 +2381,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/contrib/gis/geos/prototypes/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:be06128a861332660c0b0fb3:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2469,11 +2469,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 272,
             "file_path": "django/conf/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b6f3108584c2db0b4c53253b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2499,11 +2499,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 29,
             "file_path": "django/contrib/gis/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e12465af663bc2240a566692:1-29",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2526,11 +2526,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "django/contrib/postgres/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a43020607a0f98d6b28e20e5:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2556,11 +2556,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/core/cache/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:08c0d636d56b6cc14f8268c9:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2586,11 +2586,11 @@
         "detection": "declared",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 6,
             "symbol": null
           }
         ],
@@ -2752,11 +2752,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2885,
             "file_path": "django/db/models/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:35c61cb049d39b2e890f12f8:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -4978,16 +4978,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 19,
             "file_path": "django/contrib/gis/geos/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7f000b740b60d488cb453b4e:1-19",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:02799a72f9b0f9f481eff540:completitud",
-        "justification": "La capacidad 'django/contrib/gis/geos' está declarada en django/contrib/gis/geos/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/geos' está declarada en django/contrib/gis/geos/__init__.py:1-19, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -4998,16 +4998,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 19,
             "file_path": "django/contrib/gis/geos/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7f000b740b60d488cb453b4e:1-19",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:02799a72f9b0f9f481eff540:correccion",
-        "justification": "La implementación de 'django/contrib/gis/geos' en django/contrib/gis/geos/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/geos' en django/contrib/gis/geos/__init__.py:1-19 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5018,16 +5018,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 19,
             "file_path": "django/contrib/gis/geos/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7f000b740b60d488cb453b4e:1-19",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:02799a72f9b0f9f481eff540:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/geos' está respaldada por evidencia en django/contrib/gis/geos/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/geos' está respaldada por evidencia en django/contrib/gis/geos/__init__.py:1-19, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5038,16 +5038,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/conf/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:318c25772a3e40b833969d2d:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:0543877923a18c2663f4e09c:completitud",
-        "justification": "La capacidad 'django/conf/urls' está declarada en django/conf/urls/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/conf/urls' está declarada en django/conf/urls/__init__.py:1-9, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5058,16 +5058,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/conf/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:318c25772a3e40b833969d2d:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:0543877923a18c2663f4e09c:correccion",
-        "justification": "La implementación de 'django/conf/urls' en django/conf/urls/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/conf/urls' en django/conf/urls/__init__.py:1-9 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5078,16 +5078,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/conf/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:318c25772a3e40b833969d2d:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:0543877923a18c2663f4e09c:pertinencia",
-        "justification": "La capacidad 'django/conf/urls' está respaldada por evidencia en django/conf/urls/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/conf/urls' está respaldada por evidencia en django/conf/urls/__init__.py:1-9, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5098,16 +5098,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/contrib/postgres/aggregates/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:c792d1107d3d1aa8bfac9eec:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:06211e2659e4242f34d7a2c3:completitud",
-        "justification": "La capacidad 'django/contrib/postgres/aggregates' está declarada en django/contrib/postgres/aggregates/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/postgres/aggregates' está declarada en django/contrib/postgres/aggregates/__init__.py:1-2, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5118,16 +5118,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/contrib/postgres/aggregates/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:c792d1107d3d1aa8bfac9eec:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:06211e2659e4242f34d7a2c3:correccion",
-        "justification": "La implementación de 'django/contrib/postgres/aggregates' en django/contrib/postgres/aggregates/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/postgres/aggregates' en django/contrib/postgres/aggregates/__init__.py:1-2 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5138,16 +5138,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/contrib/postgres/aggregates/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:c792d1107d3d1aa8bfac9eec:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:06211e2659e4242f34d7a2c3:pertinencia",
-        "justification": "La capacidad 'django/contrib/postgres/aggregates' está respaldada por evidencia en django/contrib/postgres/aggregates/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/postgres/aggregates' está respaldada por evidencia en django/contrib/postgres/aggregates/__init__.py:1-2, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5158,16 +5158,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 75,
             "file_path": "django/template/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:0206ea332169d41adeb0b1c1:1-75",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:06a774d66cde923a4c450624:completitud",
-        "justification": "La capacidad 'django/template' está declarada en django/template/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/template' está declarada en django/template/__init__.py:1-75, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5178,16 +5178,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 75,
             "file_path": "django/template/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:0206ea332169d41adeb0b1c1:1-75",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:06a774d66cde923a4c450624:correccion",
-        "justification": "La implementación de 'django/template' en django/template/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/template' en django/template/__init__.py:1-75 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5198,16 +5198,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 75,
             "file_path": "django/template/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:0206ea332169d41adeb0b1c1:1-75",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:06a774d66cde923a4c450624:pertinencia",
-        "justification": "La capacidad 'django/template' está respaldada por evidencia en django/template/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/template' está respaldada por evidencia en django/template/__init__.py:1-75, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5218,16 +5218,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/contrib/gis/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f2d8911a271a5d2c83aad68a:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:09580c4c5cbe240e233fe1ee:completitud",
-        "justification": "La capacidad 'django/contrib/gis/db/models/sql' está declarada en django/contrib/gis/db/models/sql/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/db/models/sql' está declarada en django/contrib/gis/db/models/sql/__init__.py:1-6, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5238,16 +5238,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/contrib/gis/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f2d8911a271a5d2c83aad68a:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:09580c4c5cbe240e233fe1ee:correccion",
-        "justification": "La implementación de 'django/contrib/gis/db/models/sql' en django/contrib/gis/db/models/sql/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/db/models/sql' en django/contrib/gis/db/models/sql/__init__.py:1-6 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5258,16 +5258,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/contrib/gis/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f2d8911a271a5d2c83aad68a:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:09580c4c5cbe240e233fe1ee:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/db/models/sql' está respaldada por evidencia en django/contrib/gis/db/models/sql/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/db/models/sql' está respaldada por evidencia en django/contrib/gis/db/models/sql/__init__.py:1-6, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5278,16 +5278,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "django/test/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:01a91b76c21de543923f0206:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:0dded63b649457169ae9f6a5:completitud",
-        "justification": "La capacidad 'django/test' está declarada en django/test/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/test' está declarada en django/test/__init__.py:1-38, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5298,16 +5298,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "django/test/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:01a91b76c21de543923f0206:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:0dded63b649457169ae9f6a5:correccion",
-        "justification": "La implementación de 'django/test' en django/test/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/test' en django/test/__init__.py:1-38 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5318,16 +5318,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 38,
             "file_path": "django/test/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:01a91b76c21de543923f0206:1-38",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:0dded63b649457169ae9f6a5:pertinencia",
-        "justification": "La capacidad 'django/test' está respaldada por evidencia en django/test/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/test' está respaldada por evidencia en django/test/__init__.py:1-38, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5398,16 +5398,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/contrib/gis/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dba7aa412df458c428625a31:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:182e32ff41503604690dde30:completitud",
-        "justification": "La capacidad 'django/contrib/gis/sitemaps' está declarada en django/contrib/gis/sitemaps/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/sitemaps' está declarada en django/contrib/gis/sitemaps/__init__.py:1-4, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5418,16 +5418,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/contrib/gis/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dba7aa412df458c428625a31:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:182e32ff41503604690dde30:correccion",
-        "justification": "La implementación de 'django/contrib/gis/sitemaps' en django/contrib/gis/sitemaps/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/sitemaps' en django/contrib/gis/sitemaps/__init__.py:1-4 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5438,16 +5438,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/contrib/gis/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dba7aa412df458c428625a31:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:182e32ff41503604690dde30:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/sitemaps' está respaldada por evidencia en django/contrib/gis/sitemaps/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/sitemaps' está respaldada por evidencia en django/contrib/gis/sitemaps/__init__.py:1-4, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5458,16 +5458,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 125,
             "file_path": "django/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d22c58f89c0014452ccc0dd5:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:18e9532240ffad3abaa58884:completitud",
-        "justification": "La capacidad 'django/db/models' está declarada en django/db/models/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db/models' está declarada en django/db/models/__init__.py:1-125, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5478,16 +5478,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 125,
             "file_path": "django/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d22c58f89c0014452ccc0dd5:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:18e9532240ffad3abaa58884:correccion",
-        "justification": "La implementación de 'django/db/models' en django/db/models/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db/models' en django/db/models/__init__.py:1-125 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5498,16 +5498,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 125,
             "file_path": "django/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d22c58f89c0014452ccc0dd5:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:18e9532240ffad3abaa58884:pertinencia",
-        "justification": "La capacidad 'django/db/models' está respaldada por evidencia en django/db/models/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db/models' está respaldada por evidencia en django/db/models/__init__.py:1-125, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5518,16 +5518,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 11,
             "file_path": "django/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:912cde502bc2788ec6d730d5:1-11",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1afdd7e65d35eeda288d1408:completitud",
-        "justification": "La capacidad 'django/forms' está declarada en django/forms/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/forms' está declarada en django/forms/__init__.py:1-11, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5538,16 +5538,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 11,
             "file_path": "django/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:912cde502bc2788ec6d730d5:1-11",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1afdd7e65d35eeda288d1408:correccion",
-        "justification": "La implementación de 'django/forms' en django/forms/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/forms' en django/forms/__init__.py:1-11 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5558,16 +5558,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 11,
             "file_path": "django/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:912cde502bc2788ec6d730d5:1-11",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1afdd7e65d35eeda288d1408:pertinencia",
-        "justification": "La capacidad 'django/forms' está respaldada por evidencia en django/forms/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/forms' está respaldada por evidencia en django/forms/__init__.py:1-11, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5578,16 +5578,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/views/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:fda0c4255674a89a2b180ea3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1b160e97c5ba6a4e244d189a:completitud",
-        "justification": "La capacidad 'django/views' está declarada en django/views/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/views' está declarada en django/views/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5598,16 +5598,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/views/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:fda0c4255674a89a2b180ea3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1b160e97c5ba6a4e244d189a:correccion",
-        "justification": "La implementación de 'django/views' en django/views/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/views' en django/views/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5618,16 +5618,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/views/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:fda0c4255674a89a2b180ea3:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1b160e97c5ba6a4e244d189a:pertinencia",
-        "justification": "La capacidad 'django/views' está respaldada por evidencia en django/views/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/views' está respaldada por evidencia en django/views/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5638,16 +5638,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 254,
             "file_path": "django/core/serializers/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec18b1028082976cc15281b4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1d5b247e0e8a6dbf5f32dbcf:completitud",
-        "justification": "La capacidad 'django/core/serializers' está declarada en django/core/serializers/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/serializers' está declarada en django/core/serializers/__init__.py:1-254, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5658,16 +5658,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 254,
             "file_path": "django/core/serializers/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec18b1028082976cc15281b4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1d5b247e0e8a6dbf5f32dbcf:correccion",
-        "justification": "La implementación de 'django/core/serializers' en django/core/serializers/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/serializers' en django/core/serializers/__init__.py:1-254 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5678,16 +5678,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 254,
             "file_path": "django/core/serializers/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec18b1028082976cc15281b4:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1d5b247e0e8a6dbf5f32dbcf:pertinencia",
-        "justification": "La capacidad 'django/core/serializers' está respaldada por evidencia en django/core/serializers/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/serializers' está respaldada por evidencia en django/core/serializers/__init__.py:1-254, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5758,16 +5758,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/messages/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e4f16a7eabf88a6f758eca1:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:20f18ea5fa148a6b8b25311e:completitud",
-        "justification": "La capacidad 'django/contrib/messages' está declarada en django/contrib/messages/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/messages' está declarada en django/contrib/messages/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5778,16 +5778,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/messages/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e4f16a7eabf88a6f758eca1:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:20f18ea5fa148a6b8b25311e:correccion",
-        "justification": "La implementación de 'django/contrib/messages' en django/contrib/messages/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/messages' en django/contrib/messages/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5798,16 +5798,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/messages/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9e4f16a7eabf88a6f758eca1:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:20f18ea5fa148a6b8b25311e:pertinencia",
-        "justification": "La capacidad 'django/contrib/messages' está respaldada por evidencia en django/contrib/messages/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/messages' está respaldada por evidencia en django/contrib/messages/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5818,16 +5818,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 442,
             "file_path": "django/core/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:245d53f8ea5739a37b3392e6:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:218eaa113189f13bd2137f05:completitud",
-        "justification": "La capacidad 'django/core/management' está declarada en django/core/management/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/management' está declarada en django/core/management/__init__.py:1-442, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -5838,16 +5838,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 442,
             "file_path": "django/core/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:245d53f8ea5739a37b3392e6:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:218eaa113189f13bd2137f05:correccion",
-        "justification": "La implementación de 'django/core/management' en django/core/management/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/management' en django/core/management/__init__.py:1-442 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -5858,16 +5858,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 442,
             "file_path": "django/core/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:245d53f8ea5739a37b3392e6:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:218eaa113189f13bd2137f05:pertinencia",
-        "justification": "La capacidad 'django/core/management' está respaldada por evidencia en django/core/management/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/management' está respaldada por evidencia en django/core/management/__init__.py:1-442, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -5998,16 +5998,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 47,
             "file_path": "django/core/checks/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:93c62f2653ac8323c16fc664:1-47",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:27cd065a74a8c873e9a49bab:completitud",
-        "justification": "La capacidad 'django/core/checks' está declarada en django/core/checks/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/checks' está declarada en django/core/checks/__init__.py:1-47, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6018,16 +6018,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 47,
             "file_path": "django/core/checks/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:93c62f2653ac8323c16fc664:1-47",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:27cd065a74a8c873e9a49bab:correccion",
-        "justification": "La implementación de 'django/core/checks' en django/core/checks/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/checks' en django/core/checks/__init__.py:1-47 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6038,16 +6038,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 47,
             "file_path": "django/core/checks/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:93c62f2653ac8323c16fc664:1-47",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:27cd065a74a8c873e9a49bab:pertinencia",
-        "justification": "La capacidad 'django/core/checks' está respaldada por evidencia en django/core/checks/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/checks' está respaldada por evidencia en django/core/checks/__init__.py:1-47, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -6118,16 +6118,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 200,
             "file_path": "django/contrib/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0316d5baddb3fd017c4a17a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2dc777f0e8904b14140100ab:completitud",
-        "justification": "La capacidad 'django/contrib/sitemaps' está declarada en django/contrib/sitemaps/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/sitemaps' está declarada en django/contrib/sitemaps/__init__.py:1-200, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6138,16 +6138,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 200,
             "file_path": "django/contrib/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0316d5baddb3fd017c4a17a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2dc777f0e8904b14140100ab:correccion",
-        "justification": "La implementación de 'django/contrib/sitemaps' en django/contrib/sitemaps/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/sitemaps' en django/contrib/sitemaps/__init__.py:1-200 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6158,16 +6158,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 200,
             "file_path": "django/contrib/sitemaps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0316d5baddb3fd017c4a17a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2dc777f0e8904b14140100ab:pertinencia",
-        "justification": "La capacidad 'django/contrib/sitemaps' está respaldada por evidencia en django/contrib/sitemaps/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/sitemaps' está respaldada por evidencia en django/contrib/sitemaps/__init__.py:1-200, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -6298,16 +6298,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 5,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2eb8d0b2ad2ead6e3c6cb297:completitud",
-        "justification": "La capacidad 'pretest' está declarada en package.json, pero el punto de entrada no expone un símbolo de implementación resoluble."
+        "justification": "La capacidad 'pretest' está declarada en package.json:5-5, pero el punto de entrada no expone un símbolo de implementación resoluble."
       },
       {
         "attribute": "correccion",
@@ -6318,16 +6318,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 5,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2eb8d0b2ad2ead6e3c6cb297:correccion",
-        "justification": "La implementación de 'pretest' en package.json es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'pretest' en package.json:5-5 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6338,11 +6338,11 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 5,
             "symbol": null
           }
         ],
@@ -6358,16 +6358,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 63,
             "file_path": "django/db/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a9489a86dd7534a02cafb3a4:1-63",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2f772046dc4ed12cf176a801:completitud",
-        "justification": "La capacidad 'django/db' está declarada en django/db/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db' está declarada en django/db/__init__.py:1-63, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6378,16 +6378,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 63,
             "file_path": "django/db/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a9489a86dd7534a02cafb3a4:1-63",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2f772046dc4ed12cf176a801:correccion",
-        "justification": "La implementación de 'django/db' en django/db/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db' en django/db/__init__.py:1-63 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6398,16 +6398,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 63,
             "file_path": "django/db/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a9489a86dd7534a02cafb3a4:1-63",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2f772046dc4ed12cf176a801:pertinencia",
-        "justification": "La capacidad 'django/db' está respaldada por evidencia en django/db/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db' está respaldada por evidencia en django/db/__init__.py:1-63, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -6418,16 +6418,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/contrib/gis/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9d4fb4259f2629c6de918723:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2f8934d1aba62343c94814c0:completitud",
-        "justification": "La capacidad 'django/contrib/gis/forms' está declarada en django/contrib/gis/forms/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/forms' está declarada en django/contrib/gis/forms/__init__.py:1-13, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6438,16 +6438,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/contrib/gis/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9d4fb4259f2629c6de918723:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2f8934d1aba62343c94814c0:correccion",
-        "justification": "La implementación de 'django/contrib/gis/forms' en django/contrib/gis/forms/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/forms' en django/contrib/gis/forms/__init__.py:1-13 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6458,16 +6458,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/contrib/gis/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9d4fb4259f2629c6de918723:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:2f8934d1aba62343c94814c0:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/forms' está respaldada por evidencia en django/contrib/gis/forms/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/forms' está respaldada por evidencia en django/contrib/gis/forms/__init__.py:1-13, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -6478,16 +6478,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 145,
             "file_path": "django/contrib/contenttypes/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2ca1925090f84d3f1e6fad6b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3499459faaf8f7c1255ea5ef:completitud",
-        "justification": "La capacidad 'django/contrib/contenttypes/management' está declarada en django/contrib/contenttypes/management/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/contenttypes/management' está declarada en django/contrib/contenttypes/management/__init__.py:1-145, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6498,16 +6498,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 145,
             "file_path": "django/contrib/contenttypes/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2ca1925090f84d3f1e6fad6b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3499459faaf8f7c1255ea5ef:correccion",
-        "justification": "La implementación de 'django/contrib/contenttypes/management' en django/contrib/contenttypes/management/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/contenttypes/management' en django/contrib/contenttypes/management/__init__.py:1-145 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6518,16 +6518,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 145,
             "file_path": "django/contrib/contenttypes/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2ca1925090f84d3f1e6fad6b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3499459faaf8f7c1255ea5ef:pertinencia",
-        "justification": "La capacidad 'django/contrib/contenttypes/management' está respaldada por evidencia en django/contrib/contenttypes/management/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/contenttypes/management' está respaldada por evidencia en django/contrib/contenttypes/management/__init__.py:1-145, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -6538,16 +6538,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/contrib/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7748bd5505aa29c1aa28ee93:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3561fe0083a1be110a5a0627:completitud",
-        "justification": "La capacidad 'django/contrib/admin' está declarada en django/contrib/admin/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/admin' está declarada en django/contrib/admin/__init__.py:1-52, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6558,16 +6558,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/contrib/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7748bd5505aa29c1aa28ee93:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3561fe0083a1be110a5a0627:correccion",
-        "justification": "La implementación de 'django/contrib/admin' en django/contrib/admin/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/admin' en django/contrib/admin/__init__.py:1-52 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6578,16 +6578,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/contrib/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:7748bd5505aa29c1aa28ee93:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3561fe0083a1be110a5a0627:pertinencia",
-        "justification": "La capacidad 'django/contrib/admin' está respaldada por evidencia en django/contrib/admin/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/admin' está respaldada por evidencia en django/contrib/admin/__init__.py:1-52, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -6898,16 +6898,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 24,
             "file_path": "django/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e002e48191aaa7bf2301eb69:1-24",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:460be88a457f161b1bd4eaca:completitud",
-        "justification": "La capacidad 'django' está declarada en django/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django' está declarada en django/__init__.py:1-24, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -6918,16 +6918,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 24,
             "file_path": "django/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e002e48191aaa7bf2301eb69:1-24",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:460be88a457f161b1bd4eaca:correccion",
-        "justification": "La implementación de 'django' en django/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django' en django/__init__.py:1-24 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -6938,16 +6938,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 24,
             "file_path": "django/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e002e48191aaa7bf2301eb69:1-24",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:460be88a457f161b1bd4eaca:pertinencia",
-        "justification": "La capacidad 'django' está respaldada por evidencia en django/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django' está respaldada por evidencia en django/__init__.py:1-24, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -7018,16 +7018,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 59,
             "file_path": "django/contrib/gis/gdal/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d66dd80bc9f1b693c3dddcc0:1-59",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:47605b2705bd14f78621416b:completitud",
-        "justification": "La capacidad 'django/contrib/gis/gdal' está declarada en django/contrib/gis/gdal/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/gdal' está declarada en django/contrib/gis/gdal/__init__.py:1-59, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -7038,16 +7038,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 59,
             "file_path": "django/contrib/gis/gdal/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d66dd80bc9f1b693c3dddcc0:1-59",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:47605b2705bd14f78621416b:correccion",
-        "justification": "La implementación de 'django/contrib/gis/gdal' en django/contrib/gis/gdal/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/gdal' en django/contrib/gis/gdal/__init__.py:1-59 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -7058,16 +7058,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 59,
             "file_path": "django/contrib/gis/gdal/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d66dd80bc9f1b693c3dddcc0:1-59",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:47605b2705bd14f78621416b:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/gdal' está respaldada por evidencia en django/contrib/gis/gdal/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/gdal' está respaldada por evidencia en django/contrib/gis/gdal/__init__.py:1-59, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -7378,16 +7378,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 174,
             "file_path": "django/contrib/auth/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:39fe96638ccc97dd61790c12:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:59b0079da23d95f9af0d23b5:completitud",
-        "justification": "La capacidad 'django/contrib/auth/management' está declarada en django/contrib/auth/management/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/auth/management' está declarada en django/contrib/auth/management/__init__.py:1-174, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -7398,16 +7398,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 174,
             "file_path": "django/contrib/auth/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:39fe96638ccc97dd61790c12:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:59b0079da23d95f9af0d23b5:correccion",
-        "justification": "La implementación de 'django/contrib/auth/management' en django/contrib/auth/management/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/auth/management' en django/contrib/auth/management/__init__.py:1-174 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -7418,16 +7418,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 174,
             "file_path": "django/contrib/auth/management/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:39fe96638ccc97dd61790c12:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:59b0079da23d95f9af0d23b5:pertinencia",
-        "justification": "La capacidad 'django/contrib/auth/management' está respaldada por evidencia en django/contrib/auth/management/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/auth/management' está respaldada por evidencia en django/contrib/auth/management/__init__.py:1-174, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -7618,16 +7618,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 10,
             "file_path": "django/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5303c85b853151ce3dc2de41:1-10",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5d858b65bbf016359fd19a77:completitud",
-        "justification": "La capacidad '__main__.py' está declarada en django/__main__.py, pero la detección es inferida."
+        "justification": "La capacidad '__main__.py' está declarada en django/__main__.py:1-10, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -7638,16 +7638,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 10,
             "file_path": "django/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5303c85b853151ce3dc2de41:1-10",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5d858b65bbf016359fd19a77:correccion",
-        "justification": "La implementación de '__main__.py' en django/__main__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de '__main__.py' en django/__main__.py:1-10 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -7658,16 +7658,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 10,
             "file_path": "django/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5303c85b853151ce3dc2de41:1-10",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5d858b65bbf016359fd19a77:pertinencia",
-        "justification": "La capacidad '__main__.py' está respaldada por evidencia en django/__main__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad '__main__.py' está respaldada por evidencia en django/__main__.py:1-10, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -7738,16 +7738,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/apps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5489ed4153636ce562ba312e:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6025b21ae15ea2232a24d0ee:completitud",
-        "justification": "La capacidad 'django/apps' está declarada en django/apps/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/apps' está declarada en django/apps/__init__.py:1-4, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -7758,16 +7758,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/apps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5489ed4153636ce562ba312e:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6025b21ae15ea2232a24d0ee:correccion",
-        "justification": "La implementación de 'django/apps' en django/apps/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/apps' en django/apps/__init__.py:1-4 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -7778,16 +7778,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 4,
             "file_path": "django/apps/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5489ed4153636ce562ba312e:1-4",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6025b21ae15ea2232a24d0ee:pertinencia",
-        "justification": "La capacidad 'django/apps' está respaldada por evidencia en django/apps/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/apps' está respaldada por evidencia en django/apps/__init__.py:1-4, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -7858,16 +7858,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/postgres/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec42dd805e28f5e87eab98fc:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6356788a7670bee3f64aba8d:completitud",
-        "justification": "La capacidad 'django/contrib/postgres/forms' está declarada en django/contrib/postgres/forms/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/postgres/forms' está declarada en django/contrib/postgres/forms/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -7878,16 +7878,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/postgres/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec42dd805e28f5e87eab98fc:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6356788a7670bee3f64aba8d:correccion",
-        "justification": "La implementación de 'django/contrib/postgres/forms' en django/contrib/postgres/forms/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/postgres/forms' en django/contrib/postgres/forms/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -7898,16 +7898,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/contrib/postgres/forms/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ec42dd805e28f5e87eab98fc:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6356788a7670bee3f64aba8d:pertinencia",
-        "justification": "La capacidad 'django/contrib/postgres/forms' está respaldada por evidencia en django/contrib/postgres/forms/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/postgres/forms' está respaldada por evidencia en django/contrib/postgres/forms/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -7918,16 +7918,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "django/db/migrations/operations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b5c7e40390d2ddc0991e78d9:1-44",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:66d21a6171aac9bc487f10d2:completitud",
-        "justification": "La capacidad 'django/db/migrations/operations' está declarada en django/db/migrations/operations/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db/migrations/operations' está declarada en django/db/migrations/operations/__init__.py:1-44, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -7938,16 +7938,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "django/db/migrations/operations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b5c7e40390d2ddc0991e78d9:1-44",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:66d21a6171aac9bc487f10d2:correccion",
-        "justification": "La implementación de 'django/db/migrations/operations' en django/db/migrations/operations/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db/migrations/operations' en django/db/migrations/operations/__init__.py:1-44 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -7958,16 +7958,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "django/db/migrations/operations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b5c7e40390d2ddc0991e78d9:1-44",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:66d21a6171aac9bc487f10d2:pertinencia",
-        "justification": "La capacidad 'django/db/migrations/operations' está respaldada por evidencia en django/db/migrations/operations/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db/migrations/operations' está respaldada por evidencia en django/db/migrations/operations/__init__.py:1-44, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8038,16 +8038,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "django/core/mail/backends/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ad2ea3008f1d311708dfe7ca:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:68db68b8e59f4d978978cb77:completitud",
-        "justification": "La capacidad 'django/core/mail/backends' está declarada en django/core/mail/backends/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/mail/backends' está declarada en django/core/mail/backends/__init__.py:1-1, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8058,16 +8058,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "django/core/mail/backends/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ad2ea3008f1d311708dfe7ca:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:68db68b8e59f4d978978cb77:correccion",
-        "justification": "La implementación de 'django/core/mail/backends' en django/core/mail/backends/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/mail/backends' en django/core/mail/backends/__init__.py:1-1 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8078,16 +8078,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "django/core/mail/backends/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ad2ea3008f1d311708dfe7ca:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:68db68b8e59f4d978978cb77:pertinencia",
-        "justification": "La capacidad 'django/core/mail/backends' está respaldada por evidencia en django/core/mail/backends/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/mail/backends' está respaldada por evidencia en django/core/mail/backends/__init__.py:1-1, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8098,16 +8098,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 629,
             "file_path": "django/conf/locale/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2bcc79ffbf91f7c97425dc30:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6b9bca6c9a6189f9562aee5c:completitud",
-        "justification": "La capacidad 'django/conf/locale' está declarada en django/conf/locale/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/conf/locale' está declarada en django/conf/locale/__init__.py:1-629, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8118,16 +8118,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 629,
             "file_path": "django/conf/locale/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2bcc79ffbf91f7c97425dc30:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6b9bca6c9a6189f9562aee5c:correccion",
-        "justification": "La implementación de 'django/conf/locale' en django/conf/locale/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/conf/locale' en django/conf/locale/__init__.py:1-629 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8138,16 +8138,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 629,
             "file_path": "django/conf/locale/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2bcc79ffbf91f7c97425dc30:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6b9bca6c9a6189f9562aee5c:pertinencia",
-        "justification": "La capacidad 'django/conf/locale' está respaldada por evidencia en django/conf/locale/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/conf/locale' está respaldada por evidencia en django/conf/locale/__init__.py:1-629, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8158,16 +8158,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/http/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:92796de8458beaf0208e7feb:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6c180ceb42e2c81f5f3afbc8:completitud",
-        "justification": "La capacidad 'django/http' está declarada en django/http/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/http' está declarada en django/http/__init__.py:1-52, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8178,16 +8178,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/http/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:92796de8458beaf0208e7feb:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6c180ceb42e2c81f5f3afbc8:correccion",
-        "justification": "La implementación de 'django/http' en django/http/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/http' en django/http/__init__.py:1-52 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8198,16 +8198,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 52,
             "file_path": "django/http/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:92796de8458beaf0208e7feb:1-52",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6c180ceb42e2c81f5f3afbc8:pertinencia",
-        "justification": "La capacidad 'django/http' está respaldada por evidencia en django/http/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/http' está respaldada por evidencia en django/http/__init__.py:1-52, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8218,16 +8218,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6f9b8749fa8ad6ccd93c655f:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6d27e04509489ea0af8e494b:completitud",
-        "justification": "La capacidad 'django/db/models/sql' está declarada en django/db/models/sql/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db/models/sql' está declarada en django/db/models/sql/__init__.py:1-6, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8238,16 +8238,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6f9b8749fa8ad6ccd93c655f:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6d27e04509489ea0af8e494b:correccion",
-        "justification": "La implementación de 'django/db/models/sql' en django/db/models/sql/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db/models/sql' en django/db/models/sql/__init__.py:1-6 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8258,16 +8258,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "django/db/models/sql/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6f9b8749fa8ad6ccd93c655f:1-6",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6d27e04509489ea0af8e494b:pertinencia",
-        "justification": "La capacidad 'django/db/models/sql' está respaldada por evidencia en django/db/models/sql/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db/models/sql' está respaldada por evidencia en django/db/models/sql/__init__.py:1-6, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8338,16 +8338,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 190,
             "file_path": "django/db/models/functions/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f8d5544d70eaa293cd182a2a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6f28624b1974d662d89f7886:completitud",
-        "justification": "La capacidad 'django/db/models/functions' está declarada en django/db/models/functions/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db/models/functions' está declarada en django/db/models/functions/__init__.py:1-190, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8358,16 +8358,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 190,
             "file_path": "django/db/models/functions/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f8d5544d70eaa293cd182a2a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6f28624b1974d662d89f7886:correccion",
-        "justification": "La implementación de 'django/db/models/functions' en django/db/models/functions/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db/models/functions' en django/db/models/functions/__init__.py:1-190 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8378,16 +8378,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 190,
             "file_path": "django/db/models/functions/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:f8d5544d70eaa293cd182a2a:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6f28624b1974d662d89f7886:pertinencia",
-        "justification": "La capacidad 'django/db/models/functions' está respaldada por evidencia en django/db/models/functions/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db/models/functions' está respaldada por evidencia en django/db/models/functions/__init__.py:1-190, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8398,16 +8398,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "django/views/generic/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:43b9f46c1629abee588ab2de:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6ff13a59daa59b9a87364946:completitud",
-        "justification": "La capacidad 'django/views/generic' está declarada en django/views/generic/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/views/generic' está declarada en django/views/generic/__init__.py:1-39, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8418,16 +8418,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "django/views/generic/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:43b9f46c1629abee588ab2de:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6ff13a59daa59b9a87364946:correccion",
-        "justification": "La implementación de 'django/views/generic' en django/views/generic/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/views/generic' en django/views/generic/__init__.py:1-39 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8438,16 +8438,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "django/views/generic/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:43b9f46c1629abee588ab2de:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6ff13a59daa59b9a87364946:pertinencia",
-        "justification": "La capacidad 'django/views/generic' está respaldada por evidencia en django/views/generic/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/views/generic' está respaldada por evidencia en django/views/generic/__init__.py:1-39, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8458,16 +8458,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "django/contrib/gis/utils/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e6cf263855d91f4c9bc774c4:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:70aa0d3b0cbc38e0003c7919:completitud",
-        "justification": "La capacidad 'django/contrib/gis/utils' está declarada en django/contrib/gis/utils/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/utils' está declarada en django/contrib/gis/utils/__init__.py:1-25, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8478,16 +8478,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "django/contrib/gis/utils/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e6cf263855d91f4c9bc774c4:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:70aa0d3b0cbc38e0003c7919:correccion",
-        "justification": "La implementación de 'django/contrib/gis/utils' en django/contrib/gis/utils/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/utils' en django/contrib/gis/utils/__init__.py:1-25 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8498,16 +8498,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 25,
             "file_path": "django/contrib/gis/utils/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e6cf263855d91f4c9bc774c4:1-25",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:70aa0d3b0cbc38e0003c7919:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/utils' está respaldada por evidencia en django/contrib/gis/utils/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/utils' está respaldada por evidencia en django/contrib/gis/utils/__init__.py:1-25, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8518,16 +8518,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 274,
             "file_path": "django/contrib/auth/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a8d076a62a7452cc01bac06c:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:72b0dd87a0caeed176a8e3b7:completitud",
-        "justification": "La capacidad 'django/contrib/auth' está declarada en django/contrib/auth/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/auth' está declarada en django/contrib/auth/__init__.py:1-274, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8538,16 +8538,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 274,
             "file_path": "django/contrib/auth/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a8d076a62a7452cc01bac06c:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:72b0dd87a0caeed176a8e3b7:correccion",
-        "justification": "La implementación de 'django/contrib/auth' en django/contrib/auth/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/auth' en django/contrib/auth/__init__.py:1-274 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8558,16 +8558,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 274,
             "file_path": "django/contrib/auth/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a8d076a62a7452cc01bac06c:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:72b0dd87a0caeed176a8e3b7:pertinencia",
-        "justification": "La capacidad 'django/contrib/auth' está respaldada por evidencia en django/contrib/auth/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/auth' está respaldada por evidencia en django/contrib/auth/__init__.py:1-274, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8578,16 +8578,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/db/migrations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:696a1e3034d0ab70a8a63b6f:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:765944e21a0660139dde7940:completitud",
-        "justification": "La capacidad 'django/db/migrations' está declarada en django/db/migrations/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db/migrations' está declarada en django/db/migrations/__init__.py:1-2, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8598,16 +8598,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/db/migrations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:696a1e3034d0ab70a8a63b6f:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:765944e21a0660139dde7940:correccion",
-        "justification": "La implementación de 'django/db/migrations' en django/db/migrations/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db/migrations' en django/db/migrations/__init__.py:1-2 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8618,16 +8618,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2,
             "file_path": "django/db/migrations/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:696a1e3034d0ab70a8a63b6f:1-2",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:765944e21a0660139dde7940:pertinencia",
-        "justification": "La capacidad 'django/db/migrations' está respaldada por evidencia en django/db/migrations/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db/migrations' está respaldada por evidencia en django/db/migrations/__init__.py:1-2, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8638,16 +8638,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 207,
             "file_path": "django/core/handlers/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf1a37e9e47cb1fab2822fbe:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:78fa37920ffc9277bf64a9aa:completitud",
-        "justification": "La capacidad 'wsgi.py' está declarada en django/core/handlers/wsgi.py, pero la detección es inferida."
+        "justification": "La capacidad 'wsgi.py' está declarada en django/core/handlers/wsgi.py:1-207, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8658,16 +8658,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 207,
             "file_path": "django/core/handlers/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf1a37e9e47cb1fab2822fbe:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:78fa37920ffc9277bf64a9aa:correccion",
-        "justification": "La implementación de 'wsgi.py' en django/core/handlers/wsgi.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'wsgi.py' en django/core/handlers/wsgi.py:1-207 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8678,16 +8678,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 207,
             "file_path": "django/core/handlers/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:bf1a37e9e47cb1fab2822fbe:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:78fa37920ffc9277bf64a9aa:pertinencia",
-        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en django/core/handlers/wsgi.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en django/core/handlers/wsgi.py:1-207, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8698,16 +8698,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:d61fdaa9e06b49106604014b:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:7b2ded5f1d657df99f01042f:completitud",
-        "justification": "La capacidad 'asgi.py' está declarada en django/core/asgi.py, pero la detección es inferida."
+        "justification": "La capacidad 'asgi.py' está declarada en django/core/asgi.py:1-13, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8718,16 +8718,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:d61fdaa9e06b49106604014b:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:7b2ded5f1d657df99f01042f:correccion",
-        "justification": "La implementación de 'asgi.py' en django/core/asgi.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'asgi.py' en django/core/asgi.py:1-13 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8738,16 +8738,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:d61fdaa9e06b49106604014b:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:7b2ded5f1d657df99f01042f:pertinencia",
-        "justification": "La capacidad 'asgi.py' está respaldada por evidencia en django/core/asgi.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'asgi.py' está respaldada por evidencia en django/core/asgi.py:1-13, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8878,16 +8878,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/dispatch/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a0960b16cc34c860c1e4e599:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:904737f2b82c448638261dfb:completitud",
-        "justification": "La capacidad 'django/dispatch' está declarada en django/dispatch/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/dispatch' está declarada en django/dispatch/__init__.py:1-9, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8898,16 +8898,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/dispatch/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a0960b16cc34c860c1e4e599:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:904737f2b82c448638261dfb:correccion",
-        "justification": "La implementación de 'django/dispatch' en django/dispatch/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/dispatch' en django/dispatch/__init__.py:1-9 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8918,16 +8918,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "django/dispatch/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a0960b16cc34c860c1e4e599:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:904737f2b82c448638261dfb:pertinencia",
-        "justification": "La capacidad 'django/dispatch' está respaldada por evidencia en django/dispatch/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/dispatch' está respaldada por evidencia en django/dispatch/__init__.py:1-9, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8938,16 +8938,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 53,
             "file_path": "django/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dcd9d0298c45272d8064ae8d:1-53",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:925eee8de7b7251241c73a6e:completitud",
-        "justification": "La capacidad 'django/urls' está declarada en django/urls/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/urls' está declarada en django/urls/__init__.py:1-53, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -8958,16 +8958,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 53,
             "file_path": "django/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dcd9d0298c45272d8064ae8d:1-53",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:925eee8de7b7251241c73a6e:correccion",
-        "justification": "La implementación de 'django/urls' en django/urls/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/urls' en django/urls/__init__.py:1-53 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -8978,16 +8978,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 53,
             "file_path": "django/urls/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:dcd9d0298c45272d8064ae8d:1-53",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:925eee8de7b7251241c73a6e:pertinencia",
-        "justification": "La capacidad 'django/urls' está respaldada por evidencia en django/urls/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/urls' está respaldada por evidencia en django/urls/__init__.py:1-53, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -8998,16 +8998,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 30,
             "file_path": "django/contrib/gis/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6db8e2cb5bb3756bd256fe84:1-30",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:96006c868b58c6f721653560:completitud",
-        "justification": "La capacidad 'django/contrib/gis/db/models' está declarada en django/contrib/gis/db/models/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/db/models' está declarada en django/contrib/gis/db/models/__init__.py:1-30, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9018,16 +9018,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 30,
             "file_path": "django/contrib/gis/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6db8e2cb5bb3756bd256fe84:1-30",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:96006c868b58c6f721653560:correccion",
-        "justification": "La implementación de 'django/contrib/gis/db/models' en django/contrib/gis/db/models/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/db/models' en django/contrib/gis/db/models/__init__.py:1-30 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9038,16 +9038,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 30,
             "file_path": "django/contrib/gis/db/models/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6db8e2cb5bb3756bd256fe84:1-30",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:96006c868b58c6f721653560:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/db/models' está respaldada por evidencia en django/contrib/gis/db/models/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/db/models' está respaldada por evidencia en django/contrib/gis/db/models/__init__.py:1-30, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9058,16 +9058,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 372,
             "file_path": "django/core/handlers/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:36b4f64c7520b4980156f634:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:97f2bfb9a7857181742766c9:completitud",
-        "justification": "La capacidad 'asgi.py' está declarada en django/core/handlers/asgi.py, pero la detección es inferida."
+        "justification": "La capacidad 'asgi.py' está declarada en django/core/handlers/asgi.py:1-372, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9078,16 +9078,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 372,
             "file_path": "django/core/handlers/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:36b4f64c7520b4980156f634:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:97f2bfb9a7857181742766c9:correccion",
-        "justification": "La implementación de 'asgi.py' en django/core/handlers/asgi.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'asgi.py' en django/core/handlers/asgi.py:1-372 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9098,16 +9098,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 372,
             "file_path": "django/core/handlers/asgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:36b4f64c7520b4980156f634:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:97f2bfb9a7857181742766c9:pertinencia",
-        "justification": "La capacidad 'asgi.py' está respaldada por evidencia en django/core/handlers/asgi.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'asgi.py' está respaldada por evidencia en django/core/handlers/asgi.py:1-372, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9118,16 +9118,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/core/files/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:73585498561d34f187d85fae:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:97f5c883dba2e5e9c21ba2ef:completitud",
-        "justification": "La capacidad 'django/core/files' está declarada en django/core/files/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/files' está declarada en django/core/files/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9138,16 +9138,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/core/files/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:73585498561d34f187d85fae:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:97f5c883dba2e5e9c21ba2ef:correccion",
-        "justification": "La implementación de 'django/core/files' en django/core/files/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/files' en django/core/files/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9158,16 +9158,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "django/core/files/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:73585498561d34f187d85fae:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:97f5c883dba2e5e9c21ba2ef:pertinencia",
-        "justification": "La capacidad 'django/core/files' está respaldada por evidencia en django/core/files/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/files' está respaldada por evidencia en django/core/files/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9238,16 +9238,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 12,
             "file_path": "django/contrib/messages/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ca8b3dec2ea38c63f4cddce3:1-12",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:9f036aa6fbaa95b0db005547:completitud",
-        "justification": "La capacidad 'django/contrib/messages/storage' está declarada en django/contrib/messages/storage/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/messages/storage' está declarada en django/contrib/messages/storage/__init__.py:1-12, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9258,16 +9258,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 12,
             "file_path": "django/contrib/messages/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ca8b3dec2ea38c63f4cddce3:1-12",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:9f036aa6fbaa95b0db005547:correccion",
-        "justification": "La implementación de 'django/contrib/messages/storage' en django/contrib/messages/storage/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/messages/storage' en django/contrib/messages/storage/__init__.py:1-12 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9278,16 +9278,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 12,
             "file_path": "django/contrib/messages/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:ca8b3dec2ea38c63f4cddce3:1-12",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:9f036aa6fbaa95b0db005547:pertinencia",
-        "justification": "La capacidad 'django/contrib/messages/storage' está respaldada por evidencia en django/contrib/messages/storage/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/messages/storage' está respaldada por evidencia en django/contrib/messages/storage/__init__.py:1-12, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9358,16 +9358,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 27,
             "file_path": "django/core/files/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:1b93e15f4df5fb7c35906986:1-27",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a4dc2cca9cb2f9372eb3b127:completitud",
-        "justification": "La capacidad 'django/core/files/storage' está declarada en django/core/files/storage/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/files/storage' está declarada en django/core/files/storage/__init__.py:1-27, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9378,16 +9378,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 27,
             "file_path": "django/core/files/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:1b93e15f4df5fb7c35906986:1-27",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a4dc2cca9cb2f9372eb3b127:correccion",
-        "justification": "La implementación de 'django/core/files/storage' en django/core/files/storage/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/files/storage' en django/core/files/storage/__init__.py:1-27 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9398,16 +9398,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 27,
             "file_path": "django/core/files/storage/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:1b93e15f4df5fb7c35906986:1-27",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:a4dc2cca9cb2f9372eb3b127:pertinencia",
-        "justification": "La capacidad 'django/core/files/storage' está respaldada por evidencia en django/core/files/storage/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/files/storage' está respaldada por evidencia en django/core/files/storage/__init__.py:1-27, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9418,16 +9418,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 302,
             "file_path": "django/utils/translation/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6a1f8a87341202bd63f33426:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:aa84aaef9b8373c7970f01ae:completitud",
-        "justification": "La capacidad 'django/utils/translation' está declarada en django/utils/translation/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/utils/translation' está declarada en django/utils/translation/__init__.py:1-302, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9438,16 +9438,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 302,
             "file_path": "django/utils/translation/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6a1f8a87341202bd63f33426:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:aa84aaef9b8373c7970f01ae:correccion",
-        "justification": "La implementación de 'django/utils/translation' en django/utils/translation/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/utils/translation' en django/utils/translation/__init__.py:1-302 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9458,16 +9458,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 302,
             "file_path": "django/utils/translation/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:6a1f8a87341202bd63f33426:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:aa84aaef9b8373c7970f01ae:pertinencia",
-        "justification": "La capacidad 'django/utils/translation' está respaldada por evidencia en django/utils/translation/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/utils/translation' está respaldada por evidencia en django/utils/translation/__init__.py:1-302, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9598,16 +9598,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 631,
             "file_path": "django/contrib/admin/views/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:a044a13d53c3e8b341ee73f2:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b3a03cf5f592a536fd644b5a:completitud",
-        "justification": "La capacidad 'main.py' está declarada en django/contrib/admin/views/main.py, pero la detección es inferida."
+        "justification": "La capacidad 'main.py' está declarada en django/contrib/admin/views/main.py:1-631, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9618,16 +9618,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 631,
             "file_path": "django/contrib/admin/views/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:a044a13d53c3e8b341ee73f2:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b3a03cf5f592a536fd644b5a:correccion",
-        "justification": "La implementación de 'main.py' en django/contrib/admin/views/main.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'main.py' en django/contrib/admin/views/main.py:1-631 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9638,16 +9638,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 631,
             "file_path": "django/contrib/admin/views/main.py",
-            "fragment_id": null,
+            "fragment_id": "file:a044a13d53c3e8b341ee73f2:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b3a03cf5f592a536fd644b5a:pertinencia",
-        "justification": "La capacidad 'main.py' está respaldada por evidencia en django/contrib/admin/views/main.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'main.py' está respaldada por evidencia en django/contrib/admin/views/main.py:1-631, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9658,16 +9658,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 155,
             "file_path": "django/core/mail/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a4a410070ddd9a2614dbf983:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b4504853487fabe5a2d21883:completitud",
-        "justification": "La capacidad 'django/core/mail' está declarada en django/core/mail/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/mail' está declarada en django/core/mail/__init__.py:1-155, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9678,16 +9678,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 155,
             "file_path": "django/core/mail/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a4a410070ddd9a2614dbf983:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b4504853487fabe5a2d21883:correccion",
-        "justification": "La implementación de 'django/core/mail' en django/core/mail/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/mail' en django/core/mail/__init__.py:1-155 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9698,16 +9698,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 155,
             "file_path": "django/core/mail/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a4a410070ddd9a2614dbf983:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b4504853487fabe5a2d21883:pertinencia",
-        "justification": "La capacidad 'django/core/mail' está respaldada por evidencia en django/core/mail/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/mail' está respaldada por evidencia en django/core/mail/__init__.py:1-155, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9718,16 +9718,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 46,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 46,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b7b25cafec0f85769d0c5dc3:completitud",
-        "justification": "La capacidad 'django-admin' está declarada en pyproject.toml, pero el punto de entrada no expone un símbolo de implementación resoluble."
+        "justification": "La capacidad 'django-admin' está declarada en pyproject.toml:46-46, pero el punto de entrada no expone un símbolo de implementación resoluble."
       },
       {
         "attribute": "correccion",
@@ -9738,16 +9738,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 46,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 46,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:b7b25cafec0f85769d0c5dc3:correccion",
-        "justification": "La implementación de 'django-admin' en pyproject.toml es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django-admin' en pyproject.toml:46-46 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9758,11 +9758,11 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 46,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 46,
             "symbol": null
           }
         ],
@@ -9778,16 +9778,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:39445b8d38e83611d39e3e9d:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:bab84b1e6fb16bd6be44e2a5:completitud",
-        "justification": "La capacidad 'wsgi.py' está declarada en django/core/wsgi.py, pero la detección es inferida."
+        "justification": "La capacidad 'wsgi.py' está declarada en django/core/wsgi.py:1-13, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9798,16 +9798,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:39445b8d38e83611d39e3e9d:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:bab84b1e6fb16bd6be44e2a5:correccion",
-        "justification": "La implementación de 'wsgi.py' en django/core/wsgi.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'wsgi.py' en django/core/wsgi.py:1-13 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9818,16 +9818,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 13,
             "file_path": "django/core/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:39445b8d38e83611d39e3e9d:1-13",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:bab84b1e6fb16bd6be44e2a5:pertinencia",
-        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en django/core/wsgi.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en django/core/wsgi.py:1-13, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -9958,16 +9958,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/contrib/gis/geos/prototypes/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:be06128a861332660c0b0fb3:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:cd62fcec9f426d5e4f9cc018:completitud",
-        "justification": "La capacidad 'django/contrib/gis/geos/prototypes' está declarada en django/contrib/gis/geos/prototypes/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/geos/prototypes' está declarada en django/contrib/gis/geos/prototypes/__init__.py:1-67, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -9978,16 +9978,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/contrib/gis/geos/prototypes/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:be06128a861332660c0b0fb3:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:cd62fcec9f426d5e4f9cc018:correccion",
-        "justification": "La implementación de 'django/contrib/gis/geos/prototypes' en django/contrib/gis/geos/prototypes/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/geos/prototypes' en django/contrib/gis/geos/prototypes/__init__.py:1-67 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -9998,16 +9998,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/contrib/gis/geos/prototypes/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:be06128a861332660c0b0fb3:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:cd62fcec9f426d5e4f9cc018:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/geos/prototypes' está respaldada por evidencia en django/contrib/gis/geos/prototypes/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/geos/prototypes' está respaldada por evidencia en django/contrib/gis/geos/prototypes/__init__.py:1-67, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -10138,16 +10138,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 272,
             "file_path": "django/conf/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b6f3108584c2db0b4c53253b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d8fa609ddb10d7277261ed30:completitud",
-        "justification": "La capacidad 'django/conf' está declarada en django/conf/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/conf' está declarada en django/conf/__init__.py:1-272, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -10158,16 +10158,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 272,
             "file_path": "django/conf/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b6f3108584c2db0b4c53253b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d8fa609ddb10d7277261ed30:correccion",
-        "justification": "La implementación de 'django/conf' en django/conf/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/conf' en django/conf/__init__.py:1-272 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -10178,16 +10178,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 272,
             "file_path": "django/conf/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:b6f3108584c2db0b4c53253b:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d8fa609ddb10d7277261ed30:pertinencia",
-        "justification": "La capacidad 'django/conf' está respaldada por evidencia en django/conf/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/conf' está respaldada por evidencia en django/conf/__init__.py:1-272, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -10198,16 +10198,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 29,
             "file_path": "django/contrib/gis/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e12465af663bc2240a566692:1-29",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:db4a9139646d0845e2acf955:completitud",
-        "justification": "La capacidad 'django/contrib/gis/admin' está declarada en django/contrib/gis/admin/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/gis/admin' está declarada en django/contrib/gis/admin/__init__.py:1-29, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -10218,16 +10218,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 29,
             "file_path": "django/contrib/gis/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e12465af663bc2240a566692:1-29",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:db4a9139646d0845e2acf955:correccion",
-        "justification": "La implementación de 'django/contrib/gis/admin' en django/contrib/gis/admin/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/gis/admin' en django/contrib/gis/admin/__init__.py:1-29 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -10238,16 +10238,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 29,
             "file_path": "django/contrib/gis/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:e12465af663bc2240a566692:1-29",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:db4a9139646d0845e2acf955:pertinencia",
-        "justification": "La capacidad 'django/contrib/gis/admin' está respaldada por evidencia en django/contrib/gis/admin/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/gis/admin' está respaldada por evidencia en django/contrib/gis/admin/__init__.py:1-29, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -10258,16 +10258,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "django/contrib/postgres/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a43020607a0f98d6b28e20e5:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e2532e54224cc1c43ac82416:completitud",
-        "justification": "La capacidad 'django/contrib/postgres/fields' está declarada en django/contrib/postgres/fields/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/contrib/postgres/fields' está declarada en django/contrib/postgres/fields/__init__.py:1-5, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -10278,16 +10278,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "django/contrib/postgres/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a43020607a0f98d6b28e20e5:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e2532e54224cc1c43ac82416:correccion",
-        "justification": "La implementación de 'django/contrib/postgres/fields' en django/contrib/postgres/fields/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/contrib/postgres/fields' en django/contrib/postgres/fields/__init__.py:1-5 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -10298,16 +10298,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "django/contrib/postgres/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:a43020607a0f98d6b28e20e5:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e2532e54224cc1c43ac82416:pertinencia",
-        "justification": "La capacidad 'django/contrib/postgres/fields' está respaldada por evidencia en django/contrib/postgres/fields/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/contrib/postgres/fields' está respaldada por evidencia en django/contrib/postgres/fields/__init__.py:1-5, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -10318,16 +10318,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/core/cache/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:08c0d636d56b6cc14f8268c9:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e6a591a5d4a8a8de891b3659:completitud",
-        "justification": "La capacidad 'django/core/cache' está declarada en django/core/cache/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/core/cache' está declarada en django/core/cache/__init__.py:1-67, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -10338,16 +10338,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/core/cache/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:08c0d636d56b6cc14f8268c9:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e6a591a5d4a8a8de891b3659:correccion",
-        "justification": "La implementación de 'django/core/cache' en django/core/cache/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/core/cache' en django/core/cache/__init__.py:1-67 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -10358,16 +10358,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 67,
             "file_path": "django/core/cache/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:08c0d636d56b6cc14f8268c9:1-67",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e6a591a5d4a8a8de891b3659:pertinencia",
-        "justification": "La capacidad 'django/core/cache' está respaldada por evidencia en django/core/cache/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/core/cache' está respaldada por evidencia en django/core/cache/__init__.py:1-67, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -10378,16 +10378,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 6,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e80713822e7a414064606552:completitud",
-        "justification": "La capacidad 'test' está declarada en package.json, pero el punto de entrada no expone un símbolo de implementación resoluble."
+        "justification": "La capacidad 'test' está declarada en package.json:6-6, pero el punto de entrada no expone un símbolo de implementación resoluble."
       },
       {
         "attribute": "correccion",
@@ -10398,16 +10398,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 6,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e80713822e7a414064606552:correccion",
-        "justification": "La implementación de 'test' en package.json es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'test' en package.json:6-6 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -10418,11 +10418,11 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 6,
             "file_path": "package.json",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 6,
             "symbol": null
           }
         ],
@@ -10738,16 +10738,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2885,
             "file_path": "django/db/models/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:35c61cb049d39b2e890f12f8:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:f62c2500f0899bc2c7bd31b8:completitud",
-        "justification": "La capacidad 'django/db/models/fields' está declarada en django/db/models/fields/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'django/db/models/fields' está declarada en django/db/models/fields/__init__.py:1-2885, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -10758,16 +10758,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2885,
             "file_path": "django/db/models/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:35c61cb049d39b2e890f12f8:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:f62c2500f0899bc2c7bd31b8:correccion",
-        "justification": "La implementación de 'django/db/models/fields' en django/db/models/fields/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'django/db/models/fields' en django/db/models/fields/__init__.py:1-2885 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -10778,16 +10778,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 2885,
             "file_path": "django/db/models/fields/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:35c61cb049d39b2e890f12f8:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:f62c2500f0899bc2c7bd31b8:pertinencia",
-        "justification": "La capacidad 'django/db/models/fields' está respaldada por evidencia en django/db/models/fields/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'django/db/models/fields' está respaldada por evidencia en django/db/models/fields/__init__.py:1-2885, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",

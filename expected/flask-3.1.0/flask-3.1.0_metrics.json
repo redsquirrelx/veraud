@@ -162,8 +162,8 @@
   },
   "traceability": {
     "findings_total": 1144,
-    "findings_with_file_line_evidence": 1105,
-    "ratio": 0.9659,
+    "findings_with_file_line_evidence": 1144,
+    "ratio": 1.0,
     "requirement_results_ratio": 1.0,
     "requirement_results_total": 9,
     "requirement_results_with_file_line_evidence": 9

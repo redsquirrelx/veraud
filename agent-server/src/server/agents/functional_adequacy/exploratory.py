@@ -287,6 +287,57 @@ def _evidence_location(
     )
 
 
+MANIFEST_SUFFIXES = (".toml", ".json", ".cfg")
+
+
+def _locate_file_level_evidence(
+    location: EvidenceLocation,
+    source_file: Any,
+    entrypoint_name: str,
+    fragments_by_path: dict[str, list[tuple[int, int, CodeFragment]]],
+) -> EvidenceLocation:
+    """Da línea a la evidencia de un punto de entrada que solo cita el archivo.
+
+    - Script declarado en un manifiesto: la línea donde se declara su nombre
+      (``nombre =`` o ``"nombre":``). Si no aparece, se conserva sin línea.
+    - Inicializador de paquete o aplicación detectada por nombre de archivo: el
+      rango completo del archivo, que es la base de la detección.
+
+    No se añade ``snippet``: la detección de esqueletos lee los fragmentos de la
+    evidencia y un archivo con solo docstrings o comentarios parecería vacío. El
+    contenido del rango se toma del snapshot al publicar la evidencia.
+    """
+    content = source_file.content if source_file is not None else None
+    if location.start_line is not None or not content:
+        return location
+    lines = content.splitlines()
+    if not lines:
+        return location
+
+    if location.file_path.endswith(MANIFEST_SUFFIXES):
+        declaration = re.compile(
+            rf"^\s*[\"']?{re.escape(entrypoint_name)}[\"']?\s*[:=]"
+        )
+        number = next(
+            (index for index, line in enumerate(lines, start=1) if declaration.match(line)),
+            None,
+        )
+        if number is None:
+            return location
+        start_line, end_line = number, number
+    else:
+        start_line, end_line = 1, len(lines)
+
+    fragment = _matching_fragment(
+        fragments_by_path, location.file_path, start_line, end_line
+    )
+    return location.model_copy(update={
+        "start_line": start_line,
+        "end_line": end_line,
+        "fragment_id": fragment.fragment_id if fragment is not None else location.fragment_id,
+    })
+
+
 def _relationship_labels(
     relationships: Iterable[Any],
     source_file_id: str,
@@ -1221,12 +1272,17 @@ def extract_repository_capabilities(
         )
 
         evidence = [
-            _evidence_location(
-                evidence_by_id[evidence_id],
-                files_by_id,
-                symbols_by_id,
+            _locate_file_level_evidence(
+                _evidence_location(
+                    evidence_by_id[evidence_id],
+                    files_by_id,
+                    symbols_by_id,
+                    fragments_by_path,
+                    entrypoint.symbol_id,
+                ),
+                files_by_id.get(evidence_by_id[evidence_id].file_id),
+                entrypoint.name,
                 fragments_by_path,
-                entrypoint.symbol_id,
             )
             for evidence_id in entrypoint.evidence_ids
             if evidence_id in evidence_by_id

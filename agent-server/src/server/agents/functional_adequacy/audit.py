@@ -137,6 +137,17 @@ async def _run_functional_audit(snapshot, requirements, limits, model, board, id
     return SimpleNamespace(status=status)
 
 
+def _source_range(source, start_line, end_line):
+    """Líneas citadas del archivo retenido, para evidencias con rango pero sin fragmento."""
+    if source is None or not source.content or start_line is None:
+        return None
+    lines = source.content.splitlines()
+    end_line = end_line or start_line
+    if not 1 <= start_line <= end_line <= len(lines):
+        return None
+    return "\n".join(lines[start_line - 1:end_line])
+
+
 def _publish_exploratory(snapshot, prepared, output, board, identity, tokens, max_fragments):
     """Translate agent-owned output to main's existing evidence/report contracts."""
     publication = Publication(board, "functional_adequacy", identity=identity)
@@ -154,17 +165,18 @@ def _publish_exploratory(snapshot, prepared, output, board, identity, tokens, ma
         evidence_ids = []
         for reference in result.evidence:
             source = files.get(reference.file_path)
-            if source is None or not reference.snippet:
+            content = reference.snippet or _source_range(source, reference.start_line, reference.end_line)
+            if source is None or not content:
                 continue
             key = (reference.file_path, reference.start_line, reference.end_line, reference.symbol)
             if key not in evidence_index:
                 evidence = Evidence(id=publication.record_id("evidence", repr(key)),
                     agent_id="functional_adequacy", run_id=identity.run_id, invocation_id=identity.invocation_id,
-                    kind="source", source=reference.file_path, content=reference.snippet,
+                    kind="source", source=reference.file_path, content=content,
                     snapshot_hash=snapshot.repository.snapshot_hash, commit=snapshot.repository.commit, file_id=source.id,
-                    content_hash=hashlib.sha256(reference.snippet.encode()).hexdigest(), tool_call_id="functional-exploration",
+                    content_hash=hashlib.sha256(content.encode()).hexdigest(), tool_call_id="functional-exploration",
                     start_line=reference.start_line,
-                    end_line=(reference.start_line + len(reference.snippet.splitlines()) - 1)
+                    end_line=(reference.start_line + len(content.splitlines()) - 1)
                     if reference.start_line is not None else None,
                     details={"fragment_id": reference.fragment_id, "symbol": reference.symbol})
                 board.publish_evidence(evidence)

@@ -60,6 +60,22 @@ def test_exploratory_findings_share_the_same_detail_keys_and_severity_scale(audi
         assert finding["details"]["validation_status"] == expected
 
 
+def test_every_exploratory_finding_publishes_file_and_line_evidence(audit_workspace):
+    """Sin requisitos, todos los hallazgos exploratorios (también los de puntos de entrada de paquete) publican evidencia con archivo y líneas, y su contenido es exactamente ese rango del commit auditado."""
+    payload = run_quality_audit(audit_workspace, ["functional_adequacy"], with_requirements=False)
+    evidence = {item["id"]: item for item in payload["blackboard"]["evidence"]}
+    published = _published(payload)
+    assert any(item["local_id"].startswith("entrypoint:") for item in published)
+
+    for finding in published:
+        assert finding["evidence_ids"], finding["local_id"]
+        for evidence_id in finding["evidence_ids"]:
+            item = evidence[evidence_id]
+            assert item["start_line"] and item["end_line"]
+            lines = (audit_workspace.root / item["source"]).read_text(encoding="utf-8").splitlines()
+            assert item["content"] == "\n".join(lines[item["start_line"] - 1:item["end_line"]])
+
+
 def test_fragment_limit_is_configurable_in_the_shared_audit(audit_workspace):
     """functional_config.max_fragments llega al agente en la auditoría compartida: con un límite menor que el código disponible, el agente recibe ese número de fragmentos y la auditoría declara la limitación y queda parcial."""
     payload = run_quality_audit(audit_workspace, ["functional_adequacy"], functional_config={"max_fragments": 2})

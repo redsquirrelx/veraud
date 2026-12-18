@@ -1319,11 +1319,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 51,
             "file_path": "examples/tutorial/flaskr/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5d5106da4ef231097b689dcc:1-51",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -2603,11 +2603,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/cliapp/inner1/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:662ffaaec411d63c4a5aa6b6:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -3548,11 +3548,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 60,
             "file_path": "src/flask/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f8053fe4e0b6f1e107e49fe:1-60",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -4378,11 +4378,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "examples/javascript/js_example/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2e246b664e4d0fe3a21d44e8:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -5682,11 +5682,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "examples/celery/src/task_app/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5bfc195e3435f10bfe1e15f8:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -6093,11 +6093,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "src/flask/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0c29c92fc4e77a146593413:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -6226,11 +6226,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 20,
             "file_path": "tests/test_apps/blueprintapp/apps/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:714e2fae71cf06ac84681870:1-20",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -8424,11 +8424,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "tests/test_apps/blueprintapp/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9c061590a6da3d25e1c4aa4f:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -8616,11 +8616,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "tests/test_apps/helloworld/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:cfc0da22c8cc31110ebdd951:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -8715,11 +8715,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/subdomaintestmodule/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d1c744d4f67fab6c362f481b:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -8741,11 +8741,11 @@
         "detection": "declared",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 44,
             "symbol": null
           }
         ],
@@ -9354,11 +9354,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:27d62f0e979309a8aa0dfd03:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -9416,11 +9416,11 @@
         "detection": "inferred",
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 170,
             "file_path": "src/flask/json/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d130c1228070cc92b16fee64:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
@@ -15154,16 +15154,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 51,
             "file_path": "examples/tutorial/flaskr/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5d5106da4ef231097b689dcc:1-51",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1ae6f60e8e54f972784d14cc:completitud",
-        "justification": "La capacidad 'examples/tutorial/flaskr' está declarada en examples/tutorial/flaskr/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'examples/tutorial/flaskr' está declarada en examples/tutorial/flaskr/__init__.py:1-51, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -15174,16 +15174,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 51,
             "file_path": "examples/tutorial/flaskr/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5d5106da4ef231097b689dcc:1-51",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1ae6f60e8e54f972784d14cc:correccion",
-        "justification": "La implementación de 'examples/tutorial/flaskr' en examples/tutorial/flaskr/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'examples/tutorial/flaskr' en examples/tutorial/flaskr/__init__.py:1-51 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -15194,16 +15194,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 51,
             "file_path": "examples/tutorial/flaskr/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5d5106da4ef231097b689dcc:1-51",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:1ae6f60e8e54f972784d14cc:pertinencia",
-        "justification": "La capacidad 'examples/tutorial/flaskr' está respaldada por evidencia en examples/tutorial/flaskr/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'examples/tutorial/flaskr' está respaldada por evidencia en examples/tutorial/flaskr/__init__.py:1-51, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -18130,16 +18130,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/cliapp/inner1/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:662ffaaec411d63c4a5aa6b6:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3bcbc7753dafab6e11d0e056:completitud",
-        "justification": "La capacidad 'tests/test_apps/cliapp/inner1' está declarada en tests/test_apps/cliapp/inner1/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'tests/test_apps/cliapp/inner1' está declarada en tests/test_apps/cliapp/inner1/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -18150,16 +18150,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/cliapp/inner1/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:662ffaaec411d63c4a5aa6b6:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3bcbc7753dafab6e11d0e056:correccion",
-        "justification": "La implementación de 'tests/test_apps/cliapp/inner1' en tests/test_apps/cliapp/inner1/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'tests/test_apps/cliapp/inner1' en tests/test_apps/cliapp/inner1/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -18170,16 +18170,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/cliapp/inner1/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:662ffaaec411d63c4a5aa6b6:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:3bcbc7753dafab6e11d0e056:pertinencia",
-        "justification": "La capacidad 'tests/test_apps/cliapp/inner1' está respaldada por evidencia en tests/test_apps/cliapp/inner1/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'tests/test_apps/cliapp/inner1' está respaldada por evidencia en tests/test_apps/cliapp/inner1/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -20350,16 +20350,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 60,
             "file_path": "src/flask/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f8053fe4e0b6f1e107e49fe:1-60",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5813e1ed1c31e5d146985244:completitud",
-        "justification": "La capacidad 'src/flask' está declarada en src/flask/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'src/flask' está declarada en src/flask/__init__.py:1-60, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -20370,16 +20370,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 60,
             "file_path": "src/flask/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f8053fe4e0b6f1e107e49fe:1-60",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5813e1ed1c31e5d146985244:correccion",
-        "justification": "La implementación de 'src/flask' en src/flask/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'src/flask' en src/flask/__init__.py:1-60 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -20390,16 +20390,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 60,
             "file_path": "src/flask/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5f8053fe4e0b6f1e107e49fe:1-60",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:5813e1ed1c31e5d146985244:pertinencia",
-        "justification": "La capacidad 'src/flask' está respaldada por evidencia en src/flask/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'src/flask' está respaldada por evidencia en src/flask/__init__.py:1-60, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -22294,16 +22294,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "examples/javascript/js_example/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2e246b664e4d0fe3a21d44e8:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6db318b41875869f91c1c955:completitud",
-        "justification": "La capacidad 'examples/javascript/js_example' está declarada en examples/javascript/js_example/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'examples/javascript/js_example' está declarada en examples/javascript/js_example/__init__.py:1-5, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -22314,16 +22314,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "examples/javascript/js_example/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2e246b664e4d0fe3a21d44e8:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6db318b41875869f91c1c955:correccion",
-        "justification": "La implementación de 'examples/javascript/js_example' en examples/javascript/js_example/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'examples/javascript/js_example' en examples/javascript/js_example/__init__.py:1-5 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -22334,16 +22334,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 5,
             "file_path": "examples/javascript/js_example/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:2e246b664e4d0fe3a21d44e8:1-5",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:6db318b41875869f91c1c955:pertinencia",
-        "justification": "La capacidad 'examples/javascript/js_example' está respaldada por evidencia en examples/javascript/js_example/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'examples/javascript/js_example' está respaldada por evidencia en examples/javascript/js_example/__init__.py:1-5, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -25306,16 +25306,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "examples/celery/src/task_app/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5bfc195e3435f10bfe1e15f8:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:886406a6bda1200239c73fc9:completitud",
-        "justification": "La capacidad 'examples/celery/src/task_app' está declarada en examples/celery/src/task_app/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'examples/celery/src/task_app' está declarada en examples/celery/src/task_app/__init__.py:1-39, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -25326,16 +25326,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "examples/celery/src/task_app/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5bfc195e3435f10bfe1e15f8:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:886406a6bda1200239c73fc9:correccion",
-        "justification": "La implementación de 'examples/celery/src/task_app' en examples/celery/src/task_app/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'examples/celery/src/task_app' en examples/celery/src/task_app/__init__.py:1-39 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -25346,16 +25346,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 39,
             "file_path": "examples/celery/src/task_app/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:5bfc195e3435f10bfe1e15f8:1-39",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:886406a6bda1200239c73fc9:pertinencia",
-        "justification": "La capacidad 'examples/celery/src/task_app' está respaldada por evidencia en examples/celery/src/task_app/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'examples/celery/src/task_app' está respaldada por evidencia en examples/celery/src/task_app/__init__.py:1-39, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -26278,16 +26278,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "src/flask/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0c29c92fc4e77a146593413:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:92a45cc58d2980fb01347f81:completitud",
-        "justification": "La capacidad '__main__.py' está declarada en src/flask/__main__.py, pero la detección es inferida."
+        "justification": "La capacidad '__main__.py' está declarada en src/flask/__main__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -26298,16 +26298,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "src/flask/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0c29c92fc4e77a146593413:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:92a45cc58d2980fb01347f81:correccion",
-        "justification": "La implementación de '__main__.py' en src/flask/__main__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de '__main__.py' en src/flask/__main__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -26318,16 +26318,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "src/flask/__main__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d0c29c92fc4e77a146593413:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:92a45cc58d2980fb01347f81:pertinencia",
-        "justification": "La capacidad '__main__.py' está respaldada por evidencia en src/flask/__main__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad '__main__.py' está respaldada por evidencia en src/flask/__main__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -26578,16 +26578,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 20,
             "file_path": "tests/test_apps/blueprintapp/apps/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:714e2fae71cf06ac84681870:1-20",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:95a22289edc714c55d599659:completitud",
-        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/admin' está declarada en tests/test_apps/blueprintapp/apps/admin/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/admin' está declarada en tests/test_apps/blueprintapp/apps/admin/__init__.py:1-20, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -26598,16 +26598,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 20,
             "file_path": "tests/test_apps/blueprintapp/apps/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:714e2fae71cf06ac84681870:1-20",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:95a22289edc714c55d599659:correccion",
-        "justification": "La implementación de 'tests/test_apps/blueprintapp/apps/admin' en tests/test_apps/blueprintapp/apps/admin/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'tests/test_apps/blueprintapp/apps/admin' en tests/test_apps/blueprintapp/apps/admin/__init__.py:1-20 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -26618,16 +26618,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 20,
             "file_path": "tests/test_apps/blueprintapp/apps/admin/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:714e2fae71cf06ac84681870:1-20",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:95a22289edc714c55d599659:pertinencia",
-        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/admin' está respaldada por evidencia en tests/test_apps/blueprintapp/apps/admin/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/admin' está respaldada por evidencia en tests/test_apps/blueprintapp/apps/admin/__init__.py:1-20, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -31750,16 +31750,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "tests/test_apps/blueprintapp/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9c061590a6da3d25e1c4aa4f:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:cf6a47ee010b835d7dbba5ee:completitud",
-        "justification": "La capacidad 'tests/test_apps/blueprintapp' está declarada en tests/test_apps/blueprintapp/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'tests/test_apps/blueprintapp' está declarada en tests/test_apps/blueprintapp/__init__.py:1-9, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -31770,16 +31770,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "tests/test_apps/blueprintapp/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9c061590a6da3d25e1c4aa4f:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:cf6a47ee010b835d7dbba5ee:correccion",
-        "justification": "La implementación de 'tests/test_apps/blueprintapp' en tests/test_apps/blueprintapp/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'tests/test_apps/blueprintapp' en tests/test_apps/blueprintapp/__init__.py:1-9 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -31790,16 +31790,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 9,
             "file_path": "tests/test_apps/blueprintapp/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:9c061590a6da3d25e1c4aa4f:1-9",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:cf6a47ee010b835d7dbba5ee:pertinencia",
-        "justification": "La capacidad 'tests/test_apps/blueprintapp' está respaldada por evidencia en tests/test_apps/blueprintapp/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'tests/test_apps/blueprintapp' está respaldada por evidencia en tests/test_apps/blueprintapp/__init__.py:1-9, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -32206,16 +32206,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "tests/test_apps/helloworld/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:cfc0da22c8cc31110ebdd951:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d4c1b915232bbcda6bf4cd76:completitud",
-        "justification": "La capacidad 'wsgi.py' está declarada en tests/test_apps/helloworld/wsgi.py, pero la detección es inferida."
+        "justification": "La capacidad 'wsgi.py' está declarada en tests/test_apps/helloworld/wsgi.py:1-1, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -32226,16 +32226,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "tests/test_apps/helloworld/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:cfc0da22c8cc31110ebdd951:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d4c1b915232bbcda6bf4cd76:correccion",
-        "justification": "La implementación de 'wsgi.py' en tests/test_apps/helloworld/wsgi.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'wsgi.py' en tests/test_apps/helloworld/wsgi.py:1-1 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -32246,16 +32246,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 1,
             "file_path": "tests/test_apps/helloworld/wsgi.py",
-            "fragment_id": null,
+            "fragment_id": "file:cfc0da22c8cc31110ebdd951:1-1",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d4c1b915232bbcda6bf4cd76:pertinencia",
-        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en tests/test_apps/helloworld/wsgi.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'wsgi.py' está respaldada por evidencia en tests/test_apps/helloworld/wsgi.py:1-1, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -32434,16 +32434,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/subdomaintestmodule/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d1c744d4f67fab6c362f481b:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d7a447b5af2dd50551c4b854:completitud",
-        "justification": "La capacidad 'tests/test_apps/subdomaintestmodule' está declarada en tests/test_apps/subdomaintestmodule/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'tests/test_apps/subdomaintestmodule' está declarada en tests/test_apps/subdomaintestmodule/__init__.py:1-3, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -32454,16 +32454,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/subdomaintestmodule/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d1c744d4f67fab6c362f481b:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d7a447b5af2dd50551c4b854:correccion",
-        "justification": "La implementación de 'tests/test_apps/subdomaintestmodule' en tests/test_apps/subdomaintestmodule/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'tests/test_apps/subdomaintestmodule' en tests/test_apps/subdomaintestmodule/__init__.py:1-3 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -32474,16 +32474,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 3,
             "file_path": "tests/test_apps/subdomaintestmodule/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d1c744d4f67fab6c362f481b:1-3",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d7a447b5af2dd50551c4b854:pertinencia",
-        "justification": "La capacidad 'tests/test_apps/subdomaintestmodule' está respaldada por evidencia en tests/test_apps/subdomaintestmodule/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'tests/test_apps/subdomaintestmodule' está respaldada por evidencia en tests/test_apps/subdomaintestmodule/__init__.py:1-3, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -32494,16 +32494,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 44,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d7c1e1aaa04633c5139424d0:completitud",
-        "justification": "La capacidad 'flask' está declarada en pyproject.toml, pero el punto de entrada no expone un símbolo de implementación resoluble."
+        "justification": "La capacidad 'flask' está declarada en pyproject.toml:44-44, pero el punto de entrada no expone un símbolo de implementación resoluble."
       },
       {
         "attribute": "correccion",
@@ -32514,16 +32514,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 44,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:d7c1e1aaa04633c5139424d0:correccion",
-        "justification": "La implementación de 'flask' en pyproject.toml es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'flask' en pyproject.toml:44-44 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -32534,11 +32534,11 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 44,
             "file_path": "pyproject.toml",
             "fragment_id": null,
             "snippet": null,
-            "start_line": null,
+            "start_line": 44,
             "symbol": null
           }
         ],
@@ -33922,16 +33922,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:27d62f0e979309a8aa0dfd03:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e5e9c6454bb7ef3364306720:completitud",
-        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/frontend' está declarada en tests/test_apps/blueprintapp/apps/frontend/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/frontend' está declarada en tests/test_apps/blueprintapp/apps/frontend/__init__.py:1-14, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -33942,16 +33942,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:27d62f0e979309a8aa0dfd03:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e5e9c6454bb7ef3364306720:correccion",
-        "justification": "La implementación de 'tests/test_apps/blueprintapp/apps/frontend' en tests/test_apps/blueprintapp/apps/frontend/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'tests/test_apps/blueprintapp/apps/frontend' en tests/test_apps/blueprintapp/apps/frontend/__init__.py:1-14 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -33962,16 +33962,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 14,
             "file_path": "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:27d62f0e979309a8aa0dfd03:1-14",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e5e9c6454bb7ef3364306720:pertinencia",
-        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/frontend' está respaldada por evidencia en tests/test_apps/blueprintapp/apps/frontend/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'tests/test_apps/blueprintapp/apps/frontend' está respaldada por evidencia en tests/test_apps/blueprintapp/apps/frontend/__init__.py:1-14, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",
@@ -34066,16 +34066,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 170,
             "file_path": "src/flask/json/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d130c1228070cc92b16fee64:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e62a7c2c9b5606d82461bc43:completitud",
-        "justification": "La capacidad 'src/flask/json' está declarada en src/flask/json/__init__.py, pero la detección es inferida."
+        "justification": "La capacidad 'src/flask/json' está declarada en src/flask/json/__init__.py:1-170, pero la detección es inferida."
       },
       {
         "attribute": "correccion",
@@ -34086,16 +34086,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 170,
             "file_path": "src/flask/json/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d130c1228070cc92b16fee64:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e62a7c2c9b5606d82461bc43:correccion",
-        "justification": "La implementación de 'src/flask/json' en src/flask/json/__init__.py es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
+        "justification": "La implementación de 'src/flask/json' en src/flask/json/__init__.py:1-170 es parcial o depende de comportamiento no visible; no permite confirmar su corrección."
       },
       {
         "attribute": "pertinencia",
@@ -34106,16 +34106,16 @@
         "document_references": [],
         "evidence": [
           {
-            "end_line": null,
+            "end_line": 170,
             "file_path": "src/flask/json/__init__.py",
-            "fragment_id": null,
+            "fragment_id": "file:d130c1228070cc92b16fee64:1-80",
             "snippet": null,
-            "start_line": null,
+            "start_line": 1,
             "symbol": null
           }
         ],
         "finding_id": "entrypoint:entrypoint:e62a7c2c9b5606d82461bc43:pertinencia",
-        "justification": "La capacidad 'src/flask/json' está respaldada por evidencia en src/flask/json/__init__.py, pero no se demostró su uso dentro del repositorio."
+        "justification": "La capacidad 'src/flask/json' está respaldada por evidencia en src/flask/json/__init__.py:1-170, pero no se demostró su uso dentro del repositorio."
       },
       {
         "attribute": "completitud",

@@ -47,6 +47,7 @@ REQUIREMENTS = [
     ("Salida estandarizada: severidad, validación y claves comunes en ambos modos",
      ["test_requirement_findings_carry_severity_and_real_validation_status",
       "test_exploratory_findings_share_the_same_detail_keys_and_severity_scale",
+      "test_every_exploratory_finding_publishes_file_and_line_evidence",
       "test_fragment_limit_is_configurable_in_the_shared_audit"]),
 ]
 
