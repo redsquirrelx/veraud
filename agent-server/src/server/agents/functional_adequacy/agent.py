@@ -15,6 +15,7 @@ from server.runtimes.direct import BaseAgent
 from ...config.logs import get_logger
 from ...config.tracing import traced_generate
 from .config import FunctionalAdequacyConfig
+from .deterministic_verifier import DETERMINISTIC_LIMITATION, verify_requirement
 from .exploratory import (
     CLASSIFICATION_CRITERIA,
     build_exploratory_limitations,
@@ -78,11 +79,17 @@ def _load_sentence_transformers() -> tuple[Any, Any]:
 
 
 @lru_cache(maxsize=4)
-def _get_sbert_model(model_name: str = FunctionalAdequacyConfig().embedding_model) -> SentenceTransformer:
+def _get_sbert_model(
+    model_name: str = FunctionalAdequacyConfig().embedding_model,
+    revision: str | None = None,
+) -> SentenceTransformer:
     """Load SBERT once and reuse it across requirement-based executions."""
     sentence_transformer, _ = _load_sentence_transformers()
     try:
-        return sentence_transformer(model_name)
+        # Una revisión fija evita que la salida cambie al publicarse otra versión
+        # del modelo. El dispositivo se fija en cada encode().
+        options = {"revision": revision} if revision else {}
+        return sentence_transformer(model_name, **options)
     except Exception as error:
         raise SemanticRetrievalUnavailableError(SBERT_MODEL_ERROR) from error
 
@@ -196,6 +203,7 @@ class _FunctionalState(TypedDict, total=False):
     candidates: dict[str, list[CodeEvidence]]
     results: list[RequirementResult]
     retrieval_error: str
+    similarities: dict[str, list[float]]
     capabilities: list[FunctionalCapability]
     findings: list[CapabilityFinding]
     subattributes: list[SubattributeSummary]
@@ -303,7 +311,10 @@ class FunctionalAdequacyAgent(
             }
 
         try:
-            model = _get_sbert_model(self.config.embedding_model)
+            model = _get_sbert_model(
+                self.config.embedding_model,
+                self.config.embedding_revision,
+            )
 
             requirement_texts = [
                 req.description for req in input_data.requirements
@@ -315,10 +326,16 @@ class FunctionalAdequacyAgent(
             requirement_vectors = model.encode(
                 requirement_texts,
                 convert_to_tensor=True,
+                show_progress_bar=False,
+                # CPU por defecto: en GPU algunas operaciones no son reproducibles.
+                device=self.config.embedding_device,
             )
             code_vectors = model.encode(
                 code_texts,
                 convert_to_tensor=True,
+                show_progress_bar=False,
+                # CPU por defecto: en GPU algunas operaciones no son reproducibles.
+                device=self.config.embedding_device,
             )
 
             similarity_matrix = _cosine_similarity(
@@ -339,15 +356,21 @@ class FunctionalAdequacyAgent(
             }
 
         candidates = {}
+        similarities = {}
+        decimals = self.config.similarity_decimals
 
         for index, requirement in enumerate(input_data.requirements):
-            scores = similarity_matrix[index]
-            top_indices = [
-                int(item)
-                for item in scores.argsort(descending=True)[
-                    :min(self.config.retrieval_top_k, len(fragments))
-                ]
+            # Redondear antes de ordenar y desempatar por posición: argsort no
+            # es estable y el ruido de coma flotante varía entre equipos.
+            scores = [
+                round(float(similarity_matrix[index][fragment_index]), decimals)
+                for fragment_index in range(len(fragments))
             ]
+            similarities[requirement.requirement_id] = scores
+            top_indices = sorted(
+                range(len(fragments)),
+                key=lambda fragment_index: (-scores[fragment_index], fragment_index),
+            )[:min(self.config.retrieval_top_k, len(fragments))]
 
             # Priorizar evidencia explícita del decorador cuando el requisito lo menciona.
             if "app.get" in requirement.description.lower():
@@ -357,9 +380,9 @@ class FunctionalAdequacyAgent(
                     if "@app.get(" in fragment.code
                 ]
                 if matching_indices:
-                    best_match = max(
+                    best_match = min(
                         matching_indices,
-                        key=lambda fragment_index: float(scores[fragment_index]),
+                        key=lambda fragment_index: (-scores[fragment_index], fragment_index),
                     )
                     if best_match not in top_indices:
                         top_indices[-1] = best_match
@@ -367,7 +390,7 @@ class FunctionalAdequacyAgent(
             candidates[requirement.requirement_id] = [
                 _code_evidence(
                     fragments[int(fragment_index)],
-                    float(scores[int(fragment_index)]),
+                    scores[int(fragment_index)],
                     _symbol_for_fragment(
                         input_data,
                         fragments[int(fragment_index)],
@@ -376,7 +399,7 @@ class FunctionalAdequacyAgent(
                 for fragment_index in top_indices
             ]
 
-        return {"candidates": candidates}
+        return {"candidates": candidates, "similarities": similarities}
 
     async def _verify(self, state: _FunctionalState) -> dict:
         """Use the LLM to assess each requirement against code evidence."""
@@ -418,6 +441,14 @@ class FunctionalAdequacyAgent(
                         evidence=[],
                     )
                 )
+                continue
+
+            if self.config.verifier == "deterministic":
+                results.append(self._verify_deterministically(
+                    input_data,
+                    requirement,
+                    state.get("similarities", {}),
+                ))
                 continue
 
             evidence_payload = [
@@ -484,6 +515,38 @@ class FunctionalAdequacyAgent(
             )
 
         return {"results": results}
+
+    def _verify_deterministically(
+        self,
+        input_data: FunctionalAdequacyInput,
+        requirement,
+        similarities: dict[str, list[float]],
+    ) -> RequirementResult:
+        """Clasifica con reglas explícitas, sin LLM (ver deterministic_verifier)."""
+        fragments = input_data.code_fragments
+        scores = similarities.get(requirement.requirement_id) or [0.0] * len(fragments)
+        verdict = verify_requirement(
+            requirement,
+            fragments,
+            scores,
+            top_k=self.config.retrieval_top_k,
+            fulfilled_similarity=self.config.deterministic_fulfilled_similarity,
+            partial_similarity=self.config.deterministic_partial_similarity,
+        )
+        return RequirementResult(
+            requirement_id=requirement.requirement_id,
+            description=requirement.description,
+            status=verdict.status,
+            justification=verdict.justification,
+            evidence=[
+                _code_evidence(
+                    fragments[index],
+                    scores[index],
+                    _symbol_for_fragment(input_data, fragments[index]),
+                )
+                for index in verdict.evidence_indices
+            ],
+        )
 
     async def _exploratory_analysis(self, state: _FunctionalState) -> dict:
         """Detecta capacidades y las evalúa sin requisitos explícitos."""
@@ -593,6 +656,8 @@ class FunctionalAdequacyAgent(
                 )
 
         limitations = list(REQUIREMENTS_LIMITATIONS)
+        if self.config.verifier == "deterministic":
+            limitations[1] = DETERMINISTIC_LIMITATION
         retrieval_error = state.get("retrieval_error", "")
 
         if retrieval_error:

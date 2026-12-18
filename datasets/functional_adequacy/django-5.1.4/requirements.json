@@ -1,0 +1,81 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-DJ-001",
+      "description": "El framework debe detectar los cambios en los modelos y generar automáticamente las migraciones del esquema de base de datos.",
+      "acceptance_terms": [
+        "MigrationAutodetector",
+        "makemigrations"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-002",
+      "description": "El framework debe proteger los formularios contra CSRF rechazando las peticiones POST sin token válido, y permitir eximir vistas concretas.",
+      "acceptance_terms": [
+        "CsrfViewMiddleware",
+        "REASON_NO_CSRF_COOKIE",
+        "csrf_exempt"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-003",
+      "description": "El framework debe almacenar las contraseñas con un hash PBKDF2 con sal y verificarlas sin guardar el texto plano.",
+      "acceptance_terms": [
+        "PBKDF2PasswordHasher",
+        "make_password",
+        "check_password"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-004",
+      "description": "El framework debe ofrecer una interfaz de administración generada automáticamente a partir de los modelos, con listados de registros.",
+      "acceptance_terms": [
+        "ModelAdmin",
+        "AdminSite",
+        "changelist_view"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-005",
+      "description": "El framework debe ofrecer una caché con backends intercambiables, incluido uno en disco, y permitir cachear vistas completas.",
+      "acceptance_terms": [
+        "BaseCache",
+        "FileBasedCache",
+        "cache_page"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-006",
+      "description": "El framework debe permitir traducir textos y seleccionar el idioma de cada petición.",
+      "acceptance_terms": [
+        "gettext",
+        "LocaleMiddleware"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-007",
+      "description": "El framework debe exponer una API GraphQL integrada sobre los modelos.",
+      "acceptance_terms": [
+        "graphql",
+        "GraphQLView"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-008",
+      "description": "El framework debe incluir una cola de tareas en segundo plano para encolar trabajos y consultar su resultado.",
+      "acceptance_terms": [
+        "enqueue",
+        "TaskResult",
+        "task_backend"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DJ-009",
+      "description": "El framework debe servir la aplicación mediante ASGI y gestionar conexiones WebSocket.",
+      "acceptance_terms": [
+        "ASGIHandler",
+        "websocket"
+      ]
+    }
+  ]
+}

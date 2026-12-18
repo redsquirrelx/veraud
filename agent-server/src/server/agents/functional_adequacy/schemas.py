@@ -40,6 +40,9 @@ class FunctionalRequirement(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     requirement_id: str = Field(min_length=1, max_length=128, pattern=r"\S")
     description: str = Field(min_length=1, max_length=10000, pattern=r"\S")
+    # Criterios de aceptación observables en el código (identificadores,
+    # cabeceras, códigos HTTP). Solo los usa el verificador determinista.
+    acceptance_terms: list[str] = Field(default_factory=list, max_length=20)
 
 
 class CodeFragment(BaseModel):

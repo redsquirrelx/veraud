@@ -1,0 +1,20 @@
+{
+  "case_id": "itsdangerous-2.2.0",
+  "description": "itsdangerous 2.2.0 (pallets/itsdangerous), commit fijo de la etiqueta 2.2.0. Repositorio Python pequeño (60 archivos) que cubre REP-003 del protocolo experimental.",
+  "repository": {
+    "url": "https://github.com/pallets/itsdangerous",
+    "commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+    "tag": "2.2.0"
+  },
+  "requirements_file": "requirements.json",
+  "ground_truth_file": "ground_truth.json",
+  "agent": {
+    "verifier": "deterministic",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_device": "cpu",
+    "retrieval_top_k": 5,
+    "similarity_decimals": 4,
+    "include_exploratory": true
+  }
+}

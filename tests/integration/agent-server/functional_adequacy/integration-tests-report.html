@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe de pruebas de integración — Adecuación Funcional</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem auto; max-width: 70rem;
+       color: #1f2328; line-height: 1.45; padding: 0 1rem; }
+h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #d0d7de; padding-bottom: .25rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border: 1px solid #d0d7de; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr.group td { background: #f6f8fa; font-weight: 600; }
+td.num { text-align: right; white-space: nowrap; }
+.passed { color: #1a7f37; font-weight: 600; }
+.failed, .error { color: #cf222e; font-weight: 600; }
+.skipped { color: #9a6700; font-weight: 600; }
+.status { display: inline-block; padding: .15rem .6rem; border-radius: 1rem; font-weight: 700;
+          background: #dafbe1; }
+pre { white-space: pre-wrap; font-size: .8rem; background: #f6f8fa; padding: .5rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+dt { font-weight: 600; } dd { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Informe de pruebas de integración — Adecuación Funcional</h1>
+<p><span class="status">APROBADO</span> 10 aprobadas · 0 fallidas ·
+0 con error · 0 omitidas · 10.6 s</p>
+
+<h2>Contexto</h2>
+<dl>
+<dt>Commit de Veraud</dt><dd><code>0459055e0feb51ba8cf9637824c1a7e2db694ca9</code></dd>
+<dt>Generado</dt><dd>2026-12-17 23:48 UTC</dd>
+<dt>Python</dt><dd>3.13.16 (Linux x86_64)</dd>
+<dt>Comando</dt><dd><code>make test-integration</code></dd>
+<dt>Repositorio auditado</dt><dd>Fixture local <code>fixtures/shelf/repo</code> (5 requisitos con ground truth), copiado a un checkout git temporal</dd>
+<dt>Red / LLM</dt><dd>No se usan: SBERT se sustituye por un codificador léxico determinista y el modelo de chat es un doble que falla si se invoca</dd>
+</dl>
+
+<h2>Requisitos de integración cubiertos</h2>
+<table>
+<tr><th>Requisito</th><th>Pruebas</th><th>Resultado</th></tr>
+<tr><td>Flujo CLI → orquestador → agente → reporte</td><td><code>test_cli_routes_through_the_orchestrator_to_the_agent</code><br><code>test_orchestrator_runs_the_agent_and_consolidates_its_results_in_the_report</code></td><td class="passed">Cumplido</td></tr><tr><td>La salida cumple el esquema compartido</td><td><code>test_cli_output_conforms_to_the_agent_output_schema</code><br><code>test_report_and_blackboard_conform_to_the_shared_schemas</code></td><td class="passed">Cumplido</td></tr><tr><td>Los hallazgos tienen evidencia archivo:línea</td><td><code>test_cli_findings_cite_existing_file_and_line_evidence</code><br><code>test_every_functional_finding_has_file_and_line_evidence</code></td><td class="passed">Cumplido</td></tr><tr><td>Dos ejecuciones dan la misma salida</td><td><code>test_two_cli_runs_produce_byte_identical_output</code><br><code>test_two_orchestrator_runs_produce_the_same_report</code></td><td class="passed">Cumplido</td></tr><tr><td>Integración con otro agente (multi-agente)</td><td><code>test_security_and_functional_adequacy_share_one_consolidated_report</code><br><code>test_functional_result_does_not_depend_on_the_other_agents</code></td><td class="passed">Cumplido</td></tr>
+</table>
+
+<h2>Detalle de las pruebas</h2>
+<table>
+<tr><th>Prueba</th><th>Qué verifica</th><th>Resultado</th><th>Tiempo (s)</th></tr>
+<tr class="group"><td colspan="4"><code>test_cli_pipeline.py</code> — CLI → orquestador (pipeline functional-adequacy) → FunctionalAdequacyAgent → JSON de salida</td></tr><tr><td><code>test_cli_routes_through_the_orchestrator_to_the_agent</code></td><td>El CLI delega en el pipeline &#x27;functional-adequacy&#x27; de GenericPipelineService, que ejecuta FunctionalAdequacyAgent; lo que escribe el CLI es exactamente la salida del agente.</td><td class="passed">Aprobada</td><td class="num">0.99</td></tr><tr><td><code>test_cli_output_conforms_to_the_agent_output_schema</code></td><td>La salida del CLI ejecutado como proceso valida contra FunctionalAdequacyOutput (extra=&#x27;forbid&#x27;) y no contiene rutas absolutas del equipo.</td><td class="passed">Aprobada</td><td class="num">1.52</td></tr><tr><td><code>test_cli_findings_cite_existing_file_and_line_evidence</code></td><td>Cada hallazgo exploratorio cita un archivo del repositorio; las evidencias con línea apuntan a un rango válido cuyo fragmento coincide con el código. Solo los puntos de entrada de paquete citan el archivo completo sin línea.</td><td class="passed">Aprobada</td><td class="num">1.41</td></tr><tr><td><code>test_two_cli_runs_produce_byte_identical_output</code></td><td>Dos ejecuciones del CLI en procesos distintos y con PYTHONHASHSEED distinta escriben el mismo archivo byte a byte (mismo SHA256).</td><td class="passed">Aprobada</td><td class="num">2.74</td></tr><tr class="group"><td colspan="4"><code>test_quality_audit_report.py</code> — Orquestador quality-audit → FunctionalAdequacyAgent (verificador determinista) → reporte consolidado</td></tr><tr><td><code>test_orchestrator_runs_the_agent_and_consolidates_its_results_in_the_report</code></td><td>El pipeline quality-audit ejecuta FunctionalAdequacyAgent con verificador determinista, sin llamar al LLM, y el informe consolidado contiene un hallazgo por requisito con la clasificación esperada por el ground truth del fixture.</td><td class="passed">Aprobada</td><td class="num">0.47</td></tr><tr><td><code>test_report_and_blackboard_conform_to_the_shared_schemas</code></td><td>El informe valida contra SoftwareAuditReport y cada hallazgo, evidencia y evaluación del blackboard valida contra los modelos compartidos (todos con extra=&#x27;forbid&#x27;).</td><td class="passed">Aprobada</td><td class="num">0.47</td></tr><tr><td><code>test_every_functional_finding_has_file_and_line_evidence</code></td><td>Cada hallazgo funcional del informe referencia evidencias del blackboard con archivo, línea inicial y final; el contenido de la evidencia es exactamente ese rango del archivo en el commit auditado y nunca proviene de pruebas.</td><td class="passed">Aprobada</td><td class="num">0.47</td></tr><tr><td><code>test_two_orchestrator_runs_produce_the_same_report</code></td><td>Dos ejecuciones del pipeline sobre el mismo commit producen la misma salida del agente (idéntica) y los mismos hallazgos, evidencias y resultados de calidad del informe, una vez quitadas las marcas de tiempo y renombrados de forma canónica los IDs derivados de cada ejecución.</td><td class="passed">Aprobada</td><td class="num">0.93</td></tr><tr class="group"><td colspan="4"><code>test_multi_agent.py</code> — Auditoría conjunta Seguridad + Adecuación Funcional</td></tr><tr><td><code>test_security_and_functional_adequacy_share_one_consolidated_report</code></td><td>Con los atributos security y functional_adequacy, el orquestador ejecuta ambos agentes sobre la misma revisión, publica una evaluación por agente y genera un único informe que valida contra SoftwareAuditReport; ningún agente invoca el LLM.</td><td class="passed">Aprobada</td><td class="num">0.55</td></tr><tr><td><code>test_functional_result_does_not_depend_on_the_other_agents</code></td><td>La salida de FunctionalAdequacyAgent es idéntica cuando se ejecuta solo y cuando comparte la auditoría con Seguridad.</td><td class="passed">Aprobada</td><td class="num">1.03</td></tr>
+</table>
+
+<h2>Fuera de alcance</h2>
+<p>Mantenibilidad no participa en la prueba multi-agente: su manager es un agente LLM y probarlo sin red
+exigiría sustituir la clase del agente por un doble, lo que ya no sería una prueba de integración del
+componente real. Seguridad sí se ejecuta tal cual (escáneres estáticos, sin LLM).</p>
+</body>
+</html>

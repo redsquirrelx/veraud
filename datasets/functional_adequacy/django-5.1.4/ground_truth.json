@@ -1,0 +1,41 @@
+{
+  "description": "Etiquetas manuales fijadas antes de ejecutar el agente (protocolo EP-004, §7). implementado: existe en el código del paquete; parcial: solo una parte del requisito existe; no_implementado: no existe en el paquete. La evidencia cita archivo:línea del commit fijado.",
+  "labels": {
+    "REQ-DJ-001": {
+      "label": "implementado",
+      "evidence": "django/db/migrations/autodetector.py:42 (class MigrationAutodetector); django/core/management/commands/makemigrations.py:212 (makemigrations usa MigrationAutodetector)"
+    },
+    "REQ-DJ-002": {
+      "label": "implementado",
+      "evidence": "django/middleware/csrf.py:32 (REASON_NO_CSRF_COOKIE), :165 (class CsrfViewMiddleware), :209 (_reject); django/views/decorators/csrf.py:51 (csrf_exempt)"
+    },
+    "REQ-DJ-003": {
+      "label": "implementado",
+      "evidence": "django/contrib/auth/hashers.py:72 (check_password), :94 (make_password con sal), :311 (class PBKDF2PasswordHasher), :321 (iterations = 870000)"
+    },
+    "REQ-DJ-004": {
+      "label": "implementado",
+      "evidence": "django/contrib/admin/options.py:643 (class ModelAdmin), :1990 (changelist_view); django/contrib/admin/sites.py:30 (class AdminSite)"
+    },
+    "REQ-DJ-005": {
+      "label": "implementado",
+      "evidence": "django/core/cache/backends/base.py:57 (class BaseCache); django/core/cache/backends/filebased.py:16 (class FileBasedCache); django/views/decorators/cache.py:10 (cache_page)"
+    },
+    "REQ-DJ-006": {
+      "label": "implementado",
+      "evidence": "django/utils/translation/__init__.py:95 (gettext); django/middleware/locale.py:10 (class LocaleMiddleware)"
+    },
+    "REQ-DJ-007": {
+      "label": "no_implementado",
+      "evidence": "Ningún archivo de django/ contiene graphql ni GraphQLView; GraphQL lo aportan paquetes externos (graphene-django, strawberry-django)"
+    },
+    "REQ-DJ-008": {
+      "label": "no_implementado",
+      "evidence": "Django 5.1.4 no tiene django/tasks/ ni contiene enqueue, TaskResult o task_backend; el framework de tareas llegó en Django 6.0"
+    },
+    "REQ-DJ-009": {
+      "label": "parcial",
+      "evidence": "ASGI sí: django/core/handlers/asgi.py:139 (class ASGIHandler), django/core/asgi.py:5-13 (get_asgi_application). WebSocket no: django/core/handlers/asgi.py:156-158 rechaza todo scope que no sea 'http' ('Django can only handle ASGI/HTTP connections')"
+    }
+  }
+}

@@ -86,7 +86,10 @@ def main(argv=None):
             )
 
         config = ExecutionConfig(
-            model=ModelConfig(provider=args.provider, name=args.model),
+            # temperature=0 (y seed fijo en Gemini) para minimizar la variación
+            # del LLM. Para salidas idénticas use el verificador determinista:
+            # scripts/functional_adequacy/run_functional_adequacy.py.
+            model=ModelConfig(provider=args.provider, name=args.model, temperature=0.0),
             api_key=os.environ.get("LLM_API_KEY"),
             timeout_seconds=args.timeout,
         )

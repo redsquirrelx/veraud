@@ -410,20 +410,30 @@ An inherited incomplete path produces:
 
 The same rule applies to intermediate implemented methods that participate in the chain and to the skeleton target itself. This is a static dependency classification; it does not establish functional correctness or noncompliance.
 
-### Unit tests
+### Focused tests
 
-The five Functional Adequacy suites were executed with:
+The historical focused run covered five Functional Adequacy suites. With the
+suites now under `tests/units/agent-server/pipeline/`, the command is:
 
 ```bash
 cd agent-server
-node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+uv run pytest ../tests/units/agent-server/pipeline/test_functional_adequacy.py \
   ../tests/units/agent-server/pipeline/test_functional_adequacy_exploratory.py \
   ../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py \
   ../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py \
   ../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py -q
 ```
 
-Verified result: **83 passed**.
+The whole agent-server unit suite runs from the repository root with:
+
+```bash
+node tests/units/scripts/run-unit-tests.mjs --only=agent-server
+```
+
+Historical verified result for the five-suite run: **83 passed**. This result
+does not describe the separate four-test integration run. Its scenarios,
+execution command and verified result are documented in
+[Functional adequacy integration tests](agent-server/functional-adequacy-integration.md).
 
 The propagation tests cover direct calls to `NotImplementedError`, `pass`, and `...`; a single intermediate method; a multi-level chain; cycle prevention; ambiguous calls without propagation; an unrelated skeleton that must not affect an implemented method; and line-level evidence for every call in a transitive chain.
 

@@ -1,0 +1,41 @@
+{
+  "description": "Etiquetas manuales fijadas antes de ejecutar el agente (protocolo EP-004, §7). implementado: existe en el código del paquete; parcial: solo una parte del requisito existe; no_implementado: no existe en el paquete. La evidencia cita archivo:línea del commit fijado.",
+  "labels": {
+    "REQ-FA-001": {
+      "label": "implementado",
+      "evidence": "fastapi/exceptions.py:212 (RequestValidationError); fastapi/exception_handlers.py:20-24 (request_validation_exception_handler, status_code=422)"
+    },
+    "REQ-FA-002": {
+      "label": "implementado",
+      "evidence": "fastapi/param_functions.py:2283 (Depends); fastapi/dependencies/utils.py:586 (solve_dependencies)"
+    },
+    "REQ-FA-003": {
+      "label": "implementado",
+      "evidence": "fastapi/openapi/utils.py:585 (get_openapi); fastapi/openapi/docs.py:40 (get_swagger_ui_html); fastapi/applications.py:900, :945 (openapi_url)"
+    },
+    "REQ-FA-004": {
+      "label": "implementado",
+      "evidence": "fastapi/security/oauth2.py:433 (OAuth2PasswordBearer), :420 (headers={'WWW-Authenticate': 'Bearer'})"
+    },
+    "REQ-FA-005": {
+      "label": "implementado",
+      "evidence": "fastapi/background.py:12 (BackgroundTasks), :41 (add_task)"
+    },
+    "REQ-FA-006": {
+      "label": "implementado",
+      "evidence": "fastapi/applications.py:1425 (add_api_websocket_route), :1440 (websocket)"
+    },
+    "REQ-FA-007": {
+      "label": "no_implementado",
+      "evidence": "Ningún archivo .py fuera de pruebas contiene rate_limit, RateLimiter ni throttle; FastAPI delega el rate limiting en bibliotecas externas"
+    },
+    "REQ-FA-008": {
+      "label": "no_implementado",
+      "evidence": "Ningún archivo .py fuera de pruebas contiene ORM, migration ni alembic; la persistencia la aportan bibliotecas externas (SQLModel, SQLAlchemy)"
+    },
+    "REQ-FA-009": {
+      "label": "parcial",
+      "evidence": "fastapi/middleware/gzip.py:1 reexporta GZipMiddleware de Starlette; no hay compresión Brotli en el repositorio"
+    }
+  }
+}

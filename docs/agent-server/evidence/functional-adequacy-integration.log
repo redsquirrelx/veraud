@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.6.0 -- /home/melanio_avalos/proyectos/veraud/agent-server/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/melanio_avalos/proyectos/veraud/agent-server
+configfile: pyproject.toml
+plugins: langsmith-0.14.8, anyio-4.15.1
+collecting ... collected 4 items
+
+tests/integration/test_functional_adequacy_integration.py::test_functional_adequacy_runs_through_execution_service PASSED
+tests/integration/test_functional_adequacy_integration.py::test_functional_adequacy_accepts_missing_requirements PASSED
+tests/integration/test_functional_adequacy_pipeline.py::test_pipeline_runs_exploratory_without_building_a_model PASSED
+tests/integration/test_functional_adequacy_pipeline.py::test_pipeline_requirements_mode_uses_main_executor_contract_and_blackboard PASSED
+
+============================== 4 passed in 1.47s ===============================

@@ -10,9 +10,22 @@ separate LLM step. Preserve retrieval top-k, deterministic ordering, the explici
 hint, CPU offloading with `asyncio.to_thread`, and the insufficient-evidence fallback. A
 similarity score does not itself establish functional compliance.
 
+`FunctionalAdequacyConfig.verifier="deterministic"` replaces the LLM step with the explicit
+rules in `deterministic_verifier.py` (acceptance terms as whole words outside test files, or
+SBERT similarity thresholds). SBERT runs on CPU with a pinned revision, similarities are
+rounded before ranking and ties break by fragment position, so the same input yields the same
+bytes. The reproducible delivery command lives in `scripts/functional_adequacy/` (see the root
+README).
+
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
 Focused tests: `../tests/units/agent-server/pipeline/test_functional_adequacy.py`,
-`../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py` and
-`../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py`. The direct SBERT test may require cached
-weights; do not trigger a download implicitly.
+`../tests/units/agent-server/pipeline/test_functional_adequacy_repository_adapter.py`,
+`../tests/units/agent-server/pipeline/test_functional_adequacy_integration.py`,
+`../tests/units/agent-server/pipeline/test_functional_adequacy_pipeline.py` and
+`../tests/units/agent-server/pipeline/test_functional_adequacy_deterministic.py`. See
+[integration test documentation](../../../../../docs/agent-server/functional-adequacy-integration.md)
+for the scenarios, execution command and verified result. End-to-end integration tests
+(CLI and quality-audit orchestrator, no network or LLM) live in
+`../tests/integration/agent-server/functional_adequacy/` and run with `make test-integration`.
+The direct SBERT test may require cached weights; do not trigger a download implicitly.

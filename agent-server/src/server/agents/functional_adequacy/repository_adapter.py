@@ -23,8 +23,13 @@ MAX_FRAGMENT_LINES = 80
 MAX_FRAGMENTS = 500
 
 
-def build_code_fragments(snapshot) -> list[CodeFragment]:
-    """Convierte archivos procesados en fragmentos rastreables."""
+def build_code_fragments(snapshot, max_fragments: int = MAX_FRAGMENTS) -> list[CodeFragment]:
+    """Convierte archivos procesados en fragmentos rastreables.
+
+    Los archivos se recorren en orden de ruta y el recorrido se detiene al
+    alcanzar ``max_fragments``: en repositorios grandes conviene subirlo para
+    que el código del paquete no quede fuera.
+    """
     fragments = []
 
     for source_file in getattr(snapshot, "files", ()):
@@ -38,7 +43,7 @@ def build_code_fragments(snapshot) -> list[CodeFragment]:
         lines = source_file.content.splitlines()
 
         for start in range(0, len(lines), MAX_FRAGMENT_LINES):
-            if len(fragments) >= MAX_FRAGMENTS:
+            if len(fragments) >= max_fragments:
                 return fragments
 
             chunk = lines[start : start + MAX_FRAGMENT_LINES]
@@ -103,9 +108,13 @@ def _repository_context(snapshot, fragments: list[CodeFragment]):
     )
 
 
-def prepare_snapshot_input(snapshot, requirements: list[FunctionalRequirement]) -> FunctionalAdequacyInput:
+def prepare_snapshot_input(
+    snapshot,
+    requirements: list[FunctionalRequirement],
+    max_fragments: int = MAX_FRAGMENTS,
+) -> FunctionalAdequacyInput:
     """Reuse the audit's retained snapshot, without reading a second revision."""
-    fragments = build_code_fragments(snapshot)
+    fragments = build_code_fragments(snapshot, max_fragments)
     return FunctionalAdequacyInput(
         requirements=requirements,
         code_fragments=fragments,

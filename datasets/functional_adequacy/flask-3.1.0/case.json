@@ -1,0 +1,20 @@
+{
+  "case_id": "flask-3.1.0",
+  "description": "Flask 3.1.0 (pallets/flask), commit fijo de la etiqueta 3.1.0. Auditoría de Adecuación Funcional basada en requisitos con verificador determinista, más el análisis exploratorio del mismo snapshot.",
+  "repository": {
+    "url": "https://github.com/pallets/flask",
+    "commit": "ab8149664182b662453a563161aa89013c806dc9",
+    "tag": "3.1.0"
+  },
+  "requirements_file": "requirements.json",
+  "ground_truth_file": "ground_truth.json",
+  "agent": {
+    "verifier": "deterministic",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_device": "cpu",
+    "retrieval_top_k": 5,
+    "similarity_decimals": 4,
+    "include_exploratory": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "description": "Etiquetas manuales fijadas antes de ejecutar el agente (protocolo EP-004, §7). implementado: existe en el código del paquete; parcial: solo una parte del requisito existe; no_implementado: no existe en el paquete. La evidencia cita archivo:línea del commit fijado.",
+  "labels": {
+    "REQ-ITS-001": {
+      "label": "implementado",
+      "evidence": "src/itsdangerous/signer.py:62-64 (HMACAlgorithm.get_signature con hmac.new), :222 (Signer.sign), :244-256 (Signer.unsign lanza BadSignature)"
+    },
+    "REQ-ITS-002": {
+      "label": "implementado",
+      "evidence": "src/itsdangerous/timed.py:29-33 (get_timestamp), :45-48 (sign añade la marca), :137-147 (if age > max_age: raise SignatureExpired)"
+    },
+    "REQ-ITS-003": {
+      "label": "implementado",
+      "evidence": "src/itsdangerous/signer.py:143 (secret_keys), :176-180 (secret_key = la más reciente), :227-240 (verify_signature recorre reversed(self.secret_keys))"
+    },
+    "REQ-ITS-004": {
+      "label": "implementado",
+      "evidence": "src/itsdangerous/url_safe.py:55-69 (dump_payload comprime con zlib si reduce el tamaño), :72 (URLSafeSerializer); src/itsdangerous/encoding.py:20-25 (urlsafe_b64encode)"
+    },
+    "REQ-ITS-005": {
+      "label": "implementado",
+      "evidence": "src/itsdangerous/signer.py:24-28 (verify_signature usa hmac.compare_digest)"
+    },
+    "REQ-ITS-006": {
+      "label": "implementado",
+      "evidence": "src/itsdangerous/signer.py:120-127 (default_digest_method, default_key_derivation), :160-171, :182-213 (derive_key: concat, django-concat, hmac, none)"
+    },
+    "REQ-ITS-007": {
+      "label": "no_implementado",
+      "evidence": "No hay cifrado en src/itsdangerous/: solo firma; el contenido se codifica en base64 legible (src/itsdangerous/encoding.py:20-25)"
+    },
+    "REQ-ITS-008": {
+      "label": "parcial",
+      "evidence": "Existe la carga sin verificar (src/itsdangerous/serializer.py:351 loads_unsafe), pero no se registra ninguna advertencia en el log (src/itsdangerous/ no usa logging)"
+    },
+    "REQ-ITS-009": {
+      "label": "no_implementado",
+      "evidence": "JWS se eliminó en 2.1.0 (CHANGES.rst:37-45); solo queda la excepción BadHeader en src/itsdangerous/exc.py:66 sin ningún serializador JWS"
+    }
+  }
+}

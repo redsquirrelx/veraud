@@ -1,0 +1,45 @@
+2026-12-17 17:47:20,983 [INFO] [functional-adequacy-run] === Adecuación Funcional: ejecución reproducible ===
+2026-12-17 17:47:20,983 [INFO] [functional-adequacy-run] Caso: django-5.1.4 — Django 5.1.4 (django/django), commit fijo de la etiqueta 5.1.4. Repositorio grande: se excluyen docs/ y tests/ del análisis (sparse checkout) y max_fragments sube a 4000 para que entre todo el paquete django/.
+2026-12-17 17:47:20,983 [INFO] [functional-adequacy-run] Parámetros CLI: case=django-5.1.4 output_dir=. cache_dir=.cache/functional_adequacy threads=1 log_level=INFO
+2026-12-17 17:47:20,983 [INFO] [functional-adequacy-run] Parámetros del agente: {'verifier': 'deterministic', 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'include_exploratory': True, 'max_fragments': 4000}
+2026-12-17 17:47:20,995 [INFO] [functional-adequacy-run] VERAUD commit: 38c37202a532acd8e9c3bce45d3e8915630a855d (con cambios sin commit)
+2026-12-17 17:47:21,002 [INFO] [functional-adequacy-run] Python: 3.13.16 (CPython) | Plataforma: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-12-17 17:47:21,023 [INFO] [functional-adequacy-run] Versiones: {'agent-server': '0.0.0', 'torch': '2.14.1', 'sentence-transformers': '5.7.0', 'transformers': '5.20.2', 'huggingface-hub': '2.2.0', 'langgraph': '1.2.15', 'pydantic': '2.14.1', 'numpy': '2.5.4'}
+2026-12-17 17:47:21,024 [INFO] [functional-adequacy-run] PYTHONHASHSEED=(aleatoria) | semilla=0
+2026-12-17 17:47:23,772 [INFO] [functional-adequacy-run] Repositorio en caché reutilizado: commit 2d4add11fd57b05f7ea48e8b3e89e743c9871aa3
+2026-12-17 17:47:23,800 [INFO] [functional-adequacy-run] Excluidos del análisis (sparse checkout): docs/, tests/
+2026-12-17 17:47:24,127 [INFO] [functional-adequacy-run] Repositorio: https://github.com/django/django @ 2d4add11fd57b05f7ea48e8b3e89e743c9871aa3 (3701 archivos versionados)
+2026-12-17 17:47:24,133 [INFO] [functional-adequacy-run] Exclusiones ['docs/', 'tests/']: se analizan 3701 de 6827 archivos versionados (3126 excluidos)
+2026-12-17 17:47:24,133 [INFO] [functional-adequacy-run] SHA256 entrada [case]: d387a6d20e897a424e10be6e8f4bb291d198ef7941ee15deda7739e14dd0c126
+2026-12-17 17:47:24,133 [INFO] [functional-adequacy-run] SHA256 entrada [combined]: 767073f9118aaf52ed865c8305e884cc3915d7054267ef85077f13405107a9b5
+2026-12-17 17:47:24,133 [INFO] [functional-adequacy-run] SHA256 entrada [repository_tree]: 1824c5a6e9a3bb4abbeb4c95ff283dfc4331cc95d1ae36fd192625170bb3f8a9
+2026-12-17 17:47:24,133 [INFO] [functional-adequacy-run] SHA256 entrada [requirements]: b259fd310c637af56cd2b8741a67b4c723cfbc44cd66233eb1cfe8884130541b
+2026-12-17 17:47:24,909 [INFO] [functional-adequacy-run] Configuración efectiva del agente: {'provider_request_timeout_seconds': 90.0, 'max_provider_retries': 4, 'provider_request_interval_seconds': 0.0, 'provider_retry_backoff_seconds': 2.0, 'provider_max_retry_wait_seconds': 120.0, 'provider_recovery_budget_seconds': 60.0, 'max_wall_time_seconds': 1800.0, 'cancellation_grace_seconds': 2.0, 'max_model_calls': 16, 'max_tool_calls': 24, 'max_schema_retries': 1, 'max_schema_recovery_attempts': 2, 'max_context_characters': 100000, 'max_output_tokens': 4000, 'tools': ['list_files', 'find_symbols', 'list_relationships', 'get_source_excerpt', 'search_repository_text', 'get_evidence', 'get_infrastructure'], 'prompts': {}, 'timeout_seconds': 300.0, 'max_total_tokens': 100000, 'provider_rate_limits': {'requests_per_minute': 14, 'tokens_per_minute': 250000}, 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'embedding_revision': '1110a243fdf4706b3f48f1d95db1a4f5529b4d41', 'embedding_device': 'cpu', 'retrieval_top_k': 5, 'similarity_decimals': 4, 'verifier': 'deterministic', 'deterministic_fulfilled_similarity': 0.5, 'deterministic_partial_similarity': 0.3}
+2026-12-17 17:47:38,271 [INFO] [functional-adequacy-run] Análisis del repositorio: 3630 archivos (13.36s, no determinista)
+2026-12-17 17:47:47,640 [INFO] [functional-adequacy-run] Entrada preparada: 9 requisitos, 2417 fragmentos (límite 4000), 157 capacidades
+2026-12-17 17:47:47,652 [INFO] [server.functional-adequacy-agent] Preparing audit mode=requirements_based with 9 requirements and 2417 fragments
+2026-12-17 17:47:50,040 [INFO] [sentence_transformers.base.model] No device provided, using cuda:0
+2026-12-17 17:47:50,042 [INFO] [sentence_transformers.base.model] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-17 17:51:24,062 [INFO] [server.functional-adequacy-agent] Functional adequacy completed: 66.67% (6/9)
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Modo basado en requisitos completado (225.79s, no determinista)
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-001 => cumple | evidencias: django/core/management/commands/migrate.py:321-400
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-002 => cumple | evidencias: django/views/decorators/csrf.py:1-69, django/views/csrf.py:1-80
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-003 => cumple | evidencias: django/contrib/auth/hashers.py:1-80, django/contrib/auth/hashers.py:321-400
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-004 => cumple | evidencias: django/contrib/admin/sites.py:81-160, django/contrib/admin/options.py:721-800
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-005 => cumple | evidencias: django/core/cache/backends/filebased.py:1-80, django/views/decorators/cache.py:1-80
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-006 => cumple | evidencias: django/utils/translation/trans_real.py:1-80, django/middleware/locale.py:1-80
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-007 => no_cumple | evidencias: django/db/migrations/autodetector.py:1-80, django/db/models/query.py:1-80, django/db/models/deletion.py:401-480, django/db/models/query.py:81-160, django/db/models/options.py:801-880
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-008 => no_cumple | evidencias: django/template/__init__.py:1-75, django/conf/locale/bn/formats.py:1-32, django/conf/locale/vi/formats.py:1-21, django/conf/locale/tr/formats.py:1-30, django/views/i18n.py:81-160
+2026-12-17 17:51:24,063 [INFO] [functional-adequacy-run] Requisito REQ-DJ-009 => evidencia_insuficiente | evidencias: django/contrib/staticfiles/handlers.py:1-80
+2026-12-17 17:51:32,829 [INFO] [server.functional-adequacy-agent] Preparing audit mode=exploratory with 0 requirements and 2417 fragments
+2026-12-17 17:51:32,835 [INFO] [server.functional-adequacy-agent] Exploratory analysis detected 157 capabilities and 471 findings
+2026-12-17 17:51:32,836 [INFO] [server.functional-adequacy-agent] Exploratory functional adequacy completed: 157 capabilities
+2026-12-17 17:51:32,838 [INFO] [functional-adequacy-run] Modo exploratorio completado: 157 capacidades, 471 hallazgos (8.77s, no determinista)
+2026-12-17 17:51:32,916 [INFO] [functional-adequacy-run] Cobertura: 6 implementados, 1 parciales, 2 no implementados (de 9)
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] Hallazgos por severidad: {'alta': 2, 'media': 5, 'baja': 283, 'informativa': 184}
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] Trazabilidad archivo:línea: 303/474 = 0.6392
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] Ground truth: accuracy=1.0 precision=1.0 recall=1.0 f1=1.0 (clase positiva: implementado)
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] SHA256 salida [result] results/django-5.1.4.json: bae841983afe4ce92979401e9393c543bdb949a8da485a8a18505706a8fcc01b
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] SHA256 salida [metrics] results/django-5.1.4_metrics.json: ddadbacbc9b688b3ca1382eb6b4aaa2c33ccf41104bf366b8e765db4ee22d3a4
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] Duración total: 251.93s (no determinista)
+2026-12-17 17:51:32,917 [INFO] [functional-adequacy-run] === Fin ===

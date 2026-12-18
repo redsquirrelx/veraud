@@ -40,3 +40,6 @@ e2e/.live-appdata/
 e2e/node_modules/
 e2e/playwright-report/
 e2e/test-results/
+
+# Caché de repositorios descargados por scripts/functional_adequacy
+.cache/

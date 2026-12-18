@@ -1,0 +1,29 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "REQ-SHF-001",
+      "description": "El sistema debe permitir registrar unidades de un artículo en el inventario.",
+      "acceptance_terms": ["add_item"]
+    },
+    {
+      "requirement_id": "REQ-SHF-002",
+      "description": "El sistema debe impedir retirar más unidades de las disponibles e informar el error.",
+      "acceptance_terms": ["remove_item", "InsufficientStock"]
+    },
+    {
+      "requirement_id": "REQ-SHF-003",
+      "description": "El sistema debe guardar y recuperar el inventario en un archivo JSON.",
+      "acceptance_terms": ["save_json", "load_json"]
+    },
+    {
+      "requirement_id": "REQ-SHF-004",
+      "description": "El sistema debe exportar el inventario a un archivo CSV.",
+      "acceptance_terms": ["export_csv"]
+    },
+    {
+      "requirement_id": "REQ-SHF-005",
+      "description": "El sistema debe registrar el historial de movimientos y permitir deshacer el último.",
+      "acceptance_terms": ["history", "undo"]
+    }
+  ]
+}
