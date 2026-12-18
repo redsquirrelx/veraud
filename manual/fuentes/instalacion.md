@@ -43,6 +43,10 @@ git --version
 
 Cada comando debe mostrar una versión sin dar error. Si alguno falla, instala esa herramienta desde su enlace y vuelve a comprobarlo antes de seguir; la §6 describe el mensaje exacto que verás si te saltas este paso.
 
+![Comprobaciones de versión de las herramientas previas en PowerShell](../../frontend/public/manual/instalacion-versiones.png)
+
+*Figura 1. Las cuatro comprobaciones responden con su versión, sin errores.*
+
 Dos cosas más antes de empezar:
 
 - **La carpeta del proyecto.** Abre PowerShell en la carpeta raíz de Veraud —es la que contiene `scripts\setup_env.ps1`—. Si puedes elegir dónde va, usa una ruta sencilla y sin espacios, como `C:\Veraud`.
@@ -71,6 +75,10 @@ Sabrás que ha terminado cuando veas este mensaje:
 #### Entorno listo. ####
 ```
 
+![Final del instalador con el mensaje Entorno listo](../../frontend/public/manual/instalacion-entorno-listo.png)
+
+*Figura 2. El instalador termina con «#### Entorno listo. ####».*
+
 Debajo, el script sugiere arrancar en modo desarrollo; en esta guía seguiremos con el arranque recomendado de la §3, así que no hace falta ejecutar ese comando ahora.
 
 > Si el instalador se detiene con un error, no lo reintentes a ciegas: busca tu caso en la §6.
@@ -92,6 +100,10 @@ La primera vez compila la parte web antes de abrir los servicios, así que puede
 | Agent-server | `http://localhost:7502/docs` | Documentación del servidor de agentes |
 
 2. Espera unos segundos y abre `http://localhost:7500` en tu navegador.
+
+![Salida del arranque con las tres ventanas y sus direcciones](../../frontend/public/manual/instalacion-servicios.png)
+
+*Figura 3. Salida real de `run-prod.ps1`: tres ventanas abiertas y la dirección de cada servicio.*
 
 **Para detener Veraud**, cierra esas tres ventanas. Cada ventana es un servicio: al cerrarla, ese servicio se detiene. Para volver a arrancarlo, repite el comando de esta sección.
 
@@ -115,9 +127,13 @@ Invoke-WebRequest http://localhost:7501/docs
 Invoke-WebRequest http://localhost:7502/api/status
 ```
 
+![Comprobación de las tres direcciones con Invoke-WebRequest](../../frontend/public/manual/instalacion-comprobacion.png)
+
+*Figura 4. Las tres direcciones responden con `StatusCode 200`.*
+
 ![Cabecera de Veraud con los indicadores de servicios en línea](../../frontend/public/manual/cabecera-servicios.png)
 
-*Figura 1. Los dos indicadores de la cabecera («Backend: En línea» y «Servidor de agentes: En línea») confirman que los servicios responden.*
+*Figura 5. Los dos indicadores de la cabecera («Backend: En línea» y «Servidor de agentes: En línea») confirman que los servicios responden.*
 
 Si la página no carga o algún indicador no está en verde, pasa a la §6.
 
@@ -126,7 +142,16 @@ Si la página no carga o algún indicador no está en verde, pasa a la §6.
 Instalar no incluye ninguna clave de modelo: las credenciales se registran desde la propia aplicación y son necesarias antes de lanzar el primer análisis. En resumen:
 
 1. Ve a **Configuración → Modelos y credenciales** y registra tu proveedor, modelo y credencial.
+
+![Pestaña Modelos y credenciales de Configuración](../../frontend/public/manual/modelos-credenciales.png)
+
+*Figura 6. Pestaña «Modelos y credenciales»: modelos registrados y botón para añadir uno.*
+
 2. Sigue el **Manual de usuario** para registrar tu primer repositorio y analizarlo: empieza por sus secciones «Cómo empezar» y «Registrar un proyecto».
+
+![Pantalla de inicio con el campo Repository URL](../../frontend/public/manual/registro.png)
+
+*Figura 7. El registro de un repositorio empieza en la pantalla de inicio.*
 
 ## 6. Si algo sale mal
 
@@ -141,6 +166,10 @@ Busca lo que ves en pantalla y sigue la acción de su fila:
 | La aplicación carga, pero un indicador no está en verde | Mira la ventana de ese servicio (backend o agent-server): el error está en sus últimas líneas. Corrige la causa si la ves; si el mensaje es de configuración, revisa el anexo A. |
 | El backend indica una variable obligatoria ausente | Tu `.env` quedó incompleto. Compáralo con `.env.template` de la carpeta raíz y completa lo que falte, sin borrar tus valores actuales. |
 | El frontend no encuentra el backend tras cambiar puertos o usar Caddy | Las direcciones del frontend se fijan al compilar: define `VITE_BACKEND_URL` y `VITE_AGENT_SERVER_URL` antes de arrancar (anexo A) y vuelve a ejecutar la §3. |
+
+![Error real al arrancar sin el archivo .env](../../frontend/public/manual/instalacion-error-env.png)
+
+*Figura 8. Arranque sin `.env`: el script pide ejecutar primero el instalador.*
 
 Si el problema persiste, guarda la salida completa de la ventana que falla (desde el primer error hasta el final) antes de reintentar: es lo que necesitará quien te ayude a resolverlo. No borres la carpeta del proyecto a ciegas: dentro guarda tu base de datos y tus repositorios analizados.
 
