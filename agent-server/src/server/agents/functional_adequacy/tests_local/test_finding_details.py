@@ -12,7 +12,10 @@ from server.agents.functional_adequacy.finding_details import (
     exploratory_details,
     requirement_details,
 )
-from server.agents.functional_adequacy.repository_adapter import prepare_snapshot_input
+from server.agents.functional_adequacy.repository_adapter import (
+    MAX_FRAGMENTS,
+    prepare_snapshot_input,
+)
 from server.agents.functional_adequacy.schemas import (
     DocumentReference,
     FunctionalCapability,
@@ -42,7 +45,7 @@ def test_published_findings_populate_inspector_without_changing_classification(t
     board = SimpleNamespace(publish_finding=published.append, publish_evidence=evidence.append,
         publish_assessment=assessments.append)
     _publish_exploratory(snapshot, prepared, output, board, AuditIdentity(),
-        SimpleNamespace(used=0, estimated=0))
+        SimpleNamespace(used=0, estimated=0), MAX_FRAGMENTS)
 
     reports, _, _ = report_findings(published, evidence, assessments)
     report = next(item for item in reports if item.criterion.id == "correccion")
