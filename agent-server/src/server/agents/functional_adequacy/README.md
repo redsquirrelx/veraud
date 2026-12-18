@@ -58,6 +58,22 @@ Both errors come from static verification without an LLM: the first from a missi
 criterion, the second from term matching. Neither affects the deterministic guarantees, and
 both reproduce byte for byte across runs.
 
+## Known limitations of the exploratory mode
+
+`evidence_role` made two limitations visible. Both are left unchanged in the reference outputs,
+because fixing them would change the number of exploratory findings.
+
+- **Routes and entry points in test files become capabilities.** Only symbol capabilities skip
+  test files (`is_test_path` in `exploratory.py`). HTTP routes and entry points that the analyzer
+  finds in `tests/` are evaluated like product code. In the reference outputs this gives 7092
+  evidence items with role `test` in FastAPI (4263 of 6861 exploratory findings, 1421
+  capabilities, 243 files) and 1539 in Flask (909 of 1140 findings, 303 capabilities, 28 files).
+  Many of them are classified `confirmado` (3216 in FastAPI, 707 in Flask), so the exploratory
+  counts for those two cases overstate the product's own capabilities.
+- **`django/test/` is labeled `test`.** The path rule treats any `/test/` directory as tests, but
+  `django/test/` is Django's test framework, shipped as product code. It affects one capability
+  (3 findings, `probable`) in Django.
+
 See [`../../../../docs/architecture.md`](../../../../docs/architecture.md) for ownership and
 [`../../../../docs/contracts.md`](../../../../docs/contracts.md) for HTTP/workflow contracts.
 Focused tests: `../tests/units/agent-server/pipeline/test_functional_adequacy.py`,
