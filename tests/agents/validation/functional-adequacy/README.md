@@ -20,8 +20,9 @@ byte a byte con las versionadas en `expected/`.
 2. Revisar la celda **1. Configuración** (`BRANCH`, `VERAUD_COMMIT`, `MODO_RAPIDO`).
 3. **Entorno de ejecución → Ejecutar todas.**
 
-Commit fijado: `f02be8a3be38a3dae0a289001c1d522e1f4967d9` (rama `feat/fa-sprint2-improvements`),
-cuyas salidas de referencia tienen trazabilidad archivo:línea 1.0 en los cinco casos.
+Commit fijado: `58b189d155569c8da73026826805dce67c87e0e6` (rama `feat/fa-sprint2-improvements`),
+cuyas salidas de referencia tienen trazabilidad archivo:línea 1.0 en los cinco casos e
+incluyen `evidence_role` en cada evidencia.
 
 El notebook clona exactamente `VERAUD_COMMIT`, instala `agent-server/uv.lock` con
 `uv sync --frozen` y oculta la GPU (`CUDA_VISIBLE_DEVICES=""`), de modo que el agente
